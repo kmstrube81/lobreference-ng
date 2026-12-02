@@ -172,15 +172,18 @@ Personal member fields were stripped before commit (see `REDACTIONS.md`).
 
 ## Images
 
-| Folder | Local files | Manifest rows |
-|---|---:|---:|
-| (root) | 3 | 3 |
-| Players | 684 | 684 |
-| Teams | 8 | 8 |
-| Web | 4 | 4 |
+Raw image files are **local-only** (gitignored); `manifest.csv` and `README.md` are tracked.
+Published copies live in `site/assets/img/`, listed in `data/images.csv` (`python ingest/images.py`).
+
+| Folder | Manifest rows |
+|---|---:|
+| (root) | 3 |
+| Players | 684 |
+| Teams | 8 |
+| Web | 4 |
 
 Manifest `name_collision`: (none) 659, match_by_size 30, same_size_verify_hash 10.
-Per-file matching and the `missing_images` / `unused_images` reports are Phase 0 task 3.
+`data/images.csv`: 691 rows (player 679, team 8, ui 4); 1 use the placeholder.
 
 ## Legacy front end and Apps Script (reference only)
 

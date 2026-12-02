@@ -181,6 +181,11 @@ def main() -> int:
     refs, problems = collect_refs()
     manifest = {r["drive_id"]: r for r in read_table(IMAGES / "manifest.csv")}
     files = local_files()
+    if not any(files.values()):
+        # Raw images are gitignored; on a fresh clone there is nothing to match. Never touch the
+        # committed site/assets/img/ in that case.
+        print("No raw image files under data/raw/images/ (they are local-only); nothing to do.", file=sys.stderr)
+        return 1
 
     placeholder_row = manifest.get(PLACEHOLDER_ID)
     placeholder_src, why = resolve(placeholder_row, files) if placeholder_row else (None, "not in manifest")

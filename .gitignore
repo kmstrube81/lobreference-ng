@@ -25,3 +25,9 @@ __pycache__/
 desktop.ini
 Thumbs.db
 .DS_Store
+
+# Raw image store is local-only: published copies live in site/assets/img/ (ingest/images.py).
+# Keep the manifest (the only Drive ID -> file link) and its README tracked.
+/data/raw/images/*
+!/data/raw/images/manifest.csv
+!/data/raw/images/README.md

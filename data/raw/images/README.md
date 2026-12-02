@@ -1,5 +1,10 @@
 # data/raw/images
 
+**The image files here are local-only (gitignored, Kasey 2026-12-02).** Only `manifest.csv` and this
+README are tracked. The published copies, renamed to entity slugs, are committed under
+`site/assets/img/` and listed in `data/images.csv`; regenerate them with `python ingest/images.py`
+on a machine that has the raw images.
+
 Images downloaded from the league's Google Drive `Images` folder, plus `manifest.csv`
 (Drive file ID → filename), which is the **only** way to link a Drive ID to a local file.
 

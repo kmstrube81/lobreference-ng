@@ -240,13 +240,9 @@ def espn_section() -> list[str]:
 
 
 def images_section() -> list[str]:
-    root = RAW / "images"
-    counts: dict[str, int] = defaultdict(int)
-    not_images = IGNORED_NAMES | {"manifest.csv", "README.md"}
-    for f in root.rglob("*"):
-        if f.is_file() and f.name not in not_images:
-            counts["(root)" if f.parent == root else f.parent.relative_to(root).as_posix()] += 1
-    with (root / "manifest.csv").open(encoding="utf-8", newline="") as fh:
+    """Clone-independent: the raw image files are gitignored (local only), so this reads the
+    tracked manifest and data/images.csv rather than counting files on disk."""
+    with (RAW / "images" / "manifest.csv").open(encoding="utf-8", newline="") as fh:
         mrows = list(csv.DictReader(fh))
     mcounts: dict[str, int] = defaultdict(int)
     coll: dict[str, int] = defaultdict(int)
@@ -254,18 +250,31 @@ def images_section() -> list[str]:
         mcounts[r["drive_folder"] or "(root)"] += 1
         coll[r["name_collision"] or "(none)"] += 1
     lines = [
-        "| Folder | Local files | Manifest rows |",
-        "|---|---:|---:|",
-    ]
-    for k in sorted(set(counts) | set(mcounts)):
-        lines.append(f"| {k} | {counts.get(k, 0)} | {mcounts.get(k, 0)} |")
-    lines += [
+        "Raw image files are **local-only** (gitignored); `manifest.csv` and `README.md` are tracked.",
+        "Published copies live in `site/assets/img/`, listed in `data/images.csv` (`python ingest/images.py`).",
+        "",
+        "| Folder | Manifest rows |",
+        "|---|---:|",
+        *[f"| {k} | {v} |" for k, v in sorted(mcounts.items())],
         "",
         "Manifest `name_collision`: " + ", ".join(f"{k} {v}" for k, v in sorted(coll.items())) + ".",
-        "Per-file matching and the `missing_images` / `unused_images` reports are Phase 0 task 3.",
-        "",
     ]
-    return lines
+    images_csv = ROOT / "data" / "images.csv"
+    if images_csv.exists():
+        with images_csv.open(encoding="utf-8", newline="") as fh:
+            irows = list(csv.DictReader(fh))
+        by_type: dict[str, int] = defaultdict(int)
+        for r in irows:
+            by_type[r["entity_type"]] += 1
+        placeholder = sum(
+            1 for r in irows if r["path"].startswith("assets/img/ui/placeholder") and r["entity_type"] != "ui"
+        )
+        lines.append(
+            f"`data/images.csv`: {len(irows)} rows ("
+            + ", ".join(f"{k} {v}" for k, v in sorted(by_type.items()))
+            + f"); {placeholder} use the placeholder."
+        )
+    return lines + [""]
 
 
 def legacy_section() -> list[str]:

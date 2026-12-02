@@ -7,7 +7,7 @@
 
 | Phase | Task | Status | Notes |
 |---|---|---|---|
-| 0 | Raw data landed + manifest | ◐ | tasks 1–3 ☑ (`ingest/raw_manifest.py`, `ingest/images.py`); awaiting Kasey checkpoint on image reports + where published images live |
+| 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
 | 1 | Schema, skeleton, tooling | ☐ | |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
@@ -71,8 +71,9 @@ drive/players-sample/  a few DATA_<player> files (CSV: Scoring + Stats; golden t
 workbook/        Weekly Scoring All Seasons.xlsx (the one .xlsx source; read with openpyxl)
 espn/2025/       season.json (+ week-NN.json if pulled)
 espn/2026/       season.json (+ week-NN.json once 2d runs)
-images/          logos/headshots that were hosted on Google (if any); uploader-name suffix
-                 stripped from filenames (see images/README.md)
+images/          logos/headshots that were hosted on Google; uploader-name suffix stripped from
+                 filenames (see images/README.md). Image files are LOCAL-ONLY (gitignored);
+                 manifest.csv + README.md are tracked. Published copies: site/assets/img/
 legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 ```
 
@@ -97,6 +98,9 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
      report (don't delete).
 
    **Checkpoint:** Kasey reviews both reports.
+   **Resolved (Kasey, 2026-12-02):** published copies in `site/assets/img/` are committed and the raw image store is
+   gitignored, so `ingest/images.py` only runs where the raw images exist locally (Phase 0 / re-exports, not CI).
+   Karlos Williams (no headshot URL) keeps the placeholder. The 9 unused manifest images are ignored.
 
 **Done when:** manifest committed; missing items listed for Kasey. **Checkpoint:** Kasey fills gaps.
 
