@@ -12,6 +12,28 @@ headers, `s<year>` ownership tokens, or the file name for `DATA_<year>`).
 - Nothing missing.
 - Optional, not expected yet: `DATA_Gridiron Report` (Phase 7).
 
+## Tabs vs `docs/data-audit.md` §4
+
+Every tab named in `docs/data-audit.md` §4, mapped gid → tab → CSV in `gid_map.csv` (generated).
+gviz gids don't survive the CSV export, so gids come from the audit, from the GID columns of
+Season_Index / Team_Index / Player_Index, or from gviz's default gid 0 where the legacy pages call a
+sheet without a gid. Team and sample-player files are linked to their index row by the Stats tab's
+`name` key; owner files by file name.
+
+- Tabs mapped: 77 (77 with an exported CSV).
+- gid source `Player_Index`: 10
+- gid source `Season_Index`: 28
+- gid source `Team_Index`: 16
+- gid source `audit §4`: 6
+- gid source `gviz default (legacy pages call this sheet without a gid)`: 7
+- gid source `gviz default (single tab; legacy pages call it without a gid)`: 10
+- Per-player sheets: 679 in Player_Index; only the 5 in `players-sample/` were exported (by design; golden tests only).
+- `DATA_Gridiron Report`: optional (Phase 7), not exported.
+
+Problems:
+
+- None.
+
 ## Drive exports
 
 ### `drive/indexes/` — 8 sheets, 13 tab CSVs

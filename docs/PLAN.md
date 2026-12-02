@@ -7,7 +7,7 @@
 
 | Phase | Task | Status | Notes |
 |---|---|---|---|
-| 0 | Raw data landed + manifest | ◐ | task 1 ☑ `data/raw/MANIFEST.md` (`python ingest/raw_manifest.py`); tasks 2–3 next |
+| 0 | Raw data landed + manifest | ◐ | tasks 1–2 ☑ `data/raw/MANIFEST.md` + `gid_map.csv` (`python ingest/raw_manifest.py`); task 3 next |
 | 1 | Schema, skeleton, tooling | ☐ | |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
