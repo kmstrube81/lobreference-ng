@@ -7,7 +7,7 @@
 
 | Phase | Task | Status | Notes |
 |---|---|---|---|
-| 0 | Raw data landed + manifest | ☐ | |
+| 0 | Raw data landed + manifest | ◐ | task 1 ☑ `data/raw/MANIFEST.md` (`python ingest/raw_manifest.py`); tasks 2–3 next |
 | 1 | Schema, skeleton, tooling | ☐ | |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
@@ -56,16 +56,19 @@ reports/         generated review reports (missing_images, needs_alias, …); gi
 
 **Goal:** everything needed from Google and ESPN is in the repo, so nothing downstream needs Google access.
 
+Drive sheets are exported as **one CSV per tab**, named `<sheet name> - <tab name>.csv`
+(e.g. `DATA_Boxscore - Entries.csv`). Only the tabs the pipeline needs are exported.
+
 Expected under `data/raw/`:
 ```
 drive/indexes/   DATA_Boxscore, DATA_Boxscore_Playoffs, DATA_Player_Index, DATA_Team_Index,
                  DATA_Season_Index, DATA_Owners_Index, DATA_Awards, DATA_Transactions
-                                                 (.xlsx, all tabs)
-drive/seasons/   DATA_2011 … DATA_2024           (.xlsx; divisions live only in the Standings tab)
-drive/teams/     DATA_<team> ×8                  (cross-check only)
-drive/owners/    Data_<owner> ×10                (cross-check only)
-drive/players-sample/  a few DATA_<player> files (golden tests for personal bests)
-workbook/        Weekly Scoring All Seasons.xlsx
+                                                 (CSV per tab)
+drive/seasons/   DATA_2011 … DATA_2024           (CSV: Scoring + Standings tabs; divisions live only in Standings)
+drive/teams/     DATA_<team> ×8                  (CSV: Scoring + Stats; cross-check only)
+drive/owners/    Data_<owner> ×10                (CSV: Stats; cross-check only)
+drive/players-sample/  a few DATA_<player> files (CSV: Scoring + Stats; golden tests for personal bests)
+workbook/        Weekly Scoring All Seasons.xlsx (the one .xlsx source; read with openpyxl)
 espn/2025/       season.json (+ week-NN.json if pulled)
 espn/2026/       season.json (+ week-NN.json once 2d runs)
 images/          logos/headshots that were hosted on Google (if any); uploader-name suffix
@@ -75,7 +78,7 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 
 **Tasks**
 1. Write `data/raw/MANIFEST.md`: every file, tabs found, row counts, year range covered, and anything from the list above that is missing.
-2. Check every tab named in `docs/data-audit.md` §4 is present. gviz gids don't survive xlsx export, so map gid → tab name using the audit.
+2. Check every tab named in `docs/data-audit.md` §4 is present. gviz gids don't survive the CSV export, so map gid → tab name using the audit.
 3. Images. Index sheets store Google-hosted images as `https://lh3.googleusercontent.com/d/<DRIVE_ID>` (also hard-coded
    in the CodePen CSS: loader, failed-loader, placeholder, banner). Kasey's downloads keep their original filenames, so
    the ID → file link lives only in `data/raw/images/manifest.csv` (`drive_id,filename,mime_type`), produced from Drive
@@ -123,7 +126,7 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 ## Phase 2 — Backfill
 
 ### 2a. Drive 2011–2024 → CSV
-- `ingest/drive.py` reads the xlsx exports → master CSVs. Entries → `starts`, Finals → `games`, Playoffs → `playoff_games`/`playoff_starts`,
+- `ingest/drive.py` reads the per-tab Drive CSV exports → master CSVs. Entries → `starts`, Finals → `games`, Playoffs → `playoff_games`/`playoff_starts`,
   Owners_Index ownership history → `owner_tenure` (parse `CODE:wNsYYYY,wNsYYYY|…` correctly, including middle years; see audit §7 bug 2),
   Season_Index + season Standings tabs → `seasons` (HFA, weeks, divisions), Awards → `award_votes`, Transactions → `transactions`.
 - Zero is a real value (audit §7 bug 4).

@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `Weekly Scoring All Seasons.xlsx` (project file) | 2011–2026 (2026 through Wk 11) | Read OK | One tab per year; hand-maintained by a league member |
 | Google Drive folder `1vazVZJax-XDqVQ1l8-c7LNsUp6EHOQGB` | 2011–**2024 only** | Via Google Drive connector (read; connector cannot edit these files) | Written by Apps Script forms; read by CodePen pages via gviz |
-| `leaguedata.json` (project doc, ESPN) | **2026 only** (Wks 1–11 final, Wk 12 in progress) | Read OK | Lists previous seasons 2011–2025 by ID only, no data |
+| `data/raw/espn/2026/season.json` (ESPN; originally pulled as `leaguedata.json`) | **2026 only** (Wks 1–11 final, Wk 12 in progress) | Read OK | Lists previous seasons 2011–2025 by ID only, no data |
 | CodePen pages (project docs `*.html`) | n/a | Read OK | 14 files, read-only consumers of the Sheets |
  
 **Gap:** 2025 exists only in the weekly workbook. 2026 exists in the workbook and ESPN. Drive stops at 2024 (last update ~Sep 2025).
@@ -112,7 +112,9 @@ Owners (from Owners_Index): Mr. Marshalls (RM, 2011–), Mr. Hippos (NH, 2011–
  
 ---
  
-## 5. ESPN `leaguedata.json`
+## 5. ESPN `data/raw/espn/2026/season.json`
+
+*(Pulled in chat as `leaguedata.json`; stored in the repo as `season.json`. The 2025 pull is `data/raw/espn/2025/season.json`.)*
  
 - League "League of Brothers", seasonId 2026, scoring H2H_POINTS, **homeTeamBonus 2**, 16 scoring periods (playoffs 15–16), 2 divisions.
 - Team IDs: 1 = Aaron's 499 (`499`), 2 = Christian Coalition (`CC`), 3 = The Ninja Hippos (`NH`), 4 = Raging Marshalls (`RM`), 6 = Dirt Burrow Armadillos (`Arms`), 7 = USA Brother Beaters (`BEAT`), 9 = The Lodge Moose (`MOOs`), 11 = MacTowne Barn Raisers (`BR `). Note naming quirks: double space in "Aaron's  499", "The" prefixes, trailing space in `BR `.
