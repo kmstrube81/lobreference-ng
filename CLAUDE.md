@@ -46,7 +46,7 @@ If these docs disagree, `docs/decisions.md` wins. If the docs and the data disag
   6 Dirt Burrow Armadillos · 7 USA Brother Beaters · 9 Lodge Moose · 11 MacTowne Barn Raisers.
 - Site team codes: BB, 499, NH, RM, CC, Arms, LM, BR. Franchise name history: `docs/data-audit.md` §2.
 - Regular season = weeks 1–14 (2011: 1–13). Playoffs, Pro Bowl, Futures Game never feed standings.
-- Starting lineup = 9 slots: QB, RB, WR1, WR2, TE, FLEX1, FLEX2, DST, K.
+- Starting lineup = 9 slots: QB, RB, WR, WRTE (WR/TE), TE, FLEX1, FLEX2, DST, K.
 
 ## Commands
 _(Fill in during Phase 1.)_
