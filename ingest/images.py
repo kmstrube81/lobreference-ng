@@ -268,8 +268,7 @@ def main() -> int:
             w.writeheader()
             w.writerows(rows)
 
-    order = {"team": 0, "ui": 1, "player": 2}
-    image_rows.sort(key=lambda r: (order[r["entity_type"]], r["entity_id"].lower()))
+    image_rows.sort(key=lambda r: (r["entity_type"], r["entity_id"]))  # primary-key order (schema.md conventions)
     write_csv(IMAGES_CSV, image_rows, ["entity_type", "entity_id", "path", "source_drive_id"])
     write_csv(
         REPORTS / "missing_images.csv", missing, ["entity_type", "entity_id", "source", "drive_id", "url", "reason"]

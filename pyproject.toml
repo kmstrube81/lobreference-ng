@@ -3,9 +3,10 @@ name = "lobreference"
 version = "0.1.0"
 description = "League of Brothers fantasy football stat site: data pipeline (CSV -> SQLite -> JSON)"
 requires-python = ">=3.12"
-# Runtime deps are limited by CLAUDE.md: stdlib + openpyxl + requests. Ask Kasey before adding anything.
+# Runtime deps are limited by CLAUDE.md: stdlib + openpyxl + requests + PyYAML. Ask Kasey before adding anything.
 dependencies = [
     "openpyxl>=3.1",
+    "PyYAML>=6.0",
     "requests>=2.31",
 ]
 

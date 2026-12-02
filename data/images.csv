@@ -1,19 +1,8 @@
 entity_type,entity_id,path,source_drive_id
-team,499,assets/img/teams/499.png,1hOp6Yo7Fo32IwpbsUJ2m9fwKNYoc1l2o
-team,Arms,assets/img/teams/arms.jpg,1ppxE1Y9uhTEATiipaxwKSLbO2x_VGabU
-team,BB,assets/img/teams/bb.jpg,1SXdOnpVXQF_wS8mCaK-eAu6nf-myeUXN
-team,BR,assets/img/teams/br.png,1FagCn74vfLtr67wc1zfxEUE1FVYmH5Vu
-team,CC,assets/img/teams/cc.jpg,132uGlQFgOkrzigKcFAj3N-eDq0ab-Jjh
-team,LM,assets/img/teams/lm.jpg,1yfbMW4PN_bd_9HDMUrPxxHk7qjMxagof
-team,NH,assets/img/teams/nh.jpg,1VhVzTbpc7FZvEkBU5g3eiG1uoq8hY48I
-team,RM,assets/img/teams/rm.jpg,1iOfVun7lxl8i-xdr0umuYA0drK4Pp6tk
-ui,banner,assets/img/ui/banner.jpg,1fKUmAIuAbaPh4vhMZo0d1j-IAn5X0-lV
-ui,failed-loader,assets/img/ui/failed-loader.png,1fvlvfFDy7YqPRRB7KNLR1i-PDw_fYvvp
-ui,loader,assets/img/ui/loader.gif,1Cn6a9i0OPpuA2-sUBNP_fZzWgiLWRxvv
-ui,placeholder,assets/img/ui/placeholder.png,17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ
 player,49ers DST,assets/img/players/49ers-dst.gif,1Urbli8I8b0oVE3-r7hlhLophS08AIZOx
 player,A.J. Brown,assets/img/players/a-j-brown.png,1JKqMnZv4Db49xKXBDDMqd_SWKBkPllka
 player,A.J. Green,assets/img/players/a-j-green.png,1IU2TtrCkdATBdTUjog_axDP6b9snMlzV
+player,AJ Dillon,assets/img/players/aj-dillon.png,16agwP3wTisuOQYY9Hni1xoSs1S3FNvYf
 player,Aaron Hernandez,assets/img/players/aaron-hernandez.png,1ar3XawwaghRTAlscmDjQx_-LswdZP3Sl
 player,Aaron Jones,assets/img/players/aaron-jones.png,1xXFU99LHtiayF3IORCFxFBIk6olteXew
 player,Aaron Rodgers,assets/img/players/aaron-rodgers.png,1okmb-_WKMqeN3vHKuSJhUGri3LWv6v4N
@@ -21,7 +10,6 @@ player,Adam Thielen,assets/img/players/adam-thielen.png,1y-IdvXhR2Bcc8RBbTON2aX1
 player,Adam Vinatieri,assets/img/players/adam-vinatieri.png,15rHc8pM3wvmBlKmz6vWF0EHiWcYEFHsn
 player,Adrian Peterson,assets/img/players/adrian-peterson.png,1iAGKNcAN3AI7GdOcymhWifqtf3hUIhQW
 player,Ahmad Bradshaw,assets/img/players/ahmad-bradshaw.png,1SHJlr4_eef56owZ_o9Uk4v-wPQFAqGSr
-player,AJ Dillon,assets/img/players/aj-dillon.png,16agwP3wTisuOQYY9Hni1xoSs1S3FNvYf
 player,Albert Wilson,assets/img/players/albert-wilson.png,1ZK-HPfXIsIAWOz4HvStqfgmHODTEA-cO
 player,Alex Collins,assets/img/players/alex-collins.png,1IrIgL30figLoNBZKNlRyXPZku1080e1g
 player,Alex Henery,assets/img/players/alex-henery.png,1inb1yG2dkNGMKcxNjEsAumEHa8S44dyk
@@ -58,9 +46,9 @@ player,Beanie Wells,assets/img/players/beanie-wells.png,1mNv4j6FRVG9SD_o7nwaYcqS
 player,Bears DST,assets/img/players/bears-dst.gif,1cRkCVVy9PWpsYEvldaG9EJWwXOfeiXc-
 player,Ben Roethlisberger,assets/img/players/ben-roethlisberger.png,1UqxchFDOUAiGV7YuwMPxc2mGshrnY25q
 player,Ben Tate,assets/img/players/ben-tate.png,1JHLnUjqoo-TxIlrSPWdslFJOPSfn8sz-
+player,BenJarvis Green-Ellis,assets/img/players/benjarvis-green-ellis.png,1PTo_woXHPUWuMcIUTq4tnSMqMdnCVRlz
 player,Bengals DST,assets/img/players/bengals-dst.gif,1ehDqDLCn-ae7k3SCwR2BAL_NOVC_0jkD
 player,Benjamin Watson,assets/img/players/benjamin-watson.png,19tN-0x8GkGtseesLBAptZ5V5Xx1AVCnH
-player,BenJarvis Green-Ellis,assets/img/players/benjarvis-green-ellis.png,1PTo_woXHPUWuMcIUTq4tnSMqMdnCVRlz
 player,Benny Snell,assets/img/players/benny-snell.png,1ebYOEPf5gLaSKdmkSVyixSvEUVOxcqtt
 player,Bijan Robinson,assets/img/players/bijan-robinson.png,1vAuutmT27alpcR2GiKX6MvTGRckHbYir
 player,Bilal Powell,assets/img/players/bilal-powell.png,1gRaJoYX3r6ikAqDhBk0lXWKDtFturxvF
@@ -164,6 +152,9 @@ player,Curtis Samuel,assets/img/players/curtis-samuel.png,1RnhTtf9YL-Tf4x6ApA8qH
 player,D'Andre Swift,assets/img/players/d-andre-swift.png,1sao4sGjEfzEoS3P3NQs69VJRq-Am0DSO
 player,D'Ernest Johnson,assets/img/players/d-ernest-johnson.png,15LZHgt9LMVV4BfsATB2Dk953wswrREaJ
 player,D'Onta Foreman,assets/img/players/d-onta-foreman.png,1WTNKPENpE0IiDFX5IercIoaJoPPABoXE
+player,DJ Chark Jr.,assets/img/players/dj-chark-jr.png,15uTUIXiVChVqmDr_Su6EOtV1Q6ZSTAgr
+player,DJ Moore,assets/img/players/dj-moore.png,1Ux-D2xXciUXzbHWSqKvpuSvdCQpMI-rp
+player,DK Metcalf,assets/img/players/dk-metcalf.png,16MRZnIGwuUCwAOaYf9WZIIK5fyuiknQA
 player,Dak Prescott,assets/img/players/dak-prescott.png,14ILeO9iyureAlcryw95ptHVnbSmkvz9o
 player,Dallas Clark,assets/img/players/dallas-clark.png,1HZ0L81Rd7vsnfwcj6ILZcupOIdzhzukd
 player,Dallas Goedert,assets/img/players/dallas-goedert.png,1DGS9wZTeSILflgdI1NCpTNZjD2noaIR3
@@ -198,11 +189,14 @@ player,De'Von Achane,assets/img/players/de-von-achane.png,1XKh3t-7RluoeQwX6T5p8L
 player,DeAndre Hopkins,assets/img/players/deandre-hopkins.png,10f9-rV5niN3ZZtgeI-ovjA4v3BHcdjQR
 player,DeAndre Washington,assets/img/players/deandre-washington.png,1wNH_er03khxuEWafFOLExFNEKHUAOYrC
 player,DeAngelo Williams,assets/img/players/deangelo-williams.png,182bJeWpnbBUBsXoiCJ2P3n7wgmcoPuDN
-player,Dede Westbrook,assets/img/players/dede-westbrook.png,1ZXt_766mH7rletPI_5GErGJOD7y5BGDp
-player,Deebo Samuel,assets/img/players/deebo-samuel.png,1UJht82qEX5XIaduXf_DSk0ovqRDYBtO0
-player,DeeJay Dallas,assets/img/players/deejay-dallas.png,1ch4PV_CJqHDZdGo5S7Yhv01e0Et_WtF5
-player,Delanie Walker,assets/img/players/delanie-walker.png,11QcwwcyqTgE9pIvjb1DesTUJrhqAhUxn
 player,DeMarco Murray,assets/img/players/demarco-murray.png,16v5Tk5uSwxHHB0Q4SUBTQkJvVbNYX-IE
+player,DeSean Jackson,assets/img/players/desean-jackson.png,19vBSfofZrfCpMhOc14n18n_kg0-1EsCf
+player,DeVante Parker,assets/img/players/devante-parker.png,1cHJ-P76wt_J7J2OzhaeT8H-nvhwBnDZ_
+player,DeVonta Smith,assets/img/players/devonta-smith.png,1bemxPlaqVlsMtJ5M0DhP75lKVFEbl391
+player,Dede Westbrook,assets/img/players/dede-westbrook.png,1ZXt_766mH7rletPI_5GErGJOD7y5BGDp
+player,DeeJay Dallas,assets/img/players/deejay-dallas.png,1ch4PV_CJqHDZdGo5S7Yhv01e0Et_WtF5
+player,Deebo Samuel,assets/img/players/deebo-samuel.png,1UJht82qEX5XIaduXf_DSk0ovqRDYBtO0
+player,Delanie Walker,assets/img/players/delanie-walker.png,11QcwwcyqTgE9pIvjb1DesTUJrhqAhUxn
 player,Demarcus Robinson,assets/img/players/demarcus-robinson.png,1Q0F9e6_-dF6N7H0euah9pwMVSJ2GuafD
 player,Demaryius Thomas,assets/img/players/demaryius-thomas.png,1J7QGi92ElJJWOlqM1aMMuhh_le331z6K
 player,Denard Robinson,assets/img/players/denard-robinson.png,1OlTUQvweRG4AHL3KDQufxPSMNI6VL9Q2
@@ -211,22 +205,16 @@ player,Dennis Pitta,assets/img/players/dennis-pitta.png,1yCYXocofMsAOC9cseunUNOj
 player,Derek Carr,assets/img/players/derek-carr.png,1U8dw4DgkbnU7dkhfOAqTcIZujxq2RoEh
 player,Derrick Henry,assets/img/players/derrick-henry.png,1bd646UsL2tUS6qzZ5VvQ2PSusDPfMAw-
 player,Derrius Guice,assets/img/players/derrius-guice.png,1ZbE1eOnN2cuk9GC_ieC26CbHcYkrDaji
-player,DeSean Jackson,assets/img/players/desean-jackson.png,19vBSfofZrfCpMhOc14n18n_kg0-1EsCf
 player,Deshaun Watson,assets/img/players/deshaun-watson.png,10bNbNdHr9UrMU5TKH0ttdLH0wEkKY_KI
-player,DeVante Parker,assets/img/players/devante-parker.png,1cHJ-P76wt_J7J2OzhaeT8H-nvhwBnDZ_
 player,Devery Henderson,assets/img/players/devery-henderson.png,1mi4u61ZMr74EdeGMzRx8pUa-r7NgT1vi
 player,Devin Duvernay,assets/img/players/devin-duvernay.png,1tM008skOMQYJUR3g4AawJRYqePKNePKo
 player,Devin Funchess,assets/img/players/devin-funchess.png,1kQj-c3VEHbc_FnwvTw3CVJ1JeP5trpFt
 player,Devin Singletary,assets/img/players/devin-singletary.png,1laCMul8gut4F8w9lUTwfMAqut3a2ZNqv
 player,Devonta Freeman,assets/img/players/devonta-freeman.png,1kqDxGO5-xuk9vnGmkcKGxML3ETcLo6T1
-player,DeVonta Smith,assets/img/players/devonta-smith.png,1bemxPlaqVlsMtJ5M0DhP75lKVFEbl391
 player,Devontae Booker,assets/img/players/devontae-booker.png,1g9w959p90DvEi6mqWVasc9WAcl9imWv6
 player,Dez Bryant,assets/img/players/dez-bryant.png,13ey8VXpXalDjJ1Qa5zQpGUCUTinmMfWo
 player,Dion Lewis,assets/img/players/dion-lewis.png,1x_kCDeuoIEbATqYwwukHqJ34txYrKK4F
 player,Diontae Johnson,assets/img/players/diontae-johnson.png,1TnYQcIENcO_0yosikFbnuTp6gCYlBa1a
-player,DJ Chark Jr.,assets/img/players/dj-chark-jr.png,15uTUIXiVChVqmDr_Su6EOtV1Q6ZSTAgr
-player,DJ Moore,assets/img/players/dj-moore.png,1Ux-D2xXciUXzbHWSqKvpuSvdCQpMI-rp
-player,DK Metcalf,assets/img/players/dk-metcalf.png,16MRZnIGwuUCwAOaYf9WZIIK5fyuiknQA
 player,Dolphins DST,assets/img/players/dolphins-dst.gif,19_ZYuRiaBr0scXMkhVXb5zUVjHC_4mgI
 player,Donte Moncrief,assets/img/players/donte-moncrief.png,1pzjLbGjVpdpvnPC6A8x6IL5bQh84x1Kf
 player,Doug Baldwin,assets/img/players/doug-baldwin.png,1ThL1NBnLtQiORmNoCcCeb4vf-bwtqdve
@@ -293,6 +281,7 @@ player,Isaiah Likely,assets/img/players/isaiah-likely.png,1uDnpBlBO8RcGoD7HHkhzJ
 player,Isiah Pacheco,assets/img/players/isiah-pacheco.png,1fiw27cz_AZi9WdymctG89vH5NKCXYTO9
 player,J.K. Dobbins,assets/img/players/j-k-dobbins.png,1oBjrWKugsD387-n9vjN2pKQYjYoRu-Us
 player,Ja'Marr Chase,assets/img/players/ja-marr-chase.png,1Tnj8E-W-wsz2DCwK1PyFcEOgBCAdOIIm
+player,JaMycal Hasty,assets/img/players/jamycal-hasty.png,1CNNaa-2k4VIZW1L5NObQYhLE1nJ6V-fs
 player,Jack Doyle,assets/img/players/jack-doyle.png,1oJ-JCqe_7QELJ1kPJSSPv90M8o4AphjV
 player,Jacob Hollister,assets/img/players/jacob-hollister.png,1ZMY9BlmOzJwFO17-FiPbbCHr1A8my5E8
 player,Jacob Tamme,assets/img/players/jacob-tamme.png,1Sg-FDobmRr1NWSq4WSGNRYfSLiHo4XmX
@@ -321,7 +310,6 @@ player,James Washington,assets/img/players/james-washington.png,1YmZmK25hGmOcj0n
 player,James White,assets/img/players/james-white.png,1qDhztArtB1TWztiq3JeNaGw25eya8npY
 player,Jameson Williams,assets/img/players/jameson-williams.png,17IT85Nqbj0S-seqprPPARoask3-AjUd2
 player,Jamison Crowder,assets/img/players/jamison-crowder.png,1demMALLg_WGXVqWsgoEFtPwSwTom0Yoc
-player,JaMycal Hasty,assets/img/players/jamycal-hasty.png,1CNNaa-2k4VIZW1L5NObQYhLE1nJ6V-fs
 player,Jared Cook,assets/img/players/jared-cook.png,1myK7Ggi3UIE1N2wSe34c4zC_1HecSQP5
 player,Jared Goff,assets/img/players/jared-goff.png,1AhPnw2f5h9IfptBtLY9P6V-IZMi29Ci-
 player,Jarret Boykin,assets/img/players/jarret-boykin.png,1rgwAxzjxt3y6ZAulknnPRTKoVbDM0mjo
@@ -341,12 +329,12 @@ player,Jaylen Samuels,assets/img/players/jaylen-samuels.png,1Gu6fI2QPrx3oDxQ5KRc
 player,Jaylen Waddle,assets/img/players/jaylen-waddle.png,1EQ0dB6PeVNRdAiU9RHtchS39wj9BVIMw
 player,Jaylen Wright,assets/img/players/jaylen-wright.png,1zpEPe7E1x7iNw3--3Bvu_UtFLfDvcYtK
 player,Jeff Wilson Jr.,assets/img/players/jeff-wilson-jr.png,1nBoI2JhREVeLk_s5IHg0RgCgO--JobF_
+player,JerMichael Finley,assets/img/players/jermichael-finley.png,1SKY10gx9cNcJur1cF6WIieV7QXLdAezn
 player,Jeremy Hill,assets/img/players/jeremy-hill.png,1nmjgra4yyoHC9htCneLI6pSJ-UW2C7k1
 player,Jeremy Langford,assets/img/players/jeremy-langford.png,1A6n2WIOZK1EfzOFfXdWUxRR_fE3pZZ6O
 player,Jeremy Maclin,assets/img/players/jeremy-maclin.png,13btsjouS_zrE-s0FX04YrvlngyxhjlqZ
 player,Jerick McKinnon,assets/img/players/jerick-mckinnon.png,1q3SREp9fMmXuSiHVURU3hTCJVob1rvpX
 player,Jermaine Gresham,assets/img/players/jermaine-gresham.png,1UME1K2o7q2gC-jdDMygv5lyKgpN5PTXI
-player,JerMichael Finley,assets/img/players/jermichael-finley.png,1SKY10gx9cNcJur1cF6WIieV7QXLdAezn
 player,Jerome Ford,assets/img/players/jerome-ford.png,1yEUfWhf-4q1AIfdjdsaDyGIzVCIDG6LL
 player,Jerry Jeudy,assets/img/players/jerry-jeudy.png,1QGHtaM__jeBl-aA4MrbYFcOtvqGonbyn
 player,Jesse James,assets/img/players/jesse-james.png,1QtO7oG02bsoe24SLYTfYm8pTO1H8PLFq
@@ -419,11 +407,11 @@ player,Kyle Pitts,assets/img/players/kyle-pitts.png,1FdR4fe9l_LcEgvXC1mIBU__LcTX
 player,Kyle Rudolph,assets/img/players/kyle-rudolph.png,1XJh28r-yU-6CppMD8sgiEP6cNZrdiz8p
 player,Kyler Murray,assets/img/players/kyler-murray.png,1-ArzgB-1tAM099bu1G4gfonC2yWQ9ggJ
 player,Kyren Williams,assets/img/players/kyren-williams.png,1lQa34hMz6hCBqyRYhJQBdbRgbaPbOjjz
+player,LaMike James,assets/img/players/lamike-james.png,17nyuVs_9gxdAuVMus_pctb1BVNk32_I8
 player,Ladarius Green,assets/img/players/ladarius-green.png,1praEiGf8tydx0kOlhqY-uAbPzSzSIOvV
 player,Ladd McConkey,assets/img/players/ladd-mcconkey.png,1-jYiItp6igrzoCxs9hV4e8JooOA0n4dJ
 player,Lamar Jackson,assets/img/players/lamar-jackson.png,11hNdQkjNvFXk93o_XjcsjMszwAuMFNpk
 player,Lamar Miller,assets/img/players/lamar-miller.png,1n7M2L3KV99_pM6c53LIzB3w3_UPlfxro
-player,LaMike James,assets/img/players/lamike-james.png,17nyuVs_9gxdAuVMus_pctb1BVNk32_I8
 player,Larry Donnell,assets/img/players/larry-donnell.png,1aHLMyBiUnh8FgvXXHWEx2jWApwfd5l56
 player,Larry Fitzgerald,assets/img/players/larry-fitzgerald.png,1F7F1HLlDmLF--2md2QxAbn2SpYVUB0tN
 player,Latavius Murray,assets/img/players/latavius-murray.png,1Nt7hRVvCkb6DEff6xHjRovRBvou9cRSg
@@ -431,8 +419,8 @@ player,Laviska Shenault Jr.,assets/img/players/laviska-shenault-jr.png,1k34cSZkf
 player,Lawerence Tynes,assets/img/players/lawerence-tynes.png,14ER6k-Fy3J0gLnLwKwWpqqrt-HyJDGlz
 player,Le'Veon Bell,assets/img/players/le-veon-bell.png,1b1aerSQb3MxDGhGBYVzgv6mPXwNGTq7h
 player,LeGarrette Blount,assets/img/players/legarrette-blount.png,1rQbVas5HbcyQHDkTzNuOjnwEmbuSi8TU
-player,Leonard Fournette,assets/img/players/leonard-fournette.png,1iUPDINJYBIujdxwBE8EBOBZ4XR7bijkj
 player,LeSean McCoy,assets/img/players/lesean-mccoy.png,1EfwGIK2Lf5BovNhjYaLl-WnZ52XJpHhZ
+player,Leonard Fournette,assets/img/players/leonard-fournette.png,1iUPDINJYBIujdxwBE8EBOBZ4XR7bijkj
 player,Lions DST,assets/img/players/lions-dst.gif,1lgsdVV5UG4OHKNZ3BTlsR_orSj6Zo79d
 player,Logan Thomas,assets/img/players/logan-thomas.png,1EpCn3l-OAta9WcdM-bWmaKa5kJXVWKUS
 player,Mac Jones,assets/img/players/mac-jones.png,1TJ_TTD7slFZy1usK-US1iDvFtyg8yTcA
@@ -690,3 +678,15 @@ player,Zamir White,assets/img/players/zamir-white.png,1UAiyjER3EXShvIowSGClS4EjE
 player,Zane Gonzalez,assets/img/players/zane-gonzalez.png,1AhkajEvrRLn6kH9pr5qTCTwDbXGQ3Jji
 player,Zay Flowers,assets/img/players/zay-flowers.png,1bRXHrLsO7l8afQGJjrvC_GTTFotrn_cL
 player,Zonovan Knight,assets/img/players/zonovan-knight.png,1KxgFva5cs5kH24A2sa3Etm-0ml2FWMPw
+team,499,assets/img/teams/499.png,1hOp6Yo7Fo32IwpbsUJ2m9fwKNYoc1l2o
+team,Arms,assets/img/teams/arms.jpg,1ppxE1Y9uhTEATiipaxwKSLbO2x_VGabU
+team,BB,assets/img/teams/bb.jpg,1SXdOnpVXQF_wS8mCaK-eAu6nf-myeUXN
+team,BR,assets/img/teams/br.png,1FagCn74vfLtr67wc1zfxEUE1FVYmH5Vu
+team,CC,assets/img/teams/cc.jpg,132uGlQFgOkrzigKcFAj3N-eDq0ab-Jjh
+team,LM,assets/img/teams/lm.jpg,1yfbMW4PN_bd_9HDMUrPxxHk7qjMxagof
+team,NH,assets/img/teams/nh.jpg,1VhVzTbpc7FZvEkBU5g3eiG1uoq8hY48I
+team,RM,assets/img/teams/rm.jpg,1iOfVun7lxl8i-xdr0umuYA0drK4Pp6tk
+ui,banner,assets/img/ui/banner.jpg,1fKUmAIuAbaPh4vhMZo0d1j-IAn5X0-lV
+ui,failed-loader,assets/img/ui/failed-loader.png,1fvlvfFDy7YqPRRB7KNLR1i-PDw_fYvvp
+ui,loader,assets/img/ui/loader.gif,1Cn6a9i0OPpuA2-sUBNP_fZzWgiLWRxvv
+ui,placeholder,assets/img/ui/placeholder.png,17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ

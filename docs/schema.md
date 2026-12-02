@@ -9,7 +9,9 @@ the end of this file and the league rules they confirmed are in `docs/decisions.
 - Empty cell = null. Only columns marked *nullable* may be empty.
 - `int` = base-10 integer, may be negative (players can score below zero: 97 Drive starts do). All scoring is
   integer in every source (Drive, workbook, ESPN 2025–2026), so points are `int`.
-- Rows sorted by primary key so diffs in PRs stay readable; builds and importers must write them that way.
+- Rows sorted by primary key so diffs in PRs stay readable; builds and importers must write them that way. Empty sorts
+  first, integers numerically, text as plain strings (so `slot` sorts `DST, FLEX1, FLEX2, K, QB, RB, TE, WR, WRTE`).
+  `python -m ingest.validate` enforces it (rule S5).
 - IDs never change and are never reused once published. Display names live in their own columns.
 - Lists inside a cell use ` | ` (space, pipe, space), matching the Drive exports.
 - `season` is the year the NFL season starts (2011–present).
