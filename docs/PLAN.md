@@ -7,7 +7,7 @@
 
 | Phase | Task | Status | Notes |
 |---|---|---|---|
-| 0 | Raw data landed + manifest | ☐ | |
+| 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
 | 1 | Schema, skeleton, tooling | ☐ | |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
@@ -56,34 +56,39 @@ reports/         generated review reports (missing_images, needs_alias, …); gi
 
 **Goal:** everything needed from Google and ESPN is in the repo, so nothing downstream needs Google access.
 
+Drive sheets are exported as **one CSV per tab**, named `<sheet name> - <tab name>.csv`
+(e.g. `DATA_Boxscore - Entries.csv`). Only the tabs the pipeline needs are exported.
+
 Expected under `data/raw/`:
 ```
 drive/indexes/   DATA_Boxscore, DATA_Boxscore_Playoffs, DATA_Player_Index, DATA_Team_Index,
                  DATA_Season_Index, DATA_Owners_Index, DATA_Awards, DATA_Transactions
-                                                 (.xlsx, all tabs)
-drive/seasons/   DATA_2011 … DATA_2024           (.xlsx; divisions live only in the Standings tab)
-drive/teams/     DATA_<team> ×8                  (cross-check only)
-drive/owners/    Data_<owner> ×10                (cross-check only)
-drive/players-sample/  a few DATA_<player> files (golden tests for personal bests)
-workbook/        Weekly Scoring All Seasons.xlsx
+                                                 (CSV per tab)
+drive/seasons/   DATA_2011 … DATA_2024           (CSV: Scoring + Standings tabs; divisions live only in Standings)
+drive/teams/     DATA_<team> ×8                  (CSV: Scoring + Stats; cross-check only)
+drive/owners/    Data_<owner> ×10                (CSV: Stats; cross-check only)
+drive/players-sample/  a few DATA_<player> files (CSV: Scoring + Stats; golden tests for personal bests)
+workbook/        Weekly Scoring All Seasons.xlsx (the one .xlsx source; read with openpyxl)
 espn/2025/       season.json (+ week-NN.json if pulled)
 espn/2026/       season.json (+ week-NN.json once 2d runs)
-images/          logos/headshots that were hosted on Google (if any); uploader-name suffix
-                 stripped from filenames (see images/README.md)
+images/          logos/headshots that were hosted on Google; uploader-name suffix stripped from
+                 filenames (see images/README.md). Image files are LOCAL-ONLY (gitignored);
+                 manifest.csv + README.md are tracked. Published copies: site/assets/img/
 legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 ```
 
 **Tasks**
 1. Write `data/raw/MANIFEST.md`: every file, tabs found, row counts, year range covered, and anything from the list above that is missing.
-2. Check every tab named in `docs/data-audit.md` §4 is present. gviz gids don't survive xlsx export, so map gid → tab name using the audit.
+2. Check every tab named in `docs/data-audit.md` §4 is present. gviz gids don't survive the CSV export, so map gid → tab name using the audit.
 3. Images. Index sheets store Google-hosted images as `https://lh3.googleusercontent.com/d/<DRIVE_ID>` (also hard-coded
    in the CodePen CSS: loader, failed-loader, placeholder, banner). Kasey's downloads keep their original filenames, so
    the ID → file link lives only in `data/raw/images/manifest.csv` (`drive_id,filename,mime_type`), produced from Drive
    (connector listing or a one-off Apps Script), not by Claude Code.
-   - Extract every image URL from Team_Index (Logo), Owners_Index (logo), Player_Index (Headshot), owner Stats `logo`
-     rows, and `data/raw/legacy/codepen/`. Classify by host: Google-hosted vs ESPN CDN/other (hotlink-able, leave as is).
+   - Extract every image URL from Team_Index (Logo), Player_Index (Headshot), team Stats `logo` rows, and
+     `data/raw/legacy/codepen/`. Owners have no logos (Kasey, 2026-12-02): owners exist for Owner of the Year and for
+     linking to teams, so Owners_Index `logo` is ignored and there is no `owners` image kind. Classify by host: Google-hosted vs ESPN CDN/other (hotlink-able, leave as is).
    - Join Google-hosted IDs to the manifest. Copy matches to `site/assets/img/<kind>/<slug>.<ext>` (kind = teams,
-     owners, players, ui) and write `data/images.csv` (`entity_type,entity_id,path,source_drive_id`).
+     players, ui) and write `data/images.csv` (`entity_type,entity_id,path,source_drive_id`).
    - Manifest columns: `drive_id,filename,drive_folder,mime_type,size_bytes,modified_time,name_collision`
      (`drive_folder` is relative to Drive's Images folder: blank = root, `Teams`, `Players`, `Web`). Match a local file
      by `drive_folder` + `filename` + `size_bytes`. Drive's zip renames same-named files (e.g. adds ` (1)`), so for rows
@@ -93,6 +98,9 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
      report (don't delete).
 
    **Checkpoint:** Kasey reviews both reports.
+   **Resolved (Kasey, 2026-12-02):** published copies in `site/assets/img/` are committed and the raw image store is
+   gitignored, so `ingest/images.py` only runs where the raw images exist locally (Phase 0 / re-exports, not CI).
+   Karlos Williams (no headshot URL) keeps the placeholder. The 9 unused manifest images are ignored.
 
 **Done when:** manifest committed; missing items listed for Kasey. **Checkpoint:** Kasey fills gaps.
 
@@ -104,7 +112,7 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 
 **Tasks**
 1. `docs/schema.md`: one section per master CSV — columns, types, keys, allowed values, which phase fills it. Minimum set:
-   `seasons`, `franchises` (stable franchise ID + name per season), `owners`, `owner_tenure` (week-level),
+   `seasons`, `franchises` (stable franchise ID + name per season), `owners` (no logo column), `owner_tenure` (week-level),
    `players` (stable ID, full name, position), `player_aliases`, `games` (regular season: raw scores, bonus, final),
    `starts` (one row per player-start: game, side, slot, player_id, points), `playoff_games` (type code, round, seeds,
    HFA adjustment), `playoff_starts`, `transactions`, `award_votes`.
@@ -123,9 +131,10 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 ## Phase 2 — Backfill
 
 ### 2a. Drive 2011–2024 → CSV
-- `ingest/drive.py` reads the xlsx exports → master CSVs. Entries → `starts`, Finals → `games`, Playoffs → `playoff_games`/`playoff_starts`,
+- `ingest/drive.py` reads the per-tab Drive CSV exports → master CSVs. Entries → `starts`, Finals → `games`, Playoffs → `playoff_games`/`playoff_starts`,
   Owners_Index ownership history → `owner_tenure` (parse `CODE:wNsYYYY,wNsYYYY|…` correctly, including middle years; see audit §7 bug 2),
-  Season_Index + season Standings tabs → `seasons` (HFA, weeks, divisions), Awards → `award_votes`, Transactions → `transactions`.
+  Season_Index + season Standings tabs → `seasons` (HFA, weeks, divisions), Awards → `award_votes` (2011–2023 only;
+  later seasons come from the workbook, see 2c), Transactions → `transactions`.
 - Zero is a real value (audit §7 bug 4).
 - Output a reconciliation report: per team-season totals vs the workbook (expect ≤16 pt diffs, audit §3).
 
@@ -139,6 +148,11 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 - `ingest/workbook.py` parses the 2025 sheet's team blocks (layout in audit §2). Recompute totals from player rows; ignore SUM cells.
 - Map weekly matchups/home team from ESPN 2025 `season.json`; playoffs from ESPN (workbook side panels are free-form).
 - Cross-check every team-week against ESPN; only the NH Wk 10 Demercado fix in §6 should differ.
+- **Award votes after 2023** (Kasey, 2026-12-02): not yet entered in Drive; they exist in the workbook side panels for
+  completed seasons (2024 and 2025: MVP Voting, Owner of the Year, Hall of Fame, Baker Mayfield, Jay Cutler, from
+  col AM). Parse them into `award_votes`; prove the parser on 2023 against DATA_Awards first. The panels are free-form,
+  so anything the parser can't read unambiguously goes to a report for Kasey, not a guess. 2026+ awards come from
+  the Issue forms (5c) once the season is complete.
 
 ### 2d. ESPN fetcher + 2026
 - `ingest/espn.py`: `fetch(season, week)` using `ESPN_S2`/`ESPN_SWID`, and `parse(json)` → starts/games rows.

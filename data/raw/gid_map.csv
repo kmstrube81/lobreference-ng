@@ -1,0 +1,78 @@
+sheet,tab,drive_id,gid,gid_source,csv,legacy_pages
+DATA_Awards,Sheet1,19fWiArFs7jgH3d6XadUBgEJ3GZTNogVnDwu1Sy-DMNA,0,gviz default (legacy pages call this sheet without a gid),drive/indexes/DATA_Awards - Sheet1.csv,awards-mvp awards-ooty hall-of-fame overview
+DATA_Boxscore,Entries,1i8cIG7hqDObRI22nu-6brba-uN7gntTtcwqS3_zu6io,0,audit §4,drive/indexes/DATA_Boxscore - Entries.csv,boxscores overview player-queries queries
+DATA_Boxscore,Finals,1i8cIG7hqDObRI22nu-6brba-uN7gntTtcwqS3_zu6io,1736505371,audit §4,drive/indexes/DATA_Boxscore - Finals.csv,boxscores overview player-queries queries
+DATA_Boxscore_Playoffs,Entries,1Kg8lIOO26g6onbiObGNFudKLWzmNYUtiEYQ72rw1yts,0,gviz default (legacy pages call this sheet without a gid),drive/indexes/DATA_Boxscore_Playoffs - Entries.csv,overview playoffboxscores
+DATA_Boxscore_Playoffs,Final,1Kg8lIOO26g6onbiObGNFudKLWzmNYUtiEYQ72rw1yts,1021485839,audit §4,drive/indexes/DATA_Boxscore_Playoffs - Final.csv,overview playoffboxscores
+DATA_Owners_Index,Index,10cqIJpoWFq-5iu2k4rvHdmuyX7uCIZgMXiccoc5PYWc,0,gviz default (legacy pages call this sheet without a gid),drive/indexes/DATA_Owners_Index - Index.csv,awards-ooty overview teamprofile
+DATA_Player_Index,Championship Scoring,1Ymgh8zdDIAStSANGvh2FEH2wQAcMZmVK704BFZUSOp4,433464752,audit §4,drive/indexes/DATA_Player_Index - Championship Scoring.csv,awards-mvp boxscores draft-log hall-of-fame overview player-queries player-table playerprofile playoffboxscores queries
+DATA_Player_Index,Index,1Ymgh8zdDIAStSANGvh2FEH2wQAcMZmVK704BFZUSOp4,0,gviz default (legacy pages call this sheet without a gid),drive/indexes/DATA_Player_Index - Index.csv,awards-mvp boxscores draft-log hall-of-fame overview player-queries player-table playerprofile playoffboxscores queries
+DATA_Player_Index,Playoff Scoring,1Ymgh8zdDIAStSANGvh2FEH2wQAcMZmVK704BFZUSOp4,164596,audit §4,drive/indexes/DATA_Player_Index - Playoff Scoring.csv,awards-mvp boxscores draft-log hall-of-fame overview player-queries player-table playerprofile playoffboxscores queries
+DATA_Player_Index,Scoring,1Ymgh8zdDIAStSANGvh2FEH2wQAcMZmVK704BFZUSOp4,2139404852,audit §4,drive/indexes/DATA_Player_Index - Scoring.csv,awards-mvp boxscores draft-log hall-of-fame overview player-queries player-table playerprofile playoffboxscores queries
+DATA_Season_Index,Index,1P03TUjTr-MtrqYH476Y_GLgtN6PQc04XyV-7B9fNV_4,0,gviz default (legacy pages call this sheet without a gid),drive/indexes/DATA_Season_Index - Index.csv,awards-mvp awards-ooty boxscores draft-log overview player-queries player-table playerprofile playoffboxscores queries standings
+DATA_Team_Index,Index,1dk-kCMt75Mv8WAR0pBZRhcoXkxSPLNpwgM6Q3n34edY,0,gviz default (legacy pages call this sheet without a gid),drive/indexes/DATA_Team_Index - Index.csv,awards-mvp awards-ooty boxscores draft-log hall-of-fame overview player-queries player-table playerprofile playoffboxscores queries standings teamprofile
+DATA_Transactions,Sheet1,19heyNbqTXKXR7pYh8mB0PShnIcjp9AFRRXOR2ppRmaY,0,gviz default (legacy pages call this sheet without a gid),drive/indexes/DATA_Transactions - Sheet1.csv,draft-log overview teamprofile
+Data_Annie Getchagun,Stats,14ncXGJ4rCdmopKN1tb16yKGKya3hmQQilxYu3LSEaDQ,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Annie Getchagun - Stats.csv,
+Data_Mr. 499,Stats,1iiyVyJts3OvmAdM4rEN3bW5RkTHUVamJy1godxiBnUY,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. 499 - Stats.csv,
+Data_Mr. Armadillos,Stats,1xTQVfxhiCFAHXtRrrZw-cX1qj-PdvoGG0zrYSJSGXiI,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Armadillos - Stats.csv,
+Data_Mr. Beaters,Stats,1lU0Kqm7q8Kx7sRgRQdu-6zUbREKU_ykdxMEY7M8Q94g,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Beaters - Stats.csv,
+Data_Mr. Coalition,Stats,15B-dIdBFQD6VQpuTmnO8XZe8c1TmL90l0gU9FYKmW74,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Coalition - Stats.csv,
+Data_Mr. Hippos,Stats,1jllYgU7G77Fc6bOPbHY2sJ2g0lnBs1eZ3cSdWdRN9go,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Hippos - Stats.csv,
+Data_Mr. Iguanas,Stats,1D_Z7ZhcTlKNtzOKbVpERueOPIO-QKn3nWYRoAmQn9lU,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Iguanas - Stats.csv,
+Data_Mr. Marshalls,Stats,1HW2xYznPGWWnl34vYlasNTcVCwz9HP6rsq4HLsJxL0k,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Marshalls - Stats.csv,
+Data_Mr. Moose,Stats,1y0O7GmKkyRFYMRuJLKeCncfYor39wlQJrBR9AGadqeg,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Moose - Stats.csv,
+Data_Mr. Raisers,Stats,1-c4EVx2AUef2IAx8T5TSH7GX7QxR0cjK6GZHrJSMSp8,0,gviz default (single tab; legacy pages call it without a gid),drive/owners/Data_Mr. Raisers - Stats.csv,
+DATA_Aaron Rodgers,Scoring,1_sOI4Vf7Bi0WWD9BjiKWXo_7qB6Qke_2R9SNhYup6U0,0,Player_Index,drive/players-sample/DATA_Aaron Rodgers - Scoring.csv,
+DATA_Aaron Rodgers,Stats,1_sOI4Vf7Bi0WWD9BjiKWXo_7qB6Qke_2R9SNhYup6U0,1147715300,Player_Index,drive/players-sample/DATA_Aaron Rodgers - Stats.csv,
+DATA_Carson Steele,Scoring,1qTVSkXkhPEOM1QhE4sV2WGKjLkB948JIRyOzGFYTIWo,0,Player_Index,drive/players-sample/DATA_Carson Steele - Scoring.csv,
+DATA_Carson Steele,Stats,1qTVSkXkhPEOM1QhE4sV2WGKjLkB948JIRyOzGFYTIWo,1908522956,Player_Index,drive/players-sample/DATA_Carson Steele - Stats.csv,
+DATA_Justin Tucker,Scoring,1weeS46pyj0YbWx_nKKXz-H_JIdlHH9JFDlAaEs7ecz0,0,Player_Index,drive/players-sample/DATA_Justin Tucker - Scoring.csv,
+DATA_Justin Tucker,Stats,1weeS46pyj0YbWx_nKKXz-H_JIdlHH9JFDlAaEs7ecz0,585636333,Player_Index,drive/players-sample/DATA_Justin Tucker - Stats.csv,
+DATA_Patrick Mahomes,Scoring,11Hra1pxEEQIyaR4Ka9YJPf53mr6j1YePErfpaHkMnJk,0,Player_Index,drive/players-sample/DATA_Patrick Mahomes - Scoring.csv,
+DATA_Patrick Mahomes,Stats,11Hra1pxEEQIyaR4Ka9YJPf53mr6j1YePErfpaHkMnJk,1441634839,Player_Index,drive/players-sample/DATA_Patrick Mahomes - Stats.csv,
+DATA_Patriots DST,Scoring,1KssiYw7CjT6TOeJl51Swno9Bera9dx5goSK1MYocbws,0,Player_Index,drive/players-sample/DATA_Patriots DST - Scoring.csv,
+DATA_Patriots DST,Stats,1KssiYw7CjT6TOeJl51Swno9Bera9dx5goSK1MYocbws,2141275569,Player_Index,drive/players-sample/DATA_Patriots DST - Stats.csv,
+DATA_2011,Scoring,1RT1g-APuyFkPM1L6RNWaX8BXsTP0kSxHHNgWqIPL7OM,0,Season_Index,drive/seasons/DATA_2011 - Scoring.csv,
+DATA_2011,Standings,1RT1g-APuyFkPM1L6RNWaX8BXsTP0kSxHHNgWqIPL7OM,1905133418,Season_Index,drive/seasons/DATA_2011 - Standings.csv,
+DATA_2012,Scoring,1eR4t0DRAIUAeUdXAO4AVHn0CZxfFr_NvedJ7yTpkSUQ,0,Season_Index,drive/seasons/DATA_2012 - Scoring.csv,
+DATA_2012,Standings,1eR4t0DRAIUAeUdXAO4AVHn0CZxfFr_NvedJ7yTpkSUQ,148844049,Season_Index,drive/seasons/DATA_2012 - Standings.csv,
+DATA_2013,Scoring,1pDxtrcIwm1l0NUFNC9zeE6BG9eXEqVFR-k4-t6Sf530,0,Season_Index,drive/seasons/DATA_2013 - Scoring.csv,
+DATA_2013,Standings,1pDxtrcIwm1l0NUFNC9zeE6BG9eXEqVFR-k4-t6Sf530,1043787990,Season_Index,drive/seasons/DATA_2013 - Standings.csv,
+DATA_2014,Scoring,1FUQAl9jrX8agPV07rGHFR2rF0edNPmpOT5lEo6bbm-M,0,Season_Index,drive/seasons/DATA_2014 - Scoring.csv,
+DATA_2014,Standings,1FUQAl9jrX8agPV07rGHFR2rF0edNPmpOT5lEo6bbm-M,629672957,Season_Index,drive/seasons/DATA_2014 - Standings.csv,
+DATA_2015,Scoring,1rP-w9pAgfzR5Q-TTaw9qdxZzjLgOFpHmoqCuiROD55c,0,Season_Index,drive/seasons/DATA_2015 - Scoring.csv,
+DATA_2015,Standings,1rP-w9pAgfzR5Q-TTaw9qdxZzjLgOFpHmoqCuiROD55c,1981356643,Season_Index,drive/seasons/DATA_2015 - Standings.csv,
+DATA_2016,Scoring,1MYmTgUHEXzYRbpoLs-4q9FEpiL-zAc7Dj3BMRACpSGk,0,Season_Index,drive/seasons/DATA_2016 - Scoring.csv,
+DATA_2016,Standings,1MYmTgUHEXzYRbpoLs-4q9FEpiL-zAc7Dj3BMRACpSGk,1220696796,Season_Index,drive/seasons/DATA_2016 - Standings.csv,
+DATA_2017,Scoring,1bn96vhlvSsRpTRjs0nbIKuoRA1lpWMXZX6fRxjoIlnw,0,Season_Index,drive/seasons/DATA_2017 - Scoring.csv,
+DATA_2017,Standings,1bn96vhlvSsRpTRjs0nbIKuoRA1lpWMXZX6fRxjoIlnw,249339962,Season_Index,drive/seasons/DATA_2017 - Standings.csv,
+DATA_2018,Scoring,1SYvHPGh7JtNqz9Va_MKViCbkCNUGow_KGIs3yh9d84c,0,Season_Index,drive/seasons/DATA_2018 - Scoring.csv,
+DATA_2018,Standings,1SYvHPGh7JtNqz9Va_MKViCbkCNUGow_KGIs3yh9d84c,1681434016,Season_Index,drive/seasons/DATA_2018 - Standings.csv,
+DATA_2019,Scoring,17jcwomWg5GbCtE7tWiziIh17LD9Yv_TDphtzlPBlBYI,0,Season_Index,drive/seasons/DATA_2019 - Scoring.csv,
+DATA_2019,Standings,17jcwomWg5GbCtE7tWiziIh17LD9Yv_TDphtzlPBlBYI,913658301,Season_Index,drive/seasons/DATA_2019 - Standings.csv,
+DATA_2020,Scoring,1cTGSnb82PvjU3jldDcdmJ7eackZXHRVOokTgj2f8yiI,0,Season_Index,drive/seasons/DATA_2020 - Scoring.csv,
+DATA_2020,Standings,1cTGSnb82PvjU3jldDcdmJ7eackZXHRVOokTgj2f8yiI,811102979,Season_Index,drive/seasons/DATA_2020 - Standings.csv,
+DATA_2021,Scoring,1VYWlUfohiZG9fl_yZ2SMIo9o8M7HjEXP6DCiw30VJ5M,0,Season_Index,drive/seasons/DATA_2021 - Scoring.csv,
+DATA_2021,Standings,1VYWlUfohiZG9fl_yZ2SMIo9o8M7HjEXP6DCiw30VJ5M,1636772027,Season_Index,drive/seasons/DATA_2021 - Standings.csv,
+DATA_2022,Scoring,1z4ww4cvBgXCmrCjToyvIHxyMijpp_c4i1j6iC8OPWvk,0,Season_Index,drive/seasons/DATA_2022 - Scoring.csv,
+DATA_2022,Standings,1z4ww4cvBgXCmrCjToyvIHxyMijpp_c4i1j6iC8OPWvk,2101484658,Season_Index,drive/seasons/DATA_2022 - Standings.csv,
+DATA_2023,Scoring,1ycCSK6qYlr3her4BnTsrWNutpcw3lQ6GvzOGpogQKag,0,Season_Index,drive/seasons/DATA_2023 - Scoring.csv,
+DATA_2023,Standings,1ycCSK6qYlr3her4BnTsrWNutpcw3lQ6GvzOGpogQKag,1463021972,Season_Index,drive/seasons/DATA_2023 - Standings.csv,
+DATA_2024,Scoring,1owvp-wh3BhAt5SfgN-0NAqyMwj1hdHKIdi1uZPqlvLk,0,Season_Index,drive/seasons/DATA_2024 - Scoring.csv,
+DATA_2024,Standings,1owvp-wh3BhAt5SfgN-0NAqyMwj1hdHKIdi1uZPqlvLk,394780112,Season_Index,drive/seasons/DATA_2024 - Standings.csv,
+DATA_499,Scoring,1SlzIrydM0dTNrv6miY3VnTziKKtYe_xR5H1Ea1Mw1O4,0,Team_Index,drive/teams/DATA_499 - Scoring.csv,
+DATA_499,Stats,1SlzIrydM0dTNrv6miY3VnTziKKtYe_xR5H1Ea1Mw1O4,1617397918,Team_Index,drive/teams/DATA_499 - Stats.csv,
+DATA_Arms,Scoring,1Qzx-MuBiaYq7x6gKxd3OyM_rpakmulr7loZSSgZ1uug,0,Team_Index,drive/teams/DATA_Arms - Scoring.csv,
+DATA_Arms,Stats,1Qzx-MuBiaYq7x6gKxd3OyM_rpakmulr7loZSSgZ1uug,809518183,Team_Index,drive/teams/DATA_Arms - Stats.csv,
+DATA_Beaters,Scoring,1BLfy9zDnsuJl5JGp0aATwcMOQx7kEb55I0QR4jnyS8E,0,Team_Index,drive/teams/DATA_Beaters - Scoring.csv,
+DATA_Beaters,Stats,1BLfy9zDnsuJl5JGp0aATwcMOQx7kEb55I0QR4jnyS8E,1068047798,Team_Index,drive/teams/DATA_Beaters - Stats.csv,
+DATA_Coalition,Scoring,1NMotsVxBUTue4DEtgxGA4ZyIoLVBzBB0sH5pSVryD2E,0,Team_Index,drive/teams/DATA_Coalition - Scoring.csv,
+DATA_Coalition,Stats,1NMotsVxBUTue4DEtgxGA4ZyIoLVBzBB0sH5pSVryD2E,1022627206,Team_Index,drive/teams/DATA_Coalition - Stats.csv,
+DATA_Hippos,Scoring,1ATcy7Vo-_vWY1EjB5Sp2aSvoZPbnTThBR3mVqLcjeis,0,Team_Index,drive/teams/DATA_Hippos - Scoring.csv,
+DATA_Hippos,Stats,1ATcy7Vo-_vWY1EjB5Sp2aSvoZPbnTThBR3mVqLcjeis,970097536,Team_Index,drive/teams/DATA_Hippos - Stats.csv,
+DATA_Marshalls,Scoring,1knNoe_SR9UAvnFTalqIpy6qOfe5Cn5Imu5oHgJY9oYw,0,Team_Index,drive/teams/DATA_Marshalls - Scoring.csv,
+DATA_Marshalls,Stats,1knNoe_SR9UAvnFTalqIpy6qOfe5Cn5Imu5oHgJY9oYw,1163619026,Team_Index,drive/teams/DATA_Marshalls - Stats.csv,
+DATA_Moose,Scoring,1cc2tZRQ8lPgW-BJaAJ9OYmylz7K-rzWvCy5P7BSoSTM,0,Team_Index,drive/teams/DATA_Moose - Scoring.csv,
+DATA_Moose,Stats,1cc2tZRQ8lPgW-BJaAJ9OYmylz7K-rzWvCy5P7BSoSTM,1543727141,Team_Index,drive/teams/DATA_Moose - Stats.csv,
+DATA_Raisers,Scoring,1ennZSCyOilLwc934hKByKH1ygqtFeTiZyFLscJHn-i4,0,Team_Index,drive/teams/DATA_Raisers - Scoring.csv,
+DATA_Raisers,Stats,1ennZSCyOilLwc934hKByKH1ygqtFeTiZyFLscJHn-i4,136407679,Team_Index,drive/teams/DATA_Raisers - Stats.csv,
