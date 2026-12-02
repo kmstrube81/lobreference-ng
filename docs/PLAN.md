@@ -83,10 +83,11 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
    in the CodePen CSS: loader, failed-loader, placeholder, banner). Kasey's downloads keep their original filenames, so
    the ID → file link lives only in `data/raw/images/manifest.csv` (`drive_id,filename,mime_type`), produced from Drive
    (connector listing or a one-off Apps Script), not by Claude Code.
-   - Extract every image URL from Team_Index (Logo), Owners_Index (logo), Player_Index (Headshot), owner Stats `logo`
-     rows, and `data/raw/legacy/codepen/`. Classify by host: Google-hosted vs ESPN CDN/other (hotlink-able, leave as is).
+   - Extract every image URL from Team_Index (Logo), Player_Index (Headshot), team Stats `logo` rows, and
+     `data/raw/legacy/codepen/`. Owners have no logos (Kasey, 2026-12-02): owners exist for Owner of the Year and for
+     linking to teams, so Owners_Index `logo` is ignored and there is no `owners` image kind. Classify by host: Google-hosted vs ESPN CDN/other (hotlink-able, leave as is).
    - Join Google-hosted IDs to the manifest. Copy matches to `site/assets/img/<kind>/<slug>.<ext>` (kind = teams,
-     owners, players, ui) and write `data/images.csv` (`entity_type,entity_id,path,source_drive_id`).
+     players, ui) and write `data/images.csv` (`entity_type,entity_id,path,source_drive_id`).
    - Manifest columns: `drive_id,filename,drive_folder,mime_type,size_bytes,modified_time,name_collision`
      (`drive_folder` is relative to Drive's Images folder: blank = root, `Teams`, `Players`, `Web`). Match a local file
      by `drive_folder` + `filename` + `size_bytes`. Drive's zip renames same-named files (e.g. adds ` (1)`), so for rows
@@ -107,7 +108,7 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 
 **Tasks**
 1. `docs/schema.md`: one section per master CSV — columns, types, keys, allowed values, which phase fills it. Minimum set:
-   `seasons`, `franchises` (stable franchise ID + name per season), `owners`, `owner_tenure` (week-level),
+   `seasons`, `franchises` (stable franchise ID + name per season), `owners` (no logo column), `owner_tenure` (week-level),
    `players` (stable ID, full name, position), `player_aliases`, `games` (regular season: raw scores, bonus, final),
    `starts` (one row per player-start: game, side, slot, player_id, points), `playoff_games` (type code, round, seeds,
    HFA adjustment), `playoff_starts`, `transactions`, `award_votes`.
@@ -128,7 +129,8 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 ### 2a. Drive 2011–2024 → CSV
 - `ingest/drive.py` reads the per-tab Drive CSV exports → master CSVs. Entries → `starts`, Finals → `games`, Playoffs → `playoff_games`/`playoff_starts`,
   Owners_Index ownership history → `owner_tenure` (parse `CODE:wNsYYYY,wNsYYYY|…` correctly, including middle years; see audit §7 bug 2),
-  Season_Index + season Standings tabs → `seasons` (HFA, weeks, divisions), Awards → `award_votes`, Transactions → `transactions`.
+  Season_Index + season Standings tabs → `seasons` (HFA, weeks, divisions), Awards → `award_votes` (2011–2023 only;
+  later seasons come from the workbook, see 2c), Transactions → `transactions`.
 - Zero is a real value (audit §7 bug 4).
 - Output a reconciliation report: per team-season totals vs the workbook (expect ≤16 pt diffs, audit §3).
 
@@ -142,6 +144,11 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 - `ingest/workbook.py` parses the 2025 sheet's team blocks (layout in audit §2). Recompute totals from player rows; ignore SUM cells.
 - Map weekly matchups/home team from ESPN 2025 `season.json`; playoffs from ESPN (workbook side panels are free-form).
 - Cross-check every team-week against ESPN; only the NH Wk 10 Demercado fix in §6 should differ.
+- **Award votes after 2023** (Kasey, 2026-12-02): not yet entered in Drive; they exist in the workbook side panels for
+  completed seasons (2024 and 2025: MVP Voting, Owner of the Year, Hall of Fame, Baker Mayfield, Jay Cutler, from
+  col AM). Parse them into `award_votes`; prove the parser on 2023 against DATA_Awards first. The panels are free-form,
+  so anything the parser can't read unambiguously goes to a report for Kasey, not a guess. 2026+ awards come from
+  the Issue forms (5c) once the season is complete.
 
 ### 2d. ESPN fetcher + 2026
 - `ingest/espn.py`: `fetch(season, week)` using `ESPN_S2`/`ESPN_SWID`, and `parse(json)` → starts/games rows.
