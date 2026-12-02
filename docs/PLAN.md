@@ -8,7 +8,7 @@
 | Phase | Task | Status | Notes |
 |---|---|---|---|
 | 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
-| 1 | Schema, skeleton, tooling | ◐ | task 1 ☑ `docs/schema.md` (Q1–Q9 answered 2026-12-02); tasks 2–6 next |
+| 1 | Schema, skeleton, tooling | ◐ | tasks 1–2 ☑ (`docs/schema.md`; `pyproject.toml`, `Makefile` → `tasks.py`); task 3 `validate.py` next |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
 | 2c | 2025 from workbook | ☐ | |

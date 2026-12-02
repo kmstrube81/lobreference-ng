@@ -20,6 +20,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+*.egg-info/
+/build/lib/
 
 # OS cruft (Drive zips include desktop.ini)
 desktop.ini
