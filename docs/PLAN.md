@@ -8,7 +8,7 @@
 | Phase | Task | Status | Notes |
 |---|---|---|---|
 | 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
-| 1 | Schema, skeleton, tooling | ☐ | |
+| 1 | Schema, skeleton, tooling | ◐ | task 1 `docs/schema.md` drafted; awaiting Kasey review (Q1–Q9) |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
 | 2c | 2025 from workbook | ☐ | |
@@ -257,6 +257,8 @@ Not required for cutover; nothing in Phases 0–6 depends on it.
 ---
 
 ## Open questions for Kasey (Claude Code: add to this list; don't answer them yourself)
+- Schema questions Q1–Q9 at the end of `docs/schema.md` (home bonus by season, CC ownership overlap, playoff weeks,
+  2020 HFA 47, Futures Game code, 2025+ WR/TE slot, Player_Index Status/Ranked, transactions week −1).
 - Standings tiebreaker rules (and whether they changed over the years).
 - Playoff format by year: number of playoff teams, wild cards, consolation games, when the Futures Game started.
 - Award vote scoring: MVP 1st place = 5 pts; what do other places earn? Same for Owner of the Year?
