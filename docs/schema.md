@@ -1,7 +1,7 @@
 # Master data schema
 
-*Phase 1 task 1. The data contract for `data/*.csv`. Kasey reviews this before Phase 2 starts.*
-*Anything marked **(Q#)** depends on an open question at the end of this file.*
+*Phase 1 task 1. The data contract for `data/*.csv`. Reviewed by Kasey 2026-12-02; answers to Q1–Q9 are recorded at
+the end of this file and the league rules they confirmed are in `docs/decisions.md` §3.*
 
 ## Conventions (all tables)
 
@@ -25,7 +25,7 @@
 | `franchise_id` | `BB`, `499`, `NH`, `RM`, `CC`, `Arms`, `LM`, `BR` (site team codes; see `franchises`) |
 | `exhibition_id` | `BONE` (Boneheads), `KNUCK` (Knuckleheads), `ORIG` (Originalists), `EXP` (Expansionists); Pro Bowl / Futures Game sides only |
 | `position` | `QB`, `RB`, `WR`, `TE`, `K`, `DST` |
-| `slot` | `QB`, `RB`, `WR1`, `WR2`, `TE`, `FLEX1`, `FLEX2`, `DST`, `K` (CLAUDE.md; Drive `Position` minus the `away`/`home` prefix, upper-cased) **(Q7)** |
+| `slot` | `QB`, `RB`, `WR`, `WRTE`, `TE`, `FLEX1`, `FLEX2`, `DST`, `K`. `WRTE` is the WR/TE slot (decisions §3). Drive `wr1` → `WR`, `wr2` → `WRTE` (Drive only ever has WRs there); other Drive positions drop the `away`/`home` prefix and are upper-cased. ESPN slot map is documented in 2d. |
 | `side` | `away`, `home` |
 | `source` | `drive`, `workbook`, `espn`, `manual` (Issue form / hand entry) |
 
@@ -40,7 +40,7 @@ One row per season. Filled by 2a (2011–2024, Season_Index + season Standings t
 | `season` | int, **PK** | |
 | `reg_season_weeks` | int | 13 for 2011, 14 after (Season_Index `Num Weeks`) |
 | `num_teams` | int | 4 / 6 / 8 (Season_Index `Num Teams`) |
-| `home_bonus` | int | Regular-season home-field bonus added to the home team's raw score. Season_Index `HFA`: 0 (2011), 5 (2012–13), 3 (2014–23), 2 (2024); ESPN `homeTeamBonus` from 2025. **(Q1)** |
+| `home_bonus` | int | Regular-season home-field bonus added to the home team's raw score; varies by season (decisions §3). Season_Index `HFA`: 0 (2011), 5 (2012–13), 3 (2014–23), 2 (2024); ESPN `homeTeamBonus` from 2025. |
 | `div_a_name` | text, nullable | Standings `divaname` (e.g. 2024 `Boneheads`); null when the season had no divisions (2011) |
 | `div_b_name` | text, nullable | Standings `divbname` |
 | `source` | `source` | |
@@ -96,8 +96,8 @@ Week-level ownership. One row per continuous stint. Parsed from Owners_Index `ow
 | `end_season` | int, nullable | null = still owns |
 | `end_week` | int, nullable | null iff `end_season` is null |
 
-A week "belongs" to the owner whose stint contains it, inclusive at both ends. **(Q2)** decides whether two stints on
-one franchise may overlap.
+A week belongs to every owner whose stint contains it, inclusive at both ends. **Stints on one franchise may overlap:**
+co-owners are allowed (CC 2017 wk 3 – 2019 wk 7: Mr. Coalition and Annie Getchagun; decisions §3).
 
 ## players
 
@@ -109,7 +109,7 @@ One row per NFL player (or team defense) ever started. Filled by 2b from Player_
 | `full_name` | text | Player_Index `Name` (e.g. `Aaron Rodgers`, `Patriots DST`) |
 | `position` | `position` | Player_Index `Position` |
 
-Player_Index `Status` and `Ranked` are not carried over **(Q8)**. Headshots live in `data/images.csv` (Phase 0),
+Player_Index `Status` and `Ranked` are not carried over: they were Apps Script processing/sort flags (Kasey). Headshots live in `data/images.csv` (Phase 0),
 which 2b re-keys from player name to `player_id`.
 
 ## player_aliases
@@ -176,13 +176,13 @@ ESPN), 2d (2026+).
 |---|---|---|
 | `game_id` | int, **PK** | Drive playoff `ID` kept (1–92); own sequence, independent of `games.game_id` |
 | `season` | int | |
-| `week` | int | 15 or 16 **(Q3)** |
+| `week` | int | Week played. Two-week games (2011–2018) are two rows with the same type and sides: the earlier Drive row is the first week (14 in 2011, 15 in 2012–2018), the later row the second (15 in 2011, 16 in 2012–2018). Futures Game = week 18. |
 | `type_code` | int | See table below |
 | `away_side` | `franchise_id` or `exhibition_id` | |
 | `home_side` | `franchise_id` or `exhibition_id` | Higher seed is home (§3) |
 | `away_seed` | int, nullable | null for exhibitions if no seed applies |
 | `home_seed` | int, nullable | |
-| `hfa_adjustment` | int | Points added to the home side (Drive `HFA`, ESPN matchup `adjustment` "Playoff HFA"); 0 if none **(Q4)** |
+| `hfa_adjustment` | int | Points added to the home side (Drive `HFA`, ESPN matchup `adjustment` "Playoff HFA"); 0 if none. Stored as recorded; the 5 + 3×Δwins (max 17) formula is validated only from 2021 (decisions §3). |
 | `away_final` | int | as recorded |
 | `home_final` | int | as recorded, includes `hfa_adjustment` |
 | `source` | `source` | |
@@ -198,14 +198,15 @@ ESPN), 2d (2026+).
 | 5 | Fifth place |
 | 6 | Consolation semifinal |
 | 7 | Seventh place |
-| 8 | Futures Game (new) **(Q5)** |
+| 8 | Futures Game (new; week 18, not every season, first known 2024) |
 
 Code 4 is unused in the data; it is left unassigned rather than reused.
 
 ## playoff_starts
 
-Same shape and rules as `starts`, keyed to `playoff_games`. **(Q6)** decides whether these count toward any player
-totals; the schema stores them either way.
+Same shape and rules as `starts`, keyed to `playoff_games`. Pro Bowl (type 0) starts are stored but **excluded from
+player point totals**; a Pro Bowl appearance counts as a postseason award (decisions §3). Whether Futures Game starts
+count toward any totals is still open (PLAN.md).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -225,7 +226,7 @@ way). Filled by 2a; later by the trades/keepers Issue forms (5c).
 |---|---|---|
 | `transaction_id` | int, **PK** | Drive `transactionid` kept |
 | `season` | int | Drive `year` |
-| `week` | int | as recorded: `-1` (62 rows, all Bank), `0` (draft day: Auction, Keeper, Rookie, Bank), 1+ in-season **(Q9)** |
+| `week` | int | as recorded: `-1` (62 rows, all Bank), `0` (draft day: Auction, Keeper, Rookie, Bank), 1+ in-season. Labeling −1 vs 0 is open (PLAN.md). |
 | `party_a` | `franchise_id` or `Auction` \| `Keeper` \| `Rookie` \| `Bank` | |
 | `party_a_players` | list of `player_id`, nullable | |
 | `party_a_cash` | int, nullable | |
@@ -284,37 +285,19 @@ for that season; owner tenures reference existing owners and franchises.
 
 ---
 
-## Open questions for Kasey
+## Answers to schema questions (Kasey, 2026-12-02)
 
-**Q1. Regular-season home bonus by season.** Season_Index `HFA` is 0 (2011), 5 (2012–13), 3 (2014–23), 2 (2024), and
-Drive finals equal starts + that value in 650 of 656 games. decisions.md §3 only states +2 (ESPN). OK to record the
-per-season values in `seasons.home_bonus` and add them to §3?
-
-**Q2. CC ownership 2017–2019.** Owners_Index gives Mr. Coalition `CC:w1s2011` (open-ended, no gap) and Annie Getchagun
-`CC:w3s2017,w7s2019`. Either Mr. Coalition's history is missing a gap, or CC had two owners at once. Which, and what
-should Mr. Coalition's stints be?
-
-**Q3. Playoff weeks.** Drive's playoff Final tab has no week column. 2011–2018 show each type twice per season (e.g. two
-Championship rows) and 2019+ mostly once. Are the pre-2019 pairs two-week (week 15 + week 16) games? If so, which row
-is which week, or should `week` be derived some other way? (Related: the "playoff format by year" open question in
-PLAN.md.)
-
-**Q4. 2020 Wild Card HFA of 47** (game 60, BR @ CC). The §3 formula caps at 17. Data error, or was the rule different in
-2020?
-
-**Q5. Futures Game type code.** Proposed `8`. OK? And which seasons had a Futures Game (only 2024 is documented)?
-
-**Q6. Pro Bowl / Futures Game starts** (already in PLAN.md open questions): stored in `playoff_starts` regardless; only
-the totals they feed is open.
-
-**Q7. 2025+ lineup slots.** ESPN's lineup is QB, RB, WR, **WR/TE** (slot 5), TE, FLEX ×2, D/ST, K, still 9 starters. Map
-ESPN WR/TE → `WR2` (keeps one slot list for all seasons), or add a `WRTE` slot from 2025?
-
-**Q8. Player_Index `Status` and `Ranked` columns.** What do they mean, and does any page need them? Dropped unless
-needed.
-
-**Q9. Transactions `week = -1`.** 62 Bank rows use week −1 (week 0 also has Bank rows). Is −1 "before the draft"
-(e.g. starting budget) vs 0 "draft day"? Stored as recorded either way; this only affects how the Draft Log labels them.
+| # | Question | Answer |
+|---|---|---|
+| Q1 | Regular-season home bonus by season | Varied per season; store per-season values (`seasons.home_bonus`). |
+| Q2 | CC ownership 2017–2019 overlap | Co-owners; overlapping stints allowed. |
+| Q3 | Playoff weeks | 2011–2018 two-week games; earlier row = first week (14 in 2011, 15 in 2012–18), later = second (15 / 16). |
+| Q4 | 2020 Wild Card HFA 47 | Valid under the old rule; the formula was changed afterwards. Formula validated from 2021. |
+| Q5 | Futures Game code | `8`; week 18; not every season (2024 so far). |
+| Q6 | Pro Bowl / Futures starts in totals | Pro Bowl: excluded from player point totals, counts as a postseason award. Futures Game: still open. |
+| Q7 | WR/TE slot | Second receiver slot is WR/TE → slot `WRTE` for all seasons. |
+| Q8 | Player_Index `Status` / `Ranked` | Apps Script processing flags; dropped. |
+| Q9 | Transactions week −1 | Kasey recalls −1 = keepers, 0 = draft, but the data has −1 only on Bank rows and keepers on 0. Stored as recorded; open in PLAN.md (affects Draft Log labels only). |
 
 ## Findings for Phase 2a (not schema questions)
 
