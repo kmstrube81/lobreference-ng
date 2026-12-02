@@ -257,9 +257,8 @@ Not required for cutover; nothing in Phases 0–6 depends on it.
 ---
 
 ## Open questions for Kasey (Claude Code: add to this list; don't answer them yourself)
-- Transactions `week = -1`: Kasey recalls −1 = keepers and 0 = draft, but in Drive all 62 week −1 rows are Bank
-  (starting cash) and all 219 Keeper rows are week 0. Stored as recorded; matters only for Draft Log labels (Phase 4b).
-- Futures Game starts: do they count toward any player totals? (Pro Bowl: no, answered 2026-12-02.)
+- Corrections file format: `data/corrections.yaml` needs PyYAML (stdlib can't read YAML). Use stdlib-readable
+  `data/corrections.toml` instead, or add PyYAML? Needed by Phase 2e.
 - Standings tiebreaker rules (and whether they changed over the years).
 - Playoff format by year: number of playoff teams, wild cards, consolation games. (Known: two-week games 2011–2018;
   playoff HFA formula from 2021; Futures Game in week 18, some seasons only.)

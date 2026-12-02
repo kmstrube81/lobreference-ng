@@ -205,8 +205,8 @@ Code 4 is unused in the data; it is left unassigned rather than reused.
 ## playoff_starts
 
 Same shape and rules as `starts`, keyed to `playoff_games`. Pro Bowl (type 0) starts are stored but **excluded from
-player point totals**; a Pro Bowl appearance counts as a postseason award (decisions §3). Whether Futures Game starts
-count toward any totals is still open (PLAN.md).
+player point totals**; a Pro Bowl appearance counts as a postseason award (decisions §3). Futures Game (type 8) starts count
+toward neither player point totals nor player awards (decisions §3).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -226,7 +226,7 @@ way). Filled by 2a; later by the trades/keepers Issue forms (5c).
 |---|---|---|
 | `transaction_id` | int, **PK** | Drive `transactionid` kept |
 | `season` | int | Drive `year` |
-| `week` | int | as recorded: `-1` (62 rows, all Bank), `0` (draft day: Auction, Keeper, Rookie, Bank), 1+ in-season. Labeling −1 vs 0 is open (PLAN.md). |
+| `week` | int | as recorded: `-1` = January 1 annual budget rollover (all Bank rows); `0` = draft day (Auction, Keeper, Rookie, and in earlier years the Bank rollover after the draft); 1+ in-season (decisions §3). |
 | `party_a` | `franchise_id` or `Auction` \| `Keeper` \| `Rookie` \| `Bank` | |
 | `party_a_players` | list of `player_id`, nullable | |
 | `party_a_cash` | int, nullable | |
@@ -294,10 +294,10 @@ for that season; owner tenures reference existing owners and franchises.
 | Q3 | Playoff weeks | 2011–2018 two-week games; earlier row = first week (14 in 2011, 15 in 2012–18), later = second (15 / 16). |
 | Q4 | 2020 Wild Card HFA 47 | Valid under the old rule; the formula was changed afterwards. Formula validated from 2021. |
 | Q5 | Futures Game code | `8`; week 18; not every season (2024 so far). |
-| Q6 | Pro Bowl / Futures starts in totals | Pro Bowl: excluded from player point totals, counts as a postseason award. Futures Game: still open. |
+| Q6 | Pro Bowl / Futures starts in totals | Pro Bowl: excluded from player point totals, counts as a postseason award. Futures Game: counts toward neither totals nor awards. |
 | Q7 | WR/TE slot | Second receiver slot is WR/TE → slot `WRTE` for all seasons. |
 | Q8 | Player_Index `Status` / `Ranked` | Apps Script processing flags; dropped. |
-| Q9 | Transactions week −1 | Kasey recalls −1 = keepers, 0 = draft, but the data has −1 only on Bank rows and keepers on 0. Stored as recorded; open in PLAN.md (affects Draft Log labels only). |
+| Q9 | Transactions week −1 | −1 = January 1 annual budget rollover; earlier years rolled the budget over at the start of the season after the draft (week 0 Bank rows). Matches the data. |
 
 ## Findings for Phase 2a (not schema questions)
 
