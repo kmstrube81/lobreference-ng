@@ -1,0 +1,83 @@
+<div class="content">
+    <div class="selector">
+    <span id="reg" class="left-option-active">
+      <a  onclick="handleAllSelector(this)">All Winners</a>
+    </span>
+    <span id="fin" class="right-option" onClick="handleYearSelector()">Year:
+      <select id="yearSelector" onChange="handleYearSelector()">
+      </select>
+    </span>
+  </div>
+    <h1 class="headline" id="headline">League of Brothers MVP</h1>
+ </div> 
+<div class="container">
+  <div id="loading" class=""> Loading Content... </div>
+  <div id="award" class="final hidden">
+    <table id="awardT" class="playerTable">
+  <thead>
+  <tr class="hed1">
+    <th colspan=8>MVP Award</th>
+  </tr>
+  <tr class="hed2">
+    <th class="year">Year</th><th class="pos">POS</th><th class="name">Name</th><th class="score"> Points</th><th class="starts">Starts</th><th class="avg">Avg</th><th class="rank">Rank</th><th class="posrank">PosRank</th>
+  </tr>
+  </thead>
+  <tbody id="final-tbody">
+  </tbody>
+  </table>
+  </div>
+  <div id="awardYear" class="final hidden">
+    <div id="content">
+      <div class="awardContainer">
+    <div class="left-column">
+      <img id="logo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Player headshot" class="profile-picture">
+    </div>
+    <div class="middle-column">
+      <div class="player-info">
+        <span id="winnerName" class="name">Loading Content...</span><span id="pos" class="pos">LOB</span>           
+      </div>
+      <div class="player-info">
+        <p id="winnerTeams">Loading Content...</p>  
+        <p id="winnerVotes">X 1st Place Votes</p>
+      </div>
+      <div> 
+        <table class="playerTable">
+  <thead>
+  <tr class="hed1">
+    <th colspan=5>MVP</th>
+  </tr>
+  <tr class="hed2">
+    <th class="score"> Points</th><th class="starts">Starts</th><th class="avg">Avg</th><th class="rank">Rank</th><th class="posrank">PosRank</th>
+  </tr>
+  </thead>
+  <tbody id="winner-tbody">
+  </tbody>
+  </table>
+    </div>
+    
+  </div>
+      </div>
+    </div>
+    <table id="alsoTable" class="playerTable">
+  <thead>
+  <tr class="hed1">
+    <th colspan=8>Also Receiving Votes</th>
+  </tr>
+  <tr class="hed2">
+    <th class="year">Place</th><th class="pos">POS</th><th class="name">Name</th><th class="score"> Points</th><th class="starts">Starts</th><th class="avg">Avg</th><th class="rank">Rank</th><th class="posrank">PosRank</th>
+  </tr>
+  </thead>
+  <tbody id="also-tbody">
+  </tbody>
+  </table>
+</div>
+</div>
+<div id="footer" class="footer">
+
+  <div id="banner" class="banner hidden"></div>
+  
+  <div id="blurb" class="blurb"><div class="spacer"></div>
+<p>Copyright 2024 by Beatermetrics</p>
+<p><a href="https://www.freepik.com/free-vector/realistic-american-football-stadium_11807166.htm#query=american%20football%20field&position=3&from_view=keyword&track=ais_user&uuid=66638084-15aa-4645-a6fb-7c98eb4d11dc">Banner Image in part by pikisuperstar</a> on Freepik</p></div>
+  
+</div>

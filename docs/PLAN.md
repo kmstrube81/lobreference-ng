@@ -1,0 +1,250 @@
+# League of Brothers rebuild — phased plan for Claude Code
+
+*Lives at `docs/PLAN.md`. Companion docs: `docs/decisions.md` (rules + decisions), `docs/data-audit.md` (source inventory + bugs).*
+*Created 2026-12-02. Claude Code updates the status table; Kasey owns everything else in this file.*
+
+## Status
+
+| Phase | Task | Status | Notes |
+|---|---|---|---|
+| 0 | Raw data landed + manifest | ☐ | |
+| 1 | Schema, skeleton, tooling | ☐ | |
+| 2a | Drive 2011–2024 → CSV | ☐ | |
+| 2b | Player identity + alias table | ☐ | |
+| 2c | 2025 from workbook | ☐ | |
+| 2d | ESPN fetcher + 2026 backfill | ☐ | needs secrets |
+| 2e | Corrections + full validation green | ☐ | |
+| 3a | CSV → SQLite → JSON build | ☐ | |
+| 3b | Derived stats + golden tests vs legacy | ☐ | |
+| 4a | Shared data module + standings page + Pages deploy | ☐ | |
+| 4b | Port remaining pages | ☐ | |
+| 5a | Weekly ESPN ingest workflow | ☐ | |
+| 5b | Inbox upload ingest | ☐ | |
+| 5c | Issue forms for votes / trades / keepers | ☐ | |
+| 6 | Cutover + runbook | ☐ | |
+| 7 (optional) | Gridiron Report | ☐ | not required for cutover |
+
+Legend: ☐ not started · ◐ in progress · ☑ done · ⚠ blocked (say on what)
+
+---
+
+## Target repo layout
+
+```
+CLAUDE.md
+docs/            PLAN.md, decisions.md, data-audit.md, schema.md, runbook.md
+data/
+  raw/           READ-ONLY exports (see Phase 0)
+    legacy/
+      codepen/     original *.html pages (reference only, never served)
+      apps-script/ original .gs files + form field lists (reference only)
+  *.csv          master data (source of truth after backfill)
+  corrections.yaml
+ingest/          espn.py, drive.py, workbook.py, normalize.py, validate.py
+build/           build.py (CSV → SQLite → dist/data/*.json), derive.py
+site/            HTML/JS/CSS, client-rendered
+tests/           pytest; fixtures from data/raw
+reports/         generated review reports (missing_images, needs_alias, …); gitignored
+.github/
+  workflows/     check.yml, deploy.yml, ingest.yml, issue-to-csv.yml
+  ISSUE_TEMPLATE/
+```
+
+---
+
+## Phase 0 — Raw data landed (Kasey does the export; Claude Code verifies)
+
+**Goal:** everything needed from Google and ESPN is in the repo, so nothing downstream needs Google access.
+
+Expected under `data/raw/`:
+```
+drive/indexes/   DATA_Boxscore, DATA_Boxscore_Playoffs, DATA_Player_Index, DATA_Team_Index,
+                 DATA_Season_Index, DATA_Owners_Index, DATA_Awards, DATA_Transactions
+                                                 (.xlsx, all tabs)
+drive/seasons/   DATA_2011 … DATA_2024           (.xlsx; divisions live only in the Standings tab)
+drive/teams/     DATA_<team> ×8                  (cross-check only)
+drive/owners/    Data_<owner> ×10                (cross-check only)
+drive/players-sample/  a few DATA_<player> files (golden tests for personal bests)
+workbook/        Weekly Scoring All Seasons.xlsx
+espn/2025/       season.json (+ week-NN.json if pulled)
+espn/2026/       season.json (+ week-NN.json once 2d runs)
+images/          logos/headshots that were hosted on Google (if any); uploader-name suffix
+                 stripped from filenames (see images/README.md)
+legacy/codepen/, legacy/apps-script/   original front end + Apps Script
+```
+
+**Tasks**
+1. Write `data/raw/MANIFEST.md`: every file, tabs found, row counts, year range covered, and anything from the list above that is missing.
+2. Check every tab named in `docs/data-audit.md` §4 is present. gviz gids don't survive xlsx export, so map gid → tab name using the audit.
+3. Images. Index sheets store Google-hosted images as `https://lh3.googleusercontent.com/d/<DRIVE_ID>` (also hard-coded
+   in the CodePen CSS: loader, failed-loader, placeholder, banner). Kasey's downloads keep their original filenames, so
+   the ID → file link lives only in `data/raw/images/manifest.csv` (`drive_id,filename,mime_type`), produced from Drive
+   (connector listing or a one-off Apps Script), not by Claude Code.
+   - Extract every image URL from Team_Index (Logo), Owners_Index (logo), Player_Index (Headshot), owner Stats `logo`
+     rows, and `data/raw/legacy/codepen/`. Classify by host: Google-hosted vs ESPN CDN/other (hotlink-able, leave as is).
+   - Join Google-hosted IDs to the manifest. Copy matches to `site/assets/img/<kind>/<slug>.<ext>` (kind = teams,
+     owners, players, ui) and write `data/images.csv` (`entity_type,entity_id,path,source_drive_id`).
+   - Manifest columns: `drive_id,filename,drive_folder,mime_type,size_bytes,modified_time,name_collision`
+     (`drive_folder` is relative to Drive's Images folder: blank = root, `Teams`, `Players`, `Web`). Match a local file
+     by `drive_folder` + `filename` + `size_bytes`. Drive's zip renames same-named files (e.g. adds ` (1)`), so for rows
+     with `name_collision = match_by_size` match on the name stem + size; for `same_size_verify_hash` hash both local
+     copies — identical → both IDs map to either file; different → list in `missing_images` for Kasey.
+   - Unmatched IDs → `missing_images` report + placeholder. Manifest files no index references → `unused_images`
+     report (don't delete).
+
+   **Checkpoint:** Kasey reviews both reports.
+
+**Done when:** manifest committed; missing items listed for Kasey. **Checkpoint:** Kasey fills gaps.
+
+---
+
+## Phase 1 — Schema, skeleton, tooling
+
+**Goal:** an empty but working pipeline with the data contract written down.
+
+**Tasks**
+1. `docs/schema.md`: one section per master CSV — columns, types, keys, allowed values, which phase fills it. Minimum set:
+   `seasons`, `franchises` (stable franchise ID + name per season), `owners`, `owner_tenure` (week-level),
+   `players` (stable ID, full name, position), `player_aliases`, `games` (regular season: raw scores, bonus, final),
+   `starts` (one row per player-start: game, side, slot, player_id, points), `playoff_games` (type code, round, seeds,
+   HFA adjustment), `playoff_starts`, `transactions`, `award_votes`.
+   Use the type codes from DATA_Boxscore_Playoffs (1 Championship, 2 Wild Card, 3 Third, 5 Fifth, 6 Consolation semi,
+   7 Seventh, 0 Pro Bowl) and add one for the Futures Game.
+2. Repo skeleton per the layout above; `pyproject.toml`; `Makefile` with `check`, `test`, `lint`, `validate`, `build`, `serve`.
+3. `ingest/validate.py` implementing every rule in `docs/decisions.md` §5 against the CSVs (runs on empty data).
+4. `.github/workflows/check.yml`: run `make check` on every PR.
+5. `.gitignore`: `.env`, `dist/`, `*.sqlite`, `__pycache__/`.
+6. Fill in the Commands section of `CLAUDE.md`.
+
+**Done when:** `make check` passes on an empty dataset; CI green. **Checkpoint:** Kasey reviews `docs/schema.md` before Phase 2.
+
+---
+
+## Phase 2 — Backfill
+
+### 2a. Drive 2011–2024 → CSV
+- `ingest/drive.py` reads the xlsx exports → master CSVs. Entries → `starts`, Finals → `games`, Playoffs → `playoff_games`/`playoff_starts`,
+  Owners_Index ownership history → `owner_tenure` (parse `CODE:wNsYYYY,wNsYYYY|…` correctly, including middle years; see audit §7 bug 2),
+  Season_Index + season Standings tabs → `seasons` (HFA, weeks, divisions), Awards → `award_votes`, Transactions → `transactions`.
+- Zero is a real value (audit §7 bug 4).
+- Output a reconciliation report: per team-season totals vs the workbook (expect ≤16 pt diffs, audit §3).
+
+### 2b. Player identity
+- Build `players` from Player_Index (full names). Assign stable IDs (slug + disambiguator, never reused).
+- Build `player_aliases` for workbook abbreviations (`J. Hurts`, `Ju. Jones`, `D.Hopkins`). Resolve collisions like
+  `A. Brown` using season + franchise + position + points matched against Drive Entries where years overlap.
+- Anything still ambiguous → `needs_alias` report. Do not guess. **Checkpoint:** Kasey resolves the list.
+
+### 2c. 2025 from the workbook
+- `ingest/workbook.py` parses the 2025 sheet's team blocks (layout in audit §2). Recompute totals from player rows; ignore SUM cells.
+- Map weekly matchups/home team from ESPN 2025 `season.json`; playoffs from ESPN (workbook side panels are free-form).
+- Cross-check every team-week against ESPN; only the NH Wk 10 Demercado fix in §6 should differ.
+
+### 2d. ESPN fetcher + 2026
+- `ingest/espn.py`: `fetch(season, week)` using `ESPN_S2`/`ESPN_SWID`, and `parse(json)` → starts/games rows.
+  Endpoints and field paths: `docs/decisions.md` §7. Lineup slot 20 = bench, 21 = IR; map other slot IDs from `mSettings`
+  and document the map in `docs/schema.md`. Strip personal member fields before saving raw JSON.
+- Treat the API as unofficial: one module owns the base URL; on 401/403 fail with a "refresh cookies" message; on a schema change fail loudly.
+- Tests use the saved JSON only (no network in tests).
+- `ingest.yml` with `workflow_dispatch` inputs `season`, `weeks` so Kasey can backfill 2026 weeks 1–N from GitHub. Commits raw JSON + CSV rows via PR.
+
+### 2e. Corrections + validation
+- Encode every item in `docs/decisions.md` §6 in `data/corrections.yaml`; importers apply them and log each one.
+- Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included).
+- `make validate` passes for 2011–2026. Expected-results tests pin the §6 outcomes
+  (e.g. 2024 BB 11-3 / NH 8-6; 2025 NH beats Arms 110–110 at home in Wk 10; 2025 final records).
+
+**Done when:** all master CSVs populated, validation green, reconciliation report committed. **Checkpoint:** Kasey spot-checks.
+
+---
+
+## Phase 3 — Build pipeline
+
+### 3a. CSV → SQLite → JSON
+- `build/build.py` loads CSVs into SQLite (build artifact only), defines views, writes `dist/data/`:
+  `seasons/{year}.json` (standings, schedule, finals), `boxscores/{year}-{week}.json`, `playoffs/{year}.json`,
+  `players/index.json`, `players/{id}.json`, `teams/{code}.json`, `owners.json`, `awards.json`, `transactions/{year}.json`,
+  `starts/{year}.json` (for the query pages).
+- Keep shapes close to what the CodePen renderers consume (audit §8); document every shape in `docs/schema.md`.
+- Deterministic output (sorted keys, stable ordering) so diffs in PRs are readable.
+
+### 3b. Derived stats + golden tests
+- Port what Sheets/Apps Script computed: standings (W/L from games with the home-team-wins tie rule, PF/PA raw and with bonus),
+  player Points/Starts/Avg/Rank/PosRank (all-time, per season, per franchise; regular/playoff/championship),
+  personal bests (hi/lo/first score with week/year/opponent), team and owner aggregates, owner tenure–aware owner stats.
+- **Golden tests:** for 2011–2023, generated values must match the legacy Drive derived sheets (Player_Index Scoring tabs,
+  season Standings tabs, player-sample Stats tabs). Every mismatch is either a code bug or a documented legacy bug.
+- Standings tiebreakers: implement only what's written in `docs/decisions.md`. If it isn't there yet, **stop and ask**
+  (the workbook has a tiebreaker panel; Kasey confirms).
+
+**Done when:** `make build` produces `dist/data/` and golden tests pass or have documented exceptions.
+
+---
+
+## Phase 4 — Front end
+
+### 4a. Foundation + first page
+- `site/js/data.js`: one fetch-and-cache module replacing every `googleJsonToObj` variant (audit §7 bug 9).
+- Routing by query string (`?year=2024`, `?player=<id>`, `?team=BB`) replacing hard-coded entry points (bug 7).
+- Shared header/nav, season selector, simple CSS.
+- Port `standings.html` end to end. `make serve` for local preview.
+- `deploy.yml`: on push to `main`, run build and publish `dist/` to GitHub Pages (Actions-based Pages deploy). Domain cutover waits for Phase 6.
+
+**Checkpoint:** Kasey reviews the standings page live on the github.io URL before more pages are ported.
+
+### 4b. Remaining pages
+Order: boxscores → playoffboxscores → playertable → playerprofile → teamprofile → Overview → mvp → owneroftheyear →
+halloffame → Draft Log → queries → playerQueries.
+For each page: read the legacy file first, list behaviours to keep, port, fix the audit §7 bugs that apply, and compare
+against the old live page for two or three seasons. Pre-built JSON removes the N+1 fetch problem (bug 8).
+
+---
+
+## Phase 5 — Ingest automation
+
+### 5a. Weekly ESPN ingest
+- `ingest.yml` on cron during the season (cron is UTC). Suggested: Tuesday after MNF for the week's results, plus Friday
+  to catch stat corrections and report changes. Also `workflow_dispatch`.
+- Runs fetch → parse → normalize → validate → opens a PR with a summary (games added, standings changes, diffs vs any
+  existing rows, warnings, `needs_alias` list). Merging deploys.
+- Note: GitHub disables scheduled workflows in public repos after 60 days without repo activity. The runbook must say
+  to re-enable it before Week 1.
+
+### 5b. Inbox upload
+- Push trigger on `inbox/**`: detect file type (ESPN JSON or weekly workbook), run the same pipeline, open a PR, move the
+  processed file into `data/raw/`.
+
+### 5c. Manual data via Issue forms
+- Issue forms for: award votes (MVP, Owner of the Year, Baker Mayfield, Jay Cutler, Hall of Fame), trades, keepers/draft,
+  budget/cash. Field lists come from `data/raw/legacy/apps-script/`.
+- `issue-to-csv.yml`: validate the issue, append CSV rows, open a PR linked to the issue, comment back with errors.
+
+---
+
+## Phase 6 — Cutover
+
+- Parity checklist: every legacy page has a working replacement, compared for at least three seasons.
+- Custom domain: `CNAME` file in `dist/`, Pages custom domain setting, DNS records (Kasey does DNS).
+- `docs/runbook.md` for Kasey: weekly in-season steps, refreshing ESPN cookies, re-enabling the cron, adding award
+  votes, starting a new season (new `seasons` row, divisions, franchise renames), what to do when a PR fails validation.
+- Retire Apps Script forms and archive the Drive folder (Kasey).
+
+---
+
+## Phase 7 (optional) — Gridiron Report
+
+Not required for cutover; nothing in Phases 0–6 depends on it.
+
+- Export `DATA_Gridiron Report` (Drive ID `1Ldgz_WXWibYWZcj_OTavSHLCgPhDc38o1y_8bEdRtdk`, see `docs/data-audit.md` §4)
+  to `data/raw/drive/indexes/` and add it to `data/raw/MANIFEST.md`.
+- Kasey decides what it contains and whether it gets a page; then schema → ingest → build → page, same pattern as 4b.
+- Open question: what is in `DATA_Gridiron Report`, and does it get a page?
+
+---
+
+## Open questions for Kasey (Claude Code: add to this list; don't answer them yourself)
+- Standings tiebreaker rules (and whether they changed over the years).
+- Playoff format by year: number of playoff teams, wild cards, consolation games, when the Futures Game started.
+- Award vote scoring: MVP 1st place = 5 pts; what do other places earn? Same for Owner of the Year?
+- Hall of Fame thresholds (4 votes before 2020, 6 from 2020) — still correct?
+- Pro Bowl / Futures Game teams: how are rosters chosen, and should those starts count in any player totals?

@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+
+# Local-only originals that contain personal data (never commit)
+/private/
+
+# Generated review reports (missing_images, unused_images, needs_alias, …)
+/reports/
+
+# Build artifacts
+/dist/
+/build/out/
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS cruft (Drive zips include desktop.ini)
+desktop.ini
+Thumbs.db
+.DS_Store

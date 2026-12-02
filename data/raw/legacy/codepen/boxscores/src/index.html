@@ -1,0 +1,245 @@
+<div id="content">
+  <div class="container">
+
+    <div id="years" class="selector">
+
+      <span class="right-option">
+        <select id="yearSelector" onChange="handleYearSelector()">
+        </select>
+      </span>
+    </div>
+
+    <h1><span id="headline"></span> Scoreboard</h1>
+    <div class="weeks">
+      <span>Matchups: </span>
+      <select onchange="updateMatchups()" id="weekSelect"></select>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="loader">
+      </div>
+      <div class="loadMsg">
+
+      </div>
+    </div>
+
+    <div id="boxscores" class="scores">
+
+    </div>
+
+  </div>
+
+  <div id="boxscores-content">
+    <div id="loading-boxscore" class="loading hidden">
+      <div class="loader">
+      </div>
+      <div class="loadMsg">
+
+      </div>
+    </div>
+    <div id="currGame" class="bs hidden">
+      <div class="bsleft-side">
+        <table class="bsawayteam">
+          <tr class="bsaway-team">
+            <td colspan=2 id="away-team-info" class="bsawayteam-teaminfo">
+              <img id="away-team-logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-name">Christian Coalition</span>
+            </td>
+            <td id="away-team-score" class="bsaway-score bsawayteam-scores">
+              91
+            </td>
+          </tr>
+          <tr class="alt">
+            <td class="slot">QB</td>
+            <td class="bsawayteam-info">
+              <img id="away-team-qblogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-qb" class="playername">Mike Vick</span><span id="away-team-qbpos" class="pos">, QB</span>
+            </td>
+            <td id="away-team-qbscore" class="bsawayteam-scores">
+              22
+            </td>
+          </tr>
+          <tr>
+            <td class="slot">RB</td>
+            <td class="bsawayteam-info"><img id="away-team-rblogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-rb" class="playername">Jamaal Charles</span><span id="away-team-rbpos" class="pos">, RB</span>
+            </td>
+            <td id="away-team-rbscore" class="bsawayteam-scores">
+              9
+            </td>
+          </tr>
+          <tr class="alt">
+            <td class="slot">WR</td>
+            <td class="bsawayteam-info">
+              <img id="away-team-wr1logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-wr1" class="playername">Reggie Wayne</span><span id="away-team-wr1pos" class="pos">, WR</span>
+            </td>
+            <td id="away-team-wr1score" class="bsawayteam-scores">
+              16
+            </td>
+          </tr>
+          <tr>
+            <td class="slot">WR</td>
+            <td class="bsawayteam-info" class="bsawayteam-info">
+              <img id="away-team-wr2logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-wr2" class="playername">Percy Harvin</span><span id="away-team-wr2pos" class="pos">, WR</span>
+            </td>
+            <td id="away-team-wr2score" class="bsawayteam-scores">
+              7
+            </td>
+          </tr>
+          <tr class="alt">
+            <td class="slot">TE</td>
+            <td class="bsawayteam-info">
+              <img id="away-team-telogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-te" class="playername">Antonio Gates</span><span id="away-team-tepos" class="pos">, TE</span>
+            </td>
+            <td id="away-team-tescore" class="bsawayteam-scores">
+              7
+            </td>
+          </tr>
+          <tr>
+            <td class="slot">FLEX</td>
+            <td class="bsawayteam-info">
+              <img id="away-team-flex1logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-flex1" class="playername">Darren McFadden</span><span id="away-team-flex1pos" class="pos">, RB</span>
+            </td>
+            <td id="away-team-flex1score" class="bsawayteam-scores">
+              15
+            </td>
+          </tr>
+          <tr class="alt">
+            <td class="slot">FLEX</td>
+            <td class="bsawayteam-info">
+              <img id="away-team-flex2logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-flex2" class="playername">Brandon Lloyd</span><span id="away-team-flex2pos" class="pos">, WR</span>
+            </td>
+            <td id="away-team-flex2score" class="bsawayteam-scores">
+              8
+            </td>
+          </tr>
+          <tr>
+            <td class="slot">DST</td>
+            <td class="bsawayteam-info">
+              <img id="away-team-dstlogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-dst" class="playername">Patriots DST</span><span id="away-team-dstpos" class="pos">, DST</span>
+            </td>
+            <td id="away-team-dstscore" class="bsawayteam-scores">
+              1
+            </td>
+          </tr>
+          <tr class="alt">
+            <td class="slot">K</td>
+            <td class="bsawayteam-info">
+              <img id="away-team-klogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Away Team Logo" /><span id="away-team-k" class="playername">Mason Crosby</span><span id="away-team-kpos" class="pos">, K</span>
+            </td>
+            <td id="away-team-kscore" class="bsawayteam-scores">
+              6
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="bsright-side">
+        <table class="bshometeam">
+          <tr class="bshome-team">
+
+            <td id="home-team-score" class="bshome-score bshometeam-scores">
+              91
+            </td>
+            <td colspan=2 id="home-team-info" class="bshometeam-teaminfo">
+              <span id="home-team-name">Christian Coalition</span><img id="home-team-logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+          </tr>
+          <tr class="alt">
+            <td id="home-team-qbscore" class="bshometeam-scores">
+              22
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-qbpos" class="pos">QB,&nbsp;</span><span id="home-team-qb" class="playername"> Mike Vick</span><img id="home-team-qblogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">QB</td>
+          </tr>
+          <tr>
+            <td id="home-team-rbscore" class="bshometeam-scores">
+              9
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-rbpos" class="pos">RB,&nbsp;</span><span id="home-team-rb" class="playername"> Jamaal Charles</span><img id="home-team-rblogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">RB</td>
+          </tr>
+          <tr class="alt">
+            <td id="home-team-wr1score" class="bshometeam-scores">
+              16
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-wr1pos" class="pos">WR,&nbsp;</span><span id="home-team-wr1" class="playername"> Reggie Wayne</span><img id="home-team-wr1logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">WR</td>
+          </tr>
+          <tr>
+            <td id="home-team-wr2score" class="bshometeam-scores">
+              7
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-wr2pos" class="pos">WR,&nbsp;</span><span id="home-team-wr2" class="playername">Percy Harvin</span><img id="home-team-wr2logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">WR</td>
+          </tr>
+          <tr class="alt">
+            <td id="home-team-tescore" class="bshometeam-scores">
+              7
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-tepos" class="pos">TE,&nbsp;</span><span id="home-team-te" class="playername"> Antonio Gates</span><img id="home-team-telogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">TE</td>
+          </tr>
+          <tr>
+            <td id="home-team-flex1score" class="bshometeam-scores">
+              15
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-flex1pos" class="pos">RB,&nbsp;</span><span id="home-team-flex1" class="playername"> Darren McFadden</span><img id="home-team-flex1logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">FLEX</td>
+          </tr>
+          <tr class="alt">
+            <td id="home-team-flex2score" class="bshometeam-scores">
+              8
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-flex2pos" class="pos">WR,&nbsp;</span><span id="home-team-flex2" class="playername"> Brandon Lloyd</span><img id="home-team-flex2logo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">FLEX</td>
+          </tr>
+          <tr>
+            <td id="home-team-dstscore" class="bshometeam-scores">
+              1
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-dstpos" class="pos">DST,&nbsp;</span><span id="home-team-dst" class="playername"> Patriots DST</span><img id="home-team-dstlogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">DST</td>
+          </tr>
+          <tr class="alt">
+            <td id="home-team-kscore" class="bshometeam-scores">
+              6
+            </td>
+            <td class="bshometeam-info">
+              <span id="home-team-kpos" class="pos">K,&nbsp;</span><span id="home-team-k" class="playername">Mason Crosby</span><img id="home-team-klogo" class="bslogo" src="https://lh3.googleusercontent.com/d/17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ" alt="Home Team Logo" />
+            </td>
+            <td class="slot">K</td>
+          </tr>
+          <tr class="hfa">
+            <td id="hfascore" class="bshometeam-scores hfa">
+              0
+            </td>
+            <td colspan=2 class="hfa">
+              HFA
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="footer" class="footer">
+  <div id="blurb" class="blurb">
+    <div class="spacer"></div>
+    <p>Copyright 2024 by Beatermetrics</p>
+    <p><a href="https://www.freepik.com/free-vector/realistic-american-football-stadium_11807166.htm#query=american%20football%20field&position=3&from_view=keyword&track=ais_user&uuid=66638084-15aa-4645-a6fb-7c98eb4d11dc">Banner Image in part by pikisuperstar</a> on Freepik</p>
+  </div>
+
+</div>

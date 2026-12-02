@@ -1,0 +1,93 @@
+ID,Type,Year,Away Team,Away Seed,Home Team,Home Seed,Away Team Score,Home Team Score,HFA
+1,1,2011,Christian Coalition,2,Ninja Hippos,1,111,84,0
+2,1,2011,Christian Coalition,2,Ninja Hippos,1,118,85,0
+3,3,2011,Aaron's 499,4,Raging Marshalls,3,104,124,0
+4,3,2011,Aaron's 499,4,Raging Marshalls,3,108,106,0
+5,1,2012,Christian Coalition,2,Raging Marshalls,1,52,114,0
+6,1,2012,Christian Coalition,2,Raging Marshalls,1,100,104,0
+7,3,2012,Aaron's 499,4,Ninja Hippos,3,129,67,0
+8,3,2012,Aaron's 499,4,Ninja Hippos,3,112,115,0
+9,5,2012,USA Brother Beaters,6,Dirt Burrow Armadillos,5,81,82,0
+10,5,2012,USA Brother Beaters,6,Dirt Burrow Armadillos,5,115,114,0
+11,1,2013,Ninja Hippos,2,Aaron's 499,1,73,87,0
+12,1,2013,Ninja Hippos,2,Aaron's 499,1,63,129,0
+13,3,2013,Raging Marshalls,4,Christian Coalition,3,67,126,0
+14,3,2013,Raging Marshalls,4,Christian Coalition,3,105,102,0
+15,5,2013,USA Brother Beaters,6,Dirt Burrow Armadillos,5,100,73,0
+16,5,2013,USA Brother Beaters,6,Dirt Burrow Armadillos,5,82,89,0
+17,1,2014,Raging Marshalls,2,Christian Coalition,1,109,86,0
+18,1,2014,Raging Marshalls,2,Christian Coalition,1,103,54,0
+19,3,2014,USA Brother Beaters,4,Dirt Burrow Armadillos,3,99,110,0
+20,3,2014,USA Brother Beaters,4,Dirt Burrow Armadillos,3,70,101,0
+21,5,2014,Ninja Hippos,6,Aaron's 499,5,106,65,0
+22,5,2014,Ninja Hippos,6,Aaron's 499,5,76,102,0
+23,1,2015,Aaron's 499,2,Ninja Hippos,1,171,99,0
+24,1,2015,Aaron's 499,2,Ninja Hippos,1,88,141,0
+25,3,2015,Christian Coalition,4,Raging Marshalls,3,91,93,0
+26,3,2015,Christian Coalition,4,Raging Marshalls,3,75,89,0
+27,5,2015,Dirt Burrow Armadillos,6,USA Brother Beaters,5,90,89,0
+28,5,2015,Dirt Burrow Armadillos,6,USA Brother Beaters,5,89,108,0
+29,0,2015,Boneheads,1,Knuckleheads,2,63,124,0
+30,1,2016,Dirt Burrow Armadillos,2,Raging Marshalls,1,83,91,0
+31,1,2016,Dirt Burrow Armadillos,2,Raging Marshalls,1,86,161,0
+32,3,2016,Aaron's 499,4,Ninja Hippos,3,74,137,0
+33,3,2016,Aaron's 499,4,Ninja Hippos,3,82,134,0
+34,5,2016,Christian Coalition,6,USA Brother Beaters,5,75,121,0
+35,5,2016,Christian Coalition,6,USA Brother Beaters,5,69,115,0
+36,0,2016,Boneheads,1,Knuckleheads,2,109,91,0
+37,1,2017,Aaron's 499,2,Ninja Hippos,1,109,111,0
+38,1,2017,Aaron's 499,2,Ninja Hippos,1,70,74,0
+39,3,2017,Dirt Burrow Armadillos,4,Raging Marshalls,3,123,107,0
+40,3,2017,Dirt Burrow Armadillos,4,Raging Marshalls,3,131,114,0
+41,5,2017,USA Brother Beaters,5,Christian Coalition,6,119,90,0
+42,5,2017,USA Brother Beaters,5,Christian Coalition,6,71,72,0
+43,0,2017,Boneheads,1,Knuckleheads,2,111,75,0
+44,1,2018,Aaron's 499,2,Raging Marshalls,1,75,115,0
+45,1,2018,Aaron's 499,2,Raging Marshalls,1,106,132,0
+46,3,2018,Dirt Burrow Armadillos,4,USA Brother Beaters,3,80,103,0
+47,3,2018,Dirt Burrow Armadillos,4,USA Brother Beaters,3,52,113,0
+48,5,2018,Ninja Hippos,6,Christian Coalition,5,67,110,0
+49,5,2018,Ninja Hippos,6,Christian Coalition,5,110,84,0
+50,0,2018,Boneheads,1,Knuckleheads,2,98,106,0
+51,2,2019,Lodge Moose,4,Aaron's 499,1,57,144,11
+52,2,2019,Christian Coalition,3,USA Brother Beaters,2,125,123,5
+53,1,2019,Christian Coalition,3,Aaron's 499,1,72,92,0
+54,6,2019,Dirt Burrow Armadillos,8,Raging Marshalls,5,75,99,0
+55,6,2019,Ninja Hippos,7,MacTowne Barn Raisers,6,115,95,0
+56,5,2019,Ninja Hippos,7,Raging Marshalls,5,98,119,0
+57,7,2019,Dirt Burrow Armadillos,8,MacTowne Barn Raisers,6,80,108,0
+58,0,2019,Boneheads,2,Knuckleheads,1,88,147,0
+59,3,2019,Lodge Moose,4,USA Brother Beaters,2,61,130,0
+60,2,2020,MacTowne Barn Raisers,4,Christian Coalition,1,80,186,47
+61,2,2020,USA Brother Beaters,3,Ninja Hippos,2,111,134,17
+62,1,2020,Ninja Hippos,2,Christian Coalition,1,136,138,0
+63,3,2020,MacTowne Barn Raisers,4,USA Brother Beaters,1,127,97,0
+64,5,2020,Aaron's 499,6,Lodge Moose,5,91,108,0
+65,5,2020,Aaron's 499,6,Lodge Moose,5,86,103,0
+66,7,2020,Raging Marshalls,8,Dirt Burrow Armadillos,7,72,80,0
+67,7,2020,Raging Marshalls,8,Dirt Burrow Armadillos,7,76,78,0
+68,0,2020,Boneheads,2,Knuckleheads,1,109,128,0
+69,2,2021,Ninja Hippos,4,USA Brother Beaters,1,47,127,17
+70,2,2021,Raging Marshalls,3,Christian Coalition,2,92,113,5
+71,1,2021,Christian Coalition,2,USA Brother Beaters,1,109,103,0
+72,3,2021,Ninja Hippos,4,Raging Marshalls,1,102,88,0
+73,5,2021,Dirt Burrow Armadillos,6,Aaron's 499,5,81,101,0
+74,5,2021,Dirt Burrow Armadillos,6,Aaron's 499,5,128,49,0
+75,7,2021,MacTowne Barn Raisers,8,Lodge Moose,7,85,75,0
+76,7,2021,MacTowne Barn Raisers,8,Lodge Moose,7,98,85,0
+77,0,2021,Boneheads,1,Knuckleheads,2,112,112,0
+78,2,2022,Aaron's 499,4,USA Brother Beaters,1,119,122,14
+79,2,2022,Dirt Burrow Armadillos,3,Christian Coalition,2,99,97,5
+80,1,2022,Dirt Burrow Armadillos,3,USA Brother Beaters,1,86,95,0
+81,3,2022,Aaron's 499,4,Christian Coalition,2,110,53,0
+82,5,2022,Ninja Hippos,6,Lodge Moose,5,104,116,0
+83,5,2022,Ninja Hippos,6,Lodge Moose,5,54,117,0
+84,7,2022,Raging Marshalls,8,MacTowne Barn Raisers,7,40,95,0
+85,7,2022,Raging Marshalls,8,MacTowne Barn Raisers,7,91,93,0
+86,2,2023,Dirt Burrow Armadillos,4,Lodge Moose,1,51,115,14
+87,2,2023,Aaron's 499,3,Raging Marshalls,2,117,147,11
+88,5,2023,USA Brother Beaters,6,Christian Coalition,5,97,96,0
+89,7,2023,Ninja Hippos,8,MacTowne Barn Raisers,7,114,91,0
+90,1,2023,Raging Marshalls,2,Lodge Moose,1,95,104,0
+91,3,2023,Dirt Burrow Armadillos,4,Aaron's 499,3,66,146,0
+92,0,2023,Boneheads,2,Knuckleheads,1,134,60,0

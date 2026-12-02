@@ -1,0 +1,5 @@
+# Normalize our own text files to LF
+* text=auto eol=lf
+
+# Raw exports are stored byte-for-byte as exported (read-only source data)
+data/raw/** -text

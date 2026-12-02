@@ -1,0 +1,52 @@
+# League of Brothers stat site — Claude Code instructions
+
+Historical stat site for a private ESPN fantasy football league (2011–present), being rebuilt
+from Google Sheets + Apps Script + CodePen into a static, client-rendered site on GitHub Pages
+with a Python build pipeline. Owner/reviewer: Kasey.
+
+## Read these first (every session)
+1. `docs/PLAN.md` — phased plan and **status table**. Work only on the current phase.
+2. `docs/decisions.md` — agreed decisions, league rules (§3), validation rules (§5), data corrections (§6).
+3. `docs/data-audit.md` — source inventory, workbook/Drive/ESPN structure, known front-end bugs (§7).
+
+If these docs disagree, `docs/decisions.md` wins. If the docs and the data disagree, report it — don't pick one silently.
+
+## Ground rules
+- **Read before theorizing.** Before describing or porting how something works, read the actual source in
+  `data/raw/legacy/codepen/`, `data/raw/legacy/apps-script/`, or the rest of `data/raw/`. Quote file + line when explaining.
+- **League rules are never inferred from data.** They come from `docs/decisions.md` §3. If you need a rule
+  that isn't written down (tiebreakers, playoff formats by year, award scoring), stop and ask.
+- **`data/raw/` is read-only.** Never edit raw exports. Every fix goes in `data/corrections.yaml` with
+  `reason` and `source` fields, and is applied by the import scripts with a log line.
+- **Generated files are never hand-edited** (`dist/`, `build/out/`, the SQLite DB). Regenerate them.
+- **Secrets:** ESPN cookies come only from env vars `ESPN_S2` and `ESPN_SWID` (GitHub Actions secrets, or a
+  gitignored `.env` locally). Never print, log, commit, or echo them. Don't call ESPN from this session unless
+  Kasey asks; use saved JSON in `data/raw/espn/` as fixtures.
+- **Public repo:** strip personal fields (member first/last names, SWIDs, emails) from any ESPN JSON before it is
+  committed.
+- **Dependencies:** Python 3.12, stdlib + `openpyxl` + `requests` (+ `pytest`, `ruff` for dev). Front end is vanilla
+  JS/HTML/CSS with no build step. Ask before adding anything else.
+- **Images are matched only through `data/raw/images/manifest.csv`** (Drive file ID → local filename). Never match
+  an image by eye, filename similarity, or order. A Drive ID with no manifest row → use the placeholder image and
+  list it in the `missing_images` report for Kasey.
+- **Ambiguous player names are never guessed.** Unresolved names go to the `needs_alias` report and fail validation.
+
+## How to work
+- One task from the current phase at a time. Small commits, one PR per task or tight group of tasks.
+- Before finishing a task: run `make check` (lint + tests + data validation, once Phase 1 sets it up).
+- End every task with a short report: what changed, what was verified (and how), open questions for Kasey.
+- Update the status table in `docs/PLAN.md` when a task is done.
+- PR descriptions explain *why* for any non-obvious design choice — Kasey reviews everything and wants the reasoning.
+- **Stop and ask Kasey** when: a league rule is missing or unclear; a correction would change a W/L, a standings
+  position, a champion, or an award; you want to rename/remove a CSV column or change a JSON shape a page consumes;
+  two sources disagree and `docs/decisions.md` §2 doesn't say which wins.
+
+## Quick reference
+- ESPN league ID `959021`. Team IDs: 1 Aaron's 499 · 2 Christian Coalition · 3 Ninja Hippos · 4 Raging Marshalls ·
+  6 Dirt Burrow Armadillos · 7 USA Brother Beaters · 9 Lodge Moose · 11 MacTowne Barn Raisers.
+- Site team codes: BB, 499, NH, RM, CC, Arms, LM, BR. Franchise name history: `docs/data-audit.md` §2.
+- Regular season = weeks 1–14 (2011: 1–13). Playoffs, Pro Bowl, Futures Game never feed standings.
+- Starting lineup = 9 slots: QB, RB, WR1, WR2, TE, FLEX1, FLEX2, DST, K.
+
+## Commands
+_(Fill in during Phase 1.)_

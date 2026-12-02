@@ -1,0 +1,556 @@
+.navbar {
+  background-color: #f2f2f2;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 10px;
+  min-height: 41px;
+}
+
+.tabtainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  transition: all 0.5s ease-in-out;
+}
+.menu {
+  display: none;
+}
+.tab {
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #333; /* Default text color */
+  border-bottom: 3px solid transparent; /* For active tab underline */
+  transition: background-color 0.3s; /* Smooth transition for hover */
+}
+
+.tab:hover {
+  background-color: #e6e6e6; /* Light gray on hover */
+}
+
+.tab.active {
+  border-bottom: 3px solid #333; /* Underline for active tab */
+  color: #333; /* Active tab text color */
+  pointer-events: none; /* Disable all mouse events */
+  cursor: not-allowed;
+}
+
+/* Hamburger Menu for smaller screens */
+.toggle {
+  display: none;
+}
+
+@media (max-width: 776px) {
+  .menu {
+    display: block;
+    color: #777;
+    font-size: 20px;
+    margin-top: 10px;
+    margin-left: 5px;
+  }
+  .toggle {
+    display: block;
+    opacity: 0;
+  }
+
+  .tabs {
+    max-height: 0;
+    overflow: hidden;
+    flex-direction: column; /* Arrange tabs vertically */
+    width: 100%;
+  }
+
+  .toggle:checked + .tabs {
+    max-height: 500px;
+  }
+  .toggle:checked + .menu {
+    transform: rotate(-90deg);
+    background: blue;
+  }
+  .tab {
+    text-align: center;
+    border: none; /* Remove bottom border in hamburger menu */
+  }
+
+  .tab.active {
+    background-color: #e6e6e6; /* Highlight active tab in hamburger menu */
+  }
+}
+
+.selector {
+  display: inline-flex;
+  margin-left: 50px;
+  margin-top: 10px;
+  border-radius: 15px;
+  border: 1px solid #24943a;
+  text-decoration: none;
+}
+.selector span {
+  padding: 5px;
+}
+.selector span.left-option-active {
+  background-color: #efefef;
+  border-right: 1px solid #24943a;
+  border-radius: 15px;
+  webkit-box-shadow: -2px 0px 2px 2px rgba(179, 177, 179, 1);
+  -moz-box-shadow: -2px 0px 2px 2px rgba(179, 177, 179, 1);
+  box-shadow: -2px 0px 2px 2px rgba(179, 177, 179, 1);
+}
+.selector span.right-option-active {
+  background-color: #efefef;
+  border-left: 1px solid #24943a;
+  border-radius: 15px;
+  webkit-box-shadow: 2px 0px 2px 2px rgba(179, 177, 179, 1);
+  -moz-box-shadow: 2px 0px 2px 2px rgba(179, 177, 179, 1);
+  box-shadow: 2px 0px 2px 2px rgba(179, 177, 179, 1);
+}
+.selector span.right-option,
+.selector span.left-option {
+  padding: 5px;
+  background-color: #fff;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.container h1 {
+  margin-left: 60px;
+  font-family: Lato, sans-serif;
+}
+.container .weeks {
+  margin-left: 50px;
+}
+.boxscore-active {
+  background-color: #4169e1; /* Royal blue color */
+  color: #fff; /* White text color */
+  padding: 10px 20px; /* Adjust padding for desired button size */
+  border: none; /* Remove default border */
+  border-radius: 5px; /* Set rounded corner radius */
+  font-size: 16px; /* Set button text size */
+  text-align: center; /* Center text within the button */
+  text-decoration: none; /* Remove underline from text */
+  display: inline-block; /* Allow buttons to sit next to other elements */
+  transition: background-color 0.2s ease-in-out; /* Add smooth hover effect (optional) */
+  margin-right: 2px;
+}
+
+.boxscore {
+  background-color: #fff; /* White background */
+  color: #4169e1; /* Royal blue text color */
+  padding: 10px 20px; /* Adjust padding for desired button size */
+  border: 2px solid #4169e1; /* Royal blue border */
+  border-radius: 5px; /* Set rounded corner radius */
+  cursor: pointer; /* Indicate clickable behavior */
+  font-size: 16px; /* Set button text size */
+  text-align: center; /* Center text within the button */
+  text-decoration: none; /* Remove underline from text */
+  display: inline-block; /* Allow buttons to sit next to other elements */
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out; /* Add smooth hover effects (optional) */
+  margin-right: 2px;
+}
+
+.boxscore:hover {
+  background-color: #f0f0f0; /* Slightly lighter background on hover (optional) */
+  border-color: #365bad; /* Darken border color on hover (optional) */
+}
+.weeks {
+  display: block;
+  padding-right: 15px;
+  padding-bottom: 15px;
+}
+.scorebug {
+  background-color: #fff; /* Light mode background color */
+  border: 1px solid #d4d4d4; /* Gray border */
+  border-radius: 15px; /* Rounded corners */
+  width: 100%; /* Fills available space */
+  max-width: 400px; /* Limit maximum width */
+  height: 100px;
+  display: flex; /* Allow children to sit side-by-side */
+  margin: auto auto 10px 10px;
+}
+
+.left-side {
+  flex: 0 0 70%; /* Take 70% of parent width */
+  display: flex; /* Allow child divs to sit side-by-side */
+  height: 100%;
+}
+
+.right-side {
+  flex: 0 0 30%; /* Take remaining 30% of parent width */
+  border-left: 2px solid #d4d4d4; /* Gray border on left side */
+  display: flex;
+  justify-content: center; /* Center button horizontally */
+  align-items: center; /* Center button vertically */
+}
+.bs {
+  background-color: #f2f2f2; /* Light mode background color */
+  border: 1px solid #d4d4d4; /* Gray border */
+  border-radius: 15px; /* Rounded corners */
+  display: flex; /* Allow children to sit side-by-side */
+  margin: 0 2.5%;
+  margin-bottom: 10px;
+}
+
+.bsleft-side {
+  flex: 0 0 50%;
+  width: 50%;
+  flex-wrap: nowrap; /* Take 70% of parent width */
+  display: flex;
+  height: 100%;
+}
+
+.bsright-side {
+  flex: 0 0 50%;
+  width: 50%;
+  flex-wrap: nowrap; /* Take remaining 30% of parent width */
+  border-left: 2px solid #d4d4d4; /* Gray border on left side */
+  display: flex;
+  height: 100%;
+}
+
+.team-info,
+.team-scores,
+.bshometeam-info,
+.bsawayteam-info,
+.bshometeam-scores,
+.bsawayteam-scores {
+  list-style: none; /* Remove default list style */
+  padding: 0; /* Remove default padding */
+  margin: 0; /* Remove default margin */
+}
+
+.team-info {
+  justify-content: flex-start; /* Align team names to the left */
+  width: 80%;
+}
+
+.team-scores {
+  justify-content: flex-end; /* Align scores to the right */
+  width: 20%;
+}
+
+.team-info li {
+  display: flex; /* Allow logos and text to sit side-by-side */
+  align-items: center; /* Align logos and text vertically */
+  text-align: left;
+  margin: auto;
+  height: 50%;
+}
+
+.team-scores li {
+  display: flex; /* Allow logos and text to sit side-by-side */
+  align-items: center; /* Align logos and text vertically */
+  justify-content: flex-end;
+  text-align: right;
+  margin: auto 90%;
+  height: 50%;
+  min-height: 25px;
+  background: blue;
+}
+
+.team-info img {
+  margin-right: 5px; /* Add space between logo and text */
+  margin-left: 5px;
+  max-height: 25px; /* Adjust logo size as needed */
+}
+.bsawayteam {
+  justify-content: flex-start;
+  width: 100%; /* Align team names to the left */
+  border-collapse: collapse;
+}
+.bsawayteam tr,
+.bsawayteam td {
+  vertical-align: middle;
+  display: flex;
+  align-items: center;
+}
+.bshometeam {
+  justify-content: flex-start;
+  width: 100%; /* Align team names to the left */
+  border-collapse: collapse;
+  margin-right: 2px;
+}
+.bshometeam tr,
+.bshometeam td {
+  vertical-align: middle;
+  display: flex;
+  align-items: center;
+}
+.bshometeam-info {
+  justify-content: flex-end; /* Align team names to the left */
+  width: 80%;
+}
+
+.bshometeam-scores {
+  justify-content: flex-start; /* Align scores to the right */
+  width: 20%;
+}
+.bsawayteam-scores {
+  justify-content: flex-end; /* Align scores to the right */
+  width: 20%;
+}
+
+td.bsawayteam-teaminfo {
+  width: 80%;
+  text-align: left;
+  align-items: center; /* Align logos and text vertically */
+  padding-top: 5px;
+  padding-bottom: 5px;
+  margin-left: 2px;
+  justify-content: flex-start;
+}
+td.bshometeam-teaminfo {
+  width: 80%;
+  text-align: right;
+  align-items: center; /* Align logos and text vertically */
+  padding-top: 5px;
+  padding-bottom: 5px;
+  margin-left: 2px;
+  justify-content: flex-end;
+}
+td.slot {
+  width: 10%;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+}
+td.bsawayteam-info {
+  width: 70%;
+  text-align: left;
+
+  vertical-align: middle; /* Align logos and text vertically */
+  padding-top: 5px;
+  padding-bottom: 5px;
+  margin-left: 2px;
+}
+td.bshometeam-info {
+  text-align: right;
+  align-items: center; /* Align logos and text vertically */
+  padding-top: 5px;
+  padding-bottom: 5px;
+  margin-right: 2px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+tr.alt {
+  background-color: #fff;
+}
+tr.bsaway-team {
+  padding-top: 5px;
+  font-size: 24px;
+  font-weight: bold;
+  border-bottom: 2px solid #d4d4d4;
+}
+tr.bshome-team {
+  padding-top: 5px;
+  font-size: 24px;
+  font-weight: bold;
+  border-bottom: 2px solid #d4d4d4;
+}
+.bsawayteam-info td.bsaway-team {
+  padding-top: 5px;
+  font-size: 24px;
+  font-weight: bold;
+  border-bottom: 2px solid #d4d4d4;
+}
+.bshometeam-info td.bshome-team {
+  padding-top: 5px;
+  font-size: 24px;
+  font-weight: bold;
+  border-bottom: 2px solid #d4d4d4;
+}
+.bshometeam-info td.hfa {
+  justify-content: flex-start;
+  font-weight: bold;
+}
+td.bsawayteam-scores {
+  justify-content: flex-end;
+  text-align: right;
+  padding-top: 5px;
+  padding-right: 5px;
+  padding-bottom: 5px;
+}
+td.bshometeam-scores {
+  justify-content: flex-start;
+  text-align: left;
+  padding-top: 5px;
+  padding-left: 5px;
+  padding-bottom: 5px;
+}
+.bsawayteam-scores td.bsaway-score {
+  font-weight: bold;
+  border-bottom: 2px solid #d4d4d4;
+  padding-top: 5px;
+  font-size: 24px;
+}
+.bshometeam-scores td.bshome-score {
+  font-weight: bold;
+  padding-top: 5px;
+  font-size: 24px;
+  border-bottom: 2px solid #d4d4d4;
+}
+td img {
+  margin-right: 5px; /* Add space between logo and text */
+  margin-left: 5px;
+  max-height: 25px; /* Adjust logo size as needed */
+}
+.bsawayteam-info span.playername {
+  font-weight: normal;
+}
+.bsawayteam-info span.pos {
+  font-size: 12px;
+  font-weight: 200;
+}
+.bshometeam-info span.slot {
+  min-width: 45px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+}
+.bshometeam-info span.playername {
+  font-weight: normal;
+}
+.bshometeam-info span.pos {
+  font-size: 12px;
+  font-weight: 200;
+}
+.losing {
+  /* Style for losing team (optional) */
+  opacity: 0.5; /* Gray out text and logos */
+  filter: grayscale(100%); /* Alternative for grayscale effect */
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+.container {
+  background-color: #f5f5f5;
+  border: 1px solid black;
+  border-radius: 5px;
+  margin: 10px;
+  padding: 10px;
+}
+.loading {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+.loader {
+  margin: auto;
+  height: 200px;
+  width: 200px;
+  background-image: url("https://lh3.googleusercontent.com/d/1Cn6a9i0OPpuA2-sUBNP_fZzWgiLWRxvv");
+}
+.failed-loader {
+  margin: auto;
+  height: 200px;
+  width: 200px;
+  background-image: url("https://lh3.googleusercontent.com/d/1fvlvfFDy7YqPRRB7KNLR1i-PDw_fYvvp");
+}
+.loadMsg {
+  flex-basis: 100%;
+  text-align: center;
+}
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+/* Media query for smaller screens */
+@media screen and (max-width: 880px) {
+  .container {
+    flex-direction: column;
+    padding: 0.25%;
+  }
+  .content {
+    display: block;
+    padding: 5px;
+  }
+  .scorebug {
+    margin: 0 0.25%;
+    margin-bottom: 5px;
+  }
+  .left-column,
+  .middle-column,
+  .right-column,
+  .bsleft-side,
+  .bsright-side {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .bs {
+    border: none;
+    background-color: transparent;
+    flex-direction: column;
+    margin: 0 1%;
+  }
+  .bsright-side {
+    border-radius: 15px;
+    border: 1px solid #d4d4d4;
+  }
+  .bsleft-side {
+    border-radius: 15px;
+    border: 1px solid #d4d4d4;
+  }
+  .bsawayteam tr:last-child {
+    border-bottom-left-radius: 15px;
+  }
+  .bshometeam tr:last-child {
+    border-bottom-right-radius: 15px;
+  }
+  .bsright-side,
+  .bsleft-side {
+    background-color: #f2f2f2;
+    margin-bottom: 1%;
+  }
+}
+@media screen and (max-width: 400px) {
+  .boxscore,
+  .boxscore-active {
+    padding: 5px;
+  }
+  .bsawayteam-info li.bsaway-team,
+  .bsawayteam-scores li.bsaway-score,
+  .bshometeam-info li.bshome-team,
+  .bshometeam-scores li.bshome-score {
+    font-size: 20px;
+  }
+  .bshometeam-info img,
+  .bsawayteam-info img {
+    max-height: 23px;
+  }
+  .bsright-side,
+  .bsleft-side {
+    background-color: #f2f2f2;
+    margin: 0;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .bs {
+    width: 100%;
+  }
+}
+.hidden {
+  display: none;
+}
+.blurb {
+  color: #000000;
+  font-family: "Arial";
+  font-size: 9pt;
+  width: 100%;
+  text-align: center;
+  vertical-align: baseline;
+  line-height: 0.5;
+}
+
+#footer .spacer {
+  border-top: 2px solid #cccccc; /* Light gray top border */
+  padding: 5px 0; /* 15px padding on top and bottom, 0 on sides */
+  width: 85%; /* 85% width of its parent element */
+  margin: 15px auto; /* Center the element horizontally (optional) */
+}

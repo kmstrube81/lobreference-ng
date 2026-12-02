@@ -1,0 +1,87 @@
+# League of Brothers — Rebuild Plan & Decisions
+ 
+*Started 2026-12-02. This is the working plan for moving leagueofbrothers.com off Google Sheets/Apps Script/CodePen. See `claude/LOB-data-audit-and-architecture.md` for the data audit this builds on. Update this doc as decisions change.*
+ 
+---
+ 
+## 1. Decisions (agreed with Kasey)
+ 
+| Topic | Decision |
+|---|---|
+| Hosting | Static site. GitHub Pages first (public repo, custom domain leagueofbrothers.com via CNAME). Build output is a plain `dist/` folder so Cloudflare Pages / Netlify / S3 stay drop-in alternatives. |
+| Rendering | **Client-side rendering** (like the CodePen pages). No static site generator; the weekly job only regenerates data files. |
+| Build scripts | **Python**, maintained by Claude. (openpyxl for the workbook, sqlite3 stdlib.) |
+| Master data | **CSV files in the repo** (diffable, reviewable). SQLite is built from the CSVs in CI and is a build artifact, not the source of truth. |
+| Browser data | Pre-built JSON per page/entity (season, team, player, all-time, starts) in shapes close to what the CodePen renderers already consume. No sql.js in the browser for now. |
+| ESPN access | Private league → `espn_s2` and `SWID` cookies stored as **GitHub Actions secrets**. League ID **959021**. Base URL `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/` (unofficial API; it has moved before). |
+| Ingest | (a) Scheduled Action pulls ESPN weekly during the season. (b) Fallback: drop an ESPN JSON or the weekly workbook into `inbox/` via GitHub web upload. Both run parse → normalize → validate → open a PR with a diff summary and warnings; merging deploys. |
+| Manual data (awards votes, trades, keepers) | GitHub Issue forms → Action appends CSV rows (or direct CSV edits in the GitHub web editor). Replaces Apps Script forms. |
+ 
+## 2. Source of truth by season
+ 
+| Seasons | Source of truth | Cross-checks |
+|---|---|---|
+| 2011–2023 | Google Drive DATA_* sheets (export once to CSV) | Workbook weekly sums (audit found per-season diffs ≤16 pts, review as needed) |
+| 2024 | Drive sheets, corrected per §6 | ESPN 2024 pull still useful to confirm matchup pairings |
+| 2025 | **Weekly Scoring workbook**, corrected per §6 | ESPN 2025 season pull (Kasey uploaded it in chat on 2026-12-02; the Action will re-pull it into the repo): all 112 regular-season team-weeks and all playoff scores checked |
+| 2026+ | **ESPN** | Workbook used only as a secondary check |
+ 
+## 3. League rules to encode (confirmed by Kasey)
+ 
+- **Ties: the home team always wins**, regular season and postseason. ESPN setting `matchupTieRule: HOME_TEAM_WINS` (regular season).
+- **Postseason: the higher seed is the home team.**
+- Regular-season home-field bonus: **+2** (ESPN `homeTeamBonus: 2`).
+- Playoff home-field (Round 1 / Week 15): home team gets **5 + 3 × (difference in regular-season wins), max 17**. ESPN stores it as a matchup `adjustment` with reason "Playoff HFA" (2025: RM 9-5 vs CC 8-6 → +8; 499 9-5 vs NH 8-6 → +8). The Week 16 championship had no adjustment in 2025.
+- Regular-season standings use **weeks 1–14 only**. Playoffs (Wk 15–16), Pro Bowl and Futures Game are stored separately and never feed standings.
+## 4. Repo layout (proposed)
+ 
+```
+data/            master CSVs: starts, games, playoff_games, transactions,
+                 award_votes, players (id, full name, aliases), franchises,
+                 owner_tenure (week-level), seasons (hfa, weeks, divisions, rules)
+inbox/           drop zone for ESPN JSON / workbook uploads
+ingest/          python: espn.py, workbook.py, normalize.py, validate.py
+build/           python: load CSV → SQLite views → write dist/data/*.json
+site/            HTML/JS/CSS (client-rendered pages)
+.github/workflows/  ingest.yml (cron + inbox trigger), deploy.yml (on merge)
+```
+ 
+## 5. Validation rules (CI must enforce)
+ 
+1. Recalculate every team-week total from player rows. Never trust total cells in the workbook (hand-set SUM ranges and hand-typed panels caused 9+ errors).
+2. Team-week totals must match game scores (raw), and game final = raw + home-field bonus for the home team.
+3. Each team plays exactly one regular-season game per week. Regular-season standings come **only** from regular-season games (weeks 1–14).
+4. W/L derived from games, never stored by hand, with the tie rule from §3.
+5. Each game has exactly 9 starters per side (QB, RB, WR1, WR2, TE, FLEX1, FLEX2, DST, K) and every entry's game ID matches its week/teams.
+6. Unknown or ambiguous player names fail the PR with a "needs alias" list.
+7. When two sources exist for the same week (ESPN and workbook), any difference is reported in the PR.
+## 6. Data corrections (resolved 2026-12-02, apply during backfill)
+ 
+### 2024
+- **Remove the Week 15 semifinal (BB 133–NH 108) from regular-season standings.** DATA_2024 → Standings had counted it as a 15th game. Correct: **BB 11-3, 1,504 raw PF; NH 8-6, 1,450 raw PF**; BB vs NH head-to-head 2-1. Other six teams' W-L were already right.
+- Week 3 499 @ CC 84–84 is a **CC win** (home team wins ties). Standings already had this right (CC 11-3, 499 8-6).
+- Drive Entries row `bs11016` (Justin Tucker, 2 pts, LM home K): Game ID 613 → **612** (Wk 3 BR at LM).
+- Wk 4 Raging Marshalls, Blake Grupe: Drive Entries 5 → **7** (matches the workbook and the Drive final 74 = 72 + 2).
+- 2024 playoffs are missing from DATA_Boxscore_Playoffs. Backfill from the workbook 2024 panels: semis (1) BB 133–(4) NH 108, (2) CC 153–(3) 499 86; Becker Bowl XIV CC 142–BB 109; Pro Bowl Boneheads 116–Knuckleheads 101; Futures Originalists 132–Expansionists 78. Player-level playoff entries are in the same panels.
+- All 112 regular-season team-week scores in Drive match the workbook. Matchup pairings were not independently checked (no ESPN 2024 pull yet).
+### 2025
+- **Ninja Hippos Wk 10: Emari Demercado 7 → 10** in the workbook (ESPN boxscore). NH Wk 10 raw becomes 108, the game is a **110–110 tie that NH wins at home** over the Arms (matches the Jay Cutler Award writeup). NH season raw total 1,491 (matches the Grand Totals panel).
+- Every other 2025 regular-season team-week (111 of 112) matches ESPN exactly. Playoff scores match too: semis RM 144 (136+8)–CC 140, 499 108 (100+8)–NH 87; Becker Bowl XV RM 119–499 107.
+- ESPN final 2025 regular-season records: RM 9-5 (seed 1), 499 9-5 (2), NH 8-6 (3), CC 8-6 (4), Arms 7-7, BB 6-8, BR 5-9, LM 4-10.
+### 2026
+- ESPN is the source of truth. The two workbook differences found in the audit (Arms Wk 4 sheet +6, NH Wk 5 sheet −1) resolve to the ESPN values.
+## 7. ESPN pull reference
+ 
+Open while logged in to ESPN (cookies are sent automatically) and save as JSON:
+- Season matchups/standings: `.../seasons/{YEAR}/segments/0/leagues/959021?view=mTeam&view=mMatchupScore&view=mSettings`
+- Weekly lineups with player points: `.../seasons/{YEAR}/segments/0/leagues/959021?view=mBoxscore&view=mMatchupScore&scoringPeriodId={WEEK}`. In the response: `schedule[].home|away.rosterForCurrentScoringPeriod.entries[]` → `lineupSlotId` (20 = bench, 21 = IR), `playerPoolEntry.player.fullName`, `playerPoolEntry.appliedStatTotal`.
+- Still optional: 2024 season pull (to confirm matchup pairings).
+## 8. Phases
+ 
+1. Schema + repo skeleton.
+2. Backfill: Drive 2011–2024 → CSV; workbook 2025; ESPN 2026; player alias table; apply §6 corrections.
+3. Build pipeline (CSV → SQLite views → JSON); port standings page end-to-end.
+4. Port the rest of the pages, fixing audit §7 front-end bugs.
+5. Ingest automation (ESPN cron, inbox upload, validation PRs, Issue forms).
+6. Cut over the domain; retire Apps Script.
+ 

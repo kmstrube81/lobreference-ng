@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Player Table</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <script>
+let headline = "Regular Season";
+let scoreId = "1Ymgh8zdDIAStSANGvh2FEH2wQAcMZmVK704BFZUSOp4";
+let scoreGid;
+
+switch(headline){
+case "Regular Season":
+scoreGid = "2139404852";
+break;
+case "Post Season":
+scoreGid = "164596"
+break;
+case "Championship":
+scoreGid = "433464752"
+break;
+default:
+scoreGid = "2139404852";
+}
+</script>
+
+<div id="content">
+  <div class="content">
+    <h1 id="headline">Regular Season Stats</h1>
+       <div id="loading" class="loading hidden">
+      <div class="loader">
+      </div>
+      <div class="loadMsg">
+
+      </div>
+    </div>
+      <div>Filters</div>
+      <div>
+        <span>POS: <select id="positions" onchange="searchItems()">
+          <option value="">
+            --
+          </option>
+          <option value="QB">
+            QB
+          </option>
+          <option value="RB">
+            RB
+          </option>
+          <option value="WR">
+            WR
+          </option>
+          <option value="TE">
+            TE
+          </option>
+          <option value="FLEX">
+            FLEX
+          </option>
+          <option value="DST">
+            DST
+          </option>
+          <option value="K">
+            K
+          </option>
+        </select></span>
+        <span>Name: <input type="text" id="searchInput" onkeyup="searchItems()" placeholder="Search for names.." title="Filter by name" /></span>
+      <span>Team: <select id="teams" onchange="filterTeam()"></select></span>
+      <span>Year: <select id="years" onchange="filterYear(this)"></select></span>
+        <button id="windowsize" smallpage=1 onClick="toggleColumns(this)">Toggle Columns</button>
+    </div>
+  </div>
+    <div id="json" class="top-players-score-header"></div>
+    <div class="pagination"><button id="prev" onClick="showPrevPage()">◀</button><button id="first" onClick="showPage(this)">1</button><button>...</button><button id="curr" class="active">1</button><button>...</button><button id="last" onClick="showPage(this)">...</button><button id="next" onClick="showNextPage()">▶</button></div>
+</div>
+
+<div id="footer" class="footer">
+<div id="blurb" class="blurb"><div class="spacer"></div>
+<p>Copyright 2024 by Beatermetrics</p>
+<p><a href="https://www.freepik.com/free-vector/realistic-american-football-stadium_11807166.htm#query=american%20football%20field&position=3&from_view=keyword&track=ais_user&uuid=66638084-15aa-4645-a6fb-7c98eb4d11dc">Banner Image in part by pikisuperstar</a> on Freepik</p></div>
+  
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
