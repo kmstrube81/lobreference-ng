@@ -410,6 +410,7 @@ Broncos,2022,RM,broncos-dst,workbook,name+points
 Broncos,2023,BB,broncos-dst,workbook,name+points
 Broncos,2024,BB,broncos-dst,workbook,name+points
 Broncos,2024,CC,broncos-dst,workbook,name+points
+Broncos,2024,LM,ravens-dst,manual,"Workbook wk 9 label is wrong; the start was Ravens DST, as in Drive (Kasey 2026-12-03)"
 Broncos,2025,CC,broncos-dst,workbook,name-only
 Browns,2013,RM,browns-dst,workbook,name+points
 Browns,2014,CC,browns-dst,workbook,name+points
@@ -1068,6 +1069,7 @@ DK Metcalf,2021,LM,dk-metcalf,workbook,name+points
 DK Metcalf,2022,LM,dk-metcalf,workbook,name+points
 "Da. Henderson, Jr.",2022,RM,darrell-henderson-jr,workbook,name+points
 Da. Smith,2021,499,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
+Da. Smith,2021,NH,devonta-smith,manual,Workbook abbreviation for DeVonta Smith (Kasey 2026-12-03)
 Da. Smith,2022,CC,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
 Da. Smith,2022,LM,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
 Da. Smith,2023,LM,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
@@ -1646,6 +1648,7 @@ J. Sanders,2022,RM,jason-sanders,workbook,name+points
 J. Sanders,2023,CC,jason-sanders,workbook,name+points
 J. Sanders,2024,CC,jason-sanders,workbook,name+points
 J. Sanders,2024,NH,jason-sanders,workbook,name+points
+J. Singletary,2023,Arms,devin-singletary,manual,Workbook label for Devin Singletary (Kasey 2026-12-03)
 J. Slye,2019,BB,joey-slye,workbook,name+points
 J. Slye,2024,499,joey-slye,workbook,name+points
 J. Smith,2020,499,jonnu-smith,workbook,name+points
@@ -2132,6 +2135,7 @@ M. Pittman,2024,Arms,michael-pittman-jr,workbook,name+points
 "M. Pittman, Jr.",2025,NH,michael-pittman-jr,workbook,name-only
 M. Prater,2013,CC,matt-prater,workbook,name+points
 M. Prater,2016,499,matt-prater,workbook,name+points
+M. Prater,2017,NH,matt-prater,workbook,name+points
 M. Prater,2017,RM,matt-prater,workbook,name+points
 M. Prater,2018,Arms,matt-prater,workbook,name+points
 M. Prater,2019,CC,matt-prater,workbook,name+points

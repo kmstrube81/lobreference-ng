@@ -4,18 +4,14 @@
 (label, season, franchise). 2011–2024 labels are confirmed against Drive starts (same franchise, week and
 points); 2025 labels by name only (provisional). Rules: `ingest/aliases.py` docstring.
 
-**3108 label occurrences; 3061 resolved (name+points 2837, name-only 188, points+close-spelling 36); 47 need Kasey.**
+**3108 label occurrences; 3065 resolved (manual 3, name+points 2838, name-only 188, points+close-spelling 36); 43 need Kasey.**
 
-## Needs review (47)
+## Needs review (43)
 
 | Season | Team | Section | Label | Weeks (pts) | Problem | Suggestion |
 |---|---|---|---|---|---|---|
 | 2015 | BB | KICKER | `D. Hopkins` | 13:11, 14:7 | label used for two players in one team-season | dustin-hopkins |
 | 2015 | BB | WIDE RECEIVER | `D. Hopkins` | 3:16, 4:15, 5:16, 6:26, 7:5, 8:15, 10:11, 12:3, 13:14, 14:5 | label used for two players in one team-season | deandre-hopkins |
-| 2017 | NH | KICKER | `M. Prater` | 13:-2 | name matches no player who started for this team with these points | matt-bryant (points match all 1 weeks) |
-| 2021 | NH | WIDE RECEIVER | `Da. Smith` | 6:3 | label matches no player name |  |
-| 2023 | Arms | RUNNING BACK | `J. Singletary` | 11:17, 13:3, 14:12 | label matches no player name | devin-singletary (points match all 3 weeks) |
-| 2024 | LM | DEF/SP | `Broncos` | 9:12 | name matches no player who started for this team with these points | ravens-dst (points match all 1 weeks) |
 | 2025 | 499 | KICKER | `T. Loop` | 12:11, 13:2, 14:9 | no existing player matches the name |  |
 | 2025 | 499 | RUNNING BACK | `O. Hampton` | 1:5, 2:2, 3:18, 4:21, 5:6 | no existing player matches the name |  |
 | 2025 | 499 | RUNNING BACK | `Q. Judkins` | 5:12, 6:3, 8:1, 10:8, 12:16, 14:7 | no existing player matches the name |  |

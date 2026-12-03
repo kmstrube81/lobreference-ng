@@ -203,8 +203,18 @@ class Resolver:
 def run() -> tuple[list[Occurrence], list[dict]]:
     r = Resolver()
     occs = r.occurrences()
+    # Kasey's resolutions (source=manual) win; no workbook row is generated for those keys.
+    manual = {
+        (m["alias"], int(m["season"]) if m["season"] else None, m["franchise_id"] or None): m["player_id"]
+        for m in read_table(DATA / "player_aliases.csv")
+        if m["source"] == "manual"
+    }
     for o in occs:
-        r.resolve(o)
+        pid = manual.get((o.label, o.season, o.franchise))
+        if pid:
+            o.player_id, o.method = pid, "manual"
+        else:
+            r.resolve(o)
     # A team-season can't use one label for two different players (PK alias+season+franchise).
     by_key: dict[tuple, set[str]] = defaultdict(set)
     for o in occs:
@@ -222,7 +232,7 @@ def run() -> tuple[list[Occurrence], list[dict]]:
     seen = set()
     for o in occs:
         key = (o.label, o.season, o.franchise)
-        if o.player_id and key not in seen:
+        if o.player_id and o.method != "manual" and key not in seen:
             seen.add(key)
             rows.append({"alias": o.label, "season": o.season, "franchise_id": o.franchise,
                          "player_id": o.player_id, "source": "workbook", "note": o.method})  # fmt: skip

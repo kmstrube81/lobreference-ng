@@ -86,3 +86,12 @@
   to: 84
   reason: 2021 Fifth place wk 15, Arms final set to the sum of its entries (84); result unchanged (Arms wins 212-150 over two weeks).
   source: Drive DATA_Boxscore_Playoffs Entries game 73 (Kasey 2026-12-02)
+
+# --- Who made a start (Kasey 2026-12-03) ---------------------------------------------------------------------------
+- type: start_player
+  table: starts
+  source_ref: bs4932
+  from: matt-bryant
+  to: matt-prater
+  reason: 2017 wk 13 NH kicker (-2) was Matt Prater; the workbook lists M. Prater and Kasey confirmed.
+  source: Weekly Scoring workbook 2017 NH block wk 13 ("M. Prater"); Kasey 2026-12-03
