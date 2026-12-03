@@ -286,6 +286,20 @@ data-fix types in Phase 2e and log each one. One type is read by validation:
 
 ---
 
+## Known issues file (`data/known_issues.yaml`)
+
+Also not a table. Lists validation errors that are known and waiting for a fix (Kasey, 2026-12-02). Validation reports
+a listed error as a warning instead of failing; an entry that no longer matches any error fails (K1), so it is removed
+in the same PR that fixes the data. Must be empty by the end of Phase 2e.
+
+```yaml
+- rule: R2                       # rule ID from ingest/validate.py
+  match: "regular game 274 ("    # substring of the error message
+  reason: "Finals typo: 108 vs Entries/Workbook 126. Fix in 2e."
+```
+
+---
+
 ## Validation rule → table map (`docs/decisions.md` §5)
 
 | Rule | Enforced on |

@@ -1,0 +1,16 @@
+# Corrections and exceptions applied to the raw imports. Every entry needs `type`, `reason` and `source` (CLAUDE.md).
+# Format: docs/schema.md "Corrections file". Data-fix types are added and applied by the importers in Phase 2e.
+
+- type: position_exception
+  player_id: terrelle-pryor-sr
+  season: 2013
+  position: QB
+  reason: Started at QB in 2013 (Player_Index lists his later position, WR). Kasey 2026-12-02.
+  source: Drive DATA_Boxscore Entries (Player Position = QB, entry bs1684)
+
+- type: position_exception
+  player_id: taysom-hill
+  season: 2021
+  position: QB
+  reason: Started at QB in 2021 (Player_Index lists TE). Kasey 2026-12-02.
+  source: Drive DATA_Boxscore Entries (Player Position = QB, entry bs8731)

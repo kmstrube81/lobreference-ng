@@ -54,7 +54,13 @@ def valid() -> dict[str, list[list]]:
     }
 
 
-def run(tmp_path: Path, tables: dict[str, list[list]], needs_alias: list[dict] | None = None, corrections: str = ""):
+def run(
+    tmp_path: Path,
+    tables: dict[str, list[list]],
+    needs_alias: list[dict] | None = None,
+    corrections: str = "",
+    known: str = "",
+):
     data, site, reports = tmp_path / "data", tmp_path / "site", tmp_path / "reports"
     for d in (data, site / "assets/img/teams", site / "assets/img/ui", reports):
         d.mkdir(parents=True, exist_ok=True)
@@ -65,6 +71,8 @@ def run(tmp_path: Path, tables: dict[str, list[list]], needs_alias: list[dict] |
             w = csv.writer(fh, lineterminator="\n")
             w.writerow(TABLES[name].columns)
             w.writerows(rows)
+    if known:
+        (data / "known_issues.yaml").write_text(known, encoding="utf-8")
     if corrections:
         (data / "corrections.yaml").write_text(corrections, encoding="utf-8")
     if needs_alias:
@@ -257,3 +265,31 @@ BAD_CORRECTIONS = [
 @pytest.mark.parametrize("bad", BAD_CORRECTIONS)
 def test_malformed_corrections_fail(tmp_path, bad):
     assert "C1" in rules(run(tmp_path, valid(), corrections=bad))
+
+
+KNOWN_GAME_1 = """
+- rule: R2
+  match: "regular game 1 ("
+  reason: test
+"""
+
+
+def test_known_issue_downgrades_listed_error_to_warning(tmp_path):
+    rep = run(tmp_path, mutate("games.0.home_final", 99), known=KNOWN_GAME_1)
+    assert rep.n_errors == 0 and "known R2" in rep.warnings
+
+
+def test_known_issue_does_not_hide_other_errors(tmp_path):
+    t = mutate("games.0.home_final", 99)
+    t["players"][0][2] = "LB"  # unrelated error (S3, plus S6 for that player's starts) must stay an error
+    found = rules(run(tmp_path, t, known=KNOWN_GAME_1))
+    assert "S3" in found and "R2" not in found
+
+
+def test_stale_known_issue_fails(tmp_path):
+    assert "K1" in rules(run(tmp_path, valid(), known=KNOWN_GAME_1))
+
+
+def test_malformed_known_issue_fails(tmp_path):
+    no_reason = "- rule: R2\n  match: x\n"
+    assert "K0" in rules(run(tmp_path, valid(), known=no_reason))

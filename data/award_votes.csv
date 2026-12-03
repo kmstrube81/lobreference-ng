@@ -1,0 +1,623 @@
+vote_id,award,season,nominee,player_id,owner_id,vote_value,blurb
+1,MVP,2011,Aaron Rodgers,aaron-rodgers,,5,
+2,MVP,2011,Aaron Rodgers,aaron-rodgers,,5,
+3,OOTY,2011,Mr. Hippos,,mr-hippos,5,
+4,OOTY,2011,Mr. Hippos,,mr-hippos,0,
+5,MVP,2012,Aaron Rodgers,aaron-rodgers,,5,
+6,OOTY,2012,Mr. Marshalls,,mr-marshalls,5,
+7,MVP,2013,Peyton Manning,peyton-manning,,5,
+8,OOTY,2013,Mr. 499,,mr-499,5,
+9,MVP,2014,Aaron Rodgers,aaron-rodgers,,5,
+10,MVP,2014,Andrew Luck,andrew-luck,,3,
+11,MVP,2014,DeMarco Murray,demarco-murray,,1,
+12,MVP,2014,Aaron Rodgers,aaron-rodgers,,5,
+13,MVP,2014,Andrew Luck,andrew-luck,,3,
+14,MVP,2014,Le'Veon Bell,le-veon-bell,,1,
+15,MVP,2014,Aaron Rodgers,aaron-rodgers,,3,
+16,MVP,2014,Andrew Luck,andrew-luck,,5,
+17,MVP,2014,DeMarco Murray,demarco-murray,,1,
+18,MVP,2014,Andrew Luck,andrew-luck,,3,
+19,MVP,2014,Aaron Rodgers,aaron-rodgers,,5,
+20,MVP,2014,DeMarco Murray,demarco-murray,,1,
+21,MVP,2014,Aaron Rodgers,aaron-rodgers,,3,
+22,MVP,2014,Andrew Luck,andrew-luck,,5,
+23,MVP,2014,DeMarco Murray,demarco-murray,,1,
+24,MVP,2014,Andrew Luck,andrew-luck,,3,
+25,MVP,2014,Aaron Rodgers,aaron-rodgers,,5,
+26,MVP,2014,DeMarco Murray,demarco-murray,,1,
+27,OOTY,2014,Mr. Hippos,,mr-hippos,3,
+28,OOTY,2014,Mr. Coalition,,mr-coalition,5,
+29,OOTY,2014,Mr. Marshalls,,mr-marshalls,1,
+30,OOTY,2014,Mr. Marshalls,,mr-marshalls,3,
+31,OOTY,2014,Mr. Coalition,,mr-coalition,5,
+32,OOTY,2014,Mr. Beaters,,mr-beaters,1,
+33,OOTY,2014,Mr. Armadillos,,mr-armadillos,3,
+34,OOTY,2014,Mr. Coalition,,mr-coalition,5,
+35,OOTY,2014,Mr. Marshalls,,mr-marshalls,1,
+36,OOTY,2014,Mr. Armadillos,,mr-armadillos,3,
+37,OOTY,2014,Mr. Coalition,,mr-coalition,5,
+38,OOTY,2014,Mr. Marshalls,,mr-marshalls,1,
+39,OOTY,2014,Mr. Marshalls,,mr-marshalls,3,
+40,OOTY,2014,Mr. Armadillos,,mr-armadillos,5,
+41,OOTY,2014,Mr. Coalition,,mr-coalition,1,
+42,OOTY,2014,Mr. Armadillos,,mr-armadillos,3,
+43,OOTY,2014,Mr. Coalition,,mr-coalition,5,
+44,OOTY,2014,Mr. Beaters,,mr-beaters,1,
+45,MVP,2015,Tom Brady,tom-brady,,5,
+46,MVP,2015,Odell Beckham Jr.,odell-beckham-jr,,3,
+47,MVP,2015,Cam Newton,cam-newton,,1,
+48,MVP,2015,Cam Newton,cam-newton,,5,
+49,MVP,2015,Tom Brady,tom-brady,,3,
+50,MVP,2015,Russell Wilson,russell-wilson,,1,
+51,MVP,2015,Cam Newton,cam-newton,,5,
+52,MVP,2015,Tom Brady,tom-brady,,3,
+53,MVP,2015,Julio Jones,julio-jones,,1,
+54,MVP,2015,Tom Brady,tom-brady,,5,
+55,MVP,2015,Cam Newton,cam-newton,,3,
+56,MVP,2015,Odell Beckham Jr.,odell-beckham-jr,,1,
+57,MVP,2015,Tom Brady,tom-brady,,5,
+58,MVP,2015,Cam Newton,cam-newton,,3,
+59,MVP,2015,Aaron Rodgers,aaron-rodgers,,1,
+60,MVP,2015,Tom Brady,tom-brady,,5,
+61,MVP,2015,Cam Newton,cam-newton,,3,
+62,MVP,2015,Aaron Rodgers,aaron-rodgers,,1,
+63,OOTY,2015,Mr. Hippos,,mr-hippos,5,
+64,OOTY,2015,Mr. 499,,mr-499,3,
+65,OOTY,2015,Mr. Beaters,,mr-beaters,1,
+66,OOTY,2015,Mr. Marshalls,,mr-marshalls,5,
+67,OOTY,2015,Mr. Hippos,,mr-hippos,3,
+68,OOTY,2015,Mr. 499,,mr-499,1,
+69,OOTY,2015,Mr. Hippos,,mr-hippos,5,
+70,OOTY,2015,Mr. 499,,mr-499,3,
+71,OOTY,2015,Mr. Coalition,,mr-coalition,1,
+72,OOTY,2015,Mr. Hippos,,mr-hippos,5,
+73,OOTY,2015,Mr. Marshalls,,mr-marshalls,3,
+74,OOTY,2015,Mr. Beaters,,mr-beaters,1,
+75,OOTY,2015,Mr. Hippos,,mr-hippos,5,
+76,OOTY,2015,Mr. 499,,mr-499,3,
+77,OOTY,2015,Mr. Armadillos,,mr-armadillos,1,
+78,OOTY,2015,Mr. Hippos,,mr-hippos,5,
+79,OOTY,2015,Mr. 499,,mr-499,3,
+80,OOTY,2015,Mr. Armadillos,,mr-armadillos,1,
+81,MVP,2016,Jordy Nelson,jordy-nelson,,5,
+82,MVP,2016,Aaron Rodgers,aaron-rodgers,,3,
+83,MVP,2016,David Johnson,david-johnson,,1,
+84,MVP,2016,Aaron Rodgers,aaron-rodgers,,5,
+85,MVP,2016,Melvin Gordon III,melvin-gordon-iii,,3,
+86,MVP,2016,Le'Veon Bell,le-veon-bell,,1,
+87,MVP,2016,Aaron Rodgers,aaron-rodgers,,5,
+88,MVP,2016,David Johnson,david-johnson,,3,
+89,MVP,2016,Ezekiel Elliott,ezekiel-elliott,,1,
+90,MVP,2016,David Johnson,david-johnson,,5,
+91,MVP,2016,Aaron Rodgers,aaron-rodgers,,3,
+92,MVP,2016,Le'Veon Bell,le-veon-bell,,1,
+93,MVP,2016,Aaron Rodgers,aaron-rodgers,,5,
+94,MVP,2016,David Johnson,david-johnson,,3,
+95,MVP,2016,Ezekiel Elliott,ezekiel-elliott,,1,
+96,MVP,2016,David Johnson,david-johnson,,5,
+97,MVP,2016,Aaron Rodgers,aaron-rodgers,,3,
+98,MVP,2016,Le'Veon Bell,le-veon-bell,,1,
+99,OOTY,2016,Mr. Marshalls,,mr-marshalls,5,
+100,OOTY,2016,Mr. Armadillos,,mr-armadillos,3,
+101,OOTY,2016,Mr. Coalition,,mr-coalition,1,
+102,OOTY,2016,Mr. Armadillos,,mr-armadillos,5,
+103,OOTY,2016,Mr. Marshalls,,mr-marshalls,3,
+104,OOTY,2016,Mr. Hippos,,mr-hippos,1,
+105,OOTY,2016,Mr. Marshalls,,mr-marshalls,5,
+106,OOTY,2016,Mr. Hippos,,mr-hippos,3,
+107,OOTY,2016,Mr. Armadillos,,mr-armadillos,1,
+108,OOTY,2016,Mr. Marshalls,,mr-marshalls,5,
+109,OOTY,2016,Mr. Armadillos,,mr-armadillos,3,
+110,OOTY,2016,Mr. Hippos,,mr-hippos,1,
+111,OOTY,2016,Mr. Armadillos,,mr-armadillos,5,
+112,OOTY,2016,Mr. Marshalls,,mr-marshalls,3,
+113,OOTY,2016,Mr. Hippos,,mr-hippos,1,
+114,OOTY,2016,Mr. Marshalls,,mr-marshalls,5,
+115,OOTY,2016,Mr. Armadillos,,mr-armadillos,3,
+116,OOTY,2016,Mr. Beaters,,mr-beaters,1,
+117,HOF,2016,Peyton Manning,peyton-manning,,1,
+118,HOF,2016,Peyton Manning,peyton-manning,,1,
+119,HOF,2016,Peyton Manning,peyton-manning,,1,
+120,HOF,2016,Peyton Manning,peyton-manning,,1,
+121,HOF,2016,Peyton Manning,peyton-manning,,1,
+122,HOF,2016,Peyton Manning,peyton-manning,,1,
+123,HOF,2016,Calvin Johnson,calvin-johnson,,1,
+124,HOF,2016,Calvin Johnson,calvin-johnson,,1,
+125,HOF,2016,Calvin Johnson,calvin-johnson,,1,
+126,HOF,2016,Calvin Johnson,calvin-johnson,,1,
+127,HOF,2016,Peyton Manning,peyton-manning,,0,"Holds single season points record with 331 in 2013.
+Scored 30 or more points in a game 4 times in 2013, a record.
+Never played in a championship game.
+Drafted by I WILL WIN (Hippos) in 2011, but did not play because of injury.
+Last career start in 2015 he scored -7 for the Becker Beaters.
+Scored 20 or more points in 26 of 43 career starts.
+Scored at least 10 points in 32 consecutive starts."
+128,HOF,2016,Calvin Johnson,calvin-johnson,,0,"All-time points leader for WR with 722
+Ranks 11th all-time in points
+Scored 20 or more points in a game 17 times.
+Scored 10 or more points in a game 33 times.
+Won two championships with Marshalls (2012, 2014)
+Third all-time in championship game points for WRs with 47.
+Scored over 100 points in all five seasons he played, a record for WRs (tied with A.J. Green)"
+129,HOF,2016,Tony Gonzalez,tony-gonzalez,,1,
+130,MVP,2017,Kareem Hunt,kareem-hunt,,5,
+131,MVP,2017,Antonio Brown,antonio-brown,,3,
+132,MVP,2017,Todd Gurley II,todd-gurley-ii,,1,
+133,MVP,2017,Kareem Hunt,kareem-hunt,,5,
+134,MVP,2017,Antonio Brown,antonio-brown,,3,
+135,MVP,2017,Todd Gurley II,todd-gurley-ii,,1,
+136,MVP,2017,Antonio Brown,antonio-brown,,5,
+137,MVP,2017,Todd Gurley II,todd-gurley-ii,,3,
+138,MVP,2017,Kareem Hunt,kareem-hunt,,1,
+139,MVP,2017,Kareem Hunt,kareem-hunt,,5,
+140,MVP,2017,Antonio Brown,antonio-brown,,3,
+141,MVP,2017,Todd Gurley II,todd-gurley-ii,,1,
+142,MVP,2017,Kareem Hunt,kareem-hunt,,5,
+143,MVP,2017,Antonio Brown,antonio-brown,,3,
+144,MVP,2017,Todd Gurley II,todd-gurley-ii,,1,
+145,MVP,2017,Todd Gurley II,todd-gurley-ii,,5,
+146,MVP,2017,Antonio Brown,antonio-brown,,3,
+147,MVP,2017,Kareem Hunt,kareem-hunt,,1,
+148,OOTY,2017,Mr. 499,,mr-499,5,
+149,OOTY,2017,Mr. Hippos,,mr-hippos,3,
+150,OOTY,2017,Mr. Armadillos,,mr-armadillos,1,
+151,OOTY,2017,Mr. Hippos,,mr-hippos,5,
+152,OOTY,2017,Mr. Hippos,,mr-hippos,5,
+153,OOTY,2017,Mr. Armadillos,,mr-armadillos,3,
+154,OOTY,2017,Mr. 499,,mr-499,1,
+155,OOTY,2017,Mr. 499,,mr-499,5,
+156,OOTY,2017,Mr. Armadillos,,mr-armadillos,3,
+157,OOTY,2017,Mr. Hippos,,mr-hippos,5,
+158,OOTY,2017,Mr. 499,,mr-499,3,
+159,OOTY,2017,Mr. Armadillos,,mr-armadillos,1,
+160,OOTY,2017,Mr. Coalition,,mr-coalition,5,
+161,OOTY,2017,Mr. Armadillos,,mr-armadillos,3,
+162,OOTY,2017,Mr. 499,,mr-499,1,
+163,CUTLER,2017,Cam Newton,cam-newton,,1,"In Week 14, the 499 needed to beat the Beaters to win the division. Cam Newton, who led the 499 to the 2015 title, wasn't in any team's lineup that day. So how did he impact the game? He took a knee at the end of the game against the Vikings. The 499 played the Vikings defense. The loss of yardage by the knee decreased the yardage allowed from 350 yards to 348 yards, giving the Vikings four more points, just enough to give the 499 the victory by 2 points! The 499 won the division, preventing the Arms from winning the division and the championship!"
+164,HOF,2017,Tony Gonzalez,tony-gonzalez,,1,
+165,MVP,2018,Christian McCaffrey,christian-mccaffrey,,5,
+166,MVP,2018,Saquon Barkley,saquon-barkley,,3,
+167,MVP,2018,Patrick Mahomes,patrick-mahomes,,1,
+168,MVP,2018,Melvin Gordon III,melvin-gordon-iii,,5,
+169,MVP,2018,Patrick Mahomes,patrick-mahomes,,3,
+170,MVP,2018,Christian McCaffrey,christian-mccaffrey,,1,
+171,MVP,2018,Patrick Mahomes,patrick-mahomes,,5,
+172,MVP,2018,Christian McCaffrey,christian-mccaffrey,,3,
+173,MVP,2018,Alvin Kamara,alvin-kamara,,1,
+174,MVP,2018,Patrick Mahomes,patrick-mahomes,,5,
+175,MVP,2018,Todd Gurley II,todd-gurley-ii,,3,
+176,MVP,2018,Tyreek Hill,tyreek-hill,,1,
+177,MVP,2018,Patrick Mahomes,patrick-mahomes,,5,
+178,MVP,2018,Christian McCaffrey,christian-mccaffrey,,3,
+179,MVP,2018,Todd Gurley II,todd-gurley-ii,,1,
+180,MVP,2018,Patrick Mahomes,patrick-mahomes,,5,
+181,MVP,2018,Christian McCaffrey,christian-mccaffrey,,3,
+182,MVP,2018,Todd Gurley II,todd-gurley-ii,,1,
+183,OOTY,2018,Mr. Marshalls,,mr-marshalls,5,
+184,OOTY,2018,Mr. Beaters,,mr-beaters,5,
+185,OOTY,2018,Mr. Marshalls,,mr-marshalls,3,
+186,OOTY,2018,Mr. Marshalls,,mr-marshalls,5,
+187,OOTY,2018,Mr. Beaters,,mr-beaters,3,
+188,OOTY,2018,Mr. 499,,mr-499,1,
+189,OOTY,2018,Mr. Marshalls,,mr-marshalls,5,
+190,OOTY,2018,Mr. Beaters,,mr-beaters,3,
+191,OOTY,2018,Mr. Marshalls,,mr-marshalls,5,
+192,OOTY,2018,Mr. 499,,mr-499,3,
+193,OOTY,2018,Mr. Beaters,,mr-beaters,1,
+194,OOTY,2018,Mr. Marshalls,,mr-marshalls,5,
+195,OOTY,2018,Mr. Beaters,,mr-beaters,3,
+196,HOF,2018,Arian Foster,arian-foster,,1,
+197,HOF,2018,Arian Foster,arian-foster,,1,
+198,HOF,2018,Arian Foster,arian-foster,,1,
+199,HOF,2018,Arian Foster,arian-foster,,1,
+200,HOF,2018,Arian Foster,arian-foster,,1,
+201,HOF,2018,Arian Foster,arian-foster,,1,
+202,HOF,2018,Tony Gonzalez,tony-gonzalez,,1,
+203,HOF,2018,Tony Gonzalez,tony-gonzalez,,1,
+204,HOF,2018,Tony Gonzalez,tony-gonzalez,,1,
+205,HOF,2018,Tony Gonzalez,tony-gonzalez,,1,
+206,CUTLER,2018,Patrick Mahomes,patrick-mahomes,,1,"Around his own 35 yard line with time for one more play in the first half,  he rolled out to his right near the sideline. Being pressured he could have just strolled out of bounds to end the half. Instead, he heaved it some 30 yards downfield along the sideline. A defender jumped and intercepted the pass, somehow keeping both feet in bounds. The interception cost Mahomes an unnecessary two points. The Beaters ended the game in a 112-112 tie to the Hippos, and lost the game as the Hippos was the home team. If Mahomes doesn’t throw the interception, the Beaters beat the Hippos, which in turn, would have given them the division title and the league title. "
+207,HOF,2018,Arian Foster,arian-foster,,0,"Ranks 8th all-time in points by RB.
+Ranks 22nd all-time in points overall.
+Led league in scoring by RB in 2012.
+Scored 20 or more points in a game 18 times.
+Scored 10 or more points in a game 32 times.
+Won championship with Christian Coalition in 2011.
+Ranks 2nd all-time in points scored in championship game by RB.
+Ranks 7th all-time in championship points.
+One of three RBs to score over 155 or more points in season at least three times. (2011, 2012, 2014)
+Scored 40 points in a game in 2011."
+208,HOF,2018,Tony Gonzalez,tony-gonzalez,,0,"Ranks 5th all-time in points by TE.
+Led league in scoring for TE in 2012.
+Ranks 69th all-time in points overall.
+Scored 20 or more points in a game 3 times.
+Scored 10 or more points in a game 11 times.
+Scored 26 points in a game in 2013."
+209,MVP,2019,Lamar Jackson,lamar-jackson,,5,
+210,MVP,2019,Christian McCaffrey,christian-mccaffrey,,3,
+211,MVP,2019,Derrick Henry,derrick-henry,,1,
+212,MVP,2019,Lamar Jackson,lamar-jackson,,5,
+213,MVP,2019,Lamar Jackson,lamar-jackson,,5,
+214,MVP,2019,Christian McCaffrey,christian-mccaffrey,,3,
+215,MVP,2019,Dalvin Cook,dalvin-cook,,1,
+216,MVP,2019,Lamar Jackson,lamar-jackson,,5,
+217,MVP,2019,Christian McCaffrey,christian-mccaffrey,,3,
+218,MVP,2019,Patrick Mahomes,patrick-mahomes,,1,
+219,MVP,2019,Lamar Jackson,lamar-jackson,,5,
+220,MVP,2019,Christian McCaffrey,christian-mccaffrey,,3,
+221,MVP,2019,Patrick Mahomes,patrick-mahomes,,1,
+222,MVP,2019,Lamar Jackson,lamar-jackson,,5,
+223,MVP,2019,Christian McCaffrey,christian-mccaffrey,,3,
+224,MVP,2019,Patrick Mahomes,patrick-mahomes,,1,
+225,MVP,2019,Dalvin Cook,dalvin-cook,,5,
+226,MVP,2019,Patrick Mahomes,patrick-mahomes,,3,
+227,MVP,2019,Lamar Jackson,lamar-jackson,,1,
+228,MVP,2019,Lamar Jackson,lamar-jackson,,5,
+229,MVP,2019,Patrick Mahomes,patrick-mahomes,,3,
+230,MVP,2019,Deshaun Watson,deshaun-watson,,1,
+231,OOTY,2019,Mr. 499,,mr-499,5,
+232,OOTY,2019,Mr. Coalition,,mr-coalition,3,
+233,OOTY,2019,Mr. Moose,,mr-moose,1,
+234,OOTY,2019,Mr. 499,,mr-499,5,
+235,OOTY,2019,Mr. Beaters,,mr-beaters,3,
+236,OOTY,2019,Mr. Moose,,mr-moose,1,
+237,OOTY,2019,Mr. 499,,mr-499,5,
+238,OOTY,2019,Mr. Moose,,mr-moose,3,
+239,OOTY,2019,Mr. Beaters,,mr-beaters,1,
+240,OOTY,2019,Mr. Coalition,,mr-coalition,5,
+241,OOTY,2019,Mr. Beaters,,mr-beaters,3,
+242,OOTY,2019,Mr. Moose,,mr-moose,1,
+243,OOTY,2019,Mr. Coalition,,mr-coalition,5,
+244,OOTY,2019,Mr. 499,,mr-499,3,
+245,OOTY,2019,Mr. Moose,,mr-moose,1,
+246,OOTY,2019,Mr. 499,,mr-499,5,
+247,OOTY,2019,Mr. Moose,,mr-moose,3,
+248,OOTY,2019,Mr. Beaters,,mr-beaters,1,
+249,OOTY,2019,Mr. Beaters,,mr-beaters,5,
+250,OOTY,2019,Mr. 499,,mr-499,3,
+251,OOTY,2019,Mr. Coalition,,mr-coalition,1,
+252,OOTY,2019,Mr. Coalition,,mr-coalition,5,
+253,OOTY,2019,Mr. 499,,mr-499,3,
+254,OOTY,2019,Mr. Beaters,,mr-beaters,1,
+255,HOF,2019,Matt Forte,matt-forte,,1,
+256,HOF,2019,Matt Forte,matt-forte,,1,
+257,HOF,2019,Matt Forte,matt-forte,,1,
+258,HOF,2019,Matt Forte,matt-forte,,1,
+259,HOF,2019,Matt Forte,matt-forte,,1,
+260,HOF,2019,Jamaal Charles,jamaal-charles,,1,
+261,HOF,2019,Jamaal Charles,jamaal-charles,,1,
+262,HOF,2019,Jamaal Charles,jamaal-charles,,1,
+263,HOF,2019,Jamaal Charles,jamaal-charles,,1,
+264,CUTLER,2019,Duck Hodges,,,1,"Week 15: With the semi-final game tied at 123-123 between the Coalition and Beaters, the Coalition needed their Bills defense to get either a sack or an interception to win the game in the waning seconds left in the game. Duck Hodges, playing QB for the Steelers, was rushed out of the pocket and rolled out left. He tossed it about 30 yards to the endzone where a Bills defender intercepted the pass, with 6 seconds remaining, giving the CC a remarkable 125-123 win. If Hodges doesn't throw the interception, the Beaters win and then would have beaten the 499 in the Becker Bowl."
+265,HOF,2019,Matt Forte,matt-forte,,0,"Ranks 4th in points by RB.
+First RB to score 200 or more points in consecutive seasons.
+Played for five of the six teams in the LOB (did not play for the Arms).
+Played for the 2016 Raging Marshalls championship team.
+Scored 20 or more points in a game 13 times.
+Scored 10 or more points in a game 40 times."
+266,HOF,2019,Jamaal Charles,jamaal-charles,,0,"Ranks 10th in points by RB.
+Only Hall of Fame inductee to play on only one team.
+Averaged 13.8 points per start.
+Scored 20 or more points in a game 11 times.
+Scored 10 or more points in a game 32 times.
+Played for the 2011 Christian Coalition championship team.
+First running back to score 550 points or more over three seasons."
+267,MVP,2020,Travis Kelce,travis-kelce,,5,
+268,MVP,2020,Kyler Murray,kyler-murray,,3,
+269,MVP,2020,Patrick Mahomes,patrick-mahomes,,1,
+270,MVP,2020,Alvin Kamara,alvin-kamara,,5,
+271,MVP,2020,Travis Kelce,travis-kelce,,3,
+272,MVP,2020,Dalvin Cook,dalvin-cook,,1,
+273,MVP,2020,Travis Kelce,travis-kelce,,5,
+274,MVP,2020,Dalvin Cook,dalvin-cook,,3,
+275,MVP,2020,Alvin Kamara,alvin-kamara,,1,
+276,MVP,2020,Dalvin Cook,dalvin-cook,,5,
+277,MVP,2020,Alvin Kamara,alvin-kamara,,3,
+278,MVP,2020,Derrick Henry,derrick-henry,,1,
+279,MVP,2020,Patrick Mahomes,patrick-mahomes,,5,
+280,MVP,2020,Alvin Kamara,alvin-kamara,,3,
+281,MVP,2020,Davante Adams,davante-adams,,1,
+282,MVP,2020,Dalvin Cook,dalvin-cook,,5,
+283,MVP,2020,Alvin Kamara,alvin-kamara,,3,
+284,MVP,2020,Patrick Mahomes,patrick-mahomes,,1,
+285,MVP,2020,Davante Adams,davante-adams,,5,
+286,MVP,2020,Patrick Mahomes,patrick-mahomes,,3,
+287,MVP,2020,Derrick Henry,derrick-henry,,1,
+288,MVP,2020,Dalvin Cook,dalvin-cook,,5,
+289,MVP,2020,Derrick Henry,derrick-henry,,3,
+290,MVP,2020,Davante Adams,davante-adams,,1,
+291,OOTY,2020,Mr. Coalition,,mr-coalition,5,
+292,OOTY,2020,Mr. Coalition,,mr-coalition,5,
+293,OOTY,2020,Mr. Coalition,,mr-coalition,5,
+294,OOTY,2020,Mr. Coalition,,mr-coalition,5,
+295,OOTY,2020,Mr. Coalition,,mr-coalition,5,
+296,OOTY,2020,Mr. Coalition,,mr-coalition,5,
+297,OOTY,2020,Mr. Coalition,,mr-coalition,5,
+298,OOTY,2020,Mr. Hippos,,mr-hippos,5,
+299,OOTY,2020,Mr. Raisers,,mr-raisers,3,
+300,OOTY,2020,Mr. Beaters,,mr-beaters,1,
+301,HOF,2020,Demaryius Thomas,demaryius-thomas,,1,
+302,HOF,2020,Demaryius Thomas,demaryius-thomas,,1,
+303,HOF,2020,Demaryius Thomas,demaryius-thomas,,1,
+304,HOF,2020,Demaryius Thomas,demaryius-thomas,,1,
+305,HOF,2020,Demaryius Thomas,demaryius-thomas,,1,
+306,HOF,2020,Demaryius Thomas,demaryius-thomas,,1,
+307,HOF,2020,Demaryius Thomas,demaryius-thomas,,1,
+308,HOF,2020,Jordy Nelson,jordy-nelson,,1,
+309,HOF,2020,Jordy Nelson,jordy-nelson,,1,
+310,HOF,2020,Jordy Nelson,jordy-nelson,,1,
+311,HOF,2020,Jordy Nelson,jordy-nelson,,1,
+312,HOF,2020,Jordy Nelson,jordy-nelson,,1,
+313,HOF,2020,Jordy Nelson,jordy-nelson,,1,
+314,HOF,2020,Jordy Nelson,jordy-nelson,,1,
+315,HOF,2020,Andrew Luck,andrew-luck,,1,
+316,HOF,2020,Andrew Luck,andrew-luck,,1,
+317,HOF,2020,Andrew Luck,andrew-luck,,1,
+318,HOF,2020,DeMarco Murray,demarco-murray,,1,
+319,HOF,2020,DeMarco Murray,demarco-murray,,1,
+320,CUTLER,2020,ESPN,,,1,"In Week 7, it appeared that the Moose had defeated the 499 at home by the score of 107-107 (OT). Three days later on a Thursday morning, the ESPN site showed that the 499 won 109-107. After some investigating, ESPN had made a stat correction to the Patriots defense, giving them 2 more points for a blocked kick.  The two points gave the 499 the victory and the LM the loss. The loss kept the Moose out of the playoffs with a 6-8 record by one game to the Barn Raisers (7-7). The LM would have won the tiebreaker for the 4th seed."
+321,HOF,2020,Demaryius Thomas,demaryius-thomas,,0,"Ranks 6th all-time points for WRs.
+Ranks 26th in all-time points.
+All-time WR points leader for Coalition with 600 points and third all-time.
+One of two WRs to score 600+ points for one team.
+Scored 20+ points in a game 7 times.
+Scored 10+ points in a game 36 times.
+Played in 2 Becker Bowls. (2012, 2014) 
+Ranks 6th all-time in WR points in Becker Bowl with 46 points.
+Has second highest WR points for a three-year span with 514 points. (2012-14) 
+Led league in WR scoring with 175 points in 2013."
+322,HOF,2020,Jordy Nelson,jordy-nelson,,0,"Ranks 9th all-time in WR points. 
+Ranks 37th in all-time points. 
+Ranks 2nd in WR all-time points for Marshalls and 5th overall.  
+A member of three championship teams for the Marshalls. (2012, 2014, 2016) 
+Tied for most WR points in a championship game with 39. (2016) 
+Tied for 4th most WR points in championship game with 61. 
+Scored 20+ points in a game 7 times. Scored 10+ points in a game 25 times.
+Jordy Nelson played 43 games for the Marshalls with only 1 QB, Aaron Rodgers, the most games by a QB-WR tandem in LOB history.
+In 2014 and 2016, Nelson and Rodgers combined for 26 starts for each season. 
+The percentage of the total team points for those seasons is 32.3% (490 of 1505) and 28% (439 of 1591)"
+323,BAKER,2020,Michael Thomas,michael-thomas,,1,
+324,MVP,2021,Jonathan Taylor,jonathan-taylor,,5,
+325,MVP,2021,Cooper Kupp,cooper-kupp,,3,
+326,MVP,2021,Justin Herbert,justin-herbert,,1,
+327,MVP,2021,Justin Herbert,justin-herbert,,5,
+328,MVP,2021,Jonathan Taylor,jonathan-taylor,,3,
+329,MVP,2021,Cooper Kupp,cooper-kupp,,1,
+330,MVP,2021,Patrick Mahomes,patrick-mahomes,,5,
+331,MVP,2021,Justin Herbert,justin-herbert,,3,
+332,MVP,2021,Jonathan Taylor,jonathan-taylor,,1,
+333,MVP,2021,Jonathan Taylor,jonathan-taylor,,5,
+334,MVP,2021,Dalvin Cook,dalvin-cook,,3,
+335,MVP,2021,Cooper Kupp,cooper-kupp,,1,
+336,MVP,2021,Justin Herbert,justin-herbert,,5,
+337,MVP,2021,Jonathan Stewart,jonathan-stewart,,3,
+338,MVP,2021,Patrick Mahomes,patrick-mahomes,,1,
+339,MVP,2021,Jonathan Taylor,jonathan-taylor,,5,
+340,MVP,2021,Cooper Kupp,cooper-kupp,,3,
+341,MVP,2021,Justin Herbert,justin-herbert,,1,
+342,MVP,2021,Josh Allen,josh-allen,,5,
+343,MVP,2021,Cooper Kupp,cooper-kupp,,3,
+344,MVP,2021,Patrick Mahomes,patrick-mahomes,,1,
+345,MVP,2021,Jonathan Taylor,jonathan-taylor,,5,
+346,MVP,2021,Cooper Kupp,cooper-kupp,,3,
+347,MVP,2021,Justin Herbert,justin-herbert,,1,
+348,OOTY,2021,Mr. Marshalls,,mr-marshalls,5,
+349,OOTY,2021,Mr. Coalition,,mr-coalition,3,
+350,OOTY,2021,Mr. Armadillos,,mr-armadillos,1,
+351,OOTY,2021,Mr. Beaters,,mr-beaters,5,
+352,OOTY,2021,Mr. Marshalls,,mr-marshalls,3,
+353,OOTY,2021,Mr. Hippos,,mr-hippos,1,
+354,OOTY,2021,Mr. Coalition,,mr-coalition,5,
+355,OOTY,2021,Mr. Beaters,,mr-beaters,3,
+356,OOTY,2021,Mr. Armadillos,,mr-armadillos,1,
+357,OOTY,2021,Mr. Coalition,,mr-coalition,5,
+358,OOTY,2021,Mr. Beaters,,mr-beaters,3,
+359,OOTY,2021,Mr. Armadillos,,mr-armadillos,1,
+360,OOTY,2021,Mr. Beaters,,mr-beaters,5,
+361,OOTY,2021,Mr. Marshalls,,mr-marshalls,3,
+362,OOTY,2021,Mr. Hippos,,mr-hippos,1,
+363,OOTY,2021,Mr. Beaters,,mr-beaters,5,
+364,OOTY,2021,Mr. Coalition,,mr-coalition,3,
+365,OOTY,2021,Mr. Marshalls,,mr-marshalls,1,
+366,OOTY,2021,Mr. Beaters,,mr-beaters,5,
+367,OOTY,2021,Mr. Coalition,,mr-coalition,3,
+368,OOTY,2021,Mr. Marshalls,,mr-marshalls,1,
+369,OOTY,2021,Mr. Coalition,,mr-coalition,5,
+370,OOTY,2021,Mr. Beaters,,mr-beaters,3,
+371,OOTY,2021,Mr. Armadillos,,mr-armadillos,1,
+372,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+373,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+374,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+375,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+376,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+377,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+378,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+379,HOF,2021,LeSean McCoy,lesean-mccoy,,1,
+380,HOF,2021,Drew Brees,drew-brees,,1,
+381,HOF,2021,Drew Brees,drew-brees,,1,
+382,HOF,2021,Drew Brees,drew-brees,,1,
+383,HOF,2021,Drew Brees,drew-brees,,1,
+384,HOF,2021,Drew Brees,drew-brees,,1,
+385,HOF,2021,Drew Brees,drew-brees,,1,
+386,HOF,2021,DeMarco Murray,demarco-murray,,1,
+387,HOF,2021,LeSean McCoy,lesean-mccoy,,0,"Ranks 1st all-time points for RBs. 
+Ranks 8th in all-time points. 
+88 games played ranks #1 for RBs and #4 for all positions. 
+Scored 100+ points in a season six times, a record for RBs. 
+Scored 150+ points in a season 4 times, a record for RBs. 
+Scored 20+ points in a game 14 times. 
+Scored 10+ points in a game 57 times. 
+Led league in RB scoring in 2011 and second in RB scoring in 2013. 
+Member of the 2013 champion 499; named Becker Bowl MVP with 36 points. 
+Member of the 2015 division champion Hippos. 
+Member of the legendary 2017 Arms. 
+Selected for the 2016 and 2017 Pro Bowl. 
+First player in HOF who played for six different teams. 
+His nine seasons played is a record for RBs. "
+388,HOF,2021,Drew Brees,drew-brees,,0,"Top three in scoring in 2011, 2013, and 2016. 
+Won three division titles but was 0-3 in the Becker Bowl. 
+Ranks third in all-time scoring with 1489 points. 
+Ranks fourth all-time in playoff scoring with 108 points. 
+Top scorer in 2011 Becker Bowl with 55 points. 
+Was member of four teams that lost title game. 
+Played in 10 seasons, which ranks third all-time. 
+Three times scored over 200+ points in a season. 
+Six times scored over 100+ points in a season. 
+Scored 20+ points in a game 35 times in 77 career starts. 
+Scored 30+ points in a game 12 times. 
+Never won a postseason award and played in 0 Pro Bowls. "
+389,CUTLER,2021,Andre Smith (LB - Bills),,,1,"In Week 6, the Bills return a kickoff for a touchdown. But a holding penalty by Andre Smith nullifies the touchdown, costing the 499 six points. It was the decisive play that enabled the  USA Becker Beaters to defeat the Aaron's 499 by the score of 98-94. If the touchdown had stood, the 499 wins the game and ends up winning the Knucklehead Division. The Raging Marshalls would have then beaten the 499 in the semis, and thus, the Beaters would have defeated the  Marshalls in the Becker Bowl. Instead, the Coalition won the division and the championship."
+390,BAKER,2021,Alvin Kamara,alvin-kamara,,1,
+391,MVP,2022,Joe Burrow,joe-burrow,,5,
+392,MVP,2022,Patrick Mahomes,patrick-mahomes,,3,
+393,MVP,2022,Jalen Hurts,jalen-hurts,,1,
+394,MVP,2022,Patrick Mahomes,patrick-mahomes,,5,
+395,MVP,2022,Travis Kelce,travis-kelce,,5,
+396,MVP,2022,Patrick Mahomes,patrick-mahomes,,3,
+397,MVP,2022,Justin Jefferson,justin-jefferson,,1,
+398,MVP,2022,Patrick Mahomes,patrick-mahomes,,5,
+399,MVP,2022,Jalen Hurts,jalen-hurts,,3,
+400,MVP,2022,Patrick Mahomes,patrick-mahomes,,5,
+401,MVP,2022,Jalen Hurts,jalen-hurts,,3,
+402,MVP,2022,Josh Allen,josh-allen,,1,
+403,MVP,2022,Patrick Mahomes,patrick-mahomes,,5,
+404,MVP,2022,Joe Burrow,joe-burrow,,3,
+405,MVP,2022,Travis Kelce,travis-kelce,,1,
+406,MVP,2022,Josh Allen,josh-allen,,5,
+407,MVP,2022,Travis Kelce,travis-kelce,,3,
+408,MVP,2022,Patrick Mahomes,patrick-mahomes,,1,
+409,MVP,2022,Patrick Mahomes,patrick-mahomes,,5,
+410,MVP,2022,Jalen Hurts,jalen-hurts,,3,
+411,MVP,2022,Travis Kelce,travis-kelce,,1,
+412,OOTY,2022,Mr. Armadillos,,mr-armadillos,5,
+413,OOTY,2022,Mr. Beaters,,mr-beaters,3,
+414,OOTY,2022,Mr. 499,,mr-499,1,
+415,OOTY,2022,Mr. 499,,mr-499,5,
+416,OOTY,2022,Mr. Beaters,,mr-beaters,3,
+417,OOTY,2022,Mr. Armadillos,,mr-armadillos,1,
+418,OOTY,2022,Mr. Beaters,,mr-beaters,5,
+419,OOTY,2022,Mr. 499,,mr-499,3,
+420,OOTY,2022,Mr. Armadillos,,mr-armadillos,1,
+421,OOTY,2022,Mr. 499,,mr-499,5,
+422,OOTY,2022,Mr. Beaters,,mr-beaters,3,
+423,OOTY,2022,Mr. Armadillos,,mr-armadillos,1,
+424,OOTY,2022,Mr. Armadillos,,mr-armadillos,5,
+425,OOTY,2022,Mr. Beaters,,mr-beaters,3,
+426,OOTY,2022,Mr. 499,,mr-499,1,
+427,OOTY,2022,Mr. 499,,mr-499,5,
+428,OOTY,2022,Mr. Beaters,,mr-beaters,3,
+429,OOTY,2022,Mr. Armadillos,,mr-armadillos,1,
+430,OOTY,2022,Mr. Armadillos,,mr-armadillos,5,
+431,OOTY,2022,Mr. Beaters,,mr-beaters,3,
+432,OOTY,2022,Mr. Coalition,,mr-coalition,1,
+433,OOTY,2022,Mr. Armadillos,,mr-armadillos,5,
+434,OOTY,2022,Mr. Beaters,,mr-beaters,3,
+435,OOTY,2022,Mr. Coalition,,mr-coalition,1,
+436,CUTLER,2022,Malcome Koonce (LB - Raiders),,,1,"In Week 5, the Chiefs kicked a field goal. During the play, DL Malcom Koonce is called for defensive holding, giving the Chiefs a first down. Patrick Mahomes (Beaters) then throws his fourth touchdown pass to Travis Kelce (CC), giving the Beaters a 96-95 victory over the Hippos. The win eventually propels the Beaters to an 11-3 record and division champion, one game over the 10-4 Armadillos. If Koonce doesn't hold, the Beaters lose and the Arms win the Bonehead Division. Instead of the Beaters winning the championship, it would have been the 499 defeating the Beaters in the title game."
+437,BAKER,2022,Javonte Williams,javonte-williams,,1,
+438,BAKER,2022,Russell Wilson,russell-wilson,,1,
+439,BAKER,2022,Jerry Jeudy,jerry-jeudy,,1,
+440,BAKER,2022,Courtland Sutton,courtland-sutton,,1,
+441,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,1,
+442,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,1,
+443,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,1,
+444,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,1,
+445,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,1,
+446,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,1,
+447,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,1,
+448,HOF,2022,Stephen Gostkowski,stephen-gostkowski,,0,"First player to lead his position in scoring four times in a five-year span.
+Four times led league in kicker scoring, which ties a record.
+One of two players to lead his position in scoring for three consecutive seasons.
+Played for the 2011 CC and 2014 RM championship teams.
+Leads all kickers in playoff scoring with 47 points.
+Scored 10+ points in a game 37 times in 88 career starts.
+Scored 15+ points in a game 13 times.
+Scored 20+ points in a game 3 times.
+Scored 22 points in a game for the Christian Coalition in Week 6 of 2018 vs Aaron's 499.
+First start in Week 3 of 2011 for the Christian Coalition. Scored 7 points vs the Ninja Hippos.
+First kicker to be named to the Hall of Fame.
+Played in the 2017 Pro Bowl.
+Only HOF player to play for seven different teams (never played for the Ninja Hippos)."
+449,MVP,2023,Christian McCaffrey,christian-mccaffrey,,5,
+450,MVP,2023,Lamar Jackson,lamar-jackson,,3,
+451,MVP,2023,Tyreek Hill,tyreek-hill,,1,
+452,MVP,2023,Christian McCaffrey,christian-mccaffrey,,5,
+453,MVP,2023,Tyreek Hill,tyreek-hill,,3,
+454,MVP,2023,Josh Allen,josh-allen,,1,
+455,MVP,2023,Christian McCaffrey,christian-mccaffrey,,5,
+456,MVP,2023,Tyreek Hill,tyreek-hill,,3,
+457,MVP,2023,Josh Allen,josh-allen,,1,
+458,MVP,2023,Christian McCaffrey,christian-mccaffrey,,5,
+459,MVP,2023,Lamar Jackson,lamar-jackson,,3,
+460,MVP,2023,Josh Allen,josh-allen,,1,
+461,MVP,2023,Christian McCaffrey,christian-mccaffrey,,5,
+462,MVP,2023,Josh Allen,josh-allen,,3,
+463,MVP,2023,Tyreek Hill,tyreek-hill,,1,
+464,MVP,2023,Josh Allen,josh-allen,,5,
+465,MVP,2023,Lamar Jackson,lamar-jackson,,3,
+466,MVP,2023,Christian McCaffrey,christian-mccaffrey,,1,
+467,MVP,2023,Josh Allen,josh-allen,,5,
+468,MVP,2023,Cowboys DST,cowboys-dst,,3,
+469,MVP,2023,Christian McCaffrey,christian-mccaffrey,,1,
+470,MVP,2023,Tyreek Hill,tyreek-hill,,5,
+471,MVP,2023,Christian McCaffrey,christian-mccaffrey,,3,
+472,MVP,2023,Lamar Jackson,lamar-jackson,,1,
+473,OOTY,2023,Mr. Moose,,mr-moose,5,
+474,OOTY,2023,Mr. Moose,,mr-moose,5,
+475,OOTY,2023,Mr. Moose,,mr-moose,5,
+476,OOTY,2023,Mr. Marshalls,,mr-marshalls,3,
+477,OOTY,2023,Mr. 499,,mr-499,1,
+478,OOTY,2023,Mr. Moose,,mr-moose,5,
+479,OOTY,2023,Mr. Marshalls,,mr-marshalls,3,
+480,OOTY,2023,Mr. Raisers,,mr-raisers,1,
+481,OOTY,2023,Mr. Moose,,mr-moose,5,
+482,OOTY,2023,Mr. Marshalls,,mr-marshalls,3,
+483,OOTY,2023,Mr. Armadillos,,mr-armadillos,1,
+484,OOTY,2023,Mr. Moose,,mr-moose,5,
+485,OOTY,2023,Mr. Raisers,,mr-raisers,3,
+486,OOTY,2023,Mr. Marshalls,,mr-marshalls,1,
+487,OOTY,2023,Mr. Moose,,mr-moose,5,
+488,OOTY,2023,Mr. Armadillos,,mr-armadillos,3,
+489,OOTY,2023,Mr. Raisers,,mr-raisers,1,
+490,OOTY,2023,Mr. Marshalls,,mr-marshalls,5,
+491,OOTY,2023,Mr. Armadillos,,mr-armadillos,3,
+492,OOTY,2023,Mr. Raisers,,mr-raisers,1,
+493,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+494,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+495,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+496,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+497,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+498,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+499,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+500,HOF,2023,Rob Gronkowski,rob-gronkowski,,1,
+501,HOF,2023,Todd Gurley II,todd-gurley-ii,,1,
+502,HOF,2023,Todd Gurley II,todd-gurley-ii,,1,
+503,HOF,2023,Todd Gurley II,todd-gurley-ii,,1,
+504,HOF,2023,Todd Gurley II,todd-gurley-ii,,1,
+505,HOF,2023,Todd Gurley II,todd-gurley-ii,,1,
+506,HOF,2023,Todd Gurley II,todd-gurley-ii,,1,
+507,HOF,2023,Todd Gurley II,todd-gurley-ii,,1,
+508,HOF,2023,Andrew Luck,andrew-luck,,1,
+509,HOF,2023,Andrew Luck,andrew-luck,,1,
+510,HOF,2023,Andrew Luck,andrew-luck,,1,
+511,CUTLER,2023,Leonard Floyd (DE - Bills),,,1,"In Week 10, Aaron's 499 (5-4) led the Lodge Moose (5-4) in Bolivar by the score of 97-96 on Monday night. Wil Lutz, making his first career start since 2020, was the kicker for the Moose, as Jake Elliott was on a bye. Lutz was the kicker for the Broncos, who played at the Bills. The Broncos needed a field goal to beat the Bills on the final drive of the game. With the clock running the Broncos rushed their kicking team out on the field. With 8 seconds and counting down, Lutz attempted a 41-yard FG that would give the LM a 100-97 win and sole possession of first place in the Knucklehead Division. He missed it to the right. For a brief moment, it looked like the 499 escaped with a 97-94 victory and sole possession of first place. Instead, the Bills had 12 men on the field (Leonard Floyd -DE). Instead of a 499 win, the Lodge Moose got a second chance. With four seconds remaining, Lutz knocked the 36-yard FG down the middle for a remarkable comeback victory for the LM, winning 99-97, leaving the home fans at Rentals Field Incorporated stunned in disbelief. The LM didn't lose again, winning the Becker Bowl. However, if there hadn't been a 12th man, the 499 would have won. The playoff seeding would have been much different. Instead of the #1 seed, the LM would have been the #2 seed. They would have hosted the same Aaron's 499 and lost in the semis. The 499 would have then gone on to defeat the Raging Marshalls in the Becker Bowl. The LM was the recipient of the 12th man while the 499 was the victim of it. Lutz also missed a PAT earlier, which was -1. The rule was changed from -3 in 2023!"
+512,BAKER,2023,Joe Burrow,joe-burrow,,1,
+513,BAKER,2023,Joe Mixon,joe-mixon,,1,
+514,HOF,2023,Rob Gronkowski,rob-gronkowski,,0,"Led league in scoring three times in five-year span. 
+Scored 100+ points in a season four times, second-most for TE. 
+Scored 33 playoff points for the 2011 CC championship team, most ever by TE in single-season playoffs. 
+Member of 2016 RM championship team (IR for Becker Bowl). 
+Played in 2017 Pro Bowl representing RM (scored 0 points). 
+Scored 32 points in Week 8 of 2014 for Arms against RM, tied for second-most (*only to 35 by Taysom Hill as QB). 
+Scored 10+ points in a game 45 times in 83 career starts. 
+Scored 20+ points in a game 11 times. 
+Second HOF player to score 100+ career points for four different teams (Matt Forte)."
+515,HOF,2023,Todd Gurley II,todd-gurley-ii,,0,"Played entire career with Dirt Burrow Armadillos from 2015-2020. 
+Only player to lead RB scoring for two consecutive seasons (2017-18). 
+Scored 100+ points in a season five times in six career seasons. 
+Scored 10+ points in a game 45 times in 63 starts. 
+Scored 20+ points in a game 19 times. 
+Scored 30+ points in a game 2 times.  
+Played in one Becker Bowl in 2016, scoring 14 points. 
+In 2017 third-place game, scored 79 points, a record for most points scored in Weeks 15-16. 
+Named GR Player of the Year in 2017 . "

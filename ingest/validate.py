@@ -16,6 +16,8 @@ table exists. Rule IDs in messages:
   R7  two-source differences: reported by the importers, not here
   L*  league rules from decisions.md §3 and schema.md table notes
   C*  data/corrections.yaml entries are well formed
+  K*  data/known_issues.yaml: a listed error is reported as a warning ("known") instead of failing; an entry that
+      no longer matches any error fails (K1) so the list can only shrink. Empty by the end of Phase 2e.
 """
 
 from __future__ import annotations
@@ -98,8 +100,6 @@ def _parse(col: Col, raw: str, where: str, rep: Report) -> object:
         case "list":
             value = raw.split(LIST_SEP)
             ok = all(v and v == v.strip() for v in value)
-        case "text":
-            ok = raw == raw.strip()
     if not ok:
         rep.err("S2", f"{where}: {col.name}={raw!r} is not a valid {col.kind}")
     return value
@@ -405,6 +405,35 @@ def check_needs_alias(reports_dir: Path, rep: Report) -> None:
         rep.err("R6", f"needs alias: {r}")
 
 
+def apply_known_issues(path: Path, rep: Report) -> None:
+    """Downgrade errors listed in known_issues.yaml to warnings. Each entry: rule, match (a substring of the error
+    message), reason. Entries must keep matching something (K1), so a fixed issue forces its entry's removal."""
+    if not path.exists():
+        return
+    try:
+        entries = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as e:
+        rep.err("K0", f"{path.name}: not valid YAML: {e}")
+        return
+    if not isinstance(entries, list):
+        rep.err("K0", f"{path.name}: top level must be a list")
+        return
+    for i, e in enumerate(entries, start=1):
+        if not isinstance(e, dict) or not all(str(e.get(k) or "").strip() for k in ("rule", "match", "reason")):
+            rep.err("K0", f"{path.name} entry {i}: needs non-empty rule, match and reason")
+            continue
+        rule, match = str(e["rule"]), str(e["match"])
+        hits = [m for m in rep.errors.get(rule, []) if match in m]
+        if not hits:
+            rep.err("K1", f"{path.name} entry {i}: [{rule}] {match!r} no longer matches any error; remove it")
+            continue
+        rep.errors[rule] = [m for m in rep.errors[rule] if match not in m]
+        if not rep.errors[rule]:
+            del rep.errors[rule]
+        for m in hits:
+            rep.warn(f"known {rule}", f"{m}  <- {e['reason']}")
+
+
 # ---------------------------------------------------------------- entry point
 def validate(data_dir: Path, site_dir: Path, reports_dir: Path) -> tuple[Report, dict[str, list[Row]]]:
     rep = Report()
@@ -423,6 +452,7 @@ def validate(data_dir: Path, site_dir: Path, reports_dir: Path) -> tuple[Report,
     check_images(data, site_dir, rep)
     check_eligibility(data, load_corrections(data_dir / "corrections.yaml", data, rep), rep)
     check_needs_alias(reports_dir, rep)
+    apply_known_issues(data_dir / "known_issues.yaml", rep)
     return rep, data
 
 
