@@ -264,7 +264,7 @@ Winners, point totals and Hall of Fame induction thresholds are derived in Phase
 | Column | Type | Notes |
 |---|---|---|
 | `entity_type` | `team` \| `player` \| `ui` | |
-| `entity_id` | text | `franchise_id`; Player_Index name (re-keyed to `player_id` in 2b); UI role (`placeholder`, `loader`, `failed-loader`, `banner`) |
+| `entity_id` | text | `franchise_id`; `player_id` (re-keyed in 2b); UI role (`placeholder`, `loader`, `failed-loader`, `banner`) |
 | `path` | text | relative to `site/`, e.g. `assets/img/players/aaron-rodgers.png` |
 | `source_drive_id` | text, nullable | null when the entity had no image URL (placeholder used) |
 
@@ -282,6 +282,7 @@ the value they expect (`from`); the importer refuses to run if the imported valu
 | `playoff_swap_sides` | `game_id` (swaps sides, seeds, finals and the game's starts; refused if HFA was applied) | importers |
 | `playoff_seed` | `game_id`, `side`, `from`, `to` | importers |
 | `start_points` | `table` (`starts`/`playoff_starts`), `source_ref` (raw entry ID, e.g. `bs3065`), `from`, `to` | importers |
+| `start_player` | same as `start_points`, but `from`/`to` are `player_id`s (who made the start) | importers |
 | `position_exception` | `player_id`, `season`, `position` | validation (L10) |
 
 Example of the validation-only type:
