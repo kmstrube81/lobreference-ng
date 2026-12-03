@@ -8,7 +8,7 @@
 | Phase | Task | Status | Notes |
 |---|---|---|---|
 | 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
-| 1 | Schema, skeleton, tooling | ◐ | tasks 1–5 ☑ (`docs/schema.md`; `Makefile` → `tasks.py`; `ingest/validate.py`; `check.yml`; `.gitignore`); task 6 next |
+| 1 | Schema, skeleton, tooling | ☑ | `docs/schema.md` (reviewed), `Makefile`/`tasks.py`, `ingest/validate.py`, CI `check.yml` (required on `main`), CLAUDE.md Commands |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
 | 2c | 2025 from workbook | ☐ | |

@@ -49,4 +49,17 @@ If these docs disagree, `docs/decisions.md` wins. If the docs and the data disag
 - Starting lineup = 9 slots: QB, RB, WR, WRTE (WR/TE), TE, FLEX1, FLEX2, DST, K.
 
 ## Commands
-_(Fill in during Phase 1.)_
+Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `python tasks.py <task>` instead.
+- `make install`: install runtime + dev deps from `pyproject.toml` (`pip install ".[dev]"`).
+- `make check`: lint + tests + data validation. **Run before finishing every task**; CI runs the same on every PR
+  (`.github/workflows/check.yml`, required to merge into `main`).
+- `make lint` (`ruff check` + `ruff format --check`; fix with `python -m ruff format .`) · `make test` (pytest) ·
+  `make validate`.
+- `python -m ingest.validate [--data DIR]`: validate master CSVs (rule IDs S*/R*/L*/C* are listed in the module docstring).
+- `python ingest/raw_manifest.py`: regenerate `data/raw/MANIFEST.md` + `gid_map.csv` after any change in `data/raw/`
+  (`--check` fails if stale; part of `validate`).
+- `python ingest/images.py`: re-match images and republish `site/assets/img/` + `data/images.csv`. Needs the
+  **local-only** raw images in `data/raw/images/`; if they're missing (git checkouts can delete them), restore with
+  `git restore --source=7c1d7f8 --worktree -- data/raw/images` then `git checkout -- data/raw/images/README.md`.
+- `make build` (CSV → SQLite → `dist/data/`, Phase 3a) · `make serve` (preview on http://localhost:8000).
+- Branches: one per task off `main`, PR into `main` (no stacked PRs); head branches auto-delete on merge.
