@@ -14,3 +14,49 @@
   position: QB
   reason: Started at QB in 2021 (Player_Index lists TE). Kasey 2026-12-02.
   source: Drive DATA_Boxscore Entries (Player Position = QB, entry bs8731)
+
+# --- Regular-season finals (Kasey 2026-12-02: make Finals match Entries and the workbook) -----------------------
+- type: game_final
+  table: games
+  game_id: 274
+  side: away
+  from: 108
+  to: 126
+  reason: 2017 wk 13 499 final typo in Drive Finals; Entries and workbook both total 126 (no home bonus, away).
+  source: Drive DATA_Boxscore Finals vs Entries + Weekly Scoring workbook 2017 (docs/reconciliation)
+
+- type: game_final
+  table: games
+  game_id: 491
+  side: home
+  from: 123
+  to: 126
+  reason: 2022 wk 1 Arms final 3 low in Drive Finals; Entries and workbook both total 123 raw + 3 home bonus = 126.
+  source: Drive DATA_Boxscore Finals vs Entries + Weekly Scoring workbook 2022 (docs/reconciliation)
+
+# --- Playoffs (Kasey 2026-12-02) --------------------------------------------------------------------------------
+- type: playoff_swap_sides
+  game_id: 41
+  reason: 2017 Fifth place wk 15; BB (seed 5) is the higher seed and should be home, Drive recorded CC home.
+  source: Kasey 2026-12-02; Drive DATA_Boxscore_Playoffs Final (seeds 5 vs 6)
+
+- type: playoff_swap_sides
+  game_id: 42
+  reason: 2017 Fifth place wk 16; same pairing as game 41, BB should be home.
+  source: Kasey 2026-12-02; Drive DATA_Boxscore_Playoffs Final (seeds 5 vs 6)
+
+- type: playoff_seed
+  game_id: 63
+  side: home
+  from: 1
+  to: 3
+  reason: "2020 Third place, BB home listed as #1 but was #3 in its Wild Card (game 61); seeds carry over."
+  source: Kasey 2026-12-02 (seeds don't change between weeks); Drive DATA_Boxscore_Playoffs Final games 61, 63
+
+- type: playoff_seed
+  game_id: 72
+  side: home
+  from: 1
+  to: 3
+  reason: "2021 Third place, RM home listed as #1 but was #3 in its Wild Card (game 70); seeds carry over."
+  source: Kasey 2026-12-02 (seeds don't change between weeks); Drive DATA_Boxscore_Playoffs Final games 70, 72

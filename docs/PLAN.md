@@ -171,9 +171,10 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
   Terrelle Pryor Sr. 2013 QB; schema.md "Findings"), so slot eligibility (validate L10) passes.
 - Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included).
 - Resolve every entry in `data/known_issues.yaml` (corrections or Kasey's ruling) until the file is empty.
-- Also check, from 2a (not caught by validation): game 366 (2019) is week 12 in Finals but its 18 Entries say week 11;
-  third-place home seeds look wrong in 2020 #63 (BB listed #1, was #3 in its Wild Card) and 2021 #72 (RM listed #1, was
-  #3); entry bs11599 lists Calvin Ridley as RB.
+- Already applied in 2a review (Kasey, 2026-12-02): finals for games 274 and 491, BB home in 2017 Fifth place
+  (#41/#42), seeds carried over in 2020 #63 and 2021 #72. Game 366 is confirmed 2019 wk 12 (Arms and BB both played
+  other teams in wk 11); only its Entries' week field says 11, which the master data doesn't store.
+- Still to check: entry bs11599 lists Calvin Ridley as RB (2024, FLEX; eligible either way).
 - `make validate` passes for 2011–2026. Expected-results tests pin the §6 outcomes
   (e.g. 2024 BB 11-3 / NH 8-6; 2025 NH beats Arms 110–110 at home in Wk 10; 2025 final records).
 

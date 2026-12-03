@@ -272,7 +272,7 @@ game_id,season,week,away_franchise,home_franchise,home_bonus,away_final,home_fin
 271,2017,12,BB,NH,3,87,110,drive
 272,2017,12,CC,RM,3,118,123,drive
 273,2017,13,CC,Arms,3,116,98,drive
-274,2017,13,499,NH,3,108,78,drive
+274,2017,13,499,NH,3,126,78,drive
 275,2017,13,RM,BB,3,98,98,drive
 276,2017,14,Arms,RM,3,93,121,drive
 277,2017,14,BB,499,3,98,100,drive
@@ -489,7 +489,7 @@ game_id,season,week,away_franchise,home_franchise,home_bonus,away_final,home_fin
 488,2021,14,BR,BB,3,89,124,drive
 489,2022,1,LM,BB,3,68,127,drive
 490,2022,1,NH,CC,3,97,109,drive
-491,2022,1,RM,Arms,3,75,123,drive
+491,2022,1,RM,Arms,3,75,126,drive
 492,2022,1,499,BR,3,106,109,drive
 493,2022,2,499,LM,3,128,117,drive
 494,2022,2,BB,NH,3,81,101,drive

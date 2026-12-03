@@ -14,12 +14,7 @@ from ingest.common import DATA
 @pytest.fixture(scope="module")
 def imp() -> drive.Importer:
     i = drive.Importer()
-    i.build_reference()
-    i.build_seasons()
-    i.build_games()
-    i.build_playoffs()
-    i.build_transactions()
-    i.build_awards()
+    i.build_all()
     return i
 
 

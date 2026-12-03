@@ -436,13 +436,19 @@ class Importer:
         return "\n".join(lines) + "\n"
 
     # ------------------------------------------------------------ run
-    def run(self, data_dir: Path = DATA, reconcile: bool = True) -> None:
+    def build_all(self) -> None:
+        from ingest import corrections
+
         self.build_reference()
         self.build_seasons()
         self.build_games()
         self.build_playoffs()
         self.build_transactions()
         self.build_awards()
+        corrections.apply(self.tables, corrections.load(), self.note)
+
+    def run(self, data_dir: Path = DATA, reconcile: bool = True) -> None:
+        self.build_all()
         for name, rows in self.tables.items():
             write_table(name, rows, data_dir)
         if reconcile:

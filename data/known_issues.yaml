@@ -7,13 +7,7 @@
 # --- Regular-season finals != Σ starts + home bonus -------------------------------------------------------------
 - rule: R2
   match: "regular game 171 ("
-  reason: "2015 wk 7 BB raw: Finals 91, Workbook 91, Entries 92 -> an Entries row is 1 high. Fix in 2e."
-- rule: R2
-  match: "regular game 274 ("
-  reason: "2017 wk 13 499 raw: Finals 108, Entries 126, Workbook 126 -> Finals typo. Fix in 2e."
-- rule: R2
-  match: "regular game 491 ("
-  reason: "2022 wk 1 Arms raw: Finals 120, Entries 123, Workbook 123 -> Finals 3 low. Fix in 2e."
+  reason: "2015 wk 7 BB raw: Finals 91, Workbook 91, Entries 92. Entry bs3065 Greg Olsen (TE) has 7, workbook 6. Fix in 2e."
 - rule: R2
   match: "regular game 612 ("
   reason: "decisions §6: entry bs11016 (Justin Tucker, LM K) belongs to game 612, filed under 613. Fix in 2e."
@@ -41,16 +35,3 @@
   match: "playoff game 73 ("
   reason: "2021 Fifth place wk 15, Arms away: Final 81, Entries 84 (off by 3). Source to check in 2e."
 
-# --- Playoff seeding / HFA -----------------------------------------------------------------------------------------
-- rule: L5
-  match: "playoff game 41:"
-  reason: "2017 Fifth place wk 15: CC (seed 6) home vs BB (seed 5). Seed or home side recorded wrong? Asked Kasey."
-- rule: L5
-  match: "playoff game 42:"
-  reason: "2017 Fifth place wk 16: same pairing as game 41. Asked Kasey."
-- rule: L5
-  match: "playoff game 70:"
-  reason: "2021 Wild Card: home CC had 1 fewer win than RM; formula gives 2, recorded 5. Is 5 the minimum? Asked Kasey."
-- rule: L5
-  match: "playoff game 79:"
-  reason: "2022 Wild Card: home CC had 1 fewer win than Arms; formula gives 2, recorded 5. Asked Kasey."
