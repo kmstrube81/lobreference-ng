@@ -1,0 +1,38 @@
+[project]
+name = "lobreference"
+version = "0.1.0"
+description = "League of Brothers fantasy football stat site: data pipeline (CSV -> SQLite -> JSON)"
+requires-python = ">=3.12"
+# Runtime deps are limited by CLAUDE.md: stdlib + openpyxl + requests. Ask Kasey before adding anything.
+dependencies = [
+    "openpyxl>=3.1",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+# Not an installable library: `pip install ".[dev]"` only installs the dependencies above.
+# Code runs from the repo root as modules (python -m ingest.validate, python -m build.build).
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["data/raw"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

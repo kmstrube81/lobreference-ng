@@ -35,7 +35,8 @@
 - Regular-season standings use **weeks 1–14 only** (2011: 1–13). Playoffs (Wk 15–16), Pro Bowl and Futures Game are stored separately and never feed standings.
 - **2011–2018 playoff games were two-week games.** Drive stores each as two rows; the earlier row is the first week (week 14 in 2011, week 15 in 2012–2018), the later row the second week (week 15 in 2011, week 16 in 2012–2018).
 - **Pro Bowl** starts do **not** count toward player point totals, but a Pro Bowl appearance **counts as a postseason award**.
-- **Futures Game**: a fun side game in **week 18**; some seasons have one, others don't (2024 so far).
+- **Futures Game**: a fun side game in **week 18**; some seasons have one, others don't (2024 so far). Futures Game starts count toward **neither** player point totals **nor** player awards.
+- **Budget rollover** (transactions): `week = -1` rows are the **January 1 annual budget rollover**. In earlier years the budget rolled over at the beginning of the season, after the draft (week 0 Bank rows).
 - **Starting lineup** (9): QB, RB, WR, **WR/TE**, TE, FLEX, FLEX, D/ST, K. The second receiver slot is a WR/TE slot.
 - **Co-owners are allowed**: Christian Coalition was co-owned by Mr. Coalition and Annie Getchagun from 2017 week 3 to 2019 week 7.
 ## 4. Repo layout (proposed)
