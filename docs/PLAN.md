@@ -12,7 +12,7 @@
 | 2a | Drive 2011–2024 → CSV | ☑ | `python -m ingest.drive`; players built here too (Kasey); 15 known issues for 2e; `docs/reconciliation/drive-vs-workbook.md` |
 | 2b | Player identity + alias table | ☐ | |
 | 2c | 2025 from workbook | ☐ | |
-| 2d | ESPN fetcher + 2026 backfill | ☐ | needs secrets |
+| 2d | ESPN fetcher + 2026 backfill | ◐ | fetcher + `ingest.yml` built (Kasey 2026-12-03, ahead of 2c to confirm 2025 names); needs secrets ESPN_S2/ESPN_SWID |
 | 2e | Corrections + full validation green | ☐ | |
 | 3a | CSV → SQLite → JSON build | ☐ | |
 | 3b | Derived stats + golden tests vs legacy | ☐ | |
