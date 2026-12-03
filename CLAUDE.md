@@ -24,7 +24,7 @@ If these docs disagree, `docs/decisions.md` wins. If the docs and the data disag
   Kasey asks; use saved JSON in `data/raw/espn/` as fixtures.
 - **Public repo:** strip personal fields (member first/last names, SWIDs, emails) from any ESPN JSON before it is
   committed.
-- **Dependencies:** Python 3.12, stdlib + `openpyxl` + `requests` (+ `pytest`, `ruff` for dev). Front end is vanilla
+- **Dependencies:** Python 3.12, stdlib + `openpyxl` + `requests` + `PyYAML` (for `data/corrections.yaml`; approved 2026-12-02) (+ `pytest`, `ruff` for dev). Front end is vanilla
   JS/HTML/CSS with no build step. Ask before adding anything else.
 - **Images are matched only through `data/raw/images/manifest.csv`** (Drive file ID → local filename). Never match
   an image by eye, filename similarity, or order. A Drive ID with no manifest row → use the placeholder image and

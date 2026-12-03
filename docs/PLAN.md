@@ -8,7 +8,7 @@
 | Phase | Task | Status | Notes |
 |---|---|---|---|
 | 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
-| 1 | Schema, skeleton, tooling | ◐ | tasks 1–2 ☑ (`docs/schema.md`; `pyproject.toml`, `Makefile` → `tasks.py`); task 3 `validate.py` next |
+| 1 | Schema, skeleton, tooling | ◐ | tasks 1–3 ☑ (`docs/schema.md`; `Makefile` → `tasks.py`; `ingest/validate.py`); task 4 CI next |
 | 2a | Drive 2011–2024 → CSV | ☐ | |
 | 2b | Player identity + alias table | ☐ | |
 | 2c | 2025 from workbook | ☐ | |
@@ -164,6 +164,8 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 
 ### 2e. Corrections + validation
 - Encode every item in `docs/decisions.md` §6 in `data/corrections.yaml`; importers apply them and log each one.
+- Add `position_exception` entries for players who started outside their main position (known: Taysom Hill 2021 QB,
+  Terrelle Pryor Sr. 2013 QB; schema.md "Findings"), so slot eligibility (validate L10) passes.
 - Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included).
 - `make validate` passes for 2011–2026. Expected-results tests pin the §6 outcomes
   (e.g. 2024 BB 11-3 / NH 8-6; 2025 NH beats Arms 110–110 at home in Wk 10; 2025 final records).
@@ -257,8 +259,6 @@ Not required for cutover; nothing in Phases 0–6 depends on it.
 ---
 
 ## Open questions for Kasey (Claude Code: add to this list; don't answer them yourself)
-- Corrections file format: `data/corrections.yaml` needs PyYAML (stdlib can't read YAML). Use stdlib-readable
-  `data/corrections.toml` instead, or add PyYAML? Needed by Phase 2e.
 - Standings tiebreaker rules (and whether they changed over the years).
 - Playoff format by year: number of playoff teams, wild cards, consolation games. (Known: two-week games 2011–2018;
   playoff HFA formula from 2021; Futures Game in week 18, some seasons only.)

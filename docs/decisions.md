@@ -29,7 +29,7 @@
 ## 3. League rules to encode (confirmed by Kasey)
  
 - **Ties: the home team always wins**, regular season and postseason. ESPN setting `matchupTieRule: HOME_TEAM_WINS` (regular season).
-- **Postseason: the higher seed is the home team.**
+- **Postseason: the higher seed is the home team.** #1 is the highest seed, so the side with the lower seed *number* is home.
 - Regular-season home-field bonus **varies by season** (Kasey, 2026-12-02): **0** (2011), **5** (2012–13), **3** (2014–23), **2** (2024 on; ESPN `homeTeamBonus: 2`). Stored per season in `seasons.home_bonus`.
 - Playoff home-field (Round 1 / Week 15): home team gets **5 + 3 × (difference in regular-season wins), max 17**. ESPN stores it as a matchup `adjustment` with reason "Playoff HFA" (2025: RM 9-5 vs CC 8-6 → +8; 499 9-5 vs NH 8-6 → +8). The Week 16 championship had no adjustment in 2025. **This formula applies from 2021**: it was changed after the lopsided 2020 Wild Card (BR @ CC, +47). The pre-2021 formula isn't documented; earlier playoff HFA values are stored as recorded.
 - Regular-season standings use **weeks 1–14 only** (2011: 1–13). Playoffs (Wk 15–16), Pro Bowl and Futures Game are stored separately and never feed standings.
@@ -38,6 +38,9 @@
 - **Futures Game**: a fun side game in **week 18**; some seasons have one, others don't (2024 so far). Futures Game starts count toward **neither** player point totals **nor** player awards.
 - **Budget rollover** (transactions): `week = -1` rows are the **January 1 annual budget rollover**. In earlier years the budget rolled over at the beginning of the season, after the draft (week 0 Bank rows).
 - **Starting lineup** (9): QB, RB, WR, **WR/TE**, TE, FLEX, FLEX, D/ST, K. The second receiver slot is a WR/TE slot.
+- **Slot eligibility** (Kasey, 2026-12-02): QB→QB · RB→RB · WR→WR · WR/TE→WR or TE · TE→TE · FLEX→RB, WR or TE · D/ST→DST · K→K.
+  Players who changed NFL position (e.g. Taysom Hill TE→QB, Terrelle Pryor QB→WR) are handled by a `position_exception`
+  entry in `data/corrections.yaml` for that player and season, not by relaxing the rule.
 - **Co-owners are allowed**: Christian Coalition was co-owned by Mr. Coalition and Annie Getchagun from 2017 week 3 to 2019 week 7.
 ## 4. Repo layout (proposed)
  
