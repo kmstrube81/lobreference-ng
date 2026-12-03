@@ -109,7 +109,7 @@ One row per NFL player (or team defense) ever started. Filled by 2b from Player_
 |---|---|---|
 | `player_id` | text, **PK** | slug of full name; a second distinct player with the same slug gets `-2`, `-3`… Never reused. |
 | `full_name` | text | Player_Index `Name` (e.g. `Aaron Rodgers`, `Patriots DST`) |
-| `position` | `position` | Player_Index `Position` |
+| `position` | `position` | Player_Index `Position`: the player's main position. Slot eligibility is checked against it; seasons where he played elsewhere need a `position_exception` (see Corrections file). |
 
 Player_Index `Status` and `Ranked` are not carried over: they were Apps Script processing/sort flags (Kasey). Headshots live in `data/images.csv` (Phase 0),
 which 2b re-keys from player name to `player_id`.
@@ -181,7 +181,7 @@ ESPN), 2d (2026+).
 | `week` | int | Week played. Two-week games (2011–2018) are two rows with the same type and sides: the earlier Drive row is the first week (14 in 2011, 15 in 2012–2018), the later row the second (15 in 2011, 16 in 2012–2018). Futures Game = week 18. |
 | `type_code` | int | See table below |
 | `away_side` | `franchise_id` or `exhibition_id` | |
-| `home_side` | `franchise_id` or `exhibition_id` | Higher seed is home (§3) |
+| `home_side` | `franchise_id` or `exhibition_id` | Higher seed is home (§3): #1 is highest, so `home_seed` < `away_seed` |
 | `away_seed` | int, nullable | null for exhibitions if no seed applies |
 | `home_seed` | int, nullable | |
 | `hfa_adjustment` | int | Points added to the home side (Drive `HFA`, ESPN matchup `adjustment` "Playoff HFA"); 0 if none. Stored as recorded; the 5 + 3×Δwins (max 17) formula is validated only from 2021 (decisions §3). |
@@ -270,6 +270,22 @@ Winners, point totals and Hall of Fame induction thresholds are derived in Phase
 
 ---
 
+## Corrections file (`data/corrections.yaml`)
+
+Not a table: a YAML list of entries, each with a `type`, a `reason` and a `source` (CLAUDE.md). Importers apply the
+data-fix types in Phase 2e and log each one. One type is read by validation:
+
+```yaml
+- type: position_exception
+  player_id: taysom-hill
+  season: 2021
+  position: QB          # the position he is allowed to start at that season, in addition to players.position
+  reason: Started at QB in 2021 week 14
+  source: Drive DATA_Boxscore Entries
+```
+
+---
+
 ## Validation rule → table map (`docs/decisions.md` §5)
 
 | Rule | Enforced on |
@@ -305,5 +321,8 @@ for that season; owner tenures reference existing owners and franchises.
 
 - Regular-season finals that don't equal starts + `home_bonus`: games 171, 274, 491, 612, 613, 615. Games 612/613/615
   are the 2024 corrections in decisions §6; 171, 274 and 491 are new and will appear in the 2a reconciliation report.
+- Drive Entries record a per-start position that differs from Player_Index for 4 players: Taysom Hill (QB in 2021),
+  Terrelle Pryor Sr. (QB in 2013), Antonio Gibson (WR once in 2022, FLEX), Calvin Ridley (RB once in 2024, FLEX,
+  entry `bs11599`, likely a typo). Hill and Pryor need `position_exception` entries; the FLEX ones are eligible anyway.
 - Playoff finals that don't equal starts (+ HFA for home): games 62 (2020 Championship, home off by 1) and 73 (2021
   Fifth place, away off by 3).

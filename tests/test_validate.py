@@ -54,7 +54,7 @@ def valid() -> dict[str, list[list]]:
     }
 
 
-def run(tmp_path: Path, tables: dict[str, list[list]], needs_alias: list[dict] | None = None):
+def run(tmp_path: Path, tables: dict[str, list[list]], needs_alias: list[dict] | None = None, corrections: str = ""):
     data, site, reports = tmp_path / "data", tmp_path / "site", tmp_path / "reports"
     for d in (data, site / "assets/img/teams", site / "assets/img/ui", reports):
         d.mkdir(parents=True, exist_ok=True)
@@ -65,6 +65,8 @@ def run(tmp_path: Path, tables: dict[str, list[list]], needs_alias: list[dict] |
             w = csv.writer(fh, lineterminator="\n")
             w.writerow(TABLES[name].columns)
             w.writerows(rows)
+    if corrections:
+        (data / "corrections.yaml").write_text(corrections, encoding="utf-8")
     if needs_alias:
         with (reports / "needs_alias.csv").open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(needs_alias[0]), lineterminator="\n")
@@ -186,3 +188,72 @@ def test_home_bonus_exception_is_a_warning_not_error(tmp_path):
 
 def test_cli_on_repo_data_passes():
     assert v.main([]) == 0
+
+
+def _qb_is_a_wr() -> dict[str, list[list]]:
+    t = valid()
+    for row in t["players"]:
+        if row[0] == "a-qb":
+            row[2] = "WR"  # main position WR, but he starts in the QB slot in 2021 (like Terrelle Pryor in 2013)
+    return t
+
+
+EXCEPTION = """
+- type: position_exception
+  player_id: a-qb
+  season: {season}
+  position: QB
+  reason: started at QB that season
+  source: test fixture
+"""
+
+
+def test_ineligible_start_fails(tmp_path):
+    assert "L10" in rules(run(tmp_path, _qb_is_a_wr()))
+
+
+def test_position_exception_allows_it(tmp_path):
+    rep = run(tmp_path, _qb_is_a_wr(), corrections=EXCEPTION.format(season=2021))
+    assert rep.n_errors == 0, dict(rep.errors)
+
+
+def test_position_exception_is_season_specific(tmp_path):
+    assert "L10" in rules(run(tmp_path, _qb_is_a_wr(), corrections=EXCEPTION.format(season=2020)))
+
+
+def test_flex_and_wrte_accept_listed_positions(tmp_path):
+    t = valid()  # fixture: WRTE holds a TE, FLEX1 an RB, FLEX2 a WR
+    assert run(tmp_path, t).n_errors == 0
+
+
+BAD_CORRECTIONS = [
+    """
+- type: position_exception
+  player_id: a-qb
+  season: 2021
+  position: QB
+""",  # no reason/source
+    """
+- type: position_exception
+  player_id: ghost
+  season: 2021
+  position: QB
+  reason: r
+  source: s
+""",  # unknown player
+    """
+- type: position_exception
+  player_id: a-qb
+  season: 2021
+  position: LB
+  reason: r
+  source: s
+""",  # not a position
+    "type: not-a-list",  # top level must be a list
+    "- [unclosed",  # not valid YAML
+]
+
+
+@pytest.mark.parametrize("bad", BAD_CORRECTIONS)
+def test_malformed_corrections_fail(tmp_path, bad):
+    assert "C1" in rules(run(tmp_path, valid(), corrections=bad))

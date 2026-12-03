@@ -164,6 +164,8 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 
 ### 2e. Corrections + validation
 - Encode every item in `docs/decisions.md` §6 in `data/corrections.yaml`; importers apply them and log each one.
+- Add `position_exception` entries for players who started outside their main position (known: Taysom Hill 2021 QB,
+  Terrelle Pryor Sr. 2013 QB; schema.md "Findings"), so slot eligibility (validate L10) passes.
 - Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included).
 - `make validate` passes for 2011–2026. Expected-results tests pin the §6 outcomes
   (e.g. 2024 BB 11-3 / NH 8-6; 2025 NH beats Arms 110–110 at home in Wk 10; 2025 final records).

@@ -15,6 +15,7 @@ table exists. Rule IDs in messages:
   R6  unresolved player names (reports/needs_alias.csv) fail validation
   R7  two-source differences: reported by the importers, not here
   L*  league rules from decisions.md §3 and schema.md table notes
+  C*  data/corrections.yaml entries are well formed
 """
 
 from __future__ import annotations
@@ -27,11 +28,15 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import yaml
+
 from ingest.schema import (
     CODE_RE,
     EXHIBITION_IDS,
     EXHIBITION_TYPES,
     LEDGER_PARTIES,
+    POSITIONS,
+    SLOT_ELIGIBILITY,
     SLOTS,
     SLUG_RE,
     TABLES,
@@ -262,7 +267,11 @@ def check_playoffs(data: dict[str, list[Row]], rep: Report) -> None:
             rep.err("L4", f"playoff game {gid}: Futures Game in week {g['week']}, expected {FUTURES_WEEK}")
         if not exhibition and g["home_seed"] is not None and g["away_seed"] is not None:
             if g["home_seed"] > g["away_seed"]:
-                rep.err("L5", f"playoff game {gid}: home seed {g['home_seed']} is lower than away {g['away_seed']}")
+                rep.err(
+                    "L5",
+                    f"playoff game {gid}: home is seed #{g['home_seed']} but away is #{g['away_seed']}; "
+                    "the higher seed (#1 highest) must be home",
+                )
         if s and typ == 2 and season >= HFA_FORMULA_FROM and g["week"] == s["reg_season_weeks"] + 1:
             delta = wins[(season, g["home_side"])] - wins[(season, g["away_side"])]
             expected = min(17, 5 + 3 * delta)
@@ -327,6 +336,64 @@ def check_images(data: dict[str, list[Row]], site_dir: Path, rep: Report) -> Non
             rep.err("L9", f"{r['_where']}: team {r['entity_id']!r} not in franchises")
 
 
+def load_corrections(path: Path, data: dict[str, list[Row]], rep: Report) -> list[dict]:
+    """C1: corrections.yaml is a list of mappings, each with type, reason and source.
+
+    Returns the well-formed entries. Only `position_exception` is interpreted here; importers own the rest (2e).
+    """
+    if not path.exists():
+        return []
+    try:
+        entries = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as e:
+        rep.err("C1", f"{path.name}: not valid YAML: {e}")
+        return []
+    if not isinstance(entries, list):
+        rep.err("C1", f"{path.name}: top level must be a list of entries")
+        return []
+    players = {p["player_id"] for p in data.get("players", [])}
+    ok = []
+    for i, e in enumerate(entries, start=1):
+        where = f"{path.name} entry {i}"
+        if not isinstance(e, dict) or not all(str(e.get(k) or "").strip() for k in ("type", "reason", "source")):
+            rep.err("C1", f"{where}: needs non-empty type, reason and source")
+            continue
+        if e["type"] == "position_exception":
+            if not isinstance(e.get("season"), int) or e.get("position") not in POSITIONS:
+                rep.err("C1", f"{where}: position_exception needs integer season and position in {sorted(POSITIONS)}")
+                continue
+            if players and e.get("player_id") not in players:
+                rep.err("C1", f"{where}: player_id {e.get('player_id')!r} not in players")
+                continue
+        ok.append(e)
+    return ok
+
+
+def check_eligibility(data: dict[str, list[Row]], corrections: list[dict], rep: Report) -> None:
+    """L10: a start's slot must accept the player's position (players.position), unless a position_exception
+    allows another position for that player and season (decisions §3)."""
+    position = {p["player_id"]: p["position"] for p in data.get("players", [])}
+    if not position:
+        return
+    allowed: dict[tuple[str, int], set[str]] = defaultdict(set)
+    for e in corrections:
+        if e["type"] == "position_exception":
+            allowed[(e["player_id"], e["season"])].add(e["position"])
+    for games_t, starts_t in (("games", "starts"), ("playoff_games", "playoff_starts")):
+        season_of = {g["game_id"]: g["season"] for g in data.get(games_t, [])}
+        for s in data.get(starts_t, []):
+            pid, season = s["player_id"], season_of.get(s["game_id"])
+            if pid not in position or season is None:
+                continue  # missing player/game is already an S6 error
+            ok_positions = {position[pid]} | allowed[(pid, season)]
+            if not ok_positions & SLOT_ELIGIBILITY[s["slot"]]:
+                rep.err(
+                    "L10",
+                    f"{s['_where']}: {pid} ({'/'.join(sorted(ok_positions))}) can't start at {s['slot']} in {season}; "
+                    "add a position_exception to corrections.yaml if he really played there",
+                )
+
+
 def check_needs_alias(reports_dir: Path, rep: Report) -> None:
     """R6: any unresolved name left by an importer fails validation."""
     path = reports_dir / "needs_alias.csv"
@@ -354,6 +421,7 @@ def validate(data_dir: Path, site_dir: Path, reports_dir: Path) -> tuple[Report,
     check_awards(data, rep)
     check_transactions(data, rep)
     check_images(data, site_dir, rep)
+    check_eligibility(data, load_corrections(data_dir / "corrections.yaml", data, rep), rep)
     check_needs_alias(reports_dir, rep)
     return rep, data
 

@@ -15,6 +15,18 @@ CODE_RE = re.compile(r"^[A-Za-z0-9]+$")
 SOURCES = frozenset({"drive", "workbook", "espn", "manual"})
 POSITIONS = frozenset({"QB", "RB", "WR", "TE", "K", "DST"})
 SLOTS = ("QB", "RB", "WR", "WRTE", "TE", "FLEX1", "FLEX2", "DST", "K")  # decisions §3: 9 starters
+# decisions §3 (Kasey, 2026-12-02): positions each slot accepts. Exceptions: corrections.yaml position_exception.
+SLOT_ELIGIBILITY = {
+    "QB": frozenset({"QB"}),
+    "RB": frozenset({"RB"}),
+    "WR": frozenset({"WR"}),
+    "WRTE": frozenset({"WR", "TE"}),
+    "TE": frozenset({"TE"}),
+    "FLEX1": frozenset({"RB", "WR", "TE"}),
+    "FLEX2": frozenset({"RB", "WR", "TE"}),
+    "DST": frozenset({"DST"}),
+    "K": frozenset({"K"}),
+}
 SIDES = frozenset({"away", "home"})
 EXHIBITION_IDS = frozenset({"BONE", "KNUCK", "ORIG", "EXP"})
 LEDGER_PARTIES = frozenset({"Auction", "Keeper", "Rookie", "Bank"})
