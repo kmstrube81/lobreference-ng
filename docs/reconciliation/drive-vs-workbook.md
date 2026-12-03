@@ -7,7 +7,7 @@ team-season (raw, no home bonus). Workbook = Σ player-row weekly points in
 differences ≤ 16 pts (docs/data-audit.md §3). Workbook blocks are matched to franchises by the audit §2
 lineage name for that season (ignoring case and punctuation).
 
-**94 team-seasons compared; 11 differ; largest difference 16 pts.**
+**94 team-seasons compared; 10 differ; largest difference 16 pts.**
 
 ## Team-season totals
 
@@ -37,7 +37,7 @@ lineage name for that season (ignoring case and punctuation).
 | 2014 | RM | Raging Marshalls | 1515 | 1515 |  |
 | 2015 | 499 | Aaron's 499 | 1433 | 1421 | +12 |
 | 2015 | Arms | Dirt Burrow Armadillos | 1318 | 1312 | +6 |
-| 2015 | BB | Highland KS Becker Beaters | 1351 | 1350 | +1 |
+| 2015 | BB | Highland KS Becker Beaters | 1350 | 1350 |  |
 | 2015 | CC | Christian Coalition | 1404 | 1404 |  |
 | 2015 | NH | Ninja Hippos | 1405 | 1405 |  |
 | 2015 | RM | Raging Marshalls | 1501 | 1501 |  |
@@ -108,7 +108,7 @@ lineage name for that season (ignoring case and punctuation).
 | 2024 | NH | Ninja Hippos | 1450 | 1450 |  |
 | 2024 | RM | Raging Marshalls | 1338 | 1340 | -2 |
 
-## Team-weeks that differ (16)
+## Team-weeks that differ (15)
 
 | Season | Week | Franchise | Drive | Workbook | Drive − Workbook |
 |---|---:|---|---:|---:|---:|
@@ -122,7 +122,6 @@ lineage name for that season (ignoring case and punctuation).
 | 2015 | 14 | 499 | 104 | 94 | +10 |
 | 2015 | 4 | Arms | 64 | 62 | +2 |
 | 2015 | 14 | Arms | 112 | 108 | +4 |
-| 2015 | 7 | BB | 92 | 91 | +1 |
 | 2019 | 7 | Arms | 55 | 57 | -2 |
 | 2019 | 4 | RM | 101 | 98 | +3 |
 | 2024 | 3 | LM | 118 | 120 | -2 |

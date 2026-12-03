@@ -6,9 +6,6 @@
 
 # --- Regular-season finals != Σ starts + home bonus -------------------------------------------------------------
 - rule: R2
-  match: "regular game 171 ("
-  reason: "2015 wk 7 BB raw: Finals 91, Workbook 91, Entries 92. Entry bs3065 Greg Olsen (TE) has 7, workbook 6. Fix in 2e."
-- rule: R2
   match: "regular game 612 ("
   reason: "decisions §6: entry bs11016 (Justin Tucker, LM K) belongs to game 612, filed under 613. Fix in 2e."
 - rule: R2
@@ -26,12 +23,4 @@
 - rule: S4
   match: "'game_id': 613, 'side': 'home', 'slot': 'K'"
   reason: "decisions §6: bs11016 duplicates game 613's home K slot; belongs to game 612. Fix in 2e."
-
-# --- Playoff finals != Σ starts + HFA ------------------------------------------------------------------------------
-- rule: R2
-  match: "playoff game 62 ("
-  reason: "2020 Championship, CC home: Final 138, Entries 137 (off by 1). Source to check in 2e."
-- rule: R2
-  match: "playoff game 73 ("
-  reason: "2021 Fifth place wk 15, Arms away: Final 81, Entries 84 (off by 3). Source to check in 2e."
 

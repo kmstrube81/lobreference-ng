@@ -77,3 +77,16 @@ def test_playoff_seed():
 
 def test_position_exceptions_are_left_to_validation():
     assert corrections.apply(tables(), [entry(type="position_exception", player_id="x")], print) == 0
+
+
+def test_start_points_by_source_ref():
+    t = {"starts": [{"source_ref": "bs1", "player_id": "p", "points": 7}]}
+    corrections.apply(t, [entry(type="start_points", table="starts", source_ref="bs1", **{"from": 7, "to": 6})],
+                      lambda m: None)  # fmt: skip
+    assert t["starts"][0]["points"] == 6
+
+
+def test_start_points_refuses_unknown_ref():
+    with pytest.raises(corrections.CorrectionError, match="found 0 starts"):
+        corrections.apply({"starts": []}, [entry(type="start_points", table="starts", source_ref="bs9",
+                                                 **{"from": 1, "to": 2})], print)  # fmt: skip
