@@ -272,8 +272,19 @@ Winners, point totals and Hall of Fame induction thresholds are derived in Phase
 
 ## Corrections file (`data/corrections.yaml`)
 
-Not a table: a YAML list of entries, each with a `type`, a `reason` and a `source` (CLAUDE.md). Importers apply the
-data-fix types in Phase 2e and log each one. One type is read by validation:
+Not a table: a YAML list of entries, each with a `type`, a `reason` and a `source` (CLAUDE.md). Data-fix entries state
+the value they expect (`from`); the importer refuses to run if the imported value differs, and logs every change
+(`ingest/corrections.py`). Quote any string containing ` #` (YAML treats it as a comment).
+
+| `type` | Fields | Applied by |
+|---|---|---|
+| `game_final` | `table` (`games`/`playoff_games`), `game_id`, `side`, `from`, `to` | importers |
+| `playoff_swap_sides` | `game_id` (swaps sides, seeds, finals and the game's starts; refused if HFA was applied) | importers |
+| `playoff_seed` | `game_id`, `side`, `from`, `to` | importers |
+| `start_points` | `table` (`starts`/`playoff_starts`), `source_ref` (raw entry ID, e.g. `bs3065`), `from`, `to` | importers |
+| `position_exception` | `player_id`, `season`, `position` | validation (L10) |
+
+Example of the validation-only type:
 
 ```yaml
 - type: position_exception
@@ -282,6 +293,20 @@ data-fix types in Phase 2e and log each one. One type is read by validation:
   position: QB          # the position he is allowed to start at that season, in addition to players.position
   reason: Started at QB in 2021 week 14
   source: Drive DATA_Boxscore Entries
+```
+
+---
+
+## Known issues file (`data/known_issues.yaml`)
+
+Also not a table. Lists validation errors that are known and waiting for a fix (Kasey, 2026-12-02). Validation reports
+a listed error as a warning instead of failing; an entry that no longer matches any error fails (K1), so it is removed
+in the same PR that fixes the data. Must be empty by the end of Phase 2e.
+
+```yaml
+- rule: R2                       # rule ID from ingest/validate.py
+  match: "regular game 274 ("    # substring of the error message
+  reason: "Finals typo: 108 vs Entries/Workbook 126. Fix in 2e."
 ```
 
 ---

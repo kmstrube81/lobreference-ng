@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
 | 1 | Schema, skeleton, tooling | ☑ | `docs/schema.md` (reviewed), `Makefile`/`tasks.py`, `ingest/validate.py`, CI `check.yml` (required on `main`), CLAUDE.md Commands |
-| 2a | Drive 2011–2024 → CSV | ☐ | |
+| 2a | Drive 2011–2024 → CSV | ☑ | `python -m ingest.drive`; players built here too (Kasey); 15 known issues for 2e; `docs/reconciliation/drive-vs-workbook.md` |
 | 2b | Player identity + alias table | ☐ | |
 | 2c | 2025 from workbook | ☐ | |
 | 2d | ESPN fetcher + 2026 backfill | ☐ | needs secrets |
@@ -137,9 +137,12 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
   later seasons come from the workbook, see 2c), Transactions → `transactions`.
 - Zero is a real value (audit §7 bug 4).
 - Output a reconciliation report: per team-season totals vs the workbook (expect ≤16 pt diffs, audit §3).
+- Known data errors are listed in `data/known_issues.yaml` (validation reports them as warnings) until 2e fixes them
+  (Kasey, 2026-12-02).
 
 ### 2b. Player identity
-- Build `players` from Player_Index (full names). Assign stable IDs (slug + disambiguator, never reused).
+- ~~Build `players` from Player_Index~~: done in 2a (Kasey, 2026-12-02), because `starts` needs `player_id`. 2b re-keys
+  `data/images.csv` player rows from name to `player_id`.
 - Build `player_aliases` for workbook abbreviations (`J. Hurts`, `Ju. Jones`, `D.Hopkins`). Resolve collisions like
   `A. Brown` using season + franchise + position + points matched against Drive Entries where years overlap.
 - Anything still ambiguous → `needs_alias` report. Do not guess. **Checkpoint:** Kasey resolves the list.
@@ -167,6 +170,11 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 - Add `position_exception` entries for players who started outside their main position (known: Taysom Hill 2021 QB,
   Terrelle Pryor Sr. 2013 QB; schema.md "Findings"), so slot eligibility (validate L10) passes.
 - Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included).
+- Resolve every entry in `data/known_issues.yaml` (corrections or Kasey's ruling) until the file is empty.
+- Already applied in 2a review (Kasey, 2026-12-02): finals for games 274 and 491, BB home in 2017 Fifth place
+  (#41/#42), seeds carried over in 2020 #63 and 2021 #72. Game 366 is confirmed 2019 wk 12 (Arms and BB both played
+  other teams in wk 11); only its Entries' week field says 11, which the master data doesn't store.
+- Still to check: entry bs11599 lists Calvin Ridley as RB (2024, FLEX; eligible either way).
 - `make validate` passes for 2011–2026. Expected-results tests pin the §6 outcomes
   (e.g. 2024 BB 11-3 / NH 8-6; 2025 NH beats Arms 110–110 at home in Wk 10; 2025 final records).
 

@@ -1,0 +1,88 @@
+# Corrections and exceptions applied to the raw imports. Every entry needs `type`, `reason` and `source` (CLAUDE.md).
+# Format: docs/schema.md "Corrections file". Data-fix types are added and applied by the importers in Phase 2e.
+
+- type: position_exception
+  player_id: terrelle-pryor-sr
+  season: 2013
+  position: QB
+  reason: Started at QB in 2013 (Player_Index lists his later position, WR). Kasey 2026-12-02.
+  source: Drive DATA_Boxscore Entries (Player Position = QB, entry bs1684)
+
+- type: position_exception
+  player_id: taysom-hill
+  season: 2021
+  position: QB
+  reason: Started at QB in 2021 (Player_Index lists TE). Kasey 2026-12-02.
+  source: Drive DATA_Boxscore Entries (Player Position = QB, entry bs8731)
+
+# --- Regular-season finals (Kasey 2026-12-02: make Finals match Entries and the workbook) -----------------------
+- type: game_final
+  table: games
+  game_id: 274
+  side: away
+  from: 108
+  to: 126
+  reason: 2017 wk 13 499 final typo in Drive Finals; Entries and workbook both total 126 (no home bonus, away).
+  source: Drive DATA_Boxscore Finals vs Entries + Weekly Scoring workbook 2017 (docs/reconciliation)
+
+- type: game_final
+  table: games
+  game_id: 491
+  side: home
+  from: 123
+  to: 126
+  reason: 2022 wk 1 Arms final 3 low in Drive Finals; Entries and workbook both total 123 raw + 3 home bonus = 126.
+  source: Drive DATA_Boxscore Finals vs Entries + Weekly Scoring workbook 2022 (docs/reconciliation)
+
+# --- Playoffs (Kasey 2026-12-02) --------------------------------------------------------------------------------
+- type: playoff_swap_sides
+  game_id: 41
+  reason: 2017 Fifth place wk 15; BB (seed 5) is the higher seed and should be home, Drive recorded CC home.
+  source: Kasey 2026-12-02; Drive DATA_Boxscore_Playoffs Final (seeds 5 vs 6)
+
+- type: playoff_swap_sides
+  game_id: 42
+  reason: 2017 Fifth place wk 16; same pairing as game 41, BB should be home.
+  source: Kasey 2026-12-02; Drive DATA_Boxscore_Playoffs Final (seeds 5 vs 6)
+
+- type: playoff_seed
+  game_id: 63
+  side: home
+  from: 1
+  to: 3
+  reason: "2020 Third place, BB home listed as #1 but was #3 in its Wild Card (game 61); seeds carry over."
+  source: Kasey 2026-12-02 (seeds don't change between weeks); Drive DATA_Boxscore_Playoffs Final games 61, 63
+
+- type: playoff_seed
+  game_id: 72
+  side: home
+  from: 1
+  to: 3
+  reason: "2021 Third place, RM home listed as #1 but was #3 in its Wild Card (game 70); seeds carry over."
+  source: Kasey 2026-12-02 (seeds don't change between weeks); Drive DATA_Boxscore_Playoffs Final games 70, 72
+
+# --- Start points / playoff finals (Kasey 2026-12-02) -------------------------------------------------------------
+- type: start_points
+  table: starts
+  source_ref: bs3065
+  from: 7
+  to: 6
+  reason: 2015 wk 7 BB Greg Olsen; workbook has 6 and Drive Finals (91) only adds up with 6.
+  source: Weekly Scoring workbook 2015 BB block wk 7; Drive DATA_Boxscore Finals game 171
+
+- type: start_points
+  table: playoff_starts
+  source_ref: bs1113
+  from: 13
+  to: 14
+  reason: 2020 Becker Bowl, CC Dalvin Cook; workbook panel has 14 and the Final (138) only adds up with 14.
+  source: Weekly Scoring workbook 2020 'BECKER BOWL X CHAMPIONSHIP' panel (AP99:AP108); Drive playoff Final game 62
+
+- type: game_final
+  table: playoff_games
+  game_id: 73
+  side: away
+  from: 81
+  to: 84
+  reason: 2021 Fifth place wk 15, Arms final set to the sum of its entries (84); result unchanged (Arms wins 212-150 over two weeks).
+  source: Drive DATA_Boxscore_Playoffs Entries game 73 (Kasey 2026-12-02)

@@ -1,0 +1,26 @@
+# Validation errors that are known and waiting for a fix (Kasey, 2026-12-02). `python -m ingest.validate` reports a
+# listed error as a warning instead of failing. An entry that no longer matches any error fails validation (K1), so
+# remove it in the same PR that fixes the data. This list must be empty by the end of Phase 2e (PLAN.md).
+# Evidence columns: Finals = DATA_Boxscore Finals (raw = minus home bonus), Entries = Σ DATA_Boxscore Entries,
+# Workbook = Σ player rows in Weekly Scoring All Seasons.xlsx. None of these changes a W/L.
+
+# --- Regular-season finals != Σ starts + home bonus -------------------------------------------------------------
+- rule: R2
+  match: "regular game 612 ("
+  reason: "decisions §6: entry bs11016 (Justin Tucker, LM K) belongs to game 612, filed under 613. Fix in 2e."
+- rule: R2
+  match: "regular game 613 ("
+  reason: "decisions §6: entry bs11016 belongs to game 612, not 613. Fix in 2e."
+- rule: R2
+  match: "regular game 615 ("
+  reason: "decisions §6: 2024 wk 4 RM Blake Grupe 5 -> 7 (Finals and Workbook agree on 72). Fix in 2e."
+- rule: R5
+  match: "regular game 612 home"
+  reason: "decisions §6: missing LM K start is bs11016, filed under game 613. Fix in 2e."
+- rule: R5
+  match: "regular game 613 home"
+  reason: "decisions §6: extra LM K start is bs11016, which belongs to game 612. Fix in 2e."
+- rule: S4
+  match: "'game_id': 613, 'side': 'home', 'slot': 'K'"
+  reason: "decisions §6: bs11016 duplicates game 613's home K slot; belongs to game 612. Fix in 2e."
+

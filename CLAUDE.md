@@ -56,6 +56,9 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
 - `make lint` (`ruff check` + `ruff format --check`; fix with `python -m ruff format .`) · `make test` (pytest) ·
   `make validate`.
 - `python -m ingest.validate [--data DIR]`: validate master CSVs (rule IDs S*/R*/L*/C* are listed in the module docstring).
+- `python -m ingest.drive`: rebuild the 2011–2024 master CSVs from `data/raw/drive/` (+ the committed
+  `docs/reconciliation/drive-vs-workbook.md`). Never hand-edit `data/*.csv`; a test fails if they drift from a fresh run.
+- `data/known_issues.yaml`: known validation errors (warnings until fixed); remove an entry in the PR that fixes it.
 - `python ingest/raw_manifest.py`: regenerate `data/raw/MANIFEST.md` + `gid_map.csv` after any change in `data/raw/`
   (`--check` fails if stale; part of `validate`).
 - `python ingest/images.py`: re-match images and republish `site/assets/img/` + `data/images.csv`. Needs the

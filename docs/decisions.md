@@ -30,8 +30,9 @@
  
 - **Ties: the home team always wins**, regular season and postseason. ESPN setting `matchupTieRule: HOME_TEAM_WINS` (regular season).
 - **Postseason: the higher seed is the home team.** #1 is the highest seed, so the side with the lower seed *number* is home.
+- **Playoff seeds don't change between weeks**: a team keeps its Wild Card seed in every later playoff game that season.
 - Regular-season home-field bonus **varies by season** (Kasey, 2026-12-02): **0** (2011), **5** (2012–13), **3** (2014–23), **2** (2024 on; ESPN `homeTeamBonus: 2`). Stored per season in `seasons.home_bonus`.
-- Playoff home-field (Round 1 / Week 15): home team gets **5 + 3 × (difference in regular-season wins), max 17**. ESPN stores it as a matchup `adjustment` with reason "Playoff HFA" (2025: RM 9-5 vs CC 8-6 → +8; 499 9-5 vs NH 8-6 → +8). The Week 16 championship had no adjustment in 2025. **This formula applies from 2021**: it was changed after the lopsided 2020 Wild Card (BR @ CC, +47). The pre-2021 formula isn't documented; earlier playoff HFA values are stored as recorded.
+- Playoff home-field (Round 1 / Week 15): home team gets **5 + 3 × (difference in regular-season wins), max 17**; the difference is **floored at 0**, so a home team with the same or fewer wins gets 5 (Kasey, 2026-12-02). ESPN stores it as a matchup `adjustment` with reason "Playoff HFA" (2025: RM 9-5 vs CC 8-6 → +8; 499 9-5 vs NH 8-6 → +8). The Week 16 championship had no adjustment in 2025. **This formula applies from 2021**: it was changed after the lopsided 2020 Wild Card (BR @ CC, +47). The pre-2021 formula isn't documented; earlier playoff HFA values are stored as recorded.
 - Regular-season standings use **weeks 1–14 only** (2011: 1–13). Playoffs (Wk 15–16), Pro Bowl and Futures Game are stored separately and never feed standings.
 - **2011–2018 playoff games were two-week games.** Drive stores each as two rows; the earlier row is the first week (week 14 in 2011, week 15 in 2012–2018), the later row the second week (week 15 in 2011, week 16 in 2012–2018).
 - **Pro Bowl** starts do **not** count toward player point totals, but a Pro Bowl appearance **counts as a postseason award**.

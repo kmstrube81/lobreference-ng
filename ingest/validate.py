@@ -16,6 +16,8 @@ table exists. Rule IDs in messages:
   R7  two-source differences: reported by the importers, not here
   L*  league rules from decisions.md §3 and schema.md table notes
   C*  data/corrections.yaml entries are well formed
+  K*  data/known_issues.yaml: a listed error is reported as a warning ("known") instead of failing; an entry that
+      no longer matches any error fails (K1) so the list can only shrink. Empty by the end of Phase 2e.
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ from pathlib import Path
 
 import yaml
 
+from ingest.corrections import KNOWN_TYPES as KNOWN_CORRECTION_TYPES
 from ingest.schema import (
     CODE_RE,
     EXHIBITION_IDS,
@@ -49,7 +52,7 @@ INT_RE = re.compile(r"^-?\d+$")
 PICK_RE = re.compile(r"^(\d{4}) ([A-Za-z0-9]+)$")
 LIST_SEP = " | "
 UI_ROLES = {"placeholder", "loader", "failed-loader", "banner"}
-HFA_FORMULA_FROM = 2021  # decisions §3: 5 + 3 × Δwins, max 17, from 2021
+HFA_FORMULA_FROM = 2021  # decisions §3: 5 + 3 × max(0, Δwins), max 17, from 2021
 FUTURES_WEEK = 18  # decisions §3
 MAX_SHOWN = 25  # per rule, so one systematic error doesn't bury the rest
 
@@ -98,8 +101,6 @@ def _parse(col: Col, raw: str, where: str, rep: Report) -> object:
         case "list":
             value = raw.split(LIST_SEP)
             ok = all(v and v == v.strip() for v in value)
-        case "text":
-            ok = raw == raw.strip()
     if not ok:
         rep.err("S2", f"{where}: {col.name}={raw!r} is not a valid {col.kind}")
     return value
@@ -273,14 +274,30 @@ def check_playoffs(data: dict[str, list[Row]], rep: Report) -> None:
                     "the higher seed (#1 highest) must be home",
                 )
         if s and typ == 2 and season >= HFA_FORMULA_FROM and g["week"] == s["reg_season_weeks"] + 1:
-            delta = wins[(season, g["home_side"])] - wins[(season, g["away_side"])]
+            delta = max(0, wins[(season, g["home_side"])] - wins[(season, g["away_side"])])
             expected = min(17, 5 + 3 * delta)
             if g["hfa_adjustment"] != expected:
                 rep.err(
                     "L5",
                     f"playoff game {gid}: hfa_adjustment {g['hfa_adjustment']}, formula gives {expected} "
-                    f"(5 + 3×{delta}, max 17)",
+                    f"(5 + 3×{delta}, wins difference floored at 0, max 17)",
                 )
+    check_seed_consistency(data, rep)
+
+
+def check_seed_consistency(data: dict[str, list[Row]], rep: Report) -> None:
+    """L11: a team keeps the same seed in every playoff game of a season (Kasey, decisions §3)."""
+    seeds: dict[tuple[int, str], dict[int, list[int]]] = defaultdict(lambda: defaultdict(list))
+    for g in data.get("playoff_games", []):
+        if g["type_code"] in EXHIBITION_TYPES:
+            continue
+        for side in ("away", "home"):
+            if g[f"{side}_seed"] is not None:
+                seeds[(g["season"], g[f"{side}_side"])][g[f"{side}_seed"]].append(g["game_id"])
+    for (season, team), by_seed in sorted(seeds.items()):
+        if len(by_seed) > 1:
+            detail = ", ".join(f"#{s} in game(s) {ids}" for s, ids in sorted(by_seed.items()))
+            rep.err("L11", f"{season} {team}: seed changes between playoff games ({detail})")
 
 
 def check_owners(data: dict[str, list[Row]], rep: Report) -> None:
@@ -358,6 +375,9 @@ def load_corrections(path: Path, data: dict[str, list[Row]], rep: Report) -> lis
         if not isinstance(e, dict) or not all(str(e.get(k) or "").strip() for k in ("type", "reason", "source")):
             rep.err("C1", f"{where}: needs non-empty type, reason and source")
             continue
+        if e["type"] not in KNOWN_CORRECTION_TYPES:
+            rep.err("C1", f"{where}: unknown type {e['type']!r} (known: {sorted(KNOWN_CORRECTION_TYPES)})")
+            continue
         if e["type"] == "position_exception":
             if not isinstance(e.get("season"), int) or e.get("position") not in POSITIONS:
                 rep.err("C1", f"{where}: position_exception needs integer season and position in {sorted(POSITIONS)}")
@@ -405,6 +425,35 @@ def check_needs_alias(reports_dir: Path, rep: Report) -> None:
         rep.err("R6", f"needs alias: {r}")
 
 
+def apply_known_issues(path: Path, rep: Report) -> None:
+    """Downgrade errors listed in known_issues.yaml to warnings. Each entry: rule, match (a substring of the error
+    message), reason. Entries must keep matching something (K1), so a fixed issue forces its entry's removal."""
+    if not path.exists():
+        return
+    try:
+        entries = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as e:
+        rep.err("K0", f"{path.name}: not valid YAML: {e}")
+        return
+    if not isinstance(entries, list):
+        rep.err("K0", f"{path.name}: top level must be a list")
+        return
+    for i, e in enumerate(entries, start=1):
+        if not isinstance(e, dict) or not all(str(e.get(k) or "").strip() for k in ("rule", "match", "reason")):
+            rep.err("K0", f"{path.name} entry {i}: needs non-empty rule, match and reason")
+            continue
+        rule, match = str(e["rule"]), str(e["match"])
+        hits = [m for m in rep.errors.get(rule, []) if match in m]
+        if not hits:
+            rep.err("K1", f"{path.name} entry {i}: [{rule}] {match!r} no longer matches any error; remove it")
+            continue
+        rep.errors[rule] = [m for m in rep.errors[rule] if match not in m]
+        if not rep.errors[rule]:
+            del rep.errors[rule]
+        for m in hits:
+            rep.warn(f"known {rule}", f"{m}  <- {e['reason']}")
+
+
 # ---------------------------------------------------------------- entry point
 def validate(data_dir: Path, site_dir: Path, reports_dir: Path) -> tuple[Report, dict[str, list[Row]]]:
     rep = Report()
@@ -423,6 +472,7 @@ def validate(data_dir: Path, site_dir: Path, reports_dir: Path) -> tuple[Report,
     check_images(data, site_dir, rep)
     check_eligibility(data, load_corrections(data_dir / "corrections.yaml", data, rep), rep)
     check_needs_alias(reports_dir, rep)
+    apply_known_issues(data_dir / "known_issues.yaml", rep)
     return rep, data
 
 
