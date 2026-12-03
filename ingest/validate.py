@@ -340,15 +340,17 @@ def check_transactions(data: dict[str, list[Row]], rep: Report) -> None:
 def check_images(data: dict[str, list[Row]], site_dir: Path, rep: Report) -> None:
     """L9: every image path exists under site/; ui roles and team codes are known.
 
-    Player entity_ids are still Player_Index names until Phase 2b re-keys them, so they aren't checked against
-    players yet.
+    Player entity_ids are player_ids (re-keyed in Phase 2b) and must exist in players.
     """
     franchises = {f["franchise_id"] for f in data.get("franchises", [])}
+    players = {p["player_id"] for p in data.get("players", [])}
     for r in data.get("images", []):
         if not (site_dir / r["path"]).is_file():
             rep.err("L9", f"{r['_where']}: {r['path']} does not exist under site/")
         if r["entity_type"] == "ui" and r["entity_id"] not in UI_ROLES:
             rep.err("L9", f"{r['_where']}: unknown ui role {r['entity_id']!r}")
+        if r["entity_type"] == "player" and players and r["entity_id"] not in players:
+            rep.err("L9", f"{r['_where']}: player {r['entity_id']!r} not in players")
         if r["entity_type"] == "team" and franchises and r["entity_id"] not in franchises:
             rep.err("L9", f"{r['_where']}: team {r['entity_id']!r} not in franchises")
 

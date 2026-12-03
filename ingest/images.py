@@ -66,7 +66,7 @@ PLACEHOLDER_ID = "17i8-h8BjwSx1Jjt9zHl9RxXokGI1pqHJ"
 @dataclass(frozen=True)
 class Ref:
     entity_type: str  # team | player | ui
-    entity_id: str  # team Short Code | Player_Index Name | UI role
+    entity_id: str  # team Short Code | player_id (data/players.csv) | UI role
     source: str  # where the reference came from
     url: str
     drive_id: str  # "" when the URL is blank or not Google-hosted
@@ -111,10 +111,14 @@ def collect_refs() -> tuple[list[Ref], list[str]]:
             problems.append(f"{stats.name}: logo differs from Team_Index for {code!r}")
 
     players = read_table(DRIVE / "indexes" / "DATA_Player_Index - Index.csv")
+    # Phase 2b: key player images by player_id (data/players.csv, built from the same Player_Index names).
+    player_id = {p["full_name"]: p["player_id"] for p in read_table(ROOT / "data" / "players.csv")}
     headshot = {}
     for r in players:
         headshot[r["Name"]] = r["Headshot"]
-        refs.append(Ref("player", r["Name"], "Player_Index Headshot", r["Headshot"], drive_id(r["Headshot"])))
+        refs.append(
+            Ref("player", player_id[r["Name"]], "Player_Index Headshot", r["Headshot"], drive_id(r["Headshot"]))
+        )
     for stats in sorted((DRIVE / "players-sample").glob("* - Stats.csv")):
         kv = read_kv(stats)
         name = kv.get("name", "")

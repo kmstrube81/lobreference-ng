@@ -116,6 +116,18 @@ class Importer:
             for a in DRIVE_ALIASES
         ]
         self.alias = {a["alias"]: a["player_id"] for a in DRIVE_ALIASES}
+        # Each importer owns only its own source's alias rows; keep the rest (e.g. workbook aliases from 2b).
+        existing = DATA / "player_aliases.csv"
+        for r in read_table(existing) if existing.exists() else []:
+            if r["source"] != "drive":
+                self.tables["player_aliases"].append(
+                    {
+                        **r,
+                        "season": int(r["season"]) if r["season"] else None,
+                        "franchise_id": r["franchise_id"] or None,
+                        "note": r["note"] or None,
+                    }  # fmt: skip
+                )
 
         owners = read_table(IDX / "DATA_Owners_Index - Index.csv")
         self.owner_id = {o["name"]: slug(o["name"]) for o in owners}

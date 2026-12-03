@@ -264,7 +264,7 @@ Winners, point totals and Hall of Fame induction thresholds are derived in Phase
 | Column | Type | Notes |
 |---|---|---|
 | `entity_type` | `team` \| `player` \| `ui` | |
-| `entity_id` | text | `franchise_id`; Player_Index name (re-keyed to `player_id` in 2b); UI role (`placeholder`, `loader`, `failed-loader`, `banner`) |
+| `entity_id` | text | `franchise_id`; `player_id` (re-keyed in 2b); UI role (`placeholder`, `loader`, `failed-loader`, `banner`) |
 | `path` | text | relative to `site/`, e.g. `assets/img/players/aaron-rodgers.png` |
 | `source_drive_id` | text, nullable | null when the entity had no image URL (placeholder used) |
 
