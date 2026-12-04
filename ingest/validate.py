@@ -11,7 +11,7 @@ table exists. Rule IDs in messages:
   R2  final = Σ starts (+ home bonus / playoff HFA for the home side)
   R3  one regular-season game per franchise per week, weeks 1..reg_season_weeks only
   R4  W/L is never stored (enforced by the S1 header check: no W/L columns exist)
-  R5  9 starters per side, one per slot
+  R5  9 starters per side, one per slot (an empty slot = blank player_id, 0 points)
   R6  unresolved player names (reports/needs_alias.csv) fail validation
   R7  two-source differences: reported by the importers, not here
   L*  league rules from decisions.md §3 and schema.md table notes
@@ -174,10 +174,13 @@ def _sums(starts: list[Row]) -> dict[tuple, int]:
 
 
 def check_lineups(games: list[Row], starts: list[Row], table: str, rep: Report) -> None:
-    """R5: every side of every game has exactly one start in each of the 9 slots."""
+    """R5: every side of every game has exactly one start in each of the 9 slots. A slot the owner left empty is a row
+    with a blank player_id, and it must score 0 (decisions §6 2025)."""
     slots: dict[tuple, list[str]] = defaultdict(list)
     for s in starts:
         slots[(s["game_id"], s["side"])].append(s["slot"])
+        if s["player_id"] is None and s["points"] != 0:
+            rep.err("R5", f"{s['_where']}: empty {s['slot']} slot (no player) scored {s['points']}")
     for g in games:
         for side in ("away", "home"):
             got = sorted(slots.get((g["game_id"], side), []), key=SLOTS.index)

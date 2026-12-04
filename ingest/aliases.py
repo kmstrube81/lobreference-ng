@@ -140,6 +140,8 @@ class Resolver:
         self.starts: dict[tuple[int, str, int], dict[str, int]] = defaultdict(dict)
         for s in read_table(DATA / "starts.csv"):
             g = games[int(s["game_id"])]
+            if int(g["season"]) >= FIRST_SEASON_WITHOUT_DRIVE:  # those starts come from these aliases
+                continue
             fr = g[f"{s['side']}_franchise"]
             self.starts[(int(g["season"]), fr, int(g["week"]))][s["player_id"]] = int(s["points"])
         by_espn = {int(p["espn_id"]): p["player_id"] for p in self.players if p["espn_id"]}
