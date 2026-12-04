@@ -33,14 +33,14 @@ LEDGER_PARTIES = frozenset({"Auction", "Keeper", "Rookie", "Bank"})
 PLAYOFF_TYPES = {0: "Pro Bowl", 1: "Championship", 2: "Wild Card", 3: "Third", 5: "Fifth", 6: "Consolation semi",
                  7: "Seventh", 8: "Futures Game"}  # fmt: skip
 EXHIBITION_TYPES = frozenset({0, 8})
-AWARDS = frozenset({"MVP", "OOTY", "HOF", "BAKER", "CUTLER"})
+AWARDS = frozenset({"MVP", "OOTY", "HOF", "BAKER", "CUTLER", "ROOKIE"})
 IMAGE_ENTITY_TYPES = frozenset({"team", "player", "ui"})
 
 
 @dataclass(frozen=True)
 class Col:
     name: str
-    kind: str  # int | text | slug | code | enum | intenum | side_id | party | list
+    kind: str  # int | num | text | slug | code | enum | intenum | side_id | party | list
     nullable: bool = False
     values: frozenset = frozenset()  # for enum / intenum
     ref: tuple[str, str] | None = None  # (table, column) foreign key
@@ -228,7 +228,7 @@ TABLES: dict[str, Table] = {
                 _text("nominee"),
                 Col("player_id", "slug", nullable=True, ref=PLAYER_REF),
                 Col("owner_id", "slug", nullable=True, ref=OWNER_REF),
-                _int("vote_value"),
+                Col("vote_value", "num"),
                 _text("blurb", nullable=True),
             ),
             pk=("vote_id",),

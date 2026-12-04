@@ -90,6 +90,9 @@ site/            HTML/JS/CSS (client-rendered pages)
 - Workbook labels vs ESPN 2025 Wk 1–14 starts: every label confirmed by name + points, except `Buccanneers` (BB Wk 3,
   misspelling; points match), `Mar. Brown` (= Hollywood Brown), `E. Demercado` (the fix above) and RM `J. Bates` Wk 2
   (above).
+- **Award votes 2024–2025** (Kasey, 2026-12-03): from the workbook panels. 2024 MVP half votes (a split 3rd
+  choice) are stored as 0.5; the 2025 Kareem Hunt Rookie of the Year is a new award (`ROOKIE`); Jay Cutler nominees are
+  stored as written in the panel.
 ### 2026
 - ESPN is the source of truth. The two workbook differences found in the audit (Arms Wk 4 sheet +6, NH Wk 5 sheet −1) resolve to the ESPN values.
 ## 7. ESPN pull reference

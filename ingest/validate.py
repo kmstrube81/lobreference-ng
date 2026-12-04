@@ -49,6 +49,7 @@ from ingest.schema import (
 
 ROOT = Path(__file__).resolve().parents[1]
 INT_RE = re.compile(r"^-?\d+$")
+NUM_RE = re.compile(r"^-?\d+(\.\d+)?$")
 PICK_RE = re.compile(r"^(\d{4}) ([A-Za-z0-9]+)$")
 LIST_SEP = " | "
 UI_ROLES = {"placeholder", "loader", "failed-loader", "banner"}
@@ -89,6 +90,9 @@ def _parse(col: Col, raw: str, where: str, rep: Report) -> object:
             value = int(raw) if ok else raw
             if ok and col.kind == "intenum" and value not in col.values:
                 rep.err("S3", f"{where}: {col.name}={raw} not in {sorted(col.values)}")
+        case "num":  # whole or decimal (award_votes.vote_value: 2024 MVP half votes)
+            ok = bool(NUM_RE.match(raw))
+            value = (int(raw) if INT_RE.match(raw) else float(raw)) if ok else raw
         case "slug":
             ok = bool(SLUG_RE.match(raw))
         case "code" | "side_id":
@@ -319,11 +323,11 @@ def check_owners(data: dict[str, list[Row]], rep: Report) -> None:
 
 
 def check_awards(data: dict[str, list[Row]], rep: Report) -> None:
-    """L7: nominee links required by schema.md (OOTY → owner; MVP/HOF/BAKER → player)."""
+    """L7: nominee links required by schema.md (OOTY → owner; MVP/HOF/BAKER/ROOKIE → player)."""
     for v in data.get("award_votes", []):
         if v["award"] == "OOTY" and v["owner_id"] is None:
             rep.err("L7", f"{v['_where']}: OOTY vote needs owner_id")
-        if v["award"] in ("MVP", "HOF", "BAKER") and v["player_id"] is None:
+        if v["award"] in ("MVP", "HOF", "BAKER", "ROOKIE") and v["player_id"] is None:
             rep.err("L7", f"{v['_where']}: {v['award']} vote needs player_id")
 
 
