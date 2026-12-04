@@ -11009,6 +11009,7 @@ game_id,side,slot,player_id,points,source_ref
 612,home,DST,steelers-dst,19,bs11015
 612,home,FLEX1,drake-london,12,bs11013
 612,home,FLEX2,jaylen-waddle,2,bs11014
+612,home,K,justin-tucker,2,bs11016
 612,home,QB,lamar-jackson,25,bs11008
 612,home,RB,derrick-henry,29,bs11009
 612,home,TE,dalton-schultz,1,bs11012
@@ -11026,7 +11027,6 @@ game_id,side,slot,player_id,points,source_ref
 613,home,DST,steelers-dst,4,bs11033
 613,home,FLEX1,drake-london,6,bs11031
 613,home,FLEX2,jaylen-waddle,3,bs11032
-613,home,K,justin-tucker,2,bs11016
 613,home,K,justin-tucker,5,bs11034
 613,home,QB,lamar-jackson,23,bs11026
 613,home,RB,derrick-henry,32,bs11027
@@ -11063,7 +11063,7 @@ game_id,side,slot,player_id,points,source_ref
 615,home,DST,dolphins-dst,10,bs11069
 615,home,FLEX1,carson-steele,-2,bs11067
 615,home,FLEX2,jerome-ford,7,bs11068
-615,home,K,blake-grupe,5,bs11070
+615,home,K,blake-grupe,7,bs11070
 615,home,QB,jayden-daniels,23,bs11062
 615,home,RB,bijan-robinson,6,bs11063
 615,home,TE,mike-gesicki,0,bs11066

@@ -74,6 +74,9 @@ site/            HTML/JS/CSS (client-rendered pages)
 - Wk 4 Raging Marshalls, Blake Grupe: Drive Entries 5 → **7** (matches the workbook and the Drive final 74 = 72 + 2).
 - 2024 playoffs are missing from DATA_Boxscore_Playoffs. Backfill from the workbook 2024 panels: semis (1) BB 133–(4) NH 108, (2) CC 153–(3) 499 86; Becker Bowl XIV CC 142–BB 109; Pro Bowl Boneheads 116–Knuckleheads 101; Futures Originalists 132–Expansionists 78. Player-level playoff entries are in the same panels.
 - All 112 regular-season team-week scores in Drive match the workbook. Matchup pairings were not independently checked (no ESPN 2024 pull yet).
+- **Exhibition lineups from 2024** (Kasey, 2026-12-03): the Pro Bowl panels' slot labels are wrong; the second "RB"
+  row is a FLEX and the FLEX WR is the WR/TE slot (checked: true in all four 2024–25 lineups). The Futures Game has
+  no D/ST: store it as an empty D/ST slot (blank player, 0 points).
 ### 2025
 - **Ninja Hippos Wk 10: Emari Demercado 7 → 10** in the workbook (ESPN boxscore). NH Wk 10 raw becomes 108, the game is a **110–110 tie that NH wins at home** over the Arms (matches the Jay Cutler Award writeup). NH season raw total 1,491 (matches the Grand Totals panel).
 - Every other 2025 regular-season team-week (111 of 112) matches ESPN exactly. Playoff scores match too: semis RM 144 (136+8)–CC 140, 499 108 (100+8)–NH 87; Becker Bowl XV RM 119–499 107.

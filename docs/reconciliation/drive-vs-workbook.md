@@ -7,7 +7,7 @@ team-season (raw, no home bonus). Workbook = Σ player-row weekly points in
 differences ≤ 16 pts (docs/data-audit.md §3). Workbook blocks are matched to franchises by the audit §2
 lineage name for that season (ignoring case and punctuation).
 
-**94 team-seasons compared; 10 differ; largest difference 16 pts.**
+**94 team-seasons compared; 9 differ; largest difference 16 pts.**
 
 ## Team-season totals
 
@@ -106,9 +106,9 @@ lineage name for that season (ignoring case and punctuation).
 | 2024 | CC | Christian Coalition | 1426 | 1426 |  |
 | 2024 | LM | Lodge Moose | 1326 | 1326 |  |
 | 2024 | NH | Ninja Hippos | 1450 | 1450 |  |
-| 2024 | RM | Raging Marshalls | 1338 | 1340 | -2 |
+| 2024 | RM | Raging Marshalls | 1340 | 1340 |  |
 
-## Team-weeks that differ (15)
+## Team-weeks that differ (12)
 
 | Season | Week | Franchise | Drive | Workbook | Drive − Workbook |
 |---|---:|---|---:|---:|---:|
@@ -124,9 +124,6 @@ lineage name for that season (ignoring case and punctuation).
 | 2015 | 14 | Arms | 112 | 108 | +4 |
 | 2019 | 7 | Arms | 55 | 57 | -2 |
 | 2019 | 4 | RM | 101 | 98 | +3 |
-| 2024 | 3 | LM | 118 | 120 | -2 |
-| 2024 | 4 | LM | 87 | 85 | +2 |
-| 2024 | 4 | RM | 70 | 72 | -2 |
 
 ## Name and layout notes (4)
 

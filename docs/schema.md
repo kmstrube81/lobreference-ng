@@ -291,6 +291,7 @@ the value they expect (`from`); the importer refuses to run if the imported valu
 | `playoff_seed` | `game_id`, `side`, `from`, `to` | importers |
 | `start_points` | `table` (`starts`/`playoff_starts`), `source_ref` (raw entry ID, e.g. `bs3065`), `from`, `to` | importers |
 | `start_player` | same as `start_points`, but `from`/`to` are `player_id`s (who made the start) | importers |
+| `start_game` | same as `start_points`, but `from`/`to` are `game_id`s (a start filed under the wrong game; side and slot stay) | importers |
 | `position_exception` | `player_id`, `season`, `position` | validation (L10) |
 
 Example of the validation-only type:
@@ -378,6 +379,7 @@ for that season; owner tenures reference existing owners and franchises.
   are the 2024 corrections in decisions §6; 171, 274 and 491 are new and will appear in the 2a reconciliation report.
 - Drive Entries record a per-start position that differs from Player_Index for 4 players: Taysom Hill (QB in 2021),
   Terrelle Pryor Sr. (QB in 2013), Antonio Gibson (WR once in 2022, FLEX), Calvin Ridley (RB once in 2024, FLEX,
-  entry `bs11599`, likely a typo). Hill and Pryor need `position_exception` entries; the FLEX ones are eligible anyway.
+  entry `bs11599`: a typo in the Drive entry's position field, which isn't stored; checked in 2e, no fix needed). Hill and Pryor need
+  `position_exception` entries; the FLEX ones are eligible anyway.
 - Playoff finals that don't equal starts (+ HFA for home): games 62 (2020 Championship, home off by 1) and 73 (2021
   Fifth place, away off by 3).
