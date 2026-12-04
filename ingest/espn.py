@@ -8,6 +8,12 @@ Usage:
   python -m ingest.espn status                         # are the cookies available? (never prints them)
   python -m ingest.espn season --season 2025           # -> data/raw/espn/2025/season.json
   python -m ingest.espn weeks --season 2025 --weeks 1-17   # -> data/raw/espn/2025/week-NN.json
+  python -m ingest.espn draft --season 2026            # -> data/raw/espn/2026/draft.json + player-totals-2025.json
+
+`draft` saves the season's draft (auction price and keeper flag per pick) and, for every drafted player, his full
+previous-season fantasy total (all NFL weeks), which the keeper-cost formula needs: cost = ceil(previous total / 2)
+(Kasey, 2026-12-04). ESPN can't hold the league's per-team budgets, so its keeper prices are adjusted ("fudged") to
+balance; the ledger uses the formula (budget reconciliation, docs/decisions.md §3).
 
 Failure modes are loud on purpose: 401/403 -> EspnAuthError ("refresh the cookies"); a non-JSON or reshaped response
 -> EspnSchemaError. Tests use saved JSON only (no network).
@@ -72,11 +78,14 @@ def league_url(season: int) -> str:
     return f"{BASE_URL}seasons/{season}/segments/0/leagues/{LEAGUE_ID}"
 
 
-def fetch_json(season: int, params: list[tuple[str, str]], session=None) -> dict:
+def fetch_json(
+    season: int, params: list[tuple[str, str]], session=None, headers: dict | None = None, check_league: bool = True
+) -> dict:
     import requests
 
     http = session or requests
-    resp = http.get(league_url(season), params=params, cookies=cookies(), timeout=TIMEOUT)
+    extra = {"headers": headers} if headers else {}
+    resp = http.get(league_url(season), params=params, cookies=cookies(), timeout=TIMEOUT, **extra)
     if resp.status_code in (401, 403):
         raise EspnAuthError(
             f"ESPN returned {resp.status_code}: the espn_s2/SWID cookies are missing or expired; refresh them"
@@ -86,7 +95,7 @@ def fetch_json(season: int, params: list[tuple[str, str]], session=None) -> dict
         data = resp.json()
     except ValueError as e:  # ESPN serves an HTML login page with 200 when cookies are bad
         raise EspnSchemaError("ESPN did not return JSON (login page?): refresh the cookies") from e
-    if not isinstance(data, dict) or data.get("id") != LEAGUE_ID:
+    if not isinstance(data, dict) or (check_league and data.get("id") != LEAGUE_ID):
         raise EspnSchemaError(f"unexpected response shape for league {LEAGUE_ID}: keys {sorted(data)[:10]}")
     return data
 
@@ -97,6 +106,17 @@ def season_params() -> list[tuple[str, str]]:
 
 def week_params(week: int) -> list[tuple[str, str]]:
     return [("view", "mBoxscore"), ("view", "mMatchupScore"), ("scoringPeriodId", str(week))]
+
+
+def draft_params() -> list[tuple[str, str]]:
+    return [("view", "mDraftDetail"), ("view", "mTeam"), ("view", "mSettings")]
+
+
+def player_filter(espn_ids: list[int]) -> dict:
+    """X-Fantasy-Filter header for kona_player_info: just these players (season stats come back per player)."""
+    return {
+        "X-Fantasy-Filter": json.dumps({"players": {"filterIds": {"value": sorted(espn_ids)}, "limit": len(espn_ids)}})
+    }
 
 
 # ---------------------------------------------------------------- privacy (CLAUDE.md: public repo)
@@ -221,6 +241,52 @@ def parse_lineups(data: dict, week: int) -> list[dict]:
 
 
 # ---------------------------------------------------------------- CLI
+def parse_draft(data: dict) -> list[dict]:
+    """One row per draft pick: overall pick, franchise, ESPN player id, price (bidAmount), keeper flag. Empty when
+    the response has no draft (the view wasn't requested, or the draft hasn't happened)."""
+    _require(data, "draftDetail", where="draft")
+    rows = []
+    for p in data["draftDetail"].get("picks") or []:
+        _require(p, "playerId", "teamId", "bidAmount", "keeper", where="draft pick")
+        if p["teamId"] not in FRANCHISE:
+            raise EspnSchemaError(f"draft pick: unknown ESPN team id {p['teamId']}")
+        rows.append({"pick": p.get("overallPickNumber"), "franchise_id": FRANCHISE[p["teamId"]],
+                     "espn_id": p["playerId"], "price": p["bidAmount"], "keeper": bool(p["keeper"])})  # fmt: skip
+    return rows
+
+
+def parse_season_totals(data: dict, season: int) -> dict[int, float]:
+    """kona_player_info response -> ESPN player id: full-season applied total for `season` (actual stats,
+    statSourceId 0; season split, statSplitTypeId 0). Players with no stats that season are left out."""
+    _require(data, "players", where="player totals")
+    out = {}
+    for entry in data["players"]:
+        player = entry.get("player") or {}
+        for s in player.get("stats") or []:
+            if s.get("seasonId") == season and s.get("statSourceId") == 0 and s.get("statSplitTypeId") == 0:
+                out[entry["id"]] = s.get("appliedTotal", 0.0)
+    return out
+
+
+def fetch_draft(season: int) -> list[Path]:
+    """draft.json for `season` + player-totals-<season-1>.json for every drafted player."""
+    data = fetch_json(season, draft_params())
+    picks = parse_draft(data)  # fail before saving if the shape is wrong
+    if not picks:
+        raise EspnSchemaError(f"{season}: ESPN returned no draft picks")
+    written = [save(data, ESPN_DIR / str(season) / "draft.json")]
+    prev = season - 1
+    ids = sorted({p["espn_id"] for p in picks})
+    totals = fetch_json(prev, [("view", "kona_player_info")], headers=player_filter(ids), check_league=False)
+    found = parse_season_totals(totals, prev)
+    if not found:
+        raise EspnSchemaError(f"{prev}: ESPN returned no season totals for the {season} draft's players")
+    written.append(save(totals, ESPN_DIR / str(season) / f"player-totals-{prev}.json"))
+    print(f"espn: {season} draft: {len(picks)} picks ({sum(p['keeper'] for p in picks)} keepers); "
+          f"{prev} totals for {len(found)} of {len(ids)} players", flush=True)  # fmt: skip
+    return written
+
+
 def _weeks(spec: str) -> list[int]:
     out: list[int] = []
     for part in spec.split(","):
@@ -238,11 +304,16 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("weeks")
     p.add_argument("--season", type=int, required=True)
     p.add_argument("--weeks", required=True, help="e.g. 1-17 or 1,3,5")
+    p = sub.add_parser("draft")
+    p.add_argument("--season", type=int, required=True)
     args = ap.parse_args(argv)
     try:
         if args.cmd == "status":
             cookies()
             print("espn: ESPN_S2 and ESPN_SWID are set")
+        elif args.cmd == "draft":
+            for path in fetch_draft(args.season):
+                print(f"espn: wrote {path.relative_to(ROOT)}")
         elif args.cmd == "season":
             path = save(fetch_json(args.season, season_params()), ESPN_DIR / str(args.season) / "season.json")
             print(f"espn: wrote {path.relative_to(ROOT)}")

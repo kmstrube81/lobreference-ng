@@ -13,6 +13,11 @@ on:
         description: "Scoring periods, e.g. 1-17 or 1,3,5 (leave empty to fetch only season.json)"
         required: false
         default: ""
+      draft:
+        description: "Also fetch the draft (auction prices, keepers) and the previous season's player totals"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +34,7 @@ jobs:
     env:
       SEASON: ${{ inputs.season }}
       WEEKS: ${{ inputs.weeks }}
+      DRAFT: ${{ inputs.draft }}
     steps:
       - uses: actions/checkout@v7
 
@@ -54,6 +60,7 @@ jobs:
         run: |
           python -m ingest.espn season --season "$SEASON"
           if [ -n "$WEEKS" ]; then python -m ingest.espn weeks --season "$SEASON" --weeks "$WEEKS"; fi
+          if [ "$DRAFT" = "true" ]; then python -m ingest.espn draft --season "$SEASON"; fi
 
       - name: Regenerate raw manifest
         run: python ingest/raw_manifest.py
@@ -68,8 +75,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add data/raw/espn data/raw/MANIFEST.md data/raw/gid_map.csv
-          git commit -m "ESPN ${SEASON} raw pull (weeks: ${WEEKS:-none}); personal fields stripped"
+          git commit -m "ESPN ${SEASON} raw pull (weeks: ${WEEKS:-none}; draft: ${DRAFT}); personal fields stripped"
           git push origin "$branch"
           gh pr create --base main --head "$branch" \
-            --title "ESPN ${SEASON} raw pull (weeks: ${WEEKS:-none})" \
+            --title "ESPN ${SEASON} raw pull (weeks: ${WEEKS:-none}; draft: ${DRAFT})" \
             --body "Fetched by the ingest workflow (run ${GITHUB_RUN_ID}). Raw JSON only; personal member fields stripped by ingest/espn.py. PRs opened with GITHUB_TOKEN don't trigger other workflows: run the **check** workflow on this branch (Actions > check > Run workflow) before merging."

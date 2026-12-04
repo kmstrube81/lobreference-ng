@@ -206,3 +206,57 @@ def test_missing_cookies_fail_before_any_request(monkeypatch):
     with pytest.raises(espn.EspnAuthError, match="must be set"):
         espn.fetch_json(2025, espn.season_params(), session=s)
     assert s.calls == []
+
+
+# ---------------------------------------------------------------- draft (synthetic responses: no saved draft yet)
+DRAFT = {"id": espn.LEAGUE_ID, "draftDetail": {"drafted": True, "picks": [
+    {"overallPickNumber": 1, "teamId": 4, "playerId": 4241389, "bidAmount": 140, "keeper": True},
+    {"overallPickNumber": 25, "teamId": 7, "playerId": 4890973, "bidAmount": 61, "keeper": False},
+]}}  # fmt: skip
+TOTALS = {"players": [
+    {"id": 4241389, "player": {"stats": [
+        {"seasonId": 2025, "statSourceId": 0, "statSplitTypeId": 0, "appliedTotal": 279.4},
+        {"seasonId": 2025, "statSourceId": 1, "statSplitTypeId": 0, "appliedTotal": 300.0},  # projection
+        {"seasonId": 2025, "statSourceId": 0, "statSplitTypeId": 1, "appliedTotal": 20.0},  # one week
+    ]}},
+    {"id": 4890973, "player": {"stats": []}},
+]}  # fmt: skip
+
+
+def test_parse_draft():
+    rows = espn.parse_draft(DRAFT)
+    assert rows == [
+        {"pick": 1, "franchise_id": "RM", "espn_id": 4241389, "price": 140, "keeper": True},
+        {"pick": 25, "franchise_id": "BB", "espn_id": 4890973, "price": 61, "keeper": False},
+    ]
+    assert espn.parse_draft({"draftDetail": {"drafted": True, "inProgress": False}}) == []
+    with pytest.raises(espn.EspnSchemaError):
+        espn.parse_draft({"draftDetail": {"picks": [{"teamId": 4, "playerId": 1}]}})
+    with pytest.raises(espn.EspnSchemaError):
+        espn.parse_draft({"draftDetail": {"picks": [{"teamId": 99, "playerId": 1, "bidAmount": 1, "keeper": False}]}})
+
+
+def test_parse_season_totals_uses_actual_full_season():
+    assert espn.parse_season_totals(TOTALS, 2025) == {4241389: 279.4}
+    assert espn.parse_season_totals(TOTALS, 2024) == {}
+
+
+def test_player_filter_header():
+    import json
+
+    f = json.loads(espn.player_filter([3, 1, 2])["X-Fantasy-Filter"])
+    assert f == {"players": {"filterIds": {"value": [1, 2, 3]}, "limit": 3}}
+
+
+def test_fetch_draft_writes_both_files(monkeypatch, tmp_path):
+    calls = []
+
+    def fake_fetch(season, params, session=None, headers=None, check_league=True):
+        calls.append((season, params, bool(headers), check_league))
+        return DRAFT if season == 2026 else TOTALS
+
+    monkeypatch.setattr(espn, "fetch_json", fake_fetch)
+    monkeypatch.setattr(espn, "ESPN_DIR", tmp_path)
+    paths = espn.fetch_draft(2026)
+    assert [p.name for p in paths] == ["draft.json", "player-totals-2025.json"]
+    assert calls[0][0] == 2026 and calls[1] == (2025, [("view", "kona_player_info")], True, False)
