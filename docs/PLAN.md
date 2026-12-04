@@ -13,7 +13,7 @@
 | 2b | Player identity + alias table | ☑ | `python -m ingest.aliases`: 3,106 of 3,108 labels mapped (2025 confirmed against ESPN starts); the 2 left are 2015 BB `D. Hopkins` (two players, no action). `ingest/players.py`: `players.espn_id`/`source`, 34 ESPN newcomers |
 | 2c | 2025 from workbook | ☑ | `ingest/recent_seasons.py` (2025 games/starts/playoffs, only the §6 diffs vs ESPN) + `ingest/workbook_awards.py` (2024–2025 award votes, parser proven on 2023); Pro Bowl/Futures 2025 moved to 2e |
 | 2d | ESPN fetcher + 2026 backfill | ☑ | 2026 weeks 1–12 imported from ESPN (`ingest/recent_seasons.py`, finished weeks only); workbook 2026 labels mapped and cross-checked: only the 2 audit diffs, ESPN wins. Re-run ingest for weeks 13+ as the season finishes |
-| 2e | Corrections + full validation green | ◐ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests. Left: 2024 playoffs + 2024/2025 Pro Bowl/Futures from the workbook panels |
+| 2e | Corrections + full validation green | ☑ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests; `ingest/workbook_playoffs.py`: 2024 semis/Becker Bowl + 2024–2025 Pro Bowl/Futures from the workbook panels, 2024 consolation/third place from ESPN weeks 15–16 (panels match ESPN exactly; `docs/reconciliation/workbook-playoffs.md`). Validation: 0 errors, 0 warnings |
 | 3a | CSV → SQLite → JSON build | ☐ | |
 | 3b | Derived stats + golden tests vs legacy | ☐ | |
 | 4a | Shared data module + standings page + Pages deploy | ☐ | |
@@ -171,7 +171,8 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 - Encode every item in `docs/decisions.md` §6 in `data/corrections.yaml`; importers apply them and log each one.
 - Add `position_exception` entries for players who started outside their main position (known: Taysom Hill 2021 QB,
   Terrelle Pryor Sr. 2013 QB; schema.md "Findings"), so slot eligibility (validate L10) passes.
-- Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included).
+- Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included). **Done:**
+  `ingest/workbook_playoffs.py`; conventions in decisions §6 2024.
 - Also the 2025 Pro Bowl (Boneheads 175–Knuckleheads 95) and Futures Game (Expansionists 83–Originalists 60) from the
   2025 panels (row 127; not in ESPN). Pro Bowl panels (2024, 2025) label the slots QB, RB, RB, WR, TE, FLEX, FLEX,
   DEF, K. Kasey: the labels are wrong, one FLEX is the WR/TE slot. Checked against positions: in all four lineups the

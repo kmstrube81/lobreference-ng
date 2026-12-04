@@ -28,7 +28,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from ingest import players, recent_seasons, workbook_awards
+from ingest import players, recent_seasons, workbook_awards, workbook_playoffs
 from ingest.common import DATA, RAW, REPORTS, ROOT, norm, read_kv, read_table, slug, write_table
 
 DRIVE = RAW / "drive"
@@ -459,7 +459,13 @@ class Importer:
         self.build_transactions()
         self.build_awards()
         workbook_awards.build(self.tables, self.note)  # 2024–2025 award votes (Phase 2c)
-        self.recent_seasonss = recent_seasons.build(self.tables, self.note, self.team_name)  # 2025 (Phase 2c)
+        # 2024 playoffs + 2024/2025 Pro Bowl and Futures Game from the workbook panels (Phase 2e); 2025's run right
+        # after that season's ESPN playoffs so playoff game_ids stay in date order.
+        self.playoff_panels = workbook_playoffs.PlayoffPanels(self.tables, self.note, self.team_name)
+        self.playoff_panels.run(2024)
+        self.recent_seasons = recent_seasons.build(
+            self.tables, self.note, self.team_name, after=self.playoff_panels.run
+        )  # 2025 workbook (Phase 2c), 2026+ ESPN (2d)
         corrections.apply(self.tables, corrections.load(), self.note)
 
     def run(self, data_dir: Path = DATA, reconcile: bool = True) -> None:
@@ -469,7 +475,8 @@ class Importer:
         if reconcile:
             RECON.parent.mkdir(parents=True, exist_ok=True)
             RECON.write_text(self.reconcile(), encoding="utf-8", newline="\n")
-            self.recent_seasonss.write_recon()
+            self.recent_seasons.write_recon()
+            self.playoff_panels.write_recon()
         IMPORT_LOG.parent.mkdir(parents=True, exist_ok=True)
         IMPORT_LOG.write_text(
             "# Drive import notes\n\n" + "\n".join(f"- {n}" for n in self.notes) + "\n", encoding="utf-8"

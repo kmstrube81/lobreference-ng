@@ -22,7 +22,7 @@
 | Seasons | Source of truth | Cross-checks |
 |---|---|---|
 | 2011–2023 | Google Drive DATA_* sheets (export once to CSV) | Workbook weekly sums (audit found per-season diffs ≤16 pts, review as needed) |
-| 2024 | Drive sheets, corrected per §6 | ESPN 2024 pull still useful to confirm matchup pairings |
+| 2024 | Drive sheets, corrected per §6; playoffs from the workbook panels + ESPN weeks 15–16 | ESPN regular-season pull still optional (matchup pairings) |
 | 2025 | **Weekly Scoring workbook**, corrected per §6 | ESPN 2025 season pull (Kasey uploaded it in chat on 2026-12-02; the Action will re-pull it into the repo): all 112 regular-season team-weeks and all playoff scores checked |
 | 2026+ | **ESPN** | Workbook used only as a secondary check |
  
@@ -34,6 +34,9 @@
 - Regular-season home-field bonus **varies by season** (Kasey, 2026-12-02): **0** (2011), **5** (2012–13), **3** (2014–23), **2** (2024 on; ESPN `homeTeamBonus: 2`). Stored per season in `seasons.home_bonus`.
 - Playoff home-field (Round 1 / Week 15): home team gets **5 + 3 × (difference in regular-season wins), max 17**; the difference is **floored at 0**, so a home team with the same or fewer wins gets 5 (Kasey, 2026-12-02). ESPN stores it as a matchup `adjustment` with reason "Playoff HFA" (2025: RM 9-5 vs CC 8-6 → +8; 499 9-5 vs NH 8-6 → +8). The Week 16 championship had no adjustment in 2025. **This formula applies from 2021**: it was changed after the lopsided 2020 Wild Card (BR @ CC, +47). The pre-2021 formula isn't documented; earlier playoff HFA values are stored as recorded.
 - Regular-season standings use **weeks 1–14 only** (2011: 1–13). Playoffs (Wk 15–16), Pro Bowl and Futures Game are stored separately and never feed standings.
+- **Fifth and seventh place from 2024** (Kasey, 2026-12-04): the week-15 games between seeds 5 v 6 and 7 v 8 are the
+  fifth- and seventh-place games. ESPN also schedules week-16 games among seeds 5–8 (it won't allow the placement games
+  in week 15 while the championship is in week 16); those are just for fun and are **not stored**.
 - **2011–2018 playoff games were two-week games.** Drive stores each as two rows; the earlier row is the first week (week 14 in 2011, week 15 in 2012–2018), the later row the second week (week 15 in 2011, week 16 in 2012–2018).
 - **Pro Bowl** starts do **not** count toward player point totals, but a Pro Bowl appearance **counts as a postseason award**.
 - **Futures Game**: a fun side game in **week 18**; some seasons have one, others don't (2024 so far). Futures Game starts count toward **neither** player point totals **nor** player awards.
@@ -77,6 +80,23 @@ site/            HTML/JS/CSS (client-rendered pages)
 - **Exhibition lineups from 2024** (Kasey, 2026-12-03): the Pro Bowl panels' slot labels are wrong; the second "RB"
   row is a FLEX and the FLEX WR is the WR/TE slot (checked: true in all four 2024–25 lineups). The Futures Game has
   no D/ST: store it as an empty D/ST slot (blank player, 0 points).
+- **Imported in 2e** (`ingest/workbook_playoffs.py`; 2024 playoff game IDs 93–100, 2025's Pro Bowl/Futures 107–108).
+  Every panel side adds up to the panel final (semis with the panel's "Homefield" 14, which is the 5 + 3×3 formula).
+  The 2024 "Semi-Finals/Becker Bowl Total Scoring" panel has one slip: BB Bills D/ST Wk 16 is 16 there, but 17 in the
+  Becker Bowl panel, the panel's own Total column, the 109 final and ESPN; 17 is used, no correction needed
+  (`docs/reconciliation/workbook-playoffs.md`).
+- **ESPN 2024 weeks 15–16** (Kasey ran the ingest, 2026-12-04; ESPN kept player points and every lineup adds up to
+  ESPN's team score): the semifinal and Becker Bowl panels match ESPN exactly (finals, seeds, HFA, every starter's
+  points), and those games take ESPN's slots (the panels have no slot labels). The games the panels don't have come
+  from ESPN (§3 placement rule): fifth place (5) LM 78 at RM 47, seventh place (7) Arms 76 at BR 95 (week 15); third
+  place (3) NH 140 at 499 126 (week 16). The week-16 5–8 games (BR–LM, Arms–RM) aren't stored. New ESPN players: J.J. McCarthy, Ko Kieft
+  (both RM, wk 15, 0 points).
+- Storage conventions (no league rule involved; tell me if you want them different):
+  - Pro Bowl: Boneheads away, Knuckleheads home, seed 1 for the division of the overall #1 playoff seed (how all eight
+    Drive Pro Bowls 2015–2023 are stored). Futures Game: Expansionists away (listed first, as away sides are in the
+    other panels), Originalists home, no seeds.
+  - Fallback only (unused now that ESPN gives the 2024 slots): a panel without slot labels gets slots in panel order:
+    the first QB/RB/WR/TE/D/ST/K takes its own slot, the next WR or TE takes WR/TE, other RB/WR/TE take FLEX1, FLEX2.
 ### 2025
 - **Ninja Hippos Wk 10: Emari Demercado 7 → 10** in the workbook (ESPN boxscore). NH Wk 10 raw becomes 108, the game is a **110–110 tie that NH wins at home** over the Arms (matches the Jay Cutler Award writeup). NH season raw total 1,491 (matches the Grand Totals panel).
 - Every other 2025 regular-season team-week (111 of 112) matches ESPN exactly. Playoff scores match too: semis RM 144 (136+8)–CC 140, 499 108 (100+8)–NH 87; Becker Bowl XV RM 119–499 107.
@@ -106,7 +126,7 @@ site/            HTML/JS/CSS (client-rendered pages)
 Open while logged in to ESPN (cookies are sent automatically) and save as JSON:
 - Season matchups/standings: `.../seasons/{YEAR}/segments/0/leagues/959021?view=mTeam&view=mMatchupScore&view=mSettings`
 - Weekly lineups with player points: `.../seasons/{YEAR}/segments/0/leagues/959021?view=mBoxscore&view=mMatchupScore&scoringPeriodId={WEEK}`. In the response: `schedule[].home|away.rosterForCurrentScoringPeriod.entries[]` → `lineupSlotId` (20 = bench, 21 = IR), `playerPoolEntry.player.fullName`, `playerPoolEntry.appliedStatTotal`.
-- Still optional: 2024 season pull (to confirm matchup pairings).
+- Still optional: 2024 regular-season pull (weeks 1–14, to confirm matchup pairings). Weeks 15–16 pulled 2026-12-04.
 ## 8. Phases
  
 1. Schema + repo skeleton.

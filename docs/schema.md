@@ -174,8 +174,10 @@ Season, week and franchise come from the game (no duplication). Bench and IR pla
 ## playoff_games
 
 All postseason and exhibition games: playoffs, consolation games, Pro Bowl, Futures Game. Never feed standings.
-Filled by 2a (DATA_Boxscore_Playoffs Final, 2011–2023), 2e (2024 from workbook panels, decisions §6), 2c (2025 from
-ESPN), 2d (2026+).
+Filled by 2a (DATA_Boxscore_Playoffs Final, 2011–2023), 2e (2024 playoffs and the 2024–2025 Pro Bowl / Futures Game
+from the workbook panels, the 2024 consolation/third-place games from ESPN, `ingest/workbook_playoffs.py`, decisions §6), 2c (2025 from ESPN), 2d (2026+). Game IDs after
+Drive's 1–92 are assigned in date order. Pro Bowl: `BONE` away, `KNUCK` home, seed 1 for the division of the overall #1
+seed (as Drive stores 2015–2023). Futures Game: `EXP` away, `ORIG` home, no seeds.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -207,10 +209,12 @@ ESPN), 2d (2026+).
 
 Code 4 is unused in the data; it is left unassigned rather than reused.
 
-From ESPN (2025+, `ingest/recent_seasons.py` `playoff_type`), the same scheme as Drive 2019–2023: week 15 winners
-bracket = 2 (semifinal), losers consolation ladder = 6; week 16 winners bracket = 1, winners consolation ladder = 3,
-losers ladder = 5 between the two week-15 ladder winners and 7 between the two losers. Seeds are ESPN `playoffSeed`
-(5–8 for the consolation teams), `hfa_adjustment` the home side's matchup `adjustment`.
+From ESPN (2024+, `ingest/recent_seasons.py` `playoff_type`; decisions §3, Kasey 2026-12-04): week 15 winners bracket
+= 2 (semifinal); week 15 losers consolation ladder = **5 (seeds 5 v 6) and 7 (seeds 7 v 8)**, the real fifth- and
+seventh-place games; week 16 winners bracket = 1, winners consolation ladder = 3. Week-16 losers-ladder games are
+ESPN-only filler (ESPN won't schedule 5th/7th in week 15 alongside a week-16 final) and are **not stored**. So from
+2024 there is no type 6. Seeds are ESPN `playoffSeed` (5–8 for the consolation teams), `hfa_adjustment` the home
+side's matchup `adjustment`.
 
 ## playoff_starts
 
