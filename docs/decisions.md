@@ -34,6 +34,9 @@
 - Regular-season home-field bonus **varies by season** (Kasey, 2026-12-02): **0** (2011), **5** (2012–13), **3** (2014–23), **2** (2024 on; ESPN `homeTeamBonus: 2`). Stored per season in `seasons.home_bonus`.
 - Playoff home-field (Round 1 / Week 15): home team gets **5 + 3 × (difference in regular-season wins), max 17**; the difference is **floored at 0**, so a home team with the same or fewer wins gets 5 (Kasey, 2026-12-02). ESPN stores it as a matchup `adjustment` with reason "Playoff HFA" (2025: RM 9-5 vs CC 8-6 → +8; 499 9-5 vs NH 8-6 → +8). The Week 16 championship had no adjustment in 2025. **This formula applies from 2021**: it was changed after the lopsided 2020 Wild Card (BR @ CC, +47). The pre-2021 formula isn't documented; earlier playoff HFA values are stored as recorded.
 - Regular-season standings use **weeks 1–14 only** (2011: 1–13). Playoffs (Wk 15–16), Pro Bowl and Futures Game are stored separately and never feed standings.
+- **Fifth and seventh place from 2024** (Kasey, 2026-12-04): the week-15 games between seeds 5 v 6 and 7 v 8 are the
+  fifth- and seventh-place games. ESPN also schedules week-16 games among seeds 5–8 (it won't allow the placement games
+  in week 15 while the championship is in week 16); those are just for fun and are **not stored**.
 - **2011–2018 playoff games were two-week games.** Drive stores each as two rows; the earlier row is the first week (week 14 in 2011, week 15 in 2012–2018), the later row the second week (week 15 in 2011, week 16 in 2012–2018).
 - **Pro Bowl** starts do **not** count toward player point totals, but a Pro Bowl appearance **counts as a postseason award**.
 - **Futures Game**: a fun side game in **week 18**; some seasons have one, others don't (2024 so far). Futures Game starts count toward **neither** player point totals **nor** player awards.
@@ -77,7 +80,7 @@ site/            HTML/JS/CSS (client-rendered pages)
 - **Exhibition lineups from 2024** (Kasey, 2026-12-03): the Pro Bowl panels' slot labels are wrong; the second "RB"
   row is a FLEX and the FLEX WR is the WR/TE slot (checked: true in all four 2024–25 lineups). The Futures Game has
   no D/ST: store it as an empty D/ST slot (blank player, 0 points).
-- **Imported in 2e** (`ingest/workbook_playoffs.py`; 2024 playoff game IDs 93–102, 2025's Pro Bowl/Futures 111–112).
+- **Imported in 2e** (`ingest/workbook_playoffs.py`; 2024 playoff game IDs 93–100, 2025's Pro Bowl/Futures 107–108).
   Every panel side adds up to the panel final (semis with the panel's "Homefield" 14, which is the 5 + 3×3 formula).
   The 2024 "Semi-Finals/Becker Bowl Total Scoring" panel has one slip: BB Bills D/ST Wk 16 is 16 there, but 17 in the
   Becker Bowl panel, the panel's own Total column, the 109 final and ESPN; 17 is used, no correction needed
@@ -85,8 +88,8 @@ site/            HTML/JS/CSS (client-rendered pages)
 - **ESPN 2024 weeks 15–16** (Kasey ran the ingest, 2026-12-04; ESPN kept player points and every lineup adds up to
   ESPN's team score): the semifinal and Becker Bowl panels match ESPN exactly (finals, seeds, HFA, every starter's
   points), and those games take ESPN's slots (the panels have no slot labels). The games the panels don't have come
-  from ESPN, with the 2025 type mapping: consolation ladder (6) LM 78 at RM 47, Arms 76 at BR 95; third place (3)
-  NH 140 at 499 126; fifth (5) BR 111 at LM 89; seventh (7) Arms 54 at RM 92. New ESPN players: J.J. McCarthy, Ko Kieft
+  from ESPN (§3 placement rule): fifth place (5) LM 78 at RM 47, seventh place (7) Arms 76 at BR 95 (week 15); third
+  place (3) NH 140 at 499 126 (week 16). The week-16 5–8 games (BR–LM, Arms–RM) aren't stored. New ESPN players: J.J. McCarthy, Ko Kieft
   (both RM, wk 15, 0 points).
 - Storage conventions (no league rule involved; tell me if you want them different):
   - Pro Bowl: Boneheads away, Knuckleheads home, seed 1 for the division of the overall #1 playoff seed (how all eight

@@ -27,11 +27,9 @@ def test_2024_games_match_decisions_6():
         ("15", "2", "NH", "BB", "4", "1", "14", "108", "133", "workbook"),  # BB 119 + 14 HFA
         ("15", "2", "499", "CC", "3", "2", "14", "86", "153", "workbook"),  # CC 139 + 14 HFA
         ("16", "1", "CC", "BB", "2", "1", "0", "142", "109", "workbook"),  # Becker Bowl XIV
-        ("15", "6", "LM", "RM", "6", "5", "0", "78", "47", "espn"),  # consolation ladder (ESPN pull, not in panels)
-        ("15", "6", "Arms", "BR", "8", "7", "0", "76", "95", "espn"),
+        ("15", "5", "LM", "RM", "6", "5", "0", "78", "47", "espn"),  # fifth place (ESPN pull, not in panels)
+        ("15", "7", "Arms", "BR", "8", "7", "0", "76", "95", "espn"),  # seventh place
         ("16", "3", "NH", "499", "4", "3", "0", "140", "126", "espn"),  # third place
-        ("16", "5", "BR", "LM", "7", "6", "0", "111", "89", "espn"),  # ladder winners
-        ("16", "7", "Arms", "RM", "8", "5", "0", "54", "92", "espn"),  # ladder losers
         ("17", "0", "BONE", "KNUCK", "1", "2", "0", "116", "101", "workbook"),  # #1 seed BB is a Bonehead
         ("18", "8", "EXP", "ORIG", "", "", "0", "78", "132", "workbook"),
     }

@@ -38,19 +38,23 @@ class SeasonImportError(RuntimeError):
     pass
 
 
-def playoff_type(tier: str, week: int, first_week: int, ladder_winners: set[str], sides: tuple[str, str]) -> int:
-    """ESPN bracket tier -> playoff type code (docs/schema.md), same scheme as Drive 2019–2023 (4-team bracket +
-    5–8 consolation ladder): week 15 winners bracket = 2 (semifinal, Drive's "Wild Card"), losers ladder = 6;
-    week 16 winners bracket = 1 (Becker Bowl), winners consolation = 3 (third place), losers ladder = 5 between the
-    two week-15 ladder winners, 7 between the two losers."""
+def playoff_type(tier: str, week: int, first_week: int, seeds: tuple[int, int]) -> int | None:
+    """ESPN bracket tier -> playoff type code (docs/schema.md); None for a game that isn't stored.
+
+    From 2024 (Kasey, 2026-12-04; decisions §3): week 15 winners bracket = 2 (semifinal, Drive's "Wild Card"); the
+    week-15 losers-ladder games ARE the fifth-place (seeds 5 v 6) and seventh-place (7 v 8) games. Week 16 winners
+    bracket = 1 (Becker Bowl), winners consolation = 3 (third place). Week-16 losers-ladder games exist only because
+    ESPN won't schedule the real 5th/7th place games in week 16; they're ignored (None)."""
     if week == first_week:
-        codes = {"WINNERS_BRACKET": 2, "LOSERS_CONSOLATION_LADDER": 6}
+        if tier == "LOSERS_CONSOLATION_LADDER":
+            pair = set(seeds)
+            if pair not in ({5, 6}, {7, 8}):
+                raise SeasonImportError(f"week {week} ladder game between seeds {seeds}: expected 5 v 6 or 7 v 8")
+            return 5 if pair == {5, 6} else 7
+        codes = {"WINNERS_BRACKET": 2}
     elif week == first_week + 1:
         if tier == "LOSERS_CONSOLATION_LADDER":
-            won = {s in ladder_winners for s in sides}
-            if len(won) != 1:
-                raise SeasonImportError(f"week {week} ladder game {sides}: one week-15 winner and one loser")
-            return 5 if won == {True} else 7
+            return None
         codes = {"WINNERS_BRACKET": 1, "WINNERS_CONSOLATION_LADDER": 3}
     else:
         codes = {}
@@ -212,15 +216,15 @@ class SeasonImport:
     # ------------------------------------------------------------ playoffs (ESPN)
     def _playoffs(self, season: int, weeks: int, rows: list[dict], seeds: dict[str, int]) -> None:
         next_id = max(g["game_id"] for g in self.tables["playoff_games"]) + 1
-        ladder_winners: set[str] = set()
         for r in rows:
             week = r["period"]
             if r["away_adjustment"]:
                 raise SeasonImportError(f"{season} wk {week}: adjustment on the away side {r}")
             sides = (r["away_franchise"], r["home_franchise"])
-            typ = playoff_type(r["tier"], week, weeks + 1, ladder_winners, sides)
-            if typ == 6:  # home wins ties (decisions §3)
-                ladder_winners.add(sides[1] if r["home_total"] >= r["away_total"] else sides[0])
+            typ = playoff_type(r["tier"], week, weeks + 1, (seeds[sides[0]], seeds[sides[1]]))
+            if typ is None:
+                self.note(f"{season} wk {week} {sides[0]} at {sides[1]}: week-16 consolation game, not stored")
+                continue
             g = {"game_id": next_id, "season": season, "week": week, "type_code": typ, "away_side": sides[0],
                  "home_side": sides[1], "away_seed": seeds[sides[0]], "home_seed": seeds[sides[1]],
                  "hfa_adjustment": int(r["home_adjustment"]), "away_final": int(r["away_total"]),

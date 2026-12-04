@@ -47,13 +47,11 @@ def test_2025_playoffs():
     assert got == {
         ("15", "2", "CC", "RM", "140", "144"),  # semis: RM 136 + 8 HFA
         ("15", "2", "NH", "499", "87", "108"),  # 499 100 + 8 HFA
-        ("15", "6", "BB", "Arms", "118", "119"),
-        ("15", "6", "LM", "BR", "123", "87"),
+        ("15", "5", "BB", "Arms", "118", "119"),  # fifth place: seeds 6 v 5 (Kasey 2026-12-04)
+        ("15", "7", "LM", "BR", "123", "87"),  # seventh place: seeds 8 v 7
         ("16", "1", "499", "RM", "107", "119"),  # Becker Bowl XV
         ("16", "3", "CC", "NH", "121", "131"),
-        ("16", "5", "LM", "Arms", "29", "114"),
-        ("16", "7", "BR", "BB", "67", "117"),
-    }
+    }  # week-16 losers-ladder games (LM-Arms, BR-BB) are ESPN-only filler, not stored
 
 
 def test_2025_wk15_arms_empty_dst_slot():
@@ -64,23 +62,25 @@ def test_2025_wk15_arms_empty_dst_slot():
 
 
 @pytest.mark.parametrize(
-    ("tier", "week", "winners", "sides", "code"),
+    ("tier", "week", "seeds", "code"),
     [
-        ("WINNERS_BRACKET", 15, set(), ("CC", "RM"), 2),
-        ("LOSERS_CONSOLATION_LADDER", 15, set(), ("BB", "Arms"), 6),
-        ("WINNERS_BRACKET", 16, set(), ("499", "RM"), 1),
-        ("WINNERS_CONSOLATION_LADDER", 16, set(), ("CC", "NH"), 3),
-        ("LOSERS_CONSOLATION_LADDER", 16, {"Arms", "LM"}, ("LM", "Arms"), 5),
-        ("LOSERS_CONSOLATION_LADDER", 16, {"Arms", "LM"}, ("BR", "BB"), 7),
+        ("WINNERS_BRACKET", 15, (4, 1), 2),
+        ("LOSERS_CONSOLATION_LADDER", 15, (6, 5), 5),
+        ("LOSERS_CONSOLATION_LADDER", 15, (8, 7), 7),
+        ("WINNERS_BRACKET", 16, (2, 1), 1),
+        ("WINNERS_CONSOLATION_LADDER", 16, (4, 3), 3),
+        ("LOSERS_CONSOLATION_LADDER", 16, (8, 5), None),  # ESPN-only filler, not stored
     ],
 )
-def test_playoff_type(tier, week, winners, sides, code):
-    assert recent_seasons.playoff_type(tier, week, 15, winners, sides) == code
+def test_playoff_type(tier, week, seeds, code):
+    assert recent_seasons.playoff_type(tier, week, 15, seeds) == code
 
 
 def test_unknown_tier_fails_loudly():
     with pytest.raises(recent_seasons.SeasonImportError, match="no type code"):
-        recent_seasons.playoff_type("SOMETHING_NEW", 15, 15, set(), ("CC", "RM"))
+        recent_seasons.playoff_type("SOMETHING_NEW", 15, 15, (4, 1))
+    with pytest.raises(recent_seasons.SeasonImportError, match="5 v 6 or 7 v 8"):
+        recent_seasons.playoff_type("LOSERS_CONSOLATION_LADDER", 15, 15, (7, 5))
 
 
 # ---------------------------------------------------------------- 2026 (ESPN is the source; Phase 2d)

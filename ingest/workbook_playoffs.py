@@ -1,7 +1,7 @@
 """Phase 2e: playoff and exhibition games from the workbook side panels (decisions §6).
 
   2024  semifinals, Becker Bowl XIV, Pro Bowl, Futures Game (DATA_Boxscore_Playoffs stops at 2023), plus the
-        consolation ladder and third-place games from the saved ESPN pull of weeks 15–16 (not in the panels); the
+        fifth-, seventh- and third-place games from the saved ESPN pull of weeks 15–16 (not in the panels); the
         panel games are checked against that pull and take ESPN's slots
   2025  Pro Bowl, Futures Game (not on ESPN; the 2025 playoffs come from ESPN in ingest/recent_seasons.py)
 
@@ -190,7 +190,7 @@ class PlayoffPanels:
         seeds = {espn.FRANCHISE[t["id"]]: t["playoffSeed"] for t in data["teams"]}
         by_espn = {p["espn_id"]: p["player_id"] for p in self.tables["players"] if p["espn_id"] is not None}
         panel = {(g["week"], g["away_side"], g["home_side"]): (g, sides) for g, sides, _, _ in panel_games}
-        matched, out, ladder_winners = set(), [], set()
+        matched, out = set(), []
         for r in sorted(espn.parse_schedule(data), key=lambda r: (r["period"], r["espn_id"])):
             week = r["period"]
             if week < week1:
@@ -198,9 +198,10 @@ class PlayoffPanels:
             if not r["decided"]:
                 raise PlayoffPanelError(f"{season} wk {week}: ESPN game not final")
             sides = (r["away_franchise"], r["home_franchise"])
-            typ = playoff_type(r["tier"], week, week1, ladder_winners, sides)
-            if typ == 6:  # home wins ties (decisions §3)
-                ladder_winners.add(sides[1] if r["home_total"] >= r["away_total"] else sides[0])
+            typ = playoff_type(r["tier"], week, week1, (seeds[sides[0]], seeds[sides[1]]))
+            if typ is None:
+                self.note(f"{season} wk {week} {sides[0]} at {sides[1]}: week-16 consolation game, not stored")
+                continue
             path = espn_dir / f"week-{week:02d}.json"
             rows = espn.parse_lineups(json.loads(path.read_text(encoding="utf-8")), week)
             lineups = {}
