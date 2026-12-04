@@ -90,6 +90,7 @@ site/            HTML/JS/CSS (client-rendered pages)
 - **Player names from ESPN** (Kasey, 2026-12-03): players.csv gains `espn_id` + `source`; 2025+ newcomers come from
   ESPN. Six players ESPN spells differently are linked to their existing ids and take ESPN's name: Aaron Jones Sr.,
   James Cook III, Kyle Pitts Sr., Matthew Stafford, Hollywood Brown (Marquise Brown), Eddy Pineiro (`ingest/players.py`).
+  2026 pull (Kasey, 2026-12-04): Deebo Samuel Sr. and Chig Okonkwo (Chigoziem Okonkwo) linked the same way.
 - Workbook labels vs ESPN 2025 Wk 1–14 starts: every label confirmed by name + points, except `Buccanneers` (BB Wk 3,
   misspelling; points match), `Mar. Brown` (= Hollywood Brown), `E. Demercado` (the fix above) and RM `J. Bates` Wk 2
   (above).
