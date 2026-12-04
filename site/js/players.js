@@ -12,9 +12,8 @@
 //   build (build/players.py, golden-tested against the legacy Player_Index tabs).
 // - The FLEX position filter matches RB, WR and TE (the legacy filter compared "FLEX" to the position text, so it
 //   matched no one).
-// - The Team and Year filters also narrow the rows to players with a start there ("Only players with starts"
-//   checkbox, on by default when a team or year is picked); the legacy page listed every player with "--".
-// - Picking a team or year sorts by that block's rank (the legacy page kept all-time order).
+// - Picking a team or year sorts by that block's rank, so players with no starts there ("--") drop to the bottom
+//   (the legacy page kept all-time order).
 // - Scope, position, team and year are in the query string (?scope=post&team=BB&year=2020).
 
 import { franchises, index, load } from "./data.js";
@@ -49,8 +48,6 @@ function matches(row) {
   const pos = st.pos;
   if (pos && !(pos === "FLEX" ? ["RB", "WR", "TE"].includes(row.position) : row.position === pos)) return false;
   if (st.q && !row.name.toLowerCase().includes(st.q)) return false;
-  if (st.only && st.team && !row.franchises[st.team]) return false;
-  if (st.only && st.year && !row.seasons[st.year]) return false;
   return true;
 }
 
@@ -152,7 +149,6 @@ async function main() {
   st.pos = POSITIONS.includes(param("pos")) ? param("pos") : "";
   st.team = codes.includes(param("team")) ? param("team") : "";
   st.year = years.includes(Number(param("year"))) ? String(Number(param("year"))) : "";
-  st.only = true;
   st.q = "";
 
   const posSel = document.getElementById("pos");
@@ -187,7 +183,6 @@ async function main() {
     syncControls();
     changed();
   });
-  document.getElementById("only").addEventListener("change", (e) => ((st.only = e.target.checked), changed()));
   document.getElementById("q").addEventListener("input", (e) => ((st.q = e.target.value.trim().toLowerCase()), (st.page = 1), draw()));
   for (const b of document.querySelectorAll("[data-scope]")) {
     b.addEventListener("click", async () => {

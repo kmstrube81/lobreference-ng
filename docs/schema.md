@@ -285,7 +285,7 @@ Winners, point totals and Hall of Fame induction thresholds are derived in Phase
 ## Site JSON (`dist/data/`, Phase 3a)
 
 Written by `make build` (`build/build.py`): master CSVs → SQLite (`build/out/lob.sqlite`, an artifact) → JSON. `dist/`
-is `site/` plus `data/`, rebuilt from scratch each time and never committed. Every file is one line of JSON with sorted
+is `site/` plus `data/`, rebuilt from scratch each time and never committed. In `dist/`, every local CSS/JS reference (in pages and in module `import`s) gets `?v=<hash of all site CSS/JS>` so a deploy never pairs a new page with a cached old stylesheet or module (GitHub Pages caches files for 10 minutes). Every file is one line of JSON with sorted
 keys, and lists are in a fixed order, so two builds of the same data are byte-identical. Column names follow the master
 tables. Missing values are `null`, and whole numbers are ints (`5`, not `5.0`).
 

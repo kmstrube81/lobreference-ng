@@ -26,7 +26,9 @@ totals, ranks and personal bests are 3b part 2.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import shutil
 import sqlite3
 import sys
@@ -445,11 +447,31 @@ def dumps(obj) -> str:
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
+ASSET_REF = re.compile(r'((?:href|src)="(?:css|js)/[\w.-]+\.(?:css|js))"|(from "\./[\w.-]+\.js)"')
+
+
+def bust_cache(out: Path) -> str:
+    """Stamp every local CSS/JS reference in dist/ with `?v=<hash of all site CSS and JS>`.
+
+    GitHub Pages serves files with a 10-minute cache, so without this a browser can pair a new page with an old
+    stylesheet or module for up to 10 minutes after a deploy. One version for the whole site: any CSS/JS change gives
+    every reference a new URL (including module imports, which a per-file hash would miss). Returns the version."""
+    assets = sorted([*out.glob("css/*.css"), *out.glob("js/*.js")])
+    version = hashlib.sha256(b"".join(a.read_bytes() for a in assets)).hexdigest()[:10]
+    for path in [*out.glob("*.html"), *out.glob("js/*.js")]:
+        text = path.read_text(encoding="utf-8")
+        stamped = ASSET_REF.sub(lambda m: f'{m.group(1) or m.group(2)}?v={version}"', text)
+        path.write_text(stamped, encoding="utf-8", newline="\n")
+    return version
+
+
 def write(files: dict[str, object], out: Path) -> None:
-    """dist/ = site/ (static front end) + data/ (generated JSON). Rebuilt from scratch every time."""
+    """dist/ = site/ (static front end, CSS/JS references cache-busted) + data/ (generated JSON). Rebuilt from scratch
+    every time."""
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(SITE, out)
+    bust_cache(out)
     for rel, obj in files.items():
         path = out / "data" / rel
         path.parent.mkdir(parents=True, exist_ok=True)

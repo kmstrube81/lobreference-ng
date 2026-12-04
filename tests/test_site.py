@@ -145,3 +145,22 @@ def test_player_table_contract(files):
             assert r["position"] in {"QB", "RB", "WR", "TE", "DST", "K"}, r["player_id"]
             assert set(r["all"]) >= stat and set(r["franchises"]) <= codes and set(r["seasons"]) <= years
             assert all(set(v) >= stat for v in [*r["franchises"].values(), *r["seasons"].values()])
+
+
+def test_cache_busting(tmp_path):
+    """build.bust_cache stamps every local CSS/JS reference (pages and module imports) with the same version, and the
+    stamped files still resolve."""
+    out = tmp_path / "dist"
+    shutil.copytree(SITE, out, ignore=shutil.ignore_patterns("assets"))
+    version = build.bust_cache(out)
+    assert re.fullmatch(r"[0-9a-f]{10}", version)
+    refs = 0
+    for path in [*out.glob("*.html"), *out.glob("js/*.js")]:
+        text = path.read_text(encoding="utf-8")
+        for ref in re.findall(r'(?:href|src)="((?:css|js)/[^"]+)"|from "(\./[^"]+)"', text):
+            url = ref[0] or ref[1]
+            assert url.endswith(f"?v={version}"), (path.name, url)
+            base = (out if ref[0] else path.parent) / url.split("?")[0]
+            assert base.is_file(), (path.name, url)
+            refs += 1
+    assert refs >= len(PAGES) * 2
