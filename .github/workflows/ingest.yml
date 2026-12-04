@@ -1,5 +1,5 @@
 # Fetch ESPN data into data/raw/espn/ and open a PR (Phase 2d). Manual for now; Phase 5a adds the weekly schedule.
-# Needs repo secrets ESPN_S2 and ESPN_SWID, and Settings > Actions > General > "Allow GitHub Actions to create and
+# Needs repo secrets ESPN_S2 and ESPN_SWID (or SWID, the cookie's own name), and Settings > Actions > General > "Allow GitHub Actions to create and
 # approve pull requests". Personal member fields are stripped before anything is written (ingest/espn.py).
 name: ingest
 
@@ -49,7 +49,8 @@ jobs:
       - name: Fetch from ESPN
         env:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
-          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+          # The repo secret may be named after the browser cookie (SWID) or the env var (ESPN_SWID).
+          ESPN_SWID: ${{ secrets.ESPN_SWID || secrets.SWID }}
         run: |
           python -m ingest.espn season --season "$SEASON"
           if [ -n "$WEEKS" ]; then python -m ingest.espn weeks --season "$SEASON" --weeks "$WEEKS"; fi
