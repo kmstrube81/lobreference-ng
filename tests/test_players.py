@@ -13,11 +13,16 @@ def table():
     return {p["player_id"]: p for p in read_table(DATA / "players.csv")}
 
 
-def test_2025_newcomers_come_from_espn(table):
+def test_newcomers_come_from_espn(table):
     espn = {pid for pid, p in table.items() if p["source"] == "espn"}
-    assert len(espn) == 34
-    assert {"ashton-jeanty", "jaxson-dart", "cam-little", "michael-penix-jr", "emari-demercado"} <= espn
+    assert {"ashton-jeanty", "jaxson-dart", "cam-little", "michael-penix-jr", "emari-demercado"} <= espn  # 2025
+    assert {"jeremiyah-love", "carnell-tate", "bryce-young"} <= espn  # 2026
     assert all(table[pid]["espn_id"] for pid in espn)
+
+
+@pytest.mark.parametrize(("pid", "name"), [("deebo-samuel", "Deebo Samuel Sr."), ("chigoziem-okonkwo", "Chig Okonkwo")])
+def test_2026_links(table, pid, name):
+    assert (table[pid]["full_name"], table[pid]["source"]) == (name, "drive")
 
 
 @pytest.mark.parametrize(

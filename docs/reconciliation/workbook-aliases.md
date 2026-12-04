@@ -13,7 +13,7 @@
 | 2015 | BB | KICKER | `D. Hopkins` | 13:11, 14:7 | label used for two players in one team-season | dustin-hopkins |
 | 2015 | BB | WIDE RECEIVER | `D. Hopkins` | 3:16, 4:15, 5:16, 6:26, 7:5, 8:15, 10:11, 12:3, 13:14, 14:5 | label used for two players in one team-season | deandre-hopkins |
 
-## Resolved, but some weeks' points differ from the starts (14)
+## Resolved, but some weeks' points differ from the starts (12)
 
 The player is certain (name + other weeks match); the differing weeks are scoring discrepancies, already
 covered by the Drive-vs-workbook reconciliation (2011–2024) or decisions §6 (2025).
@@ -30,7 +30,5 @@ covered by the Drive-vs-workbook reconciliation (2011–2024) or decisions §6 (
 | 2022 | 499 | `J. Myers` | jason-myers | name+points (1 of 6 weeks differ) |
 | 2022 | CC | `Jam. Williams` | jamaal-williams | name+points (1 of 4 weeks differ) |
 | 2023 | BB | `Browns` | browns-dst | name+points (1 of 5 weeks differ) |
-| 2024 | RM | `B. Grupe` | blake-grupe | name+points (1 of 2 weeks differ) |
-| 2024 | LM | `J. Tucker` | justin-tucker | name+points (1 of 13 weeks differ) |
 | 2025 | RM | `J. Bates` | jake-bates | name+points (1 of 2 weeks differ) |
 | 2025 | NH | `E. Demercado` | emari-demercado | name+week (points differ in all 1 weeks) |

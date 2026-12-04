@@ -32,6 +32,8 @@ ESPN_LINKS = {
     12483: "matt-stafford",  # Matthew Stafford
     4241372: "marquise-brown",  # Hollywood Brown (workbook "Mar. Brown")
     4034949: "eddie-pineiro",  # Eddy Pineiro
+    3126486: "deebo-samuel",  # Deebo Samuel Sr. (2026 pull; Kasey 2026-12-04)
+    4360635: "chigoziem-okonkwo",  # Chig Okonkwo (2026 pull; Kasey 2026-12-04)
 }
 # ESPN ids confirmed to be a different person from a same-surname, same-initial player already in Player_Index.
 ESPN_DISTINCT: set[int] = set()

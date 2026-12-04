@@ -185,6 +185,18 @@ Personal member fields were stripped before commit (see `REDACTIONS.md`).
 | `espn/2025/week-15.json` | 2025 | 15 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2025/week-16.json` | 2025 | 16 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2026/season.json` | 2026 | 13 | 8 | 9 | 56 | 1–14 | draftDetail, gameId, id, members, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-01.json` | 2026 | 1 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-02.json` | 2026 | 2 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-03.json` | 2026 | 3 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-04.json` | 2026 | 4 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-05.json` | 2026 | 5 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-06.json` | 2026 | 6 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-07.json` | 2026 | 7 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-08.json` | 2026 | 8 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-09.json` | 2026 | 9 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-10.json` | 2026 | 10 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-11.json` | 2026 | 11 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/week-12.json` | 2026 | 12 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 
 ## Images
 
