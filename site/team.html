@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teams · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/team.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <nav id="switch" class="team-switch" aria-label="Teams"></nav>
+      <p id="pick-note" class="note" hidden>Pick a team above.</p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <section id="profile" class="profile"></section>
+      <div id="cards" class="cards"></div>
+      <section id="seasons-wrap"><div id="seasons" class="table-wrap"></div></section>
+      <section id="players-wrap">
+        <h2 class="section-title">Players</h2>
+        <div class="filters">
+          <label>Name <input type="search" id="q" placeholder="Search for names…" autocomplete="off"></label>
+          <label>Year <select id="yr"></select></label>
+        </div>
+        <div class="toggle columns team-cols" role="group" aria-label="Columns shown">
+          <button type="button" data-show="all" aria-pressed="true">All-Time</button>
+          <button type="button" data-show="year" aria-pressed="false">Season</button>
+        </div>
+        <div class="table-wrap"><table id="players" class="stat-table player-table team-players"></table></div>
+        <nav id="pager" class="pager" aria-label="Pages"></nav>
+      </section>
+    </main>
+  </body>
+</html>

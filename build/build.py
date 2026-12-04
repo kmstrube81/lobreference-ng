@@ -393,12 +393,36 @@ class Site:
         self.files["players/index.json"] = index
 
     def teams(self) -> None:
+        position = {pid: p["position"] for pid, p in self.players.items()}
+        reg_starts = defaultdict(list)
+        for s in q(self.db, "SELECT * FROM v_starts WHERE kind = 'reg' AND player_id IS NOT NULL"):
+            reg_starts[s["team"]].append(s)
+        # Cash balance, as the legacy team page computed it (teamprofile script.js:143 getBudget): over every
+        # transaction, + the cash the other party gives, - the cash this franchise gives.
+        budget: dict[str, int] = defaultdict(int)
+        for t in q(self.db, "SELECT * FROM transactions"):
+            a, b = t["party_a_cash"] or 0, t["party_b_cash"] or 0
+            budget[t["party_a"]] += b - a
+            budget[t["party_b"]] += a - b
         for f in q(self.db, "SELECT * FROM franchises ORDER BY franchise_id"):
             code = f["franchise_id"]
+            # The legacy team Scoring tab: each player's regular-season stats for this franchise, all-time and per
+            # season, ranked among this franchise's players (build/players.py ranking).
+            roster = players.stats(reg_starts[code], position)["reg"]
             self.files[f"teams/{code}.json"] = {
                 **f,
                 "logo": self.images.get(("team", code)),
-                "totals": self.team_totals.get(code),
+                "totals": {**self.team_totals.get(code, {}), "budget": budget[code]},
+                "players": [
+                    {
+                        "player_id": pid,
+                        "name": self.players[pid]["full_name"],
+                        "position": position[pid],
+                        "all": row,
+                        "seasons": {str(y): rows[pid] for y, rows in roster["seasons"].items() if pid in rows},
+                    }
+                    for pid, row in sorted(roster["all"].items(), key=lambda kv: (kv[1]["rank"], kv[0]))
+                ],  # fmt: skip
                 "seasons": q(
                     self.db,
                     "SELECT fs.season, fs.team_name, fs.division, st.wins, st.losses, st.pf, st.pa, "

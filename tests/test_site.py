@@ -195,3 +195,17 @@ def test_player_record_matches_legacy(files):
         reg = [s for s in files[f"players/{slug(name)}.json"]["starts"] if s["kind"] == "reg" and s["season"] <= 2024]
         got = (sum(s["won"] for s in reg), len(reg) - sum(s["won"] for s in reg))
         assert got == (expect or (int(kv["wins"]), int(kv["losses"]))), name
+
+
+def test_team_contract(files):
+    """team.js: every franchise file has the fields the page reads; players arrive in rank order; season keys are real
+    seasons; every owner in a tenure exists in owners.json."""
+    owners = {o["owner_id"] for o in files["owners.json"]}
+    years = {str(y) for y in files["index.json"]["seasons"]}
+    for f in files["index.json"]["franchises"]:
+        t = files[f"teams/{f['franchise_id']}.json"]
+        assert {"name", "logo", "stadium", "location", "first_season", "seasons", "owners", "players"} <= set(t)
+        assert {"wins", "losses", "pf_raw", "pa_raw", "budget", "championships", "division_titles"} <= set(t["totals"])
+        assert [p["all"]["rank"] for p in t["players"]] == sorted(p["all"]["rank"] for p in t["players"])
+        assert all(set(p["seasons"]) <= years for p in t["players"])
+        assert {o["owner_id"] for o in t["owners"]} <= owners

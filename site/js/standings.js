@@ -25,7 +25,7 @@ function record(w, l) {
 function teamCell(row, names, teams) {
   const f = teams[row.franchise_id] || {};
   const logo = f.logo ? `<img class="logo" src="${esc(f.logo)}" alt="">` : "";
-  return `<td class="name"><span>${logo}${esc(names[row.franchise_id])}<span class="short">${esc(row.franchise_id)}</span></span></td>`;
+  return `<td class="name"><a class="player-link" href="team.html?team=${encodeURIComponent(row.franchise_id)}"><span>${logo}${esc(names[row.franchise_id])}<span class="short">${esc(row.franchise_id)}</span></span></a></td>`;
 }
 
 const PF = '<span class="long">Points For</span><span class="abbr">PF</span>';
