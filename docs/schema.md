@@ -207,7 +207,7 @@ ESPN), 2d (2026+).
 
 Code 4 is unused in the data; it is left unassigned rather than reused.
 
-From ESPN (2025+, `ingest/workbook_season.py` `playoff_type`), the same scheme as Drive 2019–2023: week 15 winners
+From ESPN (2025+, `ingest/recent_seasons.py` `playoff_type`), the same scheme as Drive 2019–2023: week 15 winners
 bracket = 2 (semifinal), losers consolation ladder = 6; week 16 winners bracket = 1, winners consolation ladder = 3,
 losers ladder = 5 between the two week-15 ladder winners and 7 between the two losers. Seeds are ESPN `playoffSeed`
 (5–8 for the consolation teams), `hfa_adjustment` the home side's matchup `adjustment`.

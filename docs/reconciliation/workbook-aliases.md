@@ -4,7 +4,7 @@
 (label, season, franchise), confirmed against the starts of the same franchise and week: Drive for
 2011–2024, ESPN for 2025 (same points, or for `name+week` the same week only). Rules: `ingest/aliases.py`.
 
-**3108 label occurrences; 3106 resolved (manual 3, name+points 3065, name+week 1, points+close-spelling 37); 2 need Kasey.**
+**3319 label occurrences; 3317 resolved (manual 3, name+points 3275, name+week 1, points+close-spelling 38); 2 need Kasey.**
 
 ## Needs review (2)
 
@@ -13,7 +13,7 @@
 | 2015 | BB | KICKER | `D. Hopkins` | 13:11, 14:7 | label used for two players in one team-season | dustin-hopkins |
 | 2015 | BB | WIDE RECEIVER | `D. Hopkins` | 3:16, 4:15, 5:16, 6:26, 7:5, 8:15, 10:11, 12:3, 13:14, 14:5 | label used for two players in one team-season | deandre-hopkins |
 
-## Resolved, but some weeks' points differ from the starts (12)
+## Resolved, but some weeks' points differ from the starts (14)
 
 The player is certain (name + other weeks match); the differing weeks are scoring discrepancies, already
 covered by the Drive-vs-workbook reconciliation (2011–2024) or decisions §6 (2025).
@@ -32,3 +32,5 @@ covered by the Drive-vs-workbook reconciliation (2011–2024) or decisions §6 (
 | 2023 | BB | `Browns` | browns-dst | name+points (1 of 5 weeks differ) |
 | 2025 | RM | `J. Bates` | jake-bates | name+points (1 of 2 weeks differ) |
 | 2025 | NH | `E. Demercado` | emari-demercado | name+week (points differ in all 1 weeks) |
+| 2026 | NH | `Seahawks` | seahawks-dst | name+points (1 of 10 weeks differ) |
+| 2026 | Arms | `E. Egbuka` | emeka-egbuka | name+points (1 of 5 weeks differ) |

@@ -138,6 +138,7 @@ def parse_schedule(data: dict) -> list[dict]:
             "espn_id": m["id"],
             "period": m["matchupPeriodId"],
             "tier": m.get("playoffTierType", "NONE"),
+            "decided": m.get("winner", "UNDECIDED") != "UNDECIDED",  # HOME / AWAY / TIE once the matchup is final
         }
         for side in ("away", "home"):
             s = m[side]

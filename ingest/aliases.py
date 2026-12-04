@@ -45,7 +45,7 @@ FIRST_SEASON_WITHOUT_DRIVE = 2025  # from here, labels are checked against ESPN 
 REGULAR_WEEKS = 14  # the workbook's week columns; ESPN playoff weeks aren't in the team blocks
 # The same NFL franchise under earlier names (a fact about the team, not a guess; points still have to match).
 DST_FORMER_NAMES = {"Redskins": "Commanders", "Washington": "Commanders", "Football Team": "Commanders"}
-LAST_SEASON = 2025  # 2026+ comes from ESPN (decisions §2); its workbook labels are cross-checked against ESPN in 2d
+LAST_SEASON = 2026  # 2026: ESPN is the source (decisions §2); its workbook labels are mapped only to cross-check ESPN
 
 
 @dataclass
