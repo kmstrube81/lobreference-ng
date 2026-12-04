@@ -9,7 +9,7 @@ Sources -> tables (docs/schema.md):
   Season_Index + season Standings     -> seasons, franchise_seasons (divisions)
   Team_Index (+ audit §2 lineage)      -> franchises, franchise_seasons (per-season names)
   Owners_Index                         -> owners, owner_tenure
-  Player_Index                         -> players (Kasey: built here in 2a; 2b adds workbook/ESPN aliases)
+  Player_Index (+ saved ESPN starters) -> players (ingest/players.py; Kasey: built here in 2a)
   DATA_Boxscore Finals / Entries       -> games / starts
   DATA_Boxscore_Playoffs Final/Entries -> playoff_games / playoff_starts (weeks per decisions §3)
   DATA_Transactions                    -> transactions
@@ -28,6 +28,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from ingest import players
 from ingest.common import DATA, RAW, REPORTS, ROOT, norm, read_kv, read_table, slug, write_table
 
 DRIVE = RAW / "drive"
@@ -92,10 +93,10 @@ class Importer:
         self.side_code = {**self.team_code, **EXHIBITION_CODES}
         self.current_name = {t["Short Code"]: t["Name"] for t in teams}
 
-        players = read_table(IDX / "DATA_Player_Index - Index.csv")
+        index_rows = read_table(IDX / "DATA_Player_Index - Index.csv")
         self.player_id: dict[str, str] = {}
         rows = []
-        for p in players:
+        for p in index_rows:
             pid = slug(p["Name"])
             n = 2
             while pid in {r["player_id"] for r in rows}:
@@ -103,7 +104,7 @@ class Importer:
                 n += 1
             self.player_id[p["Name"]] = pid
             rows.append({"player_id": pid, "full_name": p["Name"], "position": p["Position"]})
-        self.tables["players"] = rows
+        self.tables["players"] = players.build(rows)
         self.tables["player_aliases"] = [
             {
                 "alias": a["alias"],

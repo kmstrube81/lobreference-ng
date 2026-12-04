@@ -10,9 +10,9 @@
 | 0 | Raw data landed + manifest | ☑ | `ingest/raw_manifest.py`, `ingest/images.py`; image checkpoint resolved 2026-12-02 |
 | 1 | Schema, skeleton, tooling | ☑ | `docs/schema.md` (reviewed), `Makefile`/`tasks.py`, `ingest/validate.py`, CI `check.yml` (required on `main`), CLAUDE.md Commands |
 | 2a | Drive 2011–2024 → CSV | ☑ | `python -m ingest.drive`; players built here too (Kasey); 15 known issues for 2e; `docs/reconciliation/drive-vs-workbook.md` |
-| 2b | Player identity + alias table | ◐ | `python -m ingest.aliases`: 3,061 of 3,108 workbook labels mapped; review list in `docs/reconciliation/workbook-aliases.md` (checkpoint) |
+| 2b | Player identity + alias table | ☑ | `python -m ingest.aliases`: 3,106 of 3,108 labels mapped (2025 confirmed against ESPN starts); the 2 left are 2015 BB `D. Hopkins` (two players, no action). `ingest/players.py`: `players.espn_id`/`source`, 34 ESPN newcomers |
 | 2c | 2025 from workbook | ☐ | |
-| 2d | ESPN fetcher + 2026 backfill | ◐ | fetcher + `ingest.yml` built (Kasey 2026-12-03, ahead of 2c to confirm 2025 names); needs secrets ESPN_S2/ESPN_SWID |
+| 2d | ESPN fetcher + 2026 backfill | ◐ | fetcher + `ingest.yml` built; 2025 weeks 1–16 pulled (PR #13). Left: 2026 games/starts from ESPN |
 | 2e | Corrections + full validation green | ☐ | |
 | 3a | CSV → SQLite → JSON build | ☐ | |
 | 3b | Derived stats + golden tests vs legacy | ☐ | |
@@ -151,6 +151,8 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 - `ingest/workbook.py` parses the 2025 sheet's team blocks (layout in audit §2). Recompute totals from player rows; ignore SUM cells.
 - Map weekly matchups/home team from ESPN 2025 `season.json`; playoffs from ESPN (workbook side panels are free-form).
 - Cross-check every team-week against ESPN; only the NH Wk 10 Demercado fix in §6 should differ.
+- Already known from 2b (decisions §6 2025): RM Wk 2 K is Cam Little (`start_player` correction); store the 2025 Wk 15
+  Arms empty D/ST slot as a blank-player, 0-point row and let R5 / the FK check accept a blank player only at 0 points.
 - **Award votes after 2023** (Kasey, 2026-12-02): not yet entered in Drive; they exist in the workbook side panels for
   completed seasons (2024 and 2025: MVP Voting, Owner of the Year, Hall of Fame, Baker Mayfield, Jay Cutler, from
   col AM). Parse them into `award_votes`; prove the parser on 2023 against DATA_Awards first. The panels are free-form,

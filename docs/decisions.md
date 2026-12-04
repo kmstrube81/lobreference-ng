@@ -78,6 +78,18 @@ site/            HTML/JS/CSS (client-rendered pages)
 - **Ninja Hippos Wk 10: Emari Demercado 7 → 10** in the workbook (ESPN boxscore). NH Wk 10 raw becomes 108, the game is a **110–110 tie that NH wins at home** over the Arms (matches the Jay Cutler Award writeup). NH season raw total 1,491 (matches the Grand Totals panel).
 - Every other 2025 regular-season team-week (111 of 112) matches ESPN exactly. Playoff scores match too: semis RM 144 (136+8)–CC 140, 499 108 (100+8)–NH 87; Becker Bowl XV RM 119–499 107.
 - ESPN final 2025 regular-season records: RM 9-5 (seed 1), 499 9-5 (2), NH 8-6 (3), CC 8-6 (4), Arms 7-7, BB 6-8, BR 5-9, LM 4-10.
+- **Raging Marshalls Wk 2 kicker: Cam Little, not Jake Bates** (Kasey, 2026-12-03). The workbook labels the K row
+  `J. Bates` (10); ESPN shows Cam Little started at K and scored 10, and Bates wasn't on RM's roster that week. Points
+  are unchanged; a `start_player` correction (source: ESPN 2025 week-02.json) is added in 2c once 2025 starts exist.
+- **Empty lineup slot** (Kasey, 2026-12-03): 2025 Wk 15 Arms started nobody at D/ST (consolation game). Stored as a
+  start row with a blank `player_id` and 0 points, so every side still has 9 slots; player stats skip it. Validation
+  allows a blank player only with 0 points. Implemented in 2c.
+- **Player names from ESPN** (Kasey, 2026-12-03): players.csv gains `espn_id` + `source`; 2025+ newcomers come from
+  ESPN. Six players ESPN spells differently are linked to their existing ids and take ESPN's name: Aaron Jones Sr.,
+  James Cook III, Kyle Pitts Sr., Matthew Stafford, Hollywood Brown (Marquise Brown), Eddy Pineiro (`ingest/players.py`).
+- Workbook labels vs ESPN 2025 Wk 1–14 starts: every label confirmed by name + points, except `Buccanneers` (BB Wk 3,
+  misspelling; points match), `Mar. Brown` (= Hollywood Brown), `E. Demercado` (the fix above) and RM `J. Bates` Wk 2
+  (above).
 ### 2026
 - ESPN is the source of truth. The two workbook differences found in the audit (Arms Wk 4 sheet +6, NH Wk 5 sheet −1) resolve to the ESPN values.
 ## 7. ESPN pull reference
