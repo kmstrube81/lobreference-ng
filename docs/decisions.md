@@ -45,6 +45,31 @@
 - **Slot eligibility** (Kasey, 2026-12-02): QB→QB · RB→RB · WR→WR · WR/TE→WR or TE · TE→TE · FLEX→RB, WR or TE · D/ST→DST · K→K.
   Players who changed NFL position (e.g. Taysom Hill TE→QB, Terrelle Pryor QB→WR) are handled by a `position_exception`
   entry in `data/corrections.yaml` for that player and season, not by relaxing the rule.
+- **League Constitution** (`data/raw/drive/markdown/League of the Brothers Constitution.md`, added by Kasey
+  2026-12-04) holds the rules ESPN doesn't. Encoded so far (Phase 3b, `build/standings.py`, `build/derived.py`):
+  - **Seeding tiebreaker (Amendment 3, 2019):** record → head-to-head % → division record (same-division ties only) →
+    average head-to-head points without home-field points → points scored → points allowed → strength of schedule →
+    coin flip. With 3+ teams, the first step that separates them keeps the best group and restarts it at step 1; the
+    rest are ranked after, also from step 1. Points are raw (starters only). Steps 7–8 can't be computed and stop
+    the build for Kasey's ruling if ever reached (never so far).
+  - **Seeding:** division winners are #1/#2, #3 is the better second-place team, #4 is the better of the other second-place
+    team and the third-place team in #3's division, and #5–#8 are the rest by the tiebreaker (Amendment 5).
+    **Checked:** this reproduces every recorded playoff seed for 2012 and 2016–2025. 2011 and 2013–2015 differ. The
+    amendment is dated 2019, and those seasons' seeds look like record and then points, ignoring head-to-head.
+    The recorded seeds are used for every completed season, so nothing changes; the pre-2016 rule is an open
+    question for Kasey.
+  - **Award winners** (Kasey, 2026-12-04):
+    - MVP and Owner of the Year go to the highest vote total; a tie means co-winners.
+    - Hall of Fame needs 75% yes votes: **4** for 2012–2019 and **6** from 2020. In 2019 the two new teams were on a
+      one-year probation and didn't vote, so there were 6 voters and Matt Forte (5) and Jamaal Charles (4) are in.
+      This matches every Drive inductee blurb for 2016–2023.
+    - Draft Dud, Jay Cutler and Rookie of the Year: every nominee with a vote is a winner.
+  - **Not encoded, conflicts with the line above:** Amendment 5 says a consolation tie goes to the *lower* seed, and
+    Amendment 4 says a round-2 tie goes to the higher seed (always the home team, so no conflict there). Ties use
+    "home team wins" (above) until Kasey rules. Only the 2012 fifth-place two-week tie (BB 196 at Arms 196 → Arms)
+    is affected.
+  - **Amendment 5's two-week consolation matchup** matches 2020–2023 (fifth/seventh place over weeks 15–16). From
+    2024 the week-15 games are the placement games (above).
 - **Co-owners are allowed**: Christian Coalition was co-owned by Mr. Coalition and Annie Getchagun from 2017 week 3 to 2019 week 7.
 ## 4. Repo layout (proposed)
  

@@ -14,13 +14,13 @@ Views:
                   home flag, division game flag.
   v_standings     per season and franchise: W-L, PF/PA (finals, i.e. with the home bonus) and raw PF/PA, division,
                   home and away records (division record null in a season without divisions, 2011).
-                  **Unranked**: ranks and tiebreakers are Phase 3b and only from rules in decisions.md (none written
-                  down yet).
+                  Unranked here; seeds and division ranks come from build/standings.py (Constitution tiebreaker).
   v_starts        every start (regular and postseason) with its game context: kind (`reg` / `post`), season, week,
                   type_code, the side's franchise or exhibition id, opponent, home flag.
   v_owner_weeks   (owner, franchise, season) for every season a tenure stint touches (co-owners included).
 
-Derived stats (player totals, ranks, personal bests, award winners) are Phase 3b.
+Phase 3b: seeds / division ranks (build/standings.py), playoff matchups and award winners (build/derived.py). Player
+totals, ranks and personal bests are 3b part 2.
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from build import derived, standings
 from ingest.common import DATA, ROOT, read_table
 from ingest.schema import PLAYOFF_TYPES, SLOTS, TABLES
 
@@ -195,7 +196,10 @@ class Site:
         groups: dict[tuple[int, str], list[dict]] = defaultdict(list)
         for v in q(self.db, "SELECT * FROM award_votes ORDER BY season, award, vote_id"):
             groups[(v.pop("season"), v.pop("award"))].append(v)
-        self.files["awards.json"] = [{"season": s, "award": a, "votes": votes} for (s, a), votes in groups.items()]
+        self.files["awards.json"] = [
+            {"season": s, "award": a, **derived.award_results(s, a, votes), "votes": votes}
+            for (s, a), votes in groups.items()
+        ]
 
     # -------------------------------------------------- seasons, box scores, playoffs
     def season(self, s: dict) -> None:
@@ -212,9 +216,10 @@ class Site:
         games = q(self.db, "SELECT game_id, week, away_franchise, home_franchise, home_bonus, away_final, home_final, "
                            "away_raw, home_raw, winner FROM v_game_results WHERE season = ? ORDER BY week, game_id",
                   year)  # fmt: skip
-        standings = q(self.db, "SELECT * FROM v_standings WHERE season = ? ORDER BY franchise_id", year)
-        for r in standings:
+        table = q(self.db, "SELECT * FROM v_standings WHERE season = ? ORDER BY franchise_id", year)
+        for r in table:
             del r["season"]
+        seeding = self.seeding(year, teams, table)
         weeks_played = sorted({g["week"] for g in games})
         self.files[f"seasons/{year}.json"] = {
             **s,
@@ -222,7 +227,9 @@ class Site:
             "teams": teams,
             "weeks_played": weeks_played,
             "complete": len(games) == s["reg_season_weeks"] * s["num_teams"] // 2,
-            "standings": standings,
+            "standings": table,
+            "seeding": seeding,
+            "champion": self.champion.get(year),
             "schedule": games,
         }
         for week in weeks_played:
@@ -238,6 +245,34 @@ class Site:
                 })  # fmt: skip
             self.files[f"boxscores/{year}-{week:02d}.json"] = {"season": year, "week": week, "games": out}
 
+    def seeding(self, year: int, teams: list[dict], table: list[dict]) -> dict:
+        """Adds division_rank and seed to each standings row and sorts the table by seed. Seeds are the recorded
+        playoff seeds when the season has playoffs; the Constitution tiebreaker (build/standings.py) computes them
+        otherwise and is checked against the recorded ones (`computed_matches`)."""
+        divisions = {t["franchise_id"]: t["division"] for t in teams}
+        st = standings.build(year, q(self.db, "SELECT * FROM v_team_games WHERE season = ?", year), divisions)
+        recorded = {}
+        for g in q(self.db, "SELECT * FROM playoff_games WHERE season = ? AND type_code NOT IN (0, 8)", year):
+            for side in ("away", "home"):
+                recorded[g[f"{side}_side"]] = g[f"{side}_seed"]
+        out = {"source": "recorded" if recorded else "computed", "computed_matches": None, "tiebreakers": [],
+               "error": None}  # fmt: skip
+        try:
+            division_rank = {t.code: i + 1 for ts in st.divisions().values() for i, t in enumerate(ts)}
+            computed = {t.code: i + 1 for i, t in enumerate(st.seeds())}
+        except standings.TiebreakError as e:
+            division_rank, computed, out["error"] = {}, {}, str(e)
+        if recorded and computed:
+            out["computed_matches"] = all(computed[c] == n for c, n in recorded.items())
+        if computed and (not recorded or out["computed_matches"]):
+            out["tiebreakers"] = st.notes
+        seeds = recorded or computed
+        for r in table:
+            r["division_rank"] = division_rank.get(r["franchise_id"])
+            r["seed"] = seeds.get(r["franchise_id"])
+        table.sort(key=lambda r: (r["seed"] is None, r["seed"] or 0, r["franchise_id"]))
+        return out
+
     def playoffs(self, year: int) -> None:
         games = q(self.db, "SELECT * FROM playoff_games WHERE season = ? ORDER BY week, game_id", year)
         if not games:
@@ -250,11 +285,15 @@ class Site:
                 sides[side] = {"side": g[f"{side}_side"], "seed": g[f"{side}_seed"], "final": g[f"{side}_final"],
                                "raw": sum(x["points"] for x in st), "starters": st}  # fmt: skip
             sides["home"]["hfa"] = g["hfa_adjustment"]
-            home_wins = g["home_final"] >= g["away_final"]  # ties go to the home team (decisions §3)
             out.append({"game_id": g["game_id"], "week": g["week"], "type_code": g["type_code"],
-                        "type": PLAYOFF_TYPES[g["type_code"]], "exhibition": g["type_code"] in (0, 8),
-                        "winner": g["home_side"] if home_wins else g["away_side"], **sides})  # fmt: skip
-        self.files[f"playoffs/{year}.json"] = {"season": year, "games": out}
+                        "type": PLAYOFF_TYPES[g["type_code"]], "exhibition": g["type_code"] in derived.EXHIBITION,
+                        **sides})  # fmt: skip
+        results = derived.matchups(games)
+        for m in results:
+            m["type"] = PLAYOFF_TYPES[m["type_code"]]
+            if m["type_code"] == 1:
+                self.champion[year] = m["winner"]
+        self.files[f"playoffs/{year}.json"] = {"season": year, "games": out, "matchups": results}
 
     # -------------------------------------------------- players, teams, starts, transactions
     def starts_by_season(self) -> None:
@@ -335,9 +374,10 @@ class Site:
         self.index()
         self.owners()
         self.awards()
+        self.champion: dict[int, str | None] = {}
         for s in self.seasons:
-            self.season(s)
             self.playoffs(s["season"])
+            self.season(s)
         self.starts_by_season()
         self.players_files()
         self.teams()
