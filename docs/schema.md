@@ -282,6 +282,39 @@ Winners, point totals and Hall of Fame induction thresholds are derived in Phase
 
 ---
 
+## Site JSON (`dist/data/`, Phase 3a)
+
+Written by `make build` (`build/build.py`): master CSVs → SQLite (`build/out/lob.sqlite`, an artifact) → JSON. `dist/`
+is `site/` plus `data/`, rebuilt from scratch each time and never committed. Every file is one line of JSON with sorted
+keys, and lists are in a fixed order, so two builds of the same data are byte-identical. Column names follow the master
+tables. Missing values are `null`, and whole numbers are ints (`5`, not `5.0`).
+
+A **player ref** is `{player_id, name, position}`; a **starter** is `{slot, points, player}` (`player` null for an
+empty slot), listed in slot order QB, RB, WR, WRTE, TE, FLEX1, FLEX2, DST, K. A **start row** is
+`{kind, season, week, type_code, game_id, side, team, opponent, home, slot, player_id, points}`:
+- `kind` is `reg` or `post`.
+- `type_code` is null for regular-season starts.
+- `team`/`opponent` are franchise ids, or exhibition ids for the Pro Bowl and Futures Game.
+- `home` is 0/1.
+
+Postseason rows include the Pro Bowl (type 0) and Futures Game (type 8). Pages must exclude them from totals (decisions §3).
+
+| File | Shape | Replaces (CodePen, audit §6) |
+|---|---|---|
+| `index.json` | `{seasons[], current_season, franchises[] (franchises row + logo), slots[], playoff_types{code: name}, images{ui role: path}}` | Team/Season/Image index sheets |
+| `seasons/{year}.json` | seasons row + `{divisions{a,b}, teams[] {franchise_id, team_name, division, owner_ids[]}, weeks_played[], complete, standings[], schedule[]}`. `standings[]` (by `franchise_id`, **unranked**): `{franchise_id, wins, losses, pf, pa, pf_raw, pa_raw, div_wins, div_losses, home_wins, home_losses, away_wins, away_losses}`, where `pf`/`pa` are finals (with home bonus) and `pf_raw`/`pa_raw` are starter sums (the legacy `pointsfor`); division record null in 2011 (no divisions). `schedule[]`: `{game_id, week, away_franchise, home_franchise, home_bonus, away_final, home_final, away_raw, home_raw, winner}` | season Standings tab (key/value), Boxscore Finals (queries.html) |
+| `boxscores/{year}-{week:02}.json` | `{season, week, games[] {game_id, winner, away{franchise_id, final, raw, starters[]}, home{… , bonus}}}` | boxscores.html (Entries + Finals) |
+| `playoffs/{year}.json` | `{season, games[] {game_id, week, type_code, type, exhibition, winner, away{side, seed, final, raw, starters[]}, home{…, hfa}}}` | playoffboxscores.html |
+| `players/index.json` | `[{player_id, name, position, espn_id, image, first_season, last_season}]` | Player_Index |
+| `players/{id}.json` | index card + `{aliases[], award_votes[] {season, award, vote_value, blurb}, starts[]}` (start rows without `player_id`) | player file + Stats tab (playerprofile.html) |
+| `teams/{code}.json` | franchises row + `{logo, seasons[] {season, team_name, division, wins, losses, pf, pa, pf_raw, pa_raw}, owners[] (tenure), playoff_games[] {game_id, season, week, type_code}}` | team file (teamprofile.html) |
+| `owners.json` | `[{owner_id, name, tenure[] {franchise_id, start_season, start_week, end_season, end_week}}]` | Owners_Index |
+| `awards.json` | `[{season, award, votes[] (award_votes rows)}]` by season, award | Awards sheet |
+| `transactions/{year}.json` | `{season, transactions[]}` (transactions rows; `party_*_players` / `party_*_picks` as lists) | Transactions sheet (Draft Log) |
+| `starts/{year}.json` | `[start row]`: regular season first, then postseason; by week, game, side, slot | Boxscore Entries (playerQueries.html) |
+
+Phase 3b adds the derived stats: ranks and tiebreakers, player totals, ranks, personal bests and award winners.
+
 ## Corrections file (`data/corrections.yaml`)
 
 Not a table: a YAML list of entries, each with a `type`, a `reason` and a `source` (CLAUDE.md). Data-fix entries state
