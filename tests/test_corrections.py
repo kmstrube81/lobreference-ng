@@ -97,3 +97,15 @@ def test_start_player_changes_who_started():
     corrections.apply(t, [entry(type="start_player", table="starts", source_ref="bs4932",
                                 **{"from": "matt-bryant", "to": "matt-prater"})], lambda m: None)  # fmt: skip
     assert t["starts"][0]["player_id"] == "matt-prater" and t["starts"][0]["points"] == -2
+
+
+def test_award_votes_drop():
+    votes = [{"season": 2025, "award": "HOF", "nominee": n, "vote_value": 1} for n in ("A", "B", "B")]
+    tables = {"award_votes": votes}
+    entry = {"type": "award_votes_drop", "season": 2025, "award": "HOF", "nominee": "B", "count": 2,
+             "reason": "r", "source": "s"}  # fmt: skip
+    logged = []
+    assert corrections.apply(tables, [entry], logged.append) == 1
+    assert [v["nominee"] for v in tables["award_votes"]] == ["A"] and "2 votes dropped" in logged[0]
+    with pytest.raises(corrections.CorrectionError, match="expected 2 rows, found 0"):
+        corrections.apply(tables, [entry], logged.append)

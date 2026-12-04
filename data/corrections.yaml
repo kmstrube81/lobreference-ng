@@ -129,3 +129,14 @@
   to: 7
   reason: 2024 wk 4 RM K Blake Grupe scored 7; the workbook has 7 and the Drive final (74 = 72 + 2) only adds up with 7.
   source: decisions §6 2024; Weekly Scoring workbook 2024 RM block wk 4; Drive DATA_Boxscore Finals game 615
+
+# --- Award votes (Kasey 2026-12-04) --------------------------------------------------------------------------------
+- type: award_votes_drop
+  season: 2025
+  award: HOF
+  nominee: Stephen Gostkowski
+  count: 5
+  reason: >-
+    2025 Hall of Fame panel line "Jimmy Graham, Stephen Gostkowski 5 votes" names Gostkowski, inducted in 2022. The
+    intended nominee is unknown; ignore these votes until the record keeper fixes the workbook (then reimport).
+  source: Kasey 2026-12-04; Weekly Scoring workbook 2025 Hall of Fame panel

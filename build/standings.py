@@ -23,13 +23,16 @@ Points in steps 5–6 are raw (starters only, like step 4 and the legacy `points
 Seeding ("Championship Playoff Seeding"): each division ranked 1st–4th with the tiebreaker; the division winners are
 seeds #1 and #2 (tiebreaker between them), #3 the better second-place team, #4 the better of the other second-place
 team and the third-place team of #3's division; the rest are seeded after them with the same tiebreaker (Amendment 5).
-A season without divisions (2011) is one table ranked with the tiebreaker.
+Applies from 2019. Before that the league used ESPN's default tiebreaker (Kasey, 2026-12-04), which isn't
+reimplemented: build.py uses the recorded seeds for 2011-2018.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+
+AMENDMENT_3 = 2019  # before this the league used ESPN's default tiebreaker (Kasey, 2026-12-04); not coded
 
 
 class TiebreakError(RuntimeError):

@@ -83,7 +83,8 @@ def test_2024_mvp_totals_with_half_votes():
 def test_2025_award_results():
     assert _totals(2025, "OOTY", "owner_id")["mr-marshalls"] == 35
     assert _totals(2025, "MVP", "player_id")["christian-mccaffrey"] == 18
-    assert _totals(2025, "HOF", "player_id") == {"julio-jones": 6, "jimmy-graham": 5, "stephen-gostkowski": 5}
+    # Stephen Gostkowski's 5 (already inducted 2022) are dropped by data/corrections.yaml (Kasey 2026-12-04)
+    assert _totals(2025, "HOF", "player_id") == {"julio-jones": 6, "jimmy-graham": 5}
     assert [v["player_id"] for v in _votes(2025, "ROOKIE")] == ["ashton-jeanty"]
     assert [v["player_id"] for v in _votes(2025, "BAKER")] == ["marvin-harrison-jr"]
     cutler = _votes(2025, "CUTLER")[0]
