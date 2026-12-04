@@ -278,10 +278,8 @@ Not required for cutover; nothing in Phases 0–6 depends on it.
 
 ## Open questions for Kasey (Claude Code: add to this list; don't answer them yourself)
 - ~~Standings tiebreaker rules / consolation ties~~: answered 2026-12-04 (decisions §3).
-- **Division titles 2015 and 2017 (Knuckleheads):** recorded playoff seeds make 499 the division winner both years
-  (#2 seed); the legacy team sheets credit CC (2015) and Arms (2017). Which is right?
-- **"Championship" player stats:** coded as the championship run (the Becker Bowl teams' final plus 2019+ semifinal
-  starts), which is what the legacy script intended. Or should it be Becker Bowl starts only?
+- ~~Division titles 2015 and 2017~~: 499 both years; answered 2026-12-04 (decisions §3).
+- ~~"Championship" player stats~~: final + 2019+ semifinal; answered 2026-12-04 (decisions §3).
 - Playoff format by year: number of playoff teams, wild cards, consolation games. (Known: two-week games 2011–2018;
   playoff HFA formula from 2021; Futures Game in week 18, some seasons only.)
 - ~~Award vote scoring / Hall of Fame thresholds~~: answered 2026-12-04 (decisions §3).

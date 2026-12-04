@@ -56,7 +56,12 @@
     team and the third-place team in #3's division, and #5–#8 are the rest by the tiebreaker (Amendment 5).
     **Checked:** this reproduces every recorded playoff seed for 2019–2025.
     **Before 2019, ESPN's default tiebreaker** (Kasey, 2026-12-04). It isn't reimplemented: the recorded seeds are
-    used, and each division's ranks follow its teams' seed order.
+    used, and each division's ranks follow its teams' seed order. That makes 499 the Knuckleheads winner in 2015 and
+    2017, which is right (Kasey, 2026-12-04); the legacy team sheets' "Knuckleheads Champion" awards to CC (2015) and
+    Arms (2017) are legacy errors.
+  - **Championship player stats** (Kasey, 2026-12-04): the two Becker Bowl teams' starts in the final plus, from 2019,
+    their semifinal. The semifinal is counted so a champion's run is two starts, as it was with the two-week finals of
+    2011–2018 (which had no semifinal).
   - **Award winners** (Kasey, 2026-12-04):
     - MVP and Owner of the Year go to the highest vote total; a tie means co-winners.
     - Hall of Fame needs 75% yes votes: **4** for 2012–2019 and **6** from 2020. In 2019 the two new teams were on a

@@ -193,12 +193,12 @@ def test_rank_ties_share_and_skip():
 
 def test_division_titles_vs_legacy_team_awards(files):
     """Legacy team Stats "<division> Champion" awards, 2012-2023 (the legacy sheets stop before 2024 was final).
-    Pre-2019 division titles here follow the recorded playoff seeds; two seasons disagree with the legacy awards and
-    are open questions for Kasey: 2015 Knuckleheads (seeds: 499 #2, legacy: CC) and 2017 Knuckleheads (seeds: 499 #2,
-    legacy: Arms)."""
+    Pre-2019 division titles follow the recorded playoff seeds. The legacy sheets are wrong for the 2015 and 2017
+    Knuckleheads: 499 won both (Kasey, 2026-12-04), not CC (2015) or Arms (2017)."""
     import re
 
-    disputed = {(2015, "499"), (2015, "CC"), (2017, "499"), (2017, "Arms")}
+    legacy_errors = {(2015, "499"), (2015, "CC"), (2017, "499"), (2017, "Arms")}
+    assert {y for y in files["teams/499.json"]["totals"]["division_titles"] if y in (2015, 2017)} == {2015, 2017}
     for path in sorted((RAW / "drive" / "teams").glob("* - Stats.csv")):
         kv = _kv(path)
         code = kv["shortcode"]
@@ -206,6 +206,6 @@ def test_division_titles_vs_legacy_team_awards(files):
         ours = set(files[f"teams/{code}.json"]["totals"]["division_titles"])
 
         def keep(years: set[int], code: str = code) -> set[int]:
-            return {y for y in years if 2012 <= y <= 2023 and (y, code) not in disputed}
+            return {y for y in years if 2012 <= y <= 2023 and (y, code) not in legacy_errors}
 
         assert keep(ours) == keep(legacy), code

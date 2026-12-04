@@ -6,8 +6,8 @@ Scopes (decisions §3):
   post           postseason starts in real playoff games: types 1, 2, 3, 5, 6, 7. The Pro Bowl (0) doesn't count
                  toward point totals (it is a postseason award) and the Futures Game (8) counts toward nothing.
   championship   the championship run: starts by the two Becker Bowl teams in that season's winners-bracket games
-                 (the final, type 1, and from 2019 their semifinals, type 2), as the legacy Championship Scoring tab
-                 counts them (leagueofbrothersfunctions.gs:1913 updateChampionshipPlayerScores)
+                 (the final, type 1, and from 2019 their semifinals, type 2), so a run is two starts as with the
+                 two-week finals of 2011-2018 (Kasey, 2026-12-04; legacy leagueofbrothersfunctions.gs:1913)
 
 Each scope has an all-time table plus one per season and one per franchise (the franchise the player started for).
 Ranks follow the legacy `rankPlayers` (apps-script/boxscorefunctions.gs:5550): only players with a start in the
