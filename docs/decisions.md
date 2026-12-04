@@ -65,6 +65,9 @@
     second-place teams, then third-place teams, without Amendment 5's #4-seed rule (e.g. 2019: RM 6-8 above LM 8-6, who
     was seeded #4), and broke some ties differently. So its order differs in 2015, 2017–2021 and 2023. Every W-L, PF
     and PA is the same. During a season the order is the seeding "if the season ended today".
+  - **Champion badge** (Kasey, 2026-12-04): every player who started for the champion in its championship run: the
+    Becker Bowl or, from 2019, its semifinal. Transactions aren't allowed during the fantasy playoffs (only lineup
+    changes), so a semifinal starter who sat in the final is still a champion (e.g. Josh Allen, CC 2020).
   - **Championship player stats** (Kasey, 2026-12-04): the two Becker Bowl teams' starts in the final plus, from 2019,
     their semifinal. The semifinal is counted so a champion's run is two starts, as it was with the two-week finals of
     2011–2018 (which had no semifinal).

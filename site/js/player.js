@@ -50,8 +50,8 @@ function header(p) {
     <div class="profile-main">
       <h1><span class="pos">${esc(p.position)}</span> ${esc(p.name)}</h1>
       <p class="note">${years ? `LOB starts ${years}` : "No LOB starts"}</p>
-      <div class="chips">${teams}</div>
-    </div>`;
+    </div>
+    <div class="chips">${teams}</div>`;
 }
 
 function careerBox(p) {
