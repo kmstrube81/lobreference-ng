@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Player · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/player.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <label>Find a player <input type="search" id="pick" list="names" placeholder="Type a name…" autocomplete="off"></label>
+        <datalist id="names"></datalist>
+      </div>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <section id="profile" class="profile"></section>
+      <div id="cards" class="cards"></div>
+      <div class="toggle" role="group" aria-label="Games counted">
+        <button type="button" data-scope="reg" aria-pressed="true">Regular Season</button>
+        <button type="button" data-scope="post" aria-pressed="false">Postseason</button>
+        <button type="button" data-scope="championship" aria-pressed="false">Championship</button>
+      </div>
+      <div id="stats"></div>
+      <section id="log-wrap" hidden>
+        <label class="log-pick">Game log <select id="log-year" aria-label="Game log season"></select></label>
+        <div id="log" class="table-wrap"></div>
+      </section>
+    </main>
+  </body>
+</html>

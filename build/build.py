@@ -367,11 +367,19 @@ class Site:
         aliases = defaultdict(list)
         for a in q(self.db, "SELECT DISTINCT player_id, alias FROM player_aliases ORDER BY player_id, alias"):
             aliases[a["player_id"]].append(a["alias"])
+        # game_id -> winning side id: regular-season games, and every leg of a playoff matchup (a two-week game is
+        # won on the total). None for an exhibition tie.
+        winner = {g["game_id"]: g["winner"] for g in q(self.db, "SELECT game_id, winner FROM v_game_results")}
+        post_winner = {gid: m["winner"] for ms in self.matchups.values() for m in ms for gid in m["game_ids"]}
         index = []
         for pid, p in sorted(self.players.items()):
             starts = sorted(self.by_player.get(pid, []), key=lambda r: (r["season"], r["kind"] != "reg", r["week"]))
             for r in starts:
                 r.pop("slot_order", None)
+                w = (winner if r["kind"] == "reg" else post_winner).get(r["game_id"])
+                r["won"] = None if w is None else int(w == r["team"])
+            reg = [r for r in starts if r["kind"] == "reg"]
+            record = {"wins": sum(r["won"] for r in reg), "losses": sum(1 - r["won"] for r in reg)}
             seasons = sorted({r["season"] for r in starts})
             view = players.player_view(self.stats, pid)
             card = {"player_id": pid, "name": p["full_name"], "position": p["position"], "espn_id": p["espn_id"],
@@ -381,7 +389,7 @@ class Site:
             index.append(card)
             self.files[f"players/{pid}.json"] = {**card, "aliases": aliases[pid], "award_votes": votes[pid],
                                                  "awards": self.badges.get(pid, []), "bests": self.bests.get(pid),
-                                                 "stats": view, "starts": starts}  # fmt: skip
+                                                 "record": record, "stats": view, "starts": starts}  # fmt: skip
         self.files["players/index.json"] = index
 
     def teams(self) -> None:

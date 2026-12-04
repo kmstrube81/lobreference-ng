@@ -33,7 +33,7 @@ export function lineupTable(side, shots, opts) {
     .map((st) => {
       const p = st.player;
       const who = p
-        ? `${headshot(shots, p.player_id)}<span class="player">${esc(p.name)}</span><span class="pos">${esc(p.position)}</span>`
+        ? `${headshot(shots, p.player_id)}<a class="player player-link" href="player.html?player=${encodeURIComponent(p.player_id)}">${esc(p.name)}</a><span class="pos">${esc(p.position)}</span>`
         : '<span class="player empty">(empty)</span>';
       return `<tr><td class="slot">${SLOT_LABEL[st.slot] || esc(st.slot)}</td><td class="who"><div>${who}</div></td><td class="pts">${st.points ?? 0}</td></tr>`;
     })
