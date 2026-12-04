@@ -184,7 +184,7 @@ Personal member fields were stripped before commit (see `REDACTIONS.md`).
 | `espn/2025/week-14.json` | 2025 | 14 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2025/week-15.json` | 2025 | 15 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2025/week-16.json` | 2025 | 16 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
-| `espn/2026/season.json` | 2026 | 12 | 8 | 9 | 56 | 1–14 | draftDetail, gameId, id, members, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2026/season.json` | 2026 | 13 | 8 | 9 | 56 | 1–14 | draftDetail, gameId, id, members, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 
 ## Images
 
