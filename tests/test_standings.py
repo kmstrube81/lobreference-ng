@@ -7,10 +7,6 @@ import pytest
 from build import build, derived, standings
 from ingest.common import DATA, read_table
 
-# Seasons whose recorded seeds the 2019 Amendment 3 tiebreaker doesn't reproduce: they look like record then points
-# (head-to-head ignored). Open question for Kasey (PLAN.md); the recorded seeds are used.
-PRE_AMENDMENT_EXCEPTIONS = {2011, 2013, 2014, 2015}
-
 
 @pytest.fixture(scope="module")
 def files() -> dict[str, object]:
@@ -22,9 +18,25 @@ def _season(files, year):
 
 
 def test_computed_seeds_match_recorded_seeds(files):
-    seasons = [y for y in range(2011, 2026)]
-    matches = {y: _season(files, y)["seeding"]["computed_matches"] for y in seasons}
-    assert {y for y, ok in matches.items() if not ok} == PRE_AMENDMENT_EXCEPTIONS
+    """Amendment 3 (2019) reproduces every recorded seed 2019-2025. Before 2019 the league used ESPN's default
+    tiebreaker (Kasey, 2026-12-04): not recomputed, the recorded seeds are used."""
+    for y in range(2011, 2026):
+        seeding = _season(files, y)["seeding"]
+        if y < 2019:
+            assert (seeding["rule"], seeding["computed_matches"], seeding["source"]) == (
+                "espn-default",
+                None,
+                "recorded",
+            )
+        else:
+            assert (seeding["rule"], seeding["computed_matches"]) == ("constitution", True), y
+
+
+def test_pre_2019_division_ranks_follow_recorded_seeds(files):
+    s = _season(files, 2015)
+    assert [(r["franchise_id"], r["seed"], r["division_rank"]) for r in s["standings"]] == [
+        ("NH", 1, 1), ("499", 2, 1), ("RM", 3, 2), ("CC", 4, 2), ("BB", 5, 3), ("Arms", 6, 3),
+    ]  # fmt: skip
 
 
 def test_standings_sorted_by_seed(files):

@@ -15,7 +15,7 @@
 | 2d | ESPN fetcher + 2026 backfill | ☑ | 2026 weeks 1–12 imported from ESPN (`ingest/recent_seasons.py`, finished weeks only); workbook 2026 labels mapped and cross-checked: only the 2 audit diffs, ESPN wins. Re-run ingest for weeks 13+ as the season finishes |
 | 2e | Corrections + full validation green | ☑ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests; `ingest/workbook_playoffs.py`: 2024 semis/Becker Bowl + 2024–2025 Pro Bowl/Futures from the workbook panels, 2024 consolation/third place from ESPN weeks 15–16 (panels match ESPN exactly; `docs/reconciliation/workbook-playoffs.md`). Validation: 0 errors, 0 warnings |
 | 3a | CSV → SQLite → JSON build | ☑ | `make build` (`build/build.py`): SQLite views for results / standings (unranked) / starts, 1,034 JSON files (7.7 MB) in ~3 s, byte-identical across builds; shapes in `docs/schema.md` "Site JSON"; `tests/test_build.py` |
-| 3b | Derived stats + golden tests vs legacy | ◐ | Part 1: standings seeds/division ranks (Constitution tiebreaker, matches recorded seeds 2012 + 2016–2025), playoff matchups + champions, award winners (HOF matches Drive inductees). Part 2: player stats, personal bests, team/owner aggregates |
+| 3b | Derived stats + golden tests vs legacy | ☑ | Seeds/division ranks (Constitution tiebreaker from 2019, recorded seeds before), playoff matchups, champions, award winners; player Points/Starts/Avg/Rank/PosRank (reg/post/championship × all/season/franchise), personal bests, badges, team/owner totals. Golden tests vs Player_Index tabs and team/owner/player Stats tabs: every difference is a listed correction or legacy bug (`tests/test_player_stats.py`) |
 | 4a | Shared data module + standings page + Pages deploy | ☐ | |
 | 4b | Port remaining pages | ☐ | |
 | 5a | Weekly ESPN ingest workflow | ☐ | |
@@ -277,11 +277,9 @@ Not required for cutover; nothing in Phases 0–6 depends on it.
 ---
 
 ## Open questions for Kasey (Claude Code: add to this list; don't answer them yourself)
-- ~~Standings tiebreaker rules~~: Constitution Amendment 3 (2019) (decisions §3). **Still open:** the seeding rule
-  before 2016. Recorded seeds for 2011 and 2013–2015 look like record, then points scored, with head-to-head ignored.
-  When did head-to-head start?
-- **Consolation ties:** Constitution Amendment 5 says the lower seed wins; decisions §3 says the home team (the higher
-  seed) always wins. Which applies, and from when? Only the 2012 fifth-place tie depends on it.
+- ~~Standings tiebreaker rules / consolation ties~~: answered 2026-12-04 (decisions §3).
+- ~~Division titles 2015 and 2017~~: 499 both years; answered 2026-12-04 (decisions §3).
+- ~~"Championship" player stats~~: final + 2019+ semifinal; answered 2026-12-04 (decisions §3).
 - Playoff format by year: number of playoff teams, wild cards, consolation games. (Known: two-week games 2011–2018;
   playoff HFA formula from 2021; Futures Game in week 18, some seasons only.)
 - ~~Award vote scoring / Hall of Fame thresholds~~: answered 2026-12-04 (decisions §3).

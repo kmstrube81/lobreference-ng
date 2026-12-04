@@ -305,15 +305,16 @@ Postseason rows include the Pro Bowl (type 0) and Futures Game (type 8). Pages m
 | `seasons/{year}.json` | seasons row + `{divisions{a,b}, teams[] {franchise_id, team_name, division, owner_ids[]}, weeks_played[], complete, standings[], schedule[]}`. `standings[]`: `{franchise_id, wins, losses, pf, pa, pf_raw, pa_raw, div_wins, div_losses, home_wins, home_losses, away_wins, away_losses}`, where `pf`/`pa` are finals (with home bonus) and `pf_raw`/`pa_raw` are starter sums (the legacy `pointsfor`); division record null in 2011 (no divisions); each row also has `division_rank` and `seed`, and the list is ordered by seed. `seeding`: `{source (recorded \| computed), computed_matches, tiebreakers[] (which step split each tie), error}`. Seeds are the recorded playoff seeds when the season has playoffs, otherwise computed with the Constitution tiebreaker (`build/standings.py`). `champion`: franchise id or null. `schedule[]`: `{game_id, week, away_franchise, home_franchise, home_bonus, away_final, home_final, away_raw, home_raw, winner}` | season Standings tab (key/value), Boxscore Finals (queries.html) |
 | `boxscores/{year}-{week:02}.json` | `{season, week, games[] {game_id, winner, away{franchise_id, final, raw, starters[]}, home{… , bonus}}}` | boxscores.html (Entries + Finals) |
 | `playoffs/{year}.json` | `{season, games[] {game_id, week, type_code, type, exhibition, away{side, seed, final, raw, starters[]}, home{…, hfa}}, matchups[] {type_code, type, weeks[], game_ids[], away, home, away_seed, home_seed, away_total, home_total, winner, decided_by}}`. A two-week game is one matchup (totals summed), and ties go to the home team; exhibition ties have no winner (`build/derived.py`) | playoffboxscores.html |
-| `players/index.json` | `[{player_id, name, position, espn_id, image, first_season, last_season}]` | Player_Index |
-| `players/{id}.json` | index card + `{aliases[], award_votes[] {season, award, vote_value, blurb}, starts[]}` (start rows without `player_id`) | player file + Stats tab (playerprofile.html) |
-| `teams/{code}.json` | franchises row + `{logo, seasons[] {season, team_name, division, wins, losses, pf, pa, pf_raw, pa_raw}, owners[] (tenure), playoff_games[] {game_id, season, week, type_code}}` | team file (teamprofile.html) |
-| `owners.json` | `[{owner_id, name, tenure[] {franchise_id, start_season, start_week, end_season, end_week}}]` | Owners_Index |
+| `players/index.json` | `[{player_id, name, position, espn_id, image, first_season, last_season, totals{reg, post, championship}}]` (each a **stat row** `{points, starts, avg, rank, pos_rank}` or null) | Player_Index |
+| `player_stats/{reg,post,championship}.json` | `[{player_id, name, position, all, seasons{year: stat row}, franchises{code: stat row}}]` by all-time rank: the Player_Index Scoring / Playoff Scoring / Championship Scoring tabs (`build/players.py`) | Player_Index scoring tabs (playertable.html) |
+| `players/{id}.json` | index card + `{aliases[], award_votes[] {season, award, vote_value, blurb}, awards[] {season, award} (badges: MVP, Draft Dud, Jay Cutler Award, Rookie of the Year, Hall of Fame, Champion, Pro Bowl), bests{high, low, first} {points, season, week, team, opponent, home, game_id} (regular season), stats{scope: {all, seasons, franchises}}, starts[]}` (start rows without `player_id`) | player file + Stats tab (playerprofile.html) |
+| `teams/{code}.json` | franchises row + `{logo, totals (see owners), seasons[] {season, team_name, division, wins, losses, pf, pa, pf_raw, pa_raw}, owners[] (tenure), playoff_games[] {game_id, season, week, type_code}}` | team file (teamprofile.html) |
+| `owners.json` | `[{owner_id, name, tenure[] {franchise_id, start_season, start_week, end_season, end_week}, totals}]`. `totals` (also on teams): `{wins, losses, pf, pa, pf_raw, pa_raw, playoff_appearances, playoff_wins, playoff_losses, championships[], division_titles[], owner_of_the_year[] (owners only)}`, regular season unless named. Owners are credited with the games in their tenure weeks; co-owners each get the game (`build/aggregates.py`) | Owners_Index, team/owner Stats tabs |
 | `awards.json` | `[{season, award, nominees[] {nominee, player_id, owner_id, total, votes}, winners[] (nominee names), threshold (HOF only), votes[] (award_votes rows)}]` by season, award | Awards sheet |
 | `transactions/{year}.json` | `{season, transactions[]}` (transactions rows; `party_*_players` / `party_*_picks` as lists) | Transactions sheet (Draft Log) |
 | `starts/{year}.json` | `[start row]`: regular season first, then postseason; by week, game, side, slot | Boxscore Entries (playerQueries.html) |
 
-Phase 3b part 2 adds player totals, ranks, personal bests and team/owner aggregates.
+Scopes (`build/players.py`): `reg` is the regular season. `post` is real playoff games (types 1, 2, 3, 5, 6, 7; the Pro Bowl and Futures Game never count, decisions §3). `championship` is the championship run: the two Becker Bowl teams' winners-bracket starts (final plus 2019+ semifinals). Ranks: equal points share a rank and the next rank skips (legacy `rankPlayers`); `avg` is rounded to 2 decimals.
 
 ## Corrections file (`data/corrections.yaml`)
 
@@ -329,6 +330,7 @@ the value they expect (`from`); the importer refuses to run if the imported valu
 | `start_points` | `table` (`starts`/`playoff_starts`), `source_ref` (raw entry ID, e.g. `bs3065`), `from`, `to` | importers |
 | `start_player` | same as `start_points`, but `from`/`to` are `player_id`s (who made the start) | importers |
 | `start_game` | same as `start_points`, but `from`/`to` are `game_id`s (a start filed under the wrong game; side and slot stay) | importers |
+| `award_votes_drop` | `season`, `award`, `nominee`, `count` (votes recorded in error are removed; `count` is how many rows are expected) | importers |
 | `position_exception` | `player_id`, `season`, `position` | validation (L10) |
 
 Example of the validation-only type:

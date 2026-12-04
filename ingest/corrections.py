@@ -12,6 +12,8 @@ Entry types (docs/schema.md "Corrections file"):
   start_player         {table: starts|playoff_starts, source_ref, from, to}: who made that start (player_ids)
   start_game           {table: starts|playoff_starts, source_ref, from, to}: the game_id a start belongs to (filed
                        under the wrong game); side and slot stay
+  award_votes_drop     {season, award, nominee, count}: remove a nominee's votes that were recorded in error (count
+                       = how many rows are expected)
 """
 
 from __future__ import annotations
@@ -23,7 +25,9 @@ import yaml
 from ingest.common import DATA
 
 CORRECTIONS = DATA / "corrections.yaml"
-IMPORTER_TYPES = {"game_final", "playoff_swap_sides", "playoff_seed", "start_points", "start_player", "start_game"}
+IMPORTER_TYPES = {
+    "game_final", "playoff_swap_sides", "playoff_seed", "start_points", "start_player", "start_game", "award_votes_drop"
+}  # fmt: skip
 VALIDATION_TYPES = {"position_exception"}
 KNOWN_TYPES = IMPORTER_TYPES | VALIDATION_TYPES
 
@@ -85,6 +89,15 @@ def apply(tables: dict[str, list[dict]], entries: list[dict], log) -> int:
                 applied += 1
                 continue
             log(f"correction: {e['table']} {e['source_ref']} ({hits[0]['player_id']}) points {e['from']} -> {e['to']} "
+                f"({e['reason']})")  # fmt: skip
+        elif kind == "award_votes_drop":
+            votes = tables.get("award_votes", [])
+            key = (e["season"], e["award"], e["nominee"])
+            hits = [v for v in votes if (v["season"], v["award"], v["nominee"]) == key]
+            if len(hits) != e["count"]:
+                raise CorrectionError(f"award_votes {key}: expected {e['count']} rows, found {len(hits)}")
+            tables["award_votes"] = [v for v in votes if (v["season"], v["award"], v["nominee"]) != key]
+            log(f"correction: award_votes {e['season']} {e['award']} {e['nominee']}: {len(hits)} votes dropped "
                 f"({e['reason']})")  # fmt: skip
         elif kind == "playoff_swap_sides":
             g = _game(tables, "playoff_games", e["game_id"])

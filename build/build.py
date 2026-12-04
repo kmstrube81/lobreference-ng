@@ -33,7 +33,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from build import derived, standings
+from build import aggregates, derived, players, standings
 from ingest.common import DATA, ROOT, read_table
 from ingest.schema import PLAYOFF_TYPES, SLOTS, TABLES
 
@@ -189,8 +189,24 @@ class Site:
         for t in q(self.db, "SELECT * FROM owner_tenure ORDER BY start_season, start_week, franchise_id"):
             tenure[t.pop("owner_id")].append(t)
         self.files["owners.json"] = [
-            {**o, "tenure": tenure[o["owner_id"]]} for o in q(self.db, "SELECT * FROM owners ORDER BY owner_id")
+            {**o, "tenure": tenure[o["owner_id"]], "totals": self.owner_totals.get(o["owner_id"])}
+            for o in q(self.db, "SELECT * FROM owners ORDER BY owner_id")
         ]
+
+    def aggregates(self) -> None:
+        ooty: dict[int, list[str]] = defaultdict(list)
+        for a in self.files["awards.json"]:
+            if a["award"] == "OOTY":
+                won = set(a["winners"])
+                ooty[a["season"]] = sorted(n["owner_id"] for n in a["nominees"] if n["nominee"] in won)
+        self.team_totals, self.owner_totals = aggregates.build(
+            q(self.db, "SELECT * FROM v_team_games"),
+            self.matchups,
+            self.division_winners,
+            {s["season"]: s["reg_season_weeks"] for s in self.seasons},
+            q(self.db, "SELECT * FROM owner_tenure"),
+            ooty,
+        )
 
     def awards(self) -> None:
         groups: dict[tuple[int, str], list[dict]] = defaultdict(list)
@@ -220,13 +236,16 @@ class Site:
         for r in table:
             del r["season"]
         seeding = self.seeding(year, teams, table)
+        complete = len(games) == s["reg_season_weeks"] * s["num_teams"] // 2
+        if complete and s["div_a_name"]:
+            self.division_winners[year] = sorted(r["franchise_id"] for r in table if r["division_rank"] == 1)
         weeks_played = sorted({g["week"] for g in games})
         self.files[f"seasons/{year}.json"] = {
             **s,
             "divisions": {d: s[f"div_{d}_name"] for d in ("a", "b")},
             "teams": teams,
             "weeks_played": weeks_played,
-            "complete": len(games) == s["reg_season_weeks"] * s["num_teams"] // 2,
+            "complete": complete,
             "standings": table,
             "seeding": seeding,
             "champion": self.champion.get(year),
@@ -246,26 +265,38 @@ class Site:
             self.files[f"boxscores/{year}-{week:02d}.json"] = {"season": year, "week": week, "games": out}
 
     def seeding(self, year: int, teams: list[dict], table: list[dict]) -> dict:
-        """Adds division_rank and seed to each standings row and sorts the table by seed. Seeds are the recorded
-        playoff seeds when the season has playoffs; the Constitution tiebreaker (build/standings.py) computes them
-        otherwise and is checked against the recorded ones (`computed_matches`)."""
+        """Adds division_rank and seed to each standings row and sorts the table by seed.
+
+        From 2019 (Constitution Amendment 3): seeds are the recorded playoff seeds when the season has playoffs, else
+        computed (build/standings.py); the computation is checked against the recorded ones (`computed_matches`).
+        Before 2019 the league used ESPN's default tiebreaker (Kasey, 2026-12-04), which isn't reimplemented: seeds
+        are the recorded ones and a division's ranks follow its teams' seed order."""
         divisions = {t["franchise_id"]: t["division"] for t in teams}
-        st = standings.build(year, q(self.db, "SELECT * FROM v_team_games WHERE season = ?", year), divisions)
         recorded = {}
         for g in q(self.db, "SELECT * FROM playoff_games WHERE season = ? AND type_code NOT IN (0, 8)", year):
             for side in ("away", "home"):
                 recorded[g[f"{side}_side"]] = g[f"{side}_seed"]
         out = {"source": "recorded" if recorded else "computed", "computed_matches": None, "tiebreakers": [],
-               "error": None}  # fmt: skip
-        try:
-            division_rank = {t.code: i + 1 for ts in st.divisions().values() for i, t in enumerate(ts)}
-            computed = {t.code: i + 1 for i, t in enumerate(st.seeds())}
-        except standings.TiebreakError as e:
-            division_rank, computed, out["error"] = {}, {}, str(e)
-        if recorded and computed:
-            out["computed_matches"] = all(computed[c] == n for c, n in recorded.items())
-        if computed and (not recorded or out["computed_matches"]):
-            out["tiebreakers"] = st.notes
+               "rule": "constitution" if year >= standings.AMENDMENT_3 else "espn-default", "error": None}  # fmt: skip
+        division_rank, computed = {}, {}
+        if year < standings.AMENDMENT_3:
+            if not recorded:
+                raise standings.TiebreakError(f"{year}: no recorded seeds and ESPN's default tiebreaker isn't coded")
+            by_div: dict = defaultdict(list)
+            for code in sorted(recorded, key=recorded.get):
+                by_div[divisions[code]].append(code)
+            division_rank = {c: i + 1 for codes in by_div.values() for i, c in enumerate(codes)}
+        else:
+            st = standings.build(year, q(self.db, "SELECT * FROM v_team_games WHERE season = ?", year), divisions)
+            try:
+                division_rank = {t.code: i + 1 for ts in st.divisions().values() for i, t in enumerate(ts)}
+                computed = {t.code: i + 1 for i, t in enumerate(st.seeds())}
+            except standings.TiebreakError as e:
+                out["error"] = str(e)
+            if recorded and computed:
+                out["computed_matches"] = all(computed[c] == n for c, n in recorded.items())
+            if computed and (not recorded or out["computed_matches"]):
+                out["tiebreakers"] = st.notes
         seeds = recorded or computed
         for r in table:
             r["division_rank"] = division_rank.get(r["franchise_id"])
@@ -289,6 +320,7 @@ class Site:
                         "type": PLAYOFF_TYPES[g["type_code"]], "exhibition": g["type_code"] in derived.EXHIBITION,
                         **sides})  # fmt: skip
         results = derived.matchups(games)
+        self.matchups[year] = results
         for m in results:
             m["type"] = PLAYOFF_TYPES[m["type_code"]]
             if m["type_code"] == 1:
@@ -309,6 +341,19 @@ class Site:
             rs.sort(key=lambda r: (r["kind"] != "reg", r["week"], r["game_id"], r["side"], r["slot_order"]))
             self.files[f"starts/{year}.json"] = [{k: v for k, v in r.items() if k != "slot_order"} for r in rs]
 
+    def player_tables(self) -> None:
+        """player_stats/{scope}.json (the Player_Index Scoring tabs) + per-player slices, bests and badges."""
+        rows = q(self.db, "SELECT * FROM v_starts")
+        position = {pid: p["position"] for pid, p in self.players.items()}
+        self.stats = players.stats(rows, position)
+        self.bests = players.bests(rows)
+        self.badges = aggregates.player_badges(self.files["awards.json"], rows, self.champion)
+        for scope in players.SCOPES:
+            pids = sorted(self.stats[scope]["all"], key=lambda p: (self.stats[scope]["all"][p]["rank"], p))
+            self.files[f"player_stats/{scope}.json"] = [
+                {**self.player_ref(pid), **players.player_view(self.stats, pid)[scope]} for pid in pids
+            ]
+
     def players_files(self) -> None:
         votes = defaultdict(list)
         for v in q(self.db, "SELECT season, award, vote_value, blurb, player_id FROM award_votes "
@@ -323,12 +368,15 @@ class Site:
             for r in starts:
                 r.pop("slot_order", None)
             seasons = sorted({r["season"] for r in starts})
+            view = players.player_view(self.stats, pid)
             card = {"player_id": pid, "name": p["full_name"], "position": p["position"], "espn_id": p["espn_id"],
                     "image": self.images.get(("player", pid)), "first_season": seasons[0] if seasons else None,
-                    "last_season": seasons[-1] if seasons else None}  # fmt: skip
+                    "last_season": seasons[-1] if seasons else None,
+                    "totals": {scope: view[scope]["all"] for scope in players.SCOPES}}  # fmt: skip
             index.append(card)
             self.files[f"players/{pid}.json"] = {**card, "aliases": aliases[pid], "award_votes": votes[pid],
-                                                 "starts": starts}  # fmt: skip
+                                                 "awards": self.badges.get(pid, []), "bests": self.bests.get(pid),
+                                                 "stats": view, "starts": starts}  # fmt: skip
         self.files["players/index.json"] = index
 
     def teams(self) -> None:
@@ -337,6 +385,7 @@ class Site:
             self.files[f"teams/{code}.json"] = {
                 **f,
                 "logo": self.images.get(("team", code)),
+                "totals": self.team_totals.get(code),
                 "seasons": q(
                     self.db,
                     "SELECT fs.season, fs.team_name, fs.division, st.wins, st.losses, st.pf, st.pa, "
@@ -372,13 +421,17 @@ class Site:
 
     def build(self) -> dict[str, object]:
         self.index()
-        self.owners()
         self.awards()
         self.champion: dict[int, str | None] = {}
+        self.matchups: dict[int, list[dict]] = {}
+        self.division_winners: dict[int, list[str]] = {}
         for s in self.seasons:
             self.playoffs(s["season"])
             self.season(s)
+        self.aggregates()
+        self.owners()
         self.starts_by_season()
+        self.player_tables()
         self.players_files()
         self.teams()
         self.transactions()

@@ -54,20 +54,25 @@
     the build for Kasey's ruling if ever reached (never so far).
   - **Seeding:** division winners are #1/#2, #3 is the better second-place team, #4 is the better of the other second-place
     team and the third-place team in #3's division, and #5–#8 are the rest by the tiebreaker (Amendment 5).
-    **Checked:** this reproduces every recorded playoff seed for 2012 and 2016–2025. 2011 and 2013–2015 differ. The
-    amendment is dated 2019, and those seasons' seeds look like record and then points, ignoring head-to-head.
-    The recorded seeds are used for every completed season, so nothing changes; the pre-2016 rule is an open
-    question for Kasey.
+    **Checked:** this reproduces every recorded playoff seed for 2019–2025.
+    **Before 2019, ESPN's default tiebreaker** (Kasey, 2026-12-04). It isn't reimplemented: the recorded seeds are
+    used, and each division's ranks follow its teams' seed order. That makes 499 the Knuckleheads winner in 2015 and
+    2017, which is right (Kasey, 2026-12-04); the legacy team sheets' "Knuckleheads Champion" awards to CC (2015) and
+    Arms (2017) are legacy errors.
+  - **Championship player stats** (Kasey, 2026-12-04): the two Becker Bowl teams' starts in the final plus, from 2019,
+    their semifinal. The semifinal is counted so a champion's run is two starts, as it was with the two-week finals of
+    2011–2018 (which had no semifinal).
   - **Award winners** (Kasey, 2026-12-04):
     - MVP and Owner of the Year go to the highest vote total; a tie means co-winners.
     - Hall of Fame needs 75% yes votes: **4** for 2012–2019 and **6** from 2020. In 2019 the two new teams were on a
       one-year probation and didn't vote, so there were 6 voters and Matt Forte (5) and Jamaal Charles (4) are in.
-      This matches every Drive inductee blurb for 2016–2023.
+      This matches every Drive inductee blurb for 2016–2023. The 2025 panel's 5 votes for Stephen Gostkowski
+    (inducted 2022) are dropped by an `award_votes_drop` correction until the record keeper fixes the workbook
+    (Kasey, 2026-12-04).
     - Draft Dud, Jay Cutler and Rookie of the Year: every nominee with a vote is a winner.
-  - **Not encoded, conflicts with the line above:** Amendment 5 says a consolation tie goes to the *lower* seed, and
-    Amendment 4 says a round-2 tie goes to the higher seed (always the home team, so no conflict there). Ties use
-    "home team wins" (above) until Kasey rules. Only the 2012 fifth-place two-week tie (BB 196 at Arms 196 → Arms)
-    is affected.
+  - **Postseason ties go to the home team** (Kasey, 2026-12-04). Amendments 4–5 call the #1 seed the "lowest" seed,
+    so their "higher/lower seed wins" is the same rule: the team that won the tiebreaker, which is the home team.
+    2012 fifth place (BB 196 at Arms 196 over two weeks) → Arms.
   - **Amendment 5's two-week consolation matchup** matches 2020–2023 (fifth/seventh place over weeks 15–16). From
     2024 the week-15 games are the placement games (above).
 - **Co-owners are allowed**: Christian Coalition was co-owned by Mr. Coalition and Annie Getchagun from 2017 week 3 to 2019 week 7.
