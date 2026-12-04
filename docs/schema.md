@@ -298,6 +298,27 @@ Example of the validation-only type:
 
 ---
 
+## ESPN lineup slots (`ingest/espn.py`)
+
+From `mSettings.rosterSettings.lineupSlotCounts` (2025, 2026) and the league lineup (decisions §3):
+
+| ESPN `lineupSlotId` | Count | Our `slot` |
+|---:|---:|---|
+| 0 | 1 | `QB` |
+| 2 | 1 | `RB` |
+| 4 | 1 | `WR` |
+| 5 | 1 | `WRTE` (WR/TE) |
+| 6 | 1 | `TE` |
+| 23 | 2 | `FLEX1`, `FLEX2` (ESPN's entry order) |
+| 16 | 1 | `DST` |
+| 17 | 1 | `K` |
+| 20 | 7 | bench (not a start) |
+| 21 | 1 | IR (not a start) |
+
+Any other slot id, or a side without exactly these 9 starters, fails the import loudly.
+
+---
+
 ## Known issues file (`data/known_issues.yaml`)
 
 Also not a table. Lists validation errors that are known and waiting for a fix (Kasey, 2026-12-02). Validation reports

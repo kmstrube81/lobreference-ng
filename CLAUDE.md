@@ -60,6 +60,9 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
   `docs/reconciliation/drive-vs-workbook.md`). Never hand-edit `data/*.csv`; a test fails if they drift from a fresh run.
 - `python -m ingest.aliases`: map workbook player labels to `player_id` (writes the `workbook` rows of
   `data/player_aliases.csv` + `docs/reconciliation/workbook-aliases.md`). Each importer owns only its own `source` rows.
+- `python -m ingest.espn status|season|weeks` (`--season 2025 --weeks 1-17`): fetch ESPN JSON into `data/raw/espn/`,
+  personal fields stripped. Needs `ESPN_S2`/`ESPN_SWID` (never print them). Preferred: the **ingest** workflow
+  (Actions > ingest > Run workflow), which uses the repo secrets and opens a PR.
 - `data/known_issues.yaml`: known validation errors (warnings until fixed); remove an entry in the PR that fixes it.
 - `python ingest/raw_manifest.py`: regenerate `data/raw/MANIFEST.md` + `gid_map.csv` after any change in `data/raw/`
   (`--check` fails if stale; part of `validate`).
