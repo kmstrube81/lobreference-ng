@@ -42,7 +42,7 @@ def test_2025_wk2_rm_kicker_is_cam_little():
 
 
 def test_2025_playoffs():
-    rows = [g for g in read_table(DATA / "playoff_games.csv") if g["season"] == "2025"]
+    rows = [g for g in read_table(DATA / "playoff_games.csv") if g["season"] == "2025" and g["source"] == "espn"]
     got = {(g["week"], g["type_code"], g["away_side"], g["home_side"], g["away_final"], g["home_final"]) for g in rows}
     assert got == {
         ("15", "2", "CC", "RM", "140", "144"),  # semis: RM 136 + 8 HFA

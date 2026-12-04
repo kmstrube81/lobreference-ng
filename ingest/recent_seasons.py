@@ -249,10 +249,12 @@ class SeasonImport:
         RECON.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def build(tables: dict[str, list[dict]], note, team_name) -> SeasonImport:
+def build(tables: dict[str, list[dict]], note, team_name, after=None) -> SeasonImport:
     """Append the workbook seasons to `tables` (before corrections). Call .write_recon() on the result to publish the
-    reconciliation report."""
+    reconciliation report. `after(season)` runs once each season is in (the workbook Pro Bowl / Futures panels)."""
     imp = SeasonImport(tables, note, team_name)
     for season, source in SEASONS.items():
         imp.run(season, source)
+        if after is not None:
+            after(season)
     return imp
