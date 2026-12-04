@@ -93,10 +93,22 @@ def test_unknown_lineup_slot_fails_loudly():
         espn.parse_lineups(data, 3)
 
 
-def test_short_lineup_fails_loudly():
+def test_empty_slot_is_recorded_not_an_error():
+    # 2025 week 15: Arms started nobody at D/ST. Real data, so it's kept as an empty slot with 0 points.
     data = week_fixture()
-    data["schedule"][0]["home"]["rosterForCurrentScoringPeriod"]["entries"].pop(0)
-    with pytest.raises(espn.EspnSchemaError, match="slots"):
+    entries = data["schedule"][0]["home"]["rosterForCurrentScoringPeriod"]["entries"]
+    entries[:] = [e for e in entries if e["lineupSlotId"] != 16]
+    rows = espn.parse_lineups(data, 3)
+    empty = [r for r in rows if r.get("empty")]
+    assert len(rows) == 18
+    assert [(r["franchise_id"], r["slot"], r["full_name"], r["points"]) for r in empty] == [("NH", "DST", None, 0)]
+
+
+def test_duplicate_slot_fails_loudly():
+    data = week_fixture()
+    entries = data["schedule"][0]["home"]["rosterForCurrentScoringPeriod"]["entries"]
+    entries[0]["lineupSlotId"] = 2  # two RBs in the single RB slot
+    with pytest.raises(espn.EspnSchemaError, match="duplicate slots"):
         espn.parse_lineups(data, 3)
 
 
