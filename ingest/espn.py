@@ -34,6 +34,7 @@ FRANCHISE = {1: "499", 2: "CC", 3: "NH", 4: "RM", 6: "Arms", 7: "BB", 9: "LM", 1
 # ESPN lineupSlotId -> our slot (docs/schema.md "ESPN lineup slots"). 20 = bench, 21 = IR (not starts).
 SLOT = {0: "QB", 2: "RB", 4: "WR", 5: "WRTE", 6: "TE", 16: "DST", 17: "K"}
 FLEX_SLOT_ID = 23  # two per side -> FLEX1, FLEX2 in ESPN's entry order
+LINEUP = ("QB", "RB", "WR", "WRTE", "TE", "FLEX1", "FLEX2", "DST", "K")
 NOT_STARTING = {20, 21}
 POSITION = {1: "QB", 2: "RB", 3: "WR", 4: "TE", 5: "K", 16: "DST"}  # player.defaultPositionId
 PERSONAL_MEMBER_FIELDS = ("firstName", "lastName", "displayName", "notificationSettings")
@@ -194,9 +195,27 @@ def parse_lineups(data: dict, week: int) -> list[dict]:
                         "points": ppe.get("appliedStatTotal"),
                     }
                 )
-            expected = sorted(["QB", "RB", "WR", "WRTE", "TE", "FLEX1", "FLEX2", "DST", "K"])
-            if sorted(slots) != expected:
-                raise EspnSchemaError(f"week {week} {side} ({FRANCHISE[s['teamId']]}): slots {sorted(slots)}")
+            # An empty slot (owner started nobody there) is real data, not a format change: record it with no player
+            # and 0 points. A duplicated slot, though, means we misread the response.
+            dupes = sorted(x for x in set(slots) if slots.count(x) > 1)
+            if dupes:
+                raise EspnSchemaError(f"week {week} {side} ({FRANCHISE[s['teamId']]}): duplicate slots {dupes}")
+            for slot in LINEUP:
+                if slot not in slots:
+                    out.append(
+                        {
+                            "season": data["seasonId"],
+                            "week": week,
+                            "franchise_id": FRANCHISE[s["teamId"]],
+                            "side": side,
+                            "slot": slot,
+                            "espn_player_id": None,
+                            "full_name": None,
+                            "position": None,
+                            "points": 0,
+                            "empty": True,
+                        }  # fmt: skip
+                    )
     return out
 
 
@@ -229,9 +248,14 @@ def main(argv: list[str] | None = None) -> int:
         else:
             for w in _weeks(args.weeks):
                 data = fetch_json(args.season, week_params(w))
-                n = len(parse_lineups(data, w))  # fail before saving if the shape is wrong
+                rows = parse_lineups(data, w)  # fail before saving if the shape is wrong
+                if not rows:
+                    print(f"espn: week {w} has no matchups in {args.season}; nothing saved", flush=True)
+                    continue
                 path = save(data, ESPN_DIR / str(args.season) / f"week-{w:02d}.json")
-                print(f"espn: wrote {path.relative_to(ROOT)} ({n} starts)")
+                empty = [f"{r['franchise_id']} {r['slot']}" for r in rows if r.get("empty")]
+                note = f"; empty slots: {', '.join(empty)}" if empty else ""
+                print(f"espn: wrote {path.relative_to(ROOT)} ({len(rows)} slots{note})", flush=True)
     except (EspnAuthError, EspnSchemaError) as e:
         print(f"espn: {e}", file=sys.stderr)
         return 1
