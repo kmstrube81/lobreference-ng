@@ -6,7 +6,8 @@
   --lime: #7cc924;
   --panel: #f5f5f5;
   --alt: #efefef;
-  --stripe: #e3ecdf; /* alternate table rows: light green-grey, clearly darker than white */
+  --stripe: #d6e6cc; /* alternate table rows: green-grey, visibly darker than white on any screen */
+  --hover: #bcd9a6;
   --line: #000;
   --muted: #666;
 }
@@ -71,7 +72,7 @@ table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var
 .stat-table th, .stat-table td { padding: 5px; text-align: center; }
 .stat-table td { border-bottom: 1px solid var(--line); font-size: 14px; }
 .stat-table tbody tr:nth-child(even) { background: var(--stripe); }
-.stat-table tbody tr:hover { background: #d3e6c9; }
+.stat-table tbody tr:hover { background: var(--hover); }
 .stat-table thead th { color: #fff; font-size: 15px; }
 .stat-table .hed1 { background: var(--green); }
 .stat-table .hed2 { background: var(--lime); }
@@ -214,10 +215,6 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
 .player-table td.name span { gap: 6px; }
 .player-table .headshot { width: 28px; height: 28px; }
 .player-table .num { width: 4.2em; }
-.player-table .score { font-weight: bold; }
-.player-table .blk-team, .player-table .blk-year { border-left: 2px solid var(--line); }
-.player-table th.blk-team + th.blk-team, .player-table th.blk-year + th.blk-year,
-.player-table td.blk-team + td.blk-team, .player-table td.blk-year + td.blk-year { border-left: 0; }
 .columns { display: none; margin-bottom: 8px; }
 .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 14px 0 4px; }
 .pager button { font: inherit; min-width: 2.4em; padding: 5px 8px; border: 1px solid #494a4f; border-radius: 3px; background: #fff; cursor: pointer; }
@@ -230,7 +227,6 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
   .player-table:not(.show-all) .blk-all,
   .player-table:not(.show-team) .blk-team,
   .player-table:not(.show-year) .blk-year { display: none; }
-  .player-table .blk-team, .player-table .blk-year { border-left: 0; }
 }
 @media (max-width: 480px) {
   .player-table th, .player-table td { padding: 4px 3px; font-size: 13px; }
