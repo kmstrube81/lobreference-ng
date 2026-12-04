@@ -92,12 +92,12 @@ table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var
 .status.error .spinner { background-image: url("../assets/img/ui/failed-loader.png"); }
 
 /* footer */
-.site-footer { text-align: center; font-size: 12px; color: #333; padding-bottom: 12px; }
+.site-footer { border-top: 2px solid #ccc; margin-top: 15px; padding-top: 8px; text-align: center; font-size: 12px; color: #333; padding-bottom: 12px; }
 .site-footer p { margin: 4px; }
 .site-footer a { color: inherit; }
 .banner {
   height: 200px;
-  margin: 10px 0;
+  margin: 0 0 10px;
   background: url("../assets/img/ui/banner.jpg") center bottom / cover no-repeat;
 }
 
@@ -110,3 +110,53 @@ table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var
   .opt { display: none; }
   .banner { height: 120px; }
 }
+
+/* box scores: scorebugs */
+.scores { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin: 10px 0; }
+.scorebug {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+.scorebug.active { border: 2px solid var(--green); padding: 7px; }
+.scorebug ul { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; }
+.bug-team { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-weight: bold; }
+.bug-team .team-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bug-score { font-size: 18px; }
+.bug-team.losing { color: #888; font-weight: normal; }
+.bug-team.losing .logo { opacity: 0.6; }
+.scorebug button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+.scorebug button[aria-pressed="true"] { background: var(--green); color: #fff; }
+
+/* box scores: lineups */
+.boxscore h2 { font-size: 18px; margin: 16px 0 8px; }
+.lineups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+table.lineup { flex: 1 1 360px; min-width: 0; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+.lineup thead th { background: var(--green); color: #fff; padding: 6px; text-align: left; }
+.lineup-team { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.lineup-team .side { margin-left: auto; font-size: 12px; font-weight: normal; opacity: 0.85; }
+.lineup.lost thead th { background: #6f8f76; }
+.lineup.lost .logo-lg { opacity: 0.7; }
+.lineup td { padding: 4px 6px; border-bottom: 1px solid #ccc; font-size: 14px; }
+.lineup tbody tr:nth-child(even) { background: var(--alt); }
+.lineup .slot { width: 3.5em; color: var(--muted); font-size: 12px; }
+.lineup .who div { display: flex; align-items: center; gap: 6px; }
+.lineup .pts { width: 3em; text-align: right; font-weight: bold; }
+.lineup .total { font-size: 20px; text-align: right; }
+.lineup .hfa td { font-style: italic; color: var(--muted); }
+.headshot { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; background: #ddd; flex: none; }
+.logo-lg { max-height: 36px; max-width: 36px; background: #fff; border-radius: 4px; }
+.player .pos { margin-left: 6px; font-size: 12px; color: var(--muted); }
+.player.empty { color: var(--muted); }

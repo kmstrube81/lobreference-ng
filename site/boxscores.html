@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Box Scores · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/boxscores.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <label>Season <select id="year" aria-label="Season"></select></label>
+        <label>Matchups: <select id="week" aria-label="Week"></select></label>
+      </div>
+      <h1 id="headline">Scoreboard</h1>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="scores" class="scores"></div>
+      <div id="boxscore" class="boxscore"></div>
+    </main>
+  </body>
+</html>
