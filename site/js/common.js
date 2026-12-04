@@ -1,0 +1,76 @@
+// Phase 4a: shared page chrome (header, nav, footer, season selector, loading/error state) and query-string routing
+// (`?year=2024`, `?player=<id>`, `?team=BB`), replacing the hard-coded entry points (audit §7 bug 7).
+
+import { index } from "./data.js";
+
+// Pages appear here as they are ported (PLAN Phase 4b).
+const PAGES = [{ href: "standings.html", label: "Standings" }];
+
+/** Escape text for innerHTML. */
+export function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+export function param(name) {
+  return new URLSearchParams(location.search).get(name);
+}
+
+/** Update the query string without reloading (adds a history entry unless `replace`). Null/undefined removes. */
+export function setParams(values, replace = false) {
+  const q = new URLSearchParams(location.search);
+  for (const [k, v] of Object.entries(values)) {
+    if (v === null || v === undefined) q.delete(k);
+    else q.set(k, v);
+  }
+  const url = `${location.pathname}${q.toString() ? `?${q}` : ""}`;
+  history[replace ? "replaceState" : "pushState"](null, "", url);
+}
+
+/** Header (title + nav) and footer around the page's <main>. */
+export function chrome() {
+  const here = location.pathname.split("/").pop() || "index.html";
+  const nav = PAGES.map((p) => `<a class="tab${p.href === here ? " active" : ""}" href="${p.href}">${esc(p.label)}</a>`).join("");
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    `<header class="site-header"><a class="brand" href="./">League of Brothers</a><nav class="tabs">${nav}</nav></header>`,
+  );
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<footer class="site-footer"><div class="banner"></div>
+      <p>Copyright ${new Date().getFullYear()} by Beatermetrics</p>
+      <p><a href="https://www.freepik.com/free-vector/realistic-american-football-stadium_11807166.htm">Banner image in part by pikisuperstar</a> on Freepik</p>
+    </footer>`,
+  );
+}
+
+/** Show a loading message, an error, or nothing (status "done"). */
+export function status(state, message = "") {
+  const el = document.getElementById("status");
+  el.hidden = state === "done";
+  el.className = `status ${state}`;
+  el.innerHTML = state === "done" ? "" : `<div class="spinner"></div><p>${esc(message)}</p>`;
+}
+
+/**
+ * Fill <select id=...> with every season (newest first) and return the selected year: `?year=` if valid, else the
+ * current season. `onChange(year)` runs after the query string is updated.
+ */
+export async function seasonSelector(id, onChange) {
+  const idx = await index();
+  const years = [...idx.seasons].sort((a, b) => b - a);
+  const asked = Number(param("year"));
+  const year = years.includes(asked) ? asked : idx.current_season;
+  const sel = document.getElementById(id);
+  sel.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join("");
+  sel.value = String(year);
+  sel.addEventListener("change", () => {
+    setParams({ year: sel.value });
+    onChange(Number(sel.value));
+  });
+  window.addEventListener("popstate", () => {
+    const y = years.includes(Number(param("year"))) ? Number(param("year")) : idx.current_season;
+    sel.value = String(y);
+    onChange(y);
+  });
+  return year;
+}

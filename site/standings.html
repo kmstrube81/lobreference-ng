@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Standings · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/standings.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <label>Season <select id="year" aria-label="Season"></select></label>
+        <div class="toggle" role="group" aria-label="View">
+          <button type="button" data-view="division" aria-pressed="true">Division Standings</button>
+          <button type="button" data-view="full" id="full-tab" aria-pressed="false">Full Standings</button>
+        </div>
+      </div>
+      <h1 id="headline">Standings</h1>
+      <p id="note" class="note"></p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="tables" class="tables"></div>
+    </main>
+  </body>
+</html>

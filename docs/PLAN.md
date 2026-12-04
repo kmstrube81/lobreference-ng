@@ -16,7 +16,7 @@
 | 2e | Corrections + full validation green | ☑ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests; `ingest/workbook_playoffs.py`: 2024 semis/Becker Bowl + 2024–2025 Pro Bowl/Futures from the workbook panels, 2024 consolation/third place from ESPN weeks 15–16 (panels match ESPN exactly; `docs/reconciliation/workbook-playoffs.md`). Validation: 0 errors, 0 warnings |
 | 3a | CSV → SQLite → JSON build | ☑ | `make build` (`build/build.py`): SQLite views for results / standings (unranked) / starts, 1,034 JSON files (7.7 MB) in ~3 s, byte-identical across builds; shapes in `docs/schema.md` "Site JSON"; `tests/test_build.py` |
 | 3b | Derived stats + golden tests vs legacy | ☑ | Seeds/division ranks (Constitution tiebreaker from 2019, recorded seeds before), playoff matchups, champions, award winners; player Points/Starts/Avg/Rank/PosRank (reg/post/championship × all/season/franchise), personal bests, badges, team/owner totals. Golden tests vs Player_Index tabs and team/owner/player Stats tabs: every difference is a listed correction or legacy bug (`tests/test_player_stats.py`) |
-| 4a | Shared data module + standings page + Pages deploy | ☐ | |
+| 4a | Shared data module + standings page + Pages deploy | ☑ | `site/js/data.js` (fetch-once cache), `site/js/common.js` (header/nav/footer, `?year=` routing, season selector, loading/error), `site/standings.html` (division + full views, phone layout), `.github/workflows/deploy.yml`; `tests/test_site.py`. **Checkpoint:** Kasey enables Pages (Source: GitHub Actions) and reviews the live page |
 | 4b | Port remaining pages | ☐ | |
 | 5a | Weekly ESPN ingest workflow | ☐ | |
 | 5b | Inbox upload ingest | ☐ | |
