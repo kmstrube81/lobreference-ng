@@ -6,7 +6,7 @@ from collections import Counter
 
 import pytest
 
-from ingest import workbook_season
+from ingest import recent_seasons
 from ingest.common import DATA, read_table
 
 
@@ -75,9 +75,39 @@ def test_2025_wk15_arms_empty_dst_slot():
     ],
 )
 def test_playoff_type(tier, week, winners, sides, code):
-    assert workbook_season.playoff_type(tier, week, 15, winners, sides) == code
+    assert recent_seasons.playoff_type(tier, week, 15, winners, sides) == code
 
 
 def test_unknown_tier_fails_loudly():
-    with pytest.raises(workbook_season.WorkbookSeasonError, match="no type code"):
-        workbook_season.playoff_type("SOMETHING_NEW", 15, 15, set(), ("CC", "RM"))
+    with pytest.raises(recent_seasons.SeasonImportError, match="no type code"):
+        recent_seasons.playoff_type("SOMETHING_NEW", 15, 15, set(), ("CC", "RM"))
+
+
+# ---------------------------------------------------------------- 2026 (ESPN is the source; Phase 2d)
+def test_2026_records_through_week_12_match_espn():
+    games = _games(2026)
+    assert sorted({int(g["week"]) for g in games}) == list(range(1, 13))  # weeks 13-14 not final at the pull
+    wins: Counter = Counter()
+    for g in games:
+        home = int(g["home_final"]) >= int(g["away_final"])
+        wins[g["home_franchise"] if home else g["away_franchise"]] += 1
+    # ESPN season.json team records at the 2026-12-03 pull (no ties)
+    assert dict(wins) == {"NH": 10, "LM": 8, "499": 7, "BB": 6, "CC": 5, "RM": 5, "BR": 4, "Arms": 3}
+
+
+def test_2026_starts_come_from_espn():
+    g = next(g for g in _games(2026) if g["week"] == "4" and "Arms" in (g["home_franchise"], g["away_franchise"]))
+    assert g["source"] == "espn"
+    side = "home" if g["home_franchise"] == "Arms" else "away"
+    rows = {s["player_id"]: s for s in _starts("starts", g["game_id"]) if s["side"] == side}
+    # decisions §6 2026: the workbook's Egbuka 7 is wrong; ESPN's 1 stands, and source_ref is the ESPN player id
+    assert (rows["emeka-egbuka"]["points"], rows["emeka-egbuka"]["source_ref"]) == ("1", "4567750")
+    assert len(rows) == 9
+
+
+def test_2026_workbook_differences_are_reported_not_applied():
+    text = (DATA.parent / "docs" / "reconciliation" / "workbook-vs-espn.md").read_text(encoding="utf-8")
+    lines = [ln for ln in text.splitlines() if ln.startswith("- 2026")]
+    assert len(lines) == 2 and all("ESPN is the source" in ln for ln in lines)
+    assert "Arms WR: emeka-egbuka workbook 7 vs ESPN 1" in lines[0]
+    assert "NH DST: seahawks-dst workbook 16 vs ESPN 17" in lines[1]

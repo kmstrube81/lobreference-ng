@@ -15,6 +15,8 @@ alias,season,franchise_id,player_id,source,note
 49ers,2024,NH,49ers-dst,workbook,name+points
 49ers,2025,499,49ers-dst,workbook,name+points
 49ers,2025,CC,49ers-dst,workbook,name+points
+49ers,2026,499,49ers-dst,workbook,name+points
+49ers,2026,BB,49ers-dst,workbook,name+points
 A. Abdullah,2015,RM,ameer-abdullah,workbook,name+points
 A. Abdullah,2017,RM,ameer-abdullah,workbook,name+points
 A. Barner,2025,RM,aj-barner,workbook,name+points
@@ -103,6 +105,7 @@ A. Hooper,2019,RM,austin-hooper,workbook,name+points
 A. Hurns,2014,BB,allen-hurns,workbook,name+points
 A. Hurns,2015,CC,allen-hurns,workbook,name+points
 A. Jeanty,2025,BR,ashton-jeanty,workbook,name+points
+A. Jeanty,2026,Arms,ashton-jeanty,workbook,name+points
 A. Jeffery,2013,BB,alshon-jeffery,workbook,name+points
 A. Jeffery,2014,BB,alshon-jeffery,workbook,name+points
 A. Jeffery,2015,CC,alshon-jeffery,workbook,name+points
@@ -126,6 +129,8 @@ A. Jones,2022,BB,aaron-jones,workbook,name+points
 A. Jones,2023,LM,aaron-jones,workbook,name+points
 A. Jones,2024,Arms,aaron-jones,workbook,name+points
 A. Jones,2025,CC,aaron-jones,workbook,name+points
+A. Jones,2026,499,aaron-jones,workbook,name+points
+A. Jones,2026,CC,aaron-jones,workbook,name+points
 A. Kamara,2017,NH,alvin-kamara,workbook,name+points
 A. Kamara,2018,NH,alvin-kamara,workbook,name+points
 A. Kamara,2019,NH,alvin-kamara,workbook,name+points
@@ -187,6 +192,7 @@ A. Rodgers,2020,RM,aaron-rodgers,workbook,name+points
 A. Rodgers,2021,BR,aaron-rodgers,workbook,name+points
 A. Rodgers,2021,CC,aaron-rodgers,workbook,name+points
 A. Rodgers,2025,CC,aaron-rodgers,workbook,name+points
+A. Rodgers,2026,RM,aaron-rodgers,workbook,name+points
 A. Seferian-Jenkins,2017,499,austin-seferian-jenkins,workbook,name+points
 A. Seferian-Jenkins,2017,BB,austin-seferian-jenkins,workbook,name+points
 A. Seibert,2019,Arms,austin-seibert,workbook,name+points
@@ -199,6 +205,7 @@ A. St. Brown,2023,BR,amon-ra-st-brown,workbook,name+points
 A. St. Brown,2024,BB,amon-ra-st-brown,workbook,name+points
 A. St. Brown,2025,499,amon-ra-st-brown,workbook,name+points
 A. St. Brown,2025,BB,amon-ra-st-brown,workbook,name+points
+A. St. Brown,2026,499,amon-ra-st-brown,workbook,name+points
 A. Thielen,2017,499,adam-thielen,workbook,name+points
 A. Thielen,2017,NH,adam-thielen,workbook,name+points
 A. Thielen,2018,NH,adam-thielen,workbook,name+points
@@ -226,6 +233,7 @@ A.J. Brown,2021,RM,a-j-brown,workbook,name+points
 A.J. Brown,2022,Arms,a-j-brown,workbook,name+points
 A.J. Brown,2023,CC,a-j-brown,workbook,name+points
 A.J. Brown,2024,CC,a-j-brown,workbook,name+points
+A.J. Brown,2026,LM,a-j-brown,workbook,name+points
 A.J. Green,2011,RM,a-j-green,workbook,name+points
 A.J. Green,2020,CC,a-j-green,workbook,name+points
 An. Johnson,2011,NH,andre-johnson,workbook,name+points
@@ -234,13 +242,16 @@ B. Aiyuk,2022,Arms,brandon-aiyuk,workbook,name+points
 B. Aiyuk,2023,CC,brandon-aiyuk,workbook,name+points
 B. Aiyuk,2023,NH,brandon-aiyuk,workbook,name+points
 B. Aiyuk,2024,Arms,brandon-aiyuk,workbook,name+points
+B. Allen,2026,RM,braelon-allen,workbook,name+points
 B. Aubrey,2023,RM,brandon-aubrey,workbook,name+points
 B. Aubrey,2024,BR,brandon-aubrey,workbook,name+points
 B. Aubrey,2025,BB,brandon-aubrey,workbook,name+points
+B. Aubrey,2026,BR,brandon-aubrey,workbook,name+points
 B. Bortles,2015,Arms,blake-bortles,workbook,name+points
 B. Bortles,2016,Arms,blake-bortles,workbook,name+points
 B. Bowers,2024,499,brock-bowers,workbook,name+points
 B. Bowers,2025,499,brock-bowers,workbook,name+points
+B. Bowers,2026,BR,brock-bowers,workbook,name+points
 B. Celek,2013,RM,brent-celek,workbook,name+points
 B. Cooks,2014,Arms,brandin-cooks,workbook,name+points
 B. Cooks,2015,Arms,brandin-cooks,workbook,name+points
@@ -252,6 +263,7 @@ B. Cooks,2018,Arms,brandin-cooks,workbook,name+points
 B. Cooks,2020,499,brandin-cooks,workbook,name+points
 B. Cooks,2021,CC,brandin-cooks,workbook,name+points
 B. Cooks,2022,BR,brandin-cooks,workbook,name+points
+B. Corum,2026,RM,blake-corum,workbook,name+points
 B. Green-Ellis,2012,499,benjarvis-green-ellis,workbook,name+points
 B. Green-Ellis,2012,Arms,benjarvis-green-ellis,workbook,name+points
 B. Grupe,2024,Arms,blake-grupe,workbook,name+points
@@ -260,10 +272,13 @@ B. Hall,2022,BR,breece-hall,workbook,name+points
 B. Hall,2023,BR,breece-hall,workbook,name+points
 B. Hall,2024,BR,breece-hall,workbook,name+points
 B. Hall,2025,BR,breece-hall,workbook,name+points
+B. Hall,2026,CC,breece-hall,workbook,name+points
+B. Hall,2026,LM,breece-hall,workbook,name+points
 B. Hartline,2012,Arms,brian-hartline,workbook,name+points
 B. Hill,2019,RM,brian-hill,workbook,name+points
 B. Irving,2024,BB,bucky-irving,workbook,name+points
 B. Irving,2025,Arms,bucky-irving,workbook,name+points
+B. Irving,2026,Arms,bucky-irving,workbook,name+points
 B. Jarwin,2020,Arms,blake-jarwin,workbook,name+points
 B. LaFell,2014,RM,brandon-lafell,workbook,name+points
 B. LaFell,2015,BB,brandon-lafell,workbook,name+points
@@ -297,6 +312,7 @@ B. McManus,2021,NH,brandon-mcmanus,workbook,name+points
 B. McManus,2022,RM,brandon-mcmanus,workbook,name+points
 B. McManus,2023,BR,brandon-mcmanus,workbook,name+points
 B. Nix,2025,LM,bo-nix,workbook,name+points
+B. Nix,2026,LM,bo-nix,workbook,name+points
 B. Oliver,2014,499,branden-oliver,workbook,name+points
 B. Pettigrew,2011,RM,brandon-pettigrew,workbook,name+points
 B. Pettigrew,2012,RM,brandon-pettigrew,workbook,name+points
@@ -307,10 +323,12 @@ B. Purdy,2023,Arms,brock-purdy,workbook,name+points
 B. Purdy,2023,RM,brock-purdy,workbook,name+points
 B. Purdy,2024,499,brock-purdy,workbook,name+points
 B. Purdy,2024,Arms,brock-purdy,workbook,name+points
+B. Purdy,2026,Arms,brock-purdy,workbook,name+points
 B. Rainey,2014,499,bobby-rainey-jr,workbook,name+points
 B. Robinson,2022,499,brian-robinson-jr,workbook,name+points
 B. Robinson,2022,NH,brian-robinson-jr,workbook,name+points
 B. Robinson,2025,RM,bijan-robinson,workbook,name+points
+B. Robinson,2026,RM,bijan-robinson,workbook,name+points
 "B. Robinson, Jr.",2023,CC,brian-robinson-jr,workbook,name+points
 B. Roethlisberger,2012,Arms,ben-roethlisberger,workbook,name+points
 B. Roethlisberger,2012,RM,ben-roethlisberger,workbook,name+points
@@ -330,9 +348,11 @@ B. Tate,2013,CC,ben-tate,workbook,name+points
 B. Tate,2014,RM,ben-tate,workbook,name+points
 B. Thomas Jr,2024,NH,brian-thomas-jr,workbook,name+points
 "B. Thomas, Jr.",2025,NH,brian-thomas-jr,workbook,name+points
+B. Tuten,2026,BR,bhayshul-tuten,workbook,name+points
 B. Walsh,2013,RM,blair-walsh,workbook,name+points
 B. Watson,2015,NH,benjamin-watson,workbook,name+points
 B. Wells,2011,499,beanie-wells,workbook,name+points
+B. Young,2026,RM,bryce-young,workbook,name+points
 B.Aiyuk,2021,BB,brandon-aiyuk,workbook,name+points
 B.Cooks,2015,CC,brandin-cooks,workbook,name+points
 B.McManus,2019,BB,brandon-mcmanus,workbook,name+points
@@ -351,6 +371,7 @@ Bears,2021,RM,bears-dst,workbook,name+points
 Bears,2022,BB,bears-dst,workbook,name+points
 Bears,2024,Arms,bears-dst,workbook,name+points
 Bears,2025,Arms,bears-dst,workbook,name+points
+Bears,2026,Arms,bears-dst,workbook,name+points
 Bengals,2011,CC,bengals-dst,workbook,name+points
 Bengals,2012,499,bengals-dst,workbook,name+points
 Bengals,2013,Arms,bengals-dst,workbook,name+points
@@ -371,6 +392,8 @@ Bengals,2022,RM,bengals-dst,workbook,name+points
 Bengals,2023,BB,bengals-dst,workbook,name+points
 Bengals,2024,499,bengals-dst,workbook,name+points
 Bengals,2024,RM,bengals-dst,workbook,name+points
+Bengals,2026,BR,bengals-dst,workbook,name+points
+Bengals,2026,RM,bengals-dst,workbook,name+points
 Bi. Robinson,2023,RM,bijan-robinson,workbook,name+points
 Bi. Robinson,2024,RM,bijan-robinson,workbook,name+points
 Bills,2012,Arms,bills-dst,workbook,name+points
@@ -394,6 +417,7 @@ Bills,2024,NH,bills-dst,workbook,name+points
 Bills,2025,BB,bills-dst,workbook,name+points
 Bills,2025,BR,bills-dst,workbook,name+points
 Bills,2025,LM,bills-dst,workbook,name+points
+Bills,2026,BB,bills-dst,workbook,name+points
 Br. Robinson,2023,NH,brian-robinson-jr,workbook,name+points
 Br. Robinson,2024,BR,brian-robinson-jr,workbook,name+points
 Broncos,2012,CC,broncos-dst,workbook,name+points
@@ -417,6 +441,8 @@ Broncos,2024,BB,broncos-dst,workbook,name+points
 Broncos,2024,CC,broncos-dst,workbook,name+points
 Broncos,2024,LM,ravens-dst,manual,"Workbook wk 9 label is wrong; the start was Ravens DST, as in Drive (Kasey 2026-12-03)"
 Broncos,2025,CC,broncos-dst,workbook,name+points
+Broncos,2026,Arms,broncos-dst,workbook,name+points
+Broncos,2026,CC,broncos-dst,workbook,name+points
 Browns,2013,RM,browns-dst,workbook,name+points
 Browns,2014,CC,browns-dst,workbook,name+points
 Browns,2018,CC,browns-dst,workbook,name+points
@@ -431,6 +457,8 @@ Browns,2023,CC,browns-dst,workbook,name+points
 Browns,2024,CC,browns-dst,workbook,name+points
 Browns,2025,BB,browns-dst,workbook,name+points
 Browns,2025,RM,browns-dst,workbook,name+points
+Browns,2026,LM,browns-dst,workbook,name+points
+Browns,2026,RM,browns-dst,workbook,name+points
 Buccaneers,2013,RM,buccaneers-dst,workbook,name+points
 Buccaneers,2016,CC,buccaneers-dst,workbook,name+points
 Buccaneers,2020,BB,buccaneers-dst,workbook,name+points
@@ -441,6 +469,7 @@ Buccaneers,2023,CC,buccaneers-dst,workbook,name+points
 Buccaneers,2024,BR,buccaneers-dst,workbook,name+points
 Buccaneers,2025,CC,buccaneers-dst,workbook,name+points
 Buccaneers,2025,NH,buccaneers-dst,workbook,name+points
+Buccaneers,2026,Arms,buccaneers-dst,workbook,name+points
 Buccanneers,2025,BB,buccaneers-dst,workbook,points+close-spelling (Buccaneers DST)
 C. Akers,2020,499,cam-akers,workbook,name+points
 C. Akers,2022,499,cam-akers,workbook,name+points
@@ -465,10 +494,15 @@ C. Boswell,2022,499,chris-boswell,workbook,name+points
 C. Boswell,2024,NH,chris-boswell,workbook,name+points
 C. Boswell,2025,NH,chris-boswell,workbook,name+points
 C. Boswell,2025,RM,chris-boswell,workbook,name+points
+C. Boswell,2026,499,chris-boswell,workbook,name+points
+C. Boswell,2026,Arms,chris-boswell,workbook,name+points
+C. Boswell,2026,CC,chris-boswell,workbook,name+points
+C. Boswell,2026,NH,chris-boswell,workbook,name+points
 C. Brate,2017,NH,cameron-brate,workbook,name+points
 C. Brate,2018,NH,cameron-brate,workbook,name+points
 C. Brown,2025,NH,chase-brown,workbook,name+points
 C. Brown,2025,RM,chase-brown,workbook,name+points
+C. Brown,2026,NH,chase-brown,workbook,name+points
 C. Carson,2017,499,chris-carson,workbook,name+points
 C. Carson,2018,499,chris-carson,workbook,name+points
 C. Carson,2019,499,chris-carson,workbook,name+points
@@ -484,6 +518,8 @@ C. Davis,2021,RM,corey-davis,workbook,name+points
 C. Dicker,2023,499,cameron-dicker,workbook,name+points
 C. Dicker,2024,BR,cameron-dicker,workbook,name+points
 C. Dicker,2025,Arms,cameron-dicker,workbook,name+points
+C. Dicker,2026,499,cameron-dicker,workbook,name+points
+C. Dicker,2026,Arms,cameron-dicker,workbook,name+points
 C. Edmonds,2019,CC,chase-edmonds,workbook,name+points
 C. Edmonds,2020,CC,chase-edmonds,workbook,name+points
 C. Edmonds,2021,BR,chase-edmonds,workbook,name+points
@@ -509,6 +545,7 @@ C. Hubbard,2021,499,chuba-hubbard,workbook,name+points
 C. Hubbard,2021,RM,chuba-hubbard,workbook,name+points
 C. Hubbard,2024,NH,chuba-hubbard,workbook,name+points
 C. Hubbard,2025,BR,chuba-hubbard,workbook,name+points
+C. Hubbard,2026,Arms,chuba-hubbard,workbook,name+points
 C. Hyde,2015,CC,carlos-hyde,workbook,name+points
 C. Hyde,2017,BB,carlos-hyde,workbook,name+points
 C. Hyde,2018,499,carlos-hyde,workbook,name+points
@@ -554,9 +591,13 @@ C. Lamb,2023,RM,ceedee-lamb,workbook,name+points
 C. Lamb,2024,RM,ceedee-lamb,workbook,name+points
 C. Lamb,2025,NH,ceedee-lamb,workbook,name+points
 C. Lamb,2025,RM,ceedee-lamb,workbook,name+points
+C. Lamb,2026,NH,ceedee-lamb,workbook,name+points
 C. Little,2025,NH,cam-little,workbook,name+points
 C. Little,2025,RM,cam-little,workbook,name+points
+C. Little,2026,RM,cam-little,workbook,name+points
 C. Loveland,2025,BR,colston-loveland,workbook,name+points
+C. Loveland,2026,499,colston-loveland,workbook,name+points
+C. Loveland,2026,BB,colston-loveland,workbook,name+points
 C. McCaffrey,2017,RM,christian-mccaffrey,workbook,name+points
 C. McCaffrey,2018,RM,christian-mccaffrey,workbook,name+points
 C. McCaffrey,2019,RM,christian-mccaffrey,workbook,name+points
@@ -566,6 +607,7 @@ C. McCaffrey,2022,RM,christian-mccaffrey,workbook,name+points
 C. McCaffrey,2023,RM,christian-mccaffrey,workbook,name+points
 C. McCaffrey,2024,RM,christian-mccaffrey,workbook,name+points
 C. McCaffrey,2025,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2026,BB,christian-mccaffrey,workbook,name+points
 C. McLaughlin,2022,NH,chase-mclaughlin,workbook,name+points
 C. McLaughlin,2024,499,chase-mclaughlin,workbook,name+points
 C. McLaughlin,2024,Arms,chase-mclaughlin,workbook,name+points
@@ -573,6 +615,7 @@ C. McLaughlin,2025,BB,chase-mclaughlin,workbook,name+points
 C. McLaughlin,2025,BR,chase-mclaughlin,workbook,name+points
 C. McLaughlin,2025,CC,chase-mclaughlin,workbook,name+points
 C. McLaughlin,2025,LM,chase-mclaughlin,workbook,name+points
+C. McLaughlin,2026,CC,chase-mclaughlin,workbook,name+points
 C. Michael,2016,NH,christine-michael,workbook,name+points
 C. Newton,2011,CC,cam-newton,workbook,name+points
 C. Newton,2012,CC,cam-newton,workbook,name+points
@@ -586,10 +629,12 @@ C. Newton,2018,499,cam-newton,workbook,name+points
 C. Newton,2018,CC,cam-newton,workbook,name+points
 C. Newton,2020,CC,cam-newton,workbook,name+points
 C. Newton,2020,LM,cam-newton,workbook,name+points
+C. Okonkwo,2026,499,chigoziem-okonkwo,workbook,name+points
 C. Olave,2022,BR,chris-olave,workbook,name+points
 C. Olave,2023,499,chris-olave,workbook,name+points
 C. Olave,2024,LM,chris-olave,workbook,name+points
 C. Olave,2025,BB,chris-olave,workbook,name+points
+C. Olave,2026,LM,chris-olave,workbook,name+points
 C. Otton,2023,RM,cade-otton,workbook,name+points
 C. Otton,2024,499,cade-otton,workbook,name+points
 C. Otton,2025,499,cade-otton,workbook,name+points
@@ -616,6 +661,7 @@ C. Santos,2022,499,cairo-santos,workbook,name+points
 C. Santos,2022,BR,cairo-santos,workbook,name+points
 C. Santos,2025,CC,cairo-santos,workbook,name+points
 C. Skattebo,2025,NH,cam-skattebo,workbook,name+points
+C. Skattebo,2026,NH,cam-skattebo,workbook,name+points
 C. Spiller,2012,499,c-j-spiller,workbook,name+points
 C. Spiller,2013,Arms,c-j-spiller,workbook,name+points
 C. Spiller,2014,Arms,c-j-spiller,workbook,name+points
@@ -623,6 +669,7 @@ C. Steele,2024,RM,carson-steele,workbook,name+points
 C. Stroud,2023,499,c-j-stroud,workbook,name+points
 C. Stroud,2024,Arms,c-j-stroud,workbook,name+points
 C. Stroud,2024,NH,c-j-stroud,workbook,name+points
+C. Stroud,2026,499,c-j-stroud,workbook,name+points
 C. Sturgis,2015,CC,caleb-sturgis,workbook,name+points
 C. Sturgis,2016,Arms,caleb-sturgis,workbook,name+points
 C. Sturgis,2017,499,caleb-sturgis,workbook,name+points
@@ -635,11 +682,13 @@ C. Sutton,2024,Arms,courtland-sutton,workbook,name+points
 C. Sutton,2024,CC,courtland-sutton,workbook,name+points
 C. Sutton,2025,Arms,courtland-sutton,workbook,name+points
 C. Sutton,2025,CC,courtland-sutton,workbook,name+points
+C. Tate,2026,LM,carnell-tate,workbook,name+points
 C. Thompson,2017,Arms,chris-thompson,workbook,name+points
 C. Tillman,2024,RM,cedric-tillman,workbook,name+points
 C. Uzomah,2021,Arms,c-j-uzomah,workbook,name+points
 C. Watson,2022,RM,christian-watson,workbook,name+points
 C. Watson,2023,RM,christian-watson,workbook,name+points
+C. Watson,2026,CC,christian-watson,workbook,name+points
 C. Wentz,2017,499,carson-wentz,workbook,name+points
 C. Wentz,2018,CC,carson-wentz,workbook,name+points
 C. Wentz,2018,NH,carson-wentz,workbook,name+points
@@ -650,6 +699,7 @@ C. West,2016,CC,charcandrick-west,workbook,name+points
 C. Williams,2024,Arms,caleb-williams,workbook,name+points
 C. Williams,2024,NH,caleb-williams,workbook,name+points
 C. Williams,2025,499,caleb-williams,workbook,name+points
+C. Williams,2026,499,caleb-williams,workbook,name+points
 C. York,2022,NH,cade-york,workbook,name+points
 C.Boswell,2018,499,chris-boswell,workbook,name+points
 C.Hyde,2016,BB,carlos-hyde,workbook,name+points
@@ -686,6 +736,7 @@ Chargers,2022,CC,chargers-dst,workbook,name+points
 Chargers,2024,499,chargers-dst,workbook,name+points
 Chargers,2025,Arms,chargers-dst,workbook,name+points
 Chargers,2025,BB,chargers-dst,workbook,name+points
+Chargers,2026,499,chargers-dst,workbook,name+points
 Chiefs,2011,RM,chiefs-dst,workbook,name+points
 Chiefs,2013,CC,chiefs-dst,workbook,name+points (1 of 7 weeks differ)
 Chiefs,2014,BB,chiefs-dst,workbook,name+points
@@ -710,6 +761,10 @@ Chiefs,2024,BB,chiefs-dst,workbook,name+points
 Chiefs,2025,BB,chiefs-dst,workbook,name+points
 Chiefs,2025,BR,chiefs-dst,workbook,name+points
 Chiefs,2025,CC,chiefs-dst,workbook,name+points
+Chiefs,2026,Arms,chiefs-dst,workbook,name+points
+Chiefs,2026,BB,chiefs-dst,workbook,name+points
+Chiefs,2026,BR,chiefs-dst,workbook,name+points
+Chiefs,2026,NH,chiefs-dst,workbook,name+points
 Colts,2013,NH,colts-dst,workbook,name+points
 Colts,2014,NH,colts-dst,workbook,name+points
 Colts,2018,BB,colts-dst,workbook,name+points
@@ -738,6 +793,7 @@ Commanders,2023,LM,commanders-dst,workbook,name+points
 Commanders,2024,499,commanders-dst,workbook,name+points
 Commanders,2024,BR,commanders-dst,workbook,name+points
 Commanders,2024,RM,commanders-dst,workbook,name+points
+Commanders,2026,Arms,commanders-dst,workbook,name+points
 Cowboys,2014,Arms,cowboys-dst,workbook,name+points
 Cowboys,2014,BB,cowboys-dst,workbook,name+points
 Cowboys,2016,RM,cowboys-dst,workbook,name+points
@@ -759,6 +815,7 @@ D. Achane,2023,NH,de-von-achane,workbook,name+points
 D. Achane,2024,NH,de-von-achane,workbook,name+points
 D. Achane,2025,NH,de-von-achane,workbook,name+points
 D. Achane,2025,RM,de-von-achane,workbook,name+points
+D. Achane,2026,RM,de-von-achane,workbook,name+points
 D. Adams,2015,RM,davante-adams,workbook,name+points
 D. Adams,2016,CC,davante-adams,workbook,name+points
 D. Adams,2017,CC,davante-adams,workbook,name+points
@@ -773,6 +830,7 @@ D. Adams,2022,CC,davante-adams,workbook,name+points
 D. Adams,2023,CC,davante-adams,workbook,name+points
 D. Adams,2024,499,davante-adams,workbook,name+points
 D. Adams,2025,RM,davante-adams,workbook,name+points
+D. Adams,2026,NH,davante-adams,workbook,name+points
 D. Akers,2011,RM,david-akers,workbook,name+points
 D. Akers,2012,RM,david-akers,workbook,name+points
 D. Akers,2013,499,david-akers,workbook,name+points
@@ -801,6 +859,8 @@ D. Booker,2016,CC,devontae-booker,workbook,name+points
 D. Booker,2021,499,devontae-booker,workbook,name+points
 D. Booker,2021,Arms,devontae-booker,workbook,name+points
 D. Booker,2021,RM,devontae-booker,workbook,name+points
+D. Boston,2026,LM,denzel-boston,workbook,name+points
+D. Boston,2026,NH,denzel-boston,workbook,name+points
 D. Bowe,2011,499,dwayne-bowe,workbook,name+points
 D. Bowe,2012,Arms,dwayne-bowe,workbook,name+points
 D. Brees,2011,NH,drew-brees,workbook,name+points
@@ -845,6 +905,7 @@ D. Cook,2020,CC,dalvin-cook,workbook,name+points
 D. Cook,2021,CC,dalvin-cook,workbook,name+points
 D. Cook,2022,CC,dalvin-cook,workbook,name+points
 D. Dallas,2020,RM,deejay-dallas,workbook,name+points
+D. Douglas,2026,CC,demario-douglas,workbook,name+points
 D. Duvernay,2022,NH,devin-duvernay,workbook,name+points
 D. Duvernay,2022,RM,devin-duvernay,workbook,name+points
 D. Fells,2019,BR,darren-fells,workbook,name+points
@@ -866,6 +927,7 @@ D. Goedert,2023,LM,dallas-goedert,workbook,name+points
 D. Goedert,2024,BB,dallas-goedert,workbook,name+points
 D. Goedert,2025,BB,dallas-goedert,workbook,name+points
 D. Goedert,2025,CC,dallas-goedert,workbook,name+points
+D. Goedert,2026,Arms,dallas-goedert,workbook,name+points
 D. Harris,2020,LM,damien-harris,workbook,name+points
 D. Harris,2021,CC,damien-harris,workbook,name+points
 D. Harris,2022,NH,damien-harris,workbook,name+points
@@ -884,6 +946,7 @@ D. Henry,2023,LM,derrick-henry,workbook,name+points
 D. Henry,2024,LM,derrick-henry,workbook,name+points
 D. Henry,2025,CC,derrick-henry,workbook,name+points
 D. Henry,2025,LM,derrick-henry,workbook,name+points
+D. Henry,2026,BR,derrick-henry,workbook,name+points
 D. Hopkins,2014,CC,deandre-hopkins,workbook,name+points
 D. Hopkins,2016,NH,dustin-hopkins,workbook,name+points
 D. Hopkins,2017,NH,deandre-hopkins,workbook,name+points
@@ -917,6 +980,7 @@ D. Kincaid,2023,NH,dalton-kincaid,workbook,name+points
 D. Kincaid,2023,RM,dalton-kincaid,workbook,name+points
 D. Kincaid,2024,NH,dalton-kincaid,workbook,name+points
 D. Kincaid,2025,NH,dalton-kincaid,workbook,name+points
+D. Kincaid,2026,CC,dalton-kincaid,workbook,name+points
 D. Knox,2021,CC,dawson-knox,workbook,name+points
 D. Knox,2022,BB,dawson-knox,workbook,name+points
 D. Knox,2022,BR,dawson-knox,workbook,name+points
@@ -929,6 +993,7 @@ D. Lewis,2018,Arms,dion-lewis,workbook,name+points
 D. London,2022,LM,drake-london,workbook,name+points
 D. London,2024,LM,drake-london,workbook,name+points
 D. London,2025,499,drake-london,workbook,name+points
+D. London,2026,RM,drake-london,workbook,name+points
 D. Martin,2012,Arms,doug-martin,workbook,name+points
 D. Martin,2013,Arms,doug-martin,workbook,name+points
 D. Martin,2015,BB,doug-martin,workbook,name+points
@@ -937,6 +1002,7 @@ D. Martin,2016,CC,doug-martin,workbook,name+points
 D. Martin,2017,BB,doug-martin,workbook,name+points
 D. Martin,2017,CC,doug-martin,workbook,name+points
 D. Maye,2025,BB,drake-maye,workbook,name+points
+D. Maye,2026,BB,drake-maye,workbook,name+points
 D. McFadden,2011,CC,darren-mcfadden,workbook,name+points
 D. McFadden,2012,CC,darren-mcfadden,workbook,name+points
 D. McFadden,2013,Arms,darren-mcfadden,workbook,name+points
@@ -945,6 +1011,7 @@ D. McFadden,2015,499,darren-mcfadden,workbook,name+points
 D. Metcalf,2023,BB,dk-metcalf,workbook,name+points
 D. Metcalf,2024,LM,dk-metcalf,workbook,name+points
 D. Metcalf,2025,LM,dk-metcalf,workbook,name+points
+D. Metcalf,2026,CC,dk-metcalf,workbook,name+points
 D. Moncrief,2015,Arms,donte-moncrief,workbook,name+points
 D. Montgomery,2019,Arms,david-montgomery,workbook,name+points
 D. Montgomery,2019,BB,david-montgomery,workbook,name+points
@@ -956,6 +1023,7 @@ D. Montgomery,2022,BR,david-montgomery,workbook,name+points
 D. Montgomery,2023,BR,david-montgomery,workbook,name+points
 D. Montgomery,2024,NH,david-montgomery,workbook,name+points
 D. Montgomery,2025,CC,david-montgomery,workbook,name+points
+D. Montgomery,2026,499,david-montgomery,workbook,name+points
 D. Mooney,2021,BB,darnell-mooney,workbook,name+points
 D. Mooney,2021,RM,darnell-mooney,workbook,name+points
 D. Mooney,2024,NH,darnell-mooney,workbook,name+points
@@ -996,6 +1064,7 @@ D. Prescott,2024,499,dak-prescott,workbook,name+points
 D. Prescott,2024,RM,dak-prescott,workbook,name+points
 D. Prescott,2025,NH,dak-prescott,workbook,name+points
 D. Prescott,2025,RM,dak-prescott,workbook,name+points
+D. Prescott,2026,NH,dak-prescott,workbook,name+points
 D. Robinson,2014,RM,denard-robinson,workbook,name+points
 D. Samuel,2019,RM,deebo-samuel,workbook,name+points
 D. Samuel,2020,RM,deebo-samuel,workbook,name+points
@@ -1004,12 +1073,14 @@ D. Samuel,2022,NH,deebo-samuel,workbook,name+points
 D. Samuel,2023,LM,deebo-samuel,workbook,name+points
 D. Samuel,2024,LM,deebo-samuel,workbook,name+points
 D. Samuel,2025,NH,deebo-samuel,workbook,name+points
+D. Samuel,2026,LM,deebo-samuel,workbook,name+points
 D. Schultz,2021,Arms,dalton-schultz,workbook,name+points
 D. Schultz,2021,NH,dalton-schultz,workbook,name+points
 D. Schultz,2022,Arms,dalton-schultz,workbook,name+points
 D. Schultz,2022,BB,dalton-schultz,workbook,name+points
 D. Schultz,2023,CC,dalton-schultz,workbook,name+points
 D. Schultz,2024,LM,dalton-schultz,workbook,name+points
+D. Schultz,2026,499,dalton-schultz,workbook,name+points
 D. Singletary,2019,NH,devin-singletary,workbook,name+points
 D. Singletary,2020,LM,devin-singletary,workbook,name+points
 D. Singletary,2022,BR,devin-singletary,workbook,name+points
@@ -1026,10 +1097,12 @@ D. Swift,2022,Arms,d-andre-swift,workbook,name+points
 D. Swift,2023,BB,d-andre-swift,workbook,name+points
 D. Swift,2024,Arms,d-andre-swift,workbook,name+points
 D. Swift,2025,BR,d-andre-swift,workbook,name+points
+D. Swift,2026,LM,d-andre-swift,workbook,name+points
 D. Thomas,2014,BB,demaryius-thomas,workbook,name+points
 D. Thomas,2014,CC,demaryius-thomas,workbook,name+points
 D. Thomas,2016,CC,demaryius-thomas,workbook,name+points
 D. Thomas,2017,BB,demaryius-thomas,workbook,name+points
+D. Vele,2026,BR,devaughn-vele,workbook,name+points
 D. Walker,2014,499,delanie-walker,workbook,name+points
 D. Walker,2014,BB,delanie-walker,workbook,name+points
 D. Walker,2014,NH,delanie-walker,workbook,name+points
@@ -1043,6 +1116,7 @@ D. Waller,2021,RM,darren-waller,workbook,name+points
 D. Waller,2022,BR,darren-waller,workbook,name+points
 D. Waller,2023,NH,darren-waller,workbook,name+points
 D. Waller,2025,RM,darren-waller,workbook,name+points
+D. Waller,2026,499,darren-waller,workbook,name+points
 D. Watson,2017,NH,deshaun-watson,workbook,name+points
 D. Watson,2018,NH,deshaun-watson,workbook,name+points
 D. Watson,2019,BR,deshaun-watson,workbook,name+points
@@ -1074,6 +1148,7 @@ DJ Moore,2022,LM,dj-moore,workbook,name+points
 DJ Moore,2023,CC,dj-moore,workbook,name+points
 DJ Moore,2023,RM,dj-moore,workbook,name+points
 DJ Moore,2025,BR,dj-moore,workbook,name+points
+DJ Moore,2026,RM,dj-moore,workbook,name+points
 DK Metcalf,2019,BB,dk-metcalf,workbook,name+points
 DK Metcalf,2020,LM,dk-metcalf,workbook,name+points
 DK Metcalf,2021,LM,dk-metcalf,workbook,name+points
@@ -1098,6 +1173,7 @@ De. Thomas,2013,CC,demaryius-thomas,workbook,name+points
 De. Thomas,2015,Arms,demaryius-thomas,workbook,name+points
 Dev. Smith,2024,BR,devonta-smith,workbook,name+points
 Dev. Smith,2025,Arms,devonta-smith,workbook,name+points
+Dev. Smith,2026,CC,devonta-smith,workbook,name+points
 Di. Johnson,2019,BR,diontae-johnson,workbook,name+points
 Di. Johnson,2020,BB,diontae-johnson,workbook,name+points
 Di. Johnson,2021,RM,diontae-johnson,workbook,name+points
@@ -1141,6 +1217,7 @@ E. Ebron,2019,CC,eric-ebron,workbook,name+points
 E. Ebron,2020,499,eric-ebron,workbook,name+points
 E. Ebron,2020,CC,eric-ebron,workbook,name+points
 E. Egbuka,2025,Arms,emeka-egbuka,workbook,name+points
+E. Egbuka,2026,Arms,emeka-egbuka,workbook,name+points (1 of 5 weeks differ)
 E. Elliott,2016,BB,ezekiel-elliott,workbook,name+points
 E. Elliott,2017,BB,ezekiel-elliott,workbook,name+points
 E. Elliott,2017,CC,ezekiel-elliott,workbook,name+points
@@ -1162,6 +1239,7 @@ E. Engram,2022,LM,evan-engram,workbook,name+points
 E. Engram,2023,BB,evan-engram,workbook,name+points
 E. Engram,2024,BB,evan-engram,workbook,name+points
 E. Engram,2025,Arms,evan-engram,workbook,name+points
+E. Johnson,2026,BB,emmett-johnson,workbook,name+points
 E. Lacy,2013,CC,eddie-lacy,workbook,name+points
 E. Lacy,2013,RM,eddie-lacy,workbook,name+points
 E. Lacy,2014,Arms,eddie-lacy,workbook,name+points
@@ -1178,6 +1256,7 @@ E. Manning,2016,CC,eli-manning,workbook,name+points
 E. McPherson,2022,Arms,evan-mcpherson,workbook,name+points
 E. McPherson,2023,BB,evan-mcpherson,workbook,name+points
 E. McPherson,2024,BB,evan-mcpherson,workbook,name+points
+E. McPherson,2026,BB,evan-mcpherson,workbook,name+points
 E. Mitchell,2021,499,elijah-mitchell,workbook,name+points
 E. Mitchell,2021,BB,elijah-mitchell,workbook,name+points
 E. Mitchell,2022,NH,elijah-mitchell,workbook,name+points
@@ -1194,6 +1273,7 @@ E. Sanders,2018,NH,emmanuel-sanders,workbook,name+points
 E. Sanders,2020,Arms,emmanuel-sanders,workbook,name+points
 E. Sanders,2021,CC,emmanuel-sanders,workbook,name+points
 E. Sanders,2021,LM,emmanuel-sanders,workbook,name+points
+E. Wilson,2026,CC,emanuel-wilson,workbook,name+points
 Eagles,2011,499,eagles-dst,workbook,name+points
 Eagles,2012,499,eagles-dst,workbook,name+points
 Eagles,2014,CC,eagles-dst,workbook,name+points
@@ -1213,6 +1293,7 @@ Eagles,2023,NH,eagles-dst,workbook,name+points
 Eagles,2024,CC,eagles-dst,workbook,name+points
 Eagles,2024,RM,eagles-dst,workbook,name+points
 Eagles,2025,Arms,eagles-dst,workbook,name+points
+Eagles,2026,CC,eagles-dst,workbook,name+points
 Eman. Wilson,2025,NH,emanuel-wilson,workbook,name+points
 F. Davis,2012,Arms,fred-davis,workbook,name+points
 F. Gore,2011,RM,frank-gore,workbook,name+points
@@ -1278,6 +1359,7 @@ G. Kittle,2023,LM,george-kittle,workbook,name+points
 G. Kittle,2024,BB,george-kittle,workbook,name+points
 G. Kittle,2024,BR,george-kittle,workbook,name+points
 G. Kittle,2025,NH,george-kittle,workbook,name+points
+G. Kittle,2026,NH,george-kittle,workbook,name+points
 G. Minshew,2019,499,gardner-minshew,workbook,name+points
 G. Olsen,2012,CC,greg-olsen,workbook,name+points
 G. Olsen,2013,Arms,greg-olsen,workbook,name+points
@@ -1297,6 +1379,8 @@ G. Pickens,2023,NH,george-pickens,workbook,name+points
 G. Pickens,2024,499,george-pickens,workbook,name+points
 G. Pickens,2024,NH,george-pickens,workbook,name+points
 G. Pickens,2025,NH,george-pickens,workbook,name+points
+G. Pickens,2026,BB,george-pickens,workbook,name+points
+G. Pickens,2026,CC,george-pickens,workbook,name+points
 G. Smith,2022,Arms,geno-smith,workbook,name+points
 G. Smith,2022,NH,geno-smith,workbook,name+points
 G. Smith,2023,BB,geno-smith,workbook,name+points
@@ -1310,6 +1394,7 @@ G. Wilson,2023,NH,garrett-wilson,workbook,name+points
 G. Wilson,2024,499,garrett-wilson,workbook,name+points
 G. Wilson,2024,NH,garrett-wilson,workbook,name+points
 G. Wilson,2025,LM,garrett-wilson,workbook,name+points
+G. Wilson,2026,LM,garrett-wilson,workbook,name+points
 G. Zeurlein,2017,499,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
 G. Zeurlein,2017,BB,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
 G. Zeurlein,2018,Arms,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
@@ -1328,6 +1413,9 @@ Giants,2022,BR,giants-dst,workbook,name+points
 Giants,2022,RM,giants-dst,workbook,name+points
 Giants,2023,BR,giants-dst,workbook,name+points
 Giants,2024,RM,giants-dst,workbook,name+points
+Giants,2026,499,giants-dst,workbook,name+points
+Giants,2026,BR,giants-dst,workbook,name+points
+Giants,2026,RM,giants-dst,workbook,name+points
 H. Butker,2017,RM,harrison-butker,workbook,name+points
 H. Butker,2018,RM,harrison-butker,workbook,name+points
 H. Butker,2019,Arms,harrison-butker,workbook,name+points
@@ -1345,9 +1433,13 @@ H. Butker,2024,Arms,harrison-butker,workbook,name+points
 H. Butker,2025,499,harrison-butker,workbook,name+points
 H. Butker,2025,BR,harrison-butker,workbook,name+points
 H. Butker,2025,CC,harrison-butker,workbook,name+points
+H. Butker,2026,499,harrison-butker,workbook,name+points
 H. Douglas,2013,CC,harry-douglas,workbook,name+points
 H. Douglas,2013,RM,harry-douglas,workbook,name+points
 "H. Fannin, Jr.",2025,RM,harold-fannin-jr,workbook,name+points
+"H. Fannin, Jr.",2026,499,harold-fannin-jr,workbook,name+points
+"H. Fannin, Jr.",2026,BR,harold-fannin-jr,workbook,name+points
+"H. Fannin, Jr.",2026,RM,harold-fannin-jr,workbook,name+points
 H. Henry,2017,499,hunter-henry,workbook,name+points
 H. Henry,2017,BB,hunter-henry,workbook,name+points
 H. Henry,2019,Arms,hunter-henry,workbook,name+points
@@ -1356,7 +1448,9 @@ H. Henry,2023,Arms,hunter-henry,workbook,name+points
 H. Henry,2024,BB,hunter-henry,workbook,name+points
 H. Henry,2024,BR,hunter-henry,workbook,name+points
 H. Henry,2025,RM,hunter-henry,workbook,name+points
+H. Henry,2026,NH,hunter-henry,workbook,name+points
 H. Hurst,2020,RM,hayden-hurst,workbook,name+points
+H. Mevis,2026,CC,harrison-mevis,workbook,name+points
 H. Miller,2012,499,heath-miller,workbook,name+points
 H. Miller,2015,NH,heath-miller,workbook,name+points
 H. Nicks,2011,499,hakeem-nicks,workbook,name+points
@@ -1374,6 +1468,7 @@ I. Crowell,2018,Arms,isaiah-crowell,workbook,name+points
 I. Likely,2022,BB,isaiah-likely,workbook,name+points
 I. Likely,2023,NH,isaiah-likely,workbook,name+points
 I. Likely,2024,NH,isaiah-likely,workbook,name+points
+I. Likely,2026,NH,isaiah-likely,workbook,name+points
 I. Pacheco,2023,RM,isiah-pacheco,workbook,name+points
 I. Pacheco,2024,Arms,isiah-pacheco,workbook,name+points
 I. Pacheco,2025,Arms,isiah-pacheco,workbook,name+points
@@ -1394,6 +1489,7 @@ J. Allen,2023,BR,josh-allen,workbook,name+points
 J. Allen,2024,BR,josh-allen,workbook,name+points
 J. Allen,2024,CC,josh-allen,workbook,name+points
 J. Allen,2025,CC,josh-allen,workbook,name+points
+J. Allen,2026,CC,josh-allen,workbook,name+points
 J. Bates,2024,RM,jake-bates,workbook,name+points
 J. Bates,2025,Arms,jake-bates,workbook,name+points
 J. Bates,2025,LM,jake-bates,workbook,name+points
@@ -1402,6 +1498,7 @@ J. Bell,2013,499,joique-bell,workbook,name+points
 J. Best,2011,RM,jahvid-best,workbook,name+points
 J. Boykin,2013,Arms,jarret-boykin,workbook,name+points
 J. Boykin,2013,RM,jarret-boykin,workbook,name+points
+J. Brissett,2026,BB,jacoby-brissett,workbook,name+points
 J. Brown,2015,499,josh-brown,workbook,name+points
 J. Brown,2015,Arms,josh-brown,workbook,name+points
 J. Brown,2015,RM,josh-brown,workbook,name+points
@@ -1417,6 +1514,8 @@ J. Burrow,2023,Arms,joe-burrow,workbook,name+points
 J. Burrow,2023,NH,joe-burrow,workbook,name+points
 J. Burrow,2024,Arms,joe-burrow,workbook,name+points
 J. Burrow,2024,NH,joe-burrow,workbook,name+points
+J. Burrow,2026,Arms,joe-burrow,workbook,name+points
+J. Burrow,2026,LM,joe-burrow,workbook,name+points
 J. Cameron,2013,499,jordan-cameron,workbook,name+points
 J. Casey,2012,RM,james-casey,workbook,name+points
 J. Charles,2011,CC,jamaal-charles,workbook,name+points
@@ -1432,6 +1531,9 @@ J. Chase,2023,CC,ja-marr-chase,workbook,name+points
 J. Chase,2023,NH,ja-marr-chase,workbook,name+points
 J. Chase,2024,BB,ja-marr-chase,workbook,name+points
 J. Chase,2025,BB,ja-marr-chase,workbook,name+points
+J. Chase,2026,BB,ja-marr-chase,workbook,name+points
+J. Coker,2026,RM,jalen-coker,workbook,name+points
+J. Coleman,2026,CC,jonah-coleman,workbook,name+points
 J. Conner,2018,RM,james-conner,workbook,name+points
 J. Conner,2019,499,james-conner,workbook,name+points
 J. Conner,2019,RM,james-conner,workbook,name+points
@@ -1456,8 +1558,10 @@ J. Cook,2022,RM,james-cook,workbook,name+points
 J. Cook,2023,RM,james-cook,workbook,name+points
 J. Cook,2024,CC,james-cook,workbook,name+points
 J. Cook,2025,CC,james-cook,workbook,name+points
+J. Cook,2026,CC,james-cook,workbook,name+points
 J. Croskey-Merritt,2025,Arms,jacory-croskey-merritt,workbook,name+points
 J. Croskey-Merritt,2025,NH,jacory-croskey-merritt,workbook,name+points
+J. Croskey-Merritt,2026,CC,jacory-croskey-merritt,workbook,name+points
 J. Crowder,2016,Arms,jamison-crowder,workbook,name+points
 J. Crowder,2019,RM,jamison-crowder,workbook,name+points
 J. Crowder,2020,NH,jamison-crowder,workbook,name+points
@@ -1466,12 +1570,19 @@ J. Cutler,2016,CC,jay-cutler,workbook,name+points
 J. Daniels,2024,RM,jayden-daniels,workbook,name+points
 J. Daniels,2025,Arms,jayden-daniels,workbook,name+points
 J. Daniels,2025,BB,jayden-daniels,workbook,name+points
+J. Daniels,2026,BB,jayden-daniels,workbook,name+points
+J. Daniels,2026,LM,jayden-daniels,workbook,name+points
 J. Dart,2025,NH,jaxson-dart,workbook,name+points
+J. Dart,2026,NH,jaxson-dart,workbook,name+points
 J. Dobbins,2023,LM,j-k-dobbins,workbook,name+points
 J. Dobbins,2024,CC,j-k-dobbins,workbook,name+points
 J. Dobbins,2025,NH,j-k-dobbins,workbook,name+points
+J. Dobbins,2026,CC,j-k-dobbins,workbook,name+points
+J. Dobbins,2026,LM,j-k-dobbins,workbook,name+points
 J. Downs,2023,RM,josh-downs,workbook,name+points
 J. Downs,2024,LM,josh-downs,workbook,name+points
+J. Downs,2026,499,josh-downs,workbook,name+points
+J. Downs,2026,CC,josh-downs,workbook,name+points
 J. Doyle,2016,RM,jack-doyle,workbook,name+points
 J. Doyle,2017,BB,jack-doyle,workbook,name+points
 J. Doyle,2018,BB,jack-doyle,workbook,name+points
@@ -1506,6 +1617,7 @@ J. Garoppolo,2021,BB,jimmy-garoppolo,workbook,name+points
 J. Gibbs,2023,NH,jahmyr-gibbs,workbook,name+points
 J. Gibbs,2024,NH,jahmyr-gibbs,workbook,name+points
 J. Gibbs,2025,NH,jahmyr-gibbs,workbook,name+points
+J. Gibbs,2026,NH,jahmyr-gibbs,workbook,name+points
 J. Goff,2017,RM,jared-goff,workbook,name+points
 J. Goff,2018,RM,jared-goff,workbook,name+points
 J. Goff,2019,RM,jared-goff,workbook,name+points
@@ -1515,6 +1627,8 @@ J. Goff,2022,NH,jared-goff,workbook,name+points
 J. Goff,2023,499,jared-goff,workbook,name+points
 J. Goff,2024,RM,jared-goff,workbook,name+points
 J. Goff,2025,RM,jared-goff,workbook,name+points
+J. Goff,2026,BR,jared-goff,workbook,name+points
+J. Goff,2026,RM,jared-goff,workbook,name+points
 J. Gordon,2013,499,josh-gordon,workbook,name+points
 J. Gordon,2017,BB,josh-gordon,workbook,name+points
 J. Gordon,2018,NH,josh-gordon,workbook,name+points
@@ -1560,6 +1674,7 @@ J. Hurts,2023,CC,jalen-hurts,workbook,name+points
 J. Hurts,2024,BB,jalen-hurts,workbook,name+points
 J. Hurts,2024,CC,jalen-hurts,workbook,name+points
 J. Hurts,2025,Arms,jalen-hurts,workbook,name+points
+J. Hurts,2026,BB,jalen-hurts,workbook,name+points
 J. Jackson,2020,RM,justin-jackson,workbook,name+points
 J. Jacobs,2019,BR,josh-jacobs,workbook,name+points
 J. Jacobs,2020,BR,josh-jacobs,workbook,name+points
@@ -1568,6 +1683,7 @@ J. Jacobs,2022,499,josh-jacobs,workbook,name+points
 J. Jacobs,2023,499,josh-jacobs,workbook,name+points
 J. Jacobs,2024,499,josh-jacobs,workbook,name+points
 J. Jacobs,2025,499,josh-jacobs,workbook,name+points
+J. Jacobs,2026,NH,josh-jacobs,workbook,name+points
 J. James,2016,RM,jesse-james,workbook,name+points
 J. Jefferson,2020,RM,justin-jefferson,workbook,name+points
 J. Jefferson,2021,Arms,justin-jefferson,workbook,name+points
@@ -1578,6 +1694,7 @@ J. Jefferson,2024,BB,justin-jefferson,workbook,name+points
 J. Jefferson,2024,BR,justin-jefferson,workbook,name+points
 J. Jefferson,2024,CC,justin-jefferson,workbook,name+points
 J. Jefferson,2025,BR,justin-jefferson,workbook,name+points
+J. Jefferson,2026,BR,justin-jefferson,workbook,name+points
 J. Jennings,2025,CC,jauan-jennings,workbook,name+points
 J. Jeudy,2022,RM,jerry-jeudy,workbook,name+points
 J. Jeudy,2024,CC,jerry-jeudy,workbook,name+points
@@ -1602,10 +1719,12 @@ J. Love,2023,Arms,jordan-love,workbook,name+points
 J. Love,2023,NH,jordan-love,workbook,name+points
 J. Love,2024,CC,jordan-love,workbook,name+points
 J. Love,2025,499,jordan-love,workbook,name+points
+J. Love,2026,CC,jordan-love,workbook,name+points
 J. Maclin,2014,BB,jeremy-maclin,workbook,name+points
 J. Maclin,2015,BB,jeremy-maclin,workbook,name+points
 J. Maclin,2016,BB,jeremy-maclin,workbook,name+points
 J. Mason,2024,BR,jordan-mason,workbook,name+points
+J. Mason,2026,499,jordan-mason,workbook,name+points
 J. Matthews,2015,499,jordan-matthews,workbook,name+points
 J. Matthews,2016,CC,jordan-matthews,workbook,name+points
 J. McKinnon,2017,NH,jerick-mckinnon,workbook,name+points
@@ -1637,6 +1756,7 @@ J. Myers,2020,Arms,jason-myers,workbook,name+points
 J. Myers,2022,499,jason-myers,workbook,name+points (1 of 6 weeks differ)
 J. Myers,2025,CC,jason-myers,workbook,name+points
 J. Myers,2025,LM,jason-myers,workbook,name+points
+J. Myers,2026,LM,jason-myers,workbook,name+points
 J. Nelson,2011,RM,jordy-nelson,workbook,name+points
 J. Nelson,2012,RM,jordy-nelson,workbook,name+points
 J. Nelson,2013,RM,jordy-nelson,workbook,name+points
@@ -1645,6 +1765,7 @@ J. Nelson,2016,RM,jordy-nelson,workbook,name+points
 J. Nelson,2017,Arms,jordy-nelson,workbook,name+points
 J. Palmer,2022,RM,joshua-palmer,workbook,name+points
 J. Palmer,2023,RM,joshua-palmer,workbook,name+points
+J. Price,2026,BR,jadarian-price,workbook,name+points
 J. Randle,2015,RM,joseph-randle,workbook,name+points
 J. Reed,2013,RM,jordan-reed,workbook,name+points
 J. Reed,2015,CC,jordan-reed,workbook,name+points
@@ -1677,6 +1798,7 @@ J. Smith,2024,NH,jonnu-smith,workbook,name+points
 J. Smith-Njigba,2024,499,jaxon-smith-njigba,workbook,name+points
 J. Smith-Njigba,2024,CC,jaxon-smith-njigba,workbook,name+points
 J. Smith-Njigba,2025,499,jaxon-smith-njigba,workbook,name+points
+J. Smith-Njigba,2026,499,jaxon-smith-njigba,workbook,name+points
 J. Smith-Schuster,2017,Arms,juju-smith-schuster,workbook,name+points
 J. Smith-Schuster,2018,NH,juju-smith-schuster,workbook,name+points
 J. Smith-Schuster,2019,CC,juju-smith-schuster,workbook,name+points
@@ -1701,6 +1823,7 @@ J. Taylor,2023,Arms,jonathan-taylor,workbook,name+points
 J. Taylor,2023,CC,jonathan-taylor,workbook,name+points
 J. Taylor,2024,CC,jonathan-taylor,workbook,name+points
 J. Taylor,2025,CC,jonathan-taylor,workbook,name+points
+J. Taylor,2026,CC,jonathan-taylor,workbook,name+points
 J. Thomas,2013,RM,julius-thomas,workbook,name+points
 J. Thomas,2014,RM,julius-thomas,workbook,name+points
 J. Thomas,2015,CC,julius-thomas,workbook,name+points
@@ -1720,13 +1843,16 @@ J. Tucker,2021,RM,justin-tucker,workbook,name+points
 J. Tucker,2022,LM,justin-tucker,workbook,name+points
 J. Tucker,2023,CC,justin-tucker,workbook,name+points
 J. Tucker,2024,LM,justin-tucker,workbook,name+points
+J. Tyson,2026,RM,jordyn-tyson,workbook,name+points
 J. Waddle,2021,BR,jaylen-waddle,workbook,name+points
 J. Waddle,2022,BB,jaylen-waddle,workbook,name+points
 J. Waddle,2022,RM,jaylen-waddle,workbook,name+points
 J. Waddle,2023,LM,jaylen-waddle,workbook,name+points
 J. Waddle,2024,LM,jaylen-waddle,workbook,name+points
 J. Waddle,2025,BR,jaylen-waddle,workbook,name+points
+J. Waddle,2026,CC,jaylen-waddle,workbook,name+points
 J. Warren,2025,BB,jaylen-warren,workbook,name+points
+J. Warren,2026,Arms,jaylen-warren,workbook,name+points
 J. White,2018,499,james-white,workbook,name+points
 J. White,2019,NH,james-white,workbook,name+points
 J. Williams,2017,499,jamaal-williams,workbook,name+points
@@ -1761,6 +1887,9 @@ Jaguars,2022,RM,jaguars-dst,workbook,name+points
 Jaguars,2023,CC,jaguars-dst,workbook,name+points
 Jaguars,2023,RM,jaguars-dst,workbook,name+points
 Jaguars,2025,RM,jaguars-dst,workbook,name+points
+Jaguars,2026,BB,jaguars-dst,workbook,name+points
+Jaguars,2026,BR,jaguars-dst,workbook,name+points
+Jaguars,2026,RM,jaguars-dst,workbook,name+points
 Jahon Dotson,,,jahan-dotson,drive,Typo in DATA_Transactions; the only Dotson in Player_Index is Jahan Dotson
 Jam. Williams,2022,CC,jamaal-williams,workbook,name+points (1 of 4 weeks differ)
 Jam. Williams,2022,NH,jamaal-williams,workbook,name+points
@@ -1774,6 +1903,8 @@ Jav. Williams,2023,BR,javonte-williams,workbook,name+points
 Jav. Williams,2023,CC,javonte-williams,workbook,name+points
 Jav. Williams,2024,LM,javonte-williams,workbook,name+points
 Jav. Williams,2025,LM,javonte-williams,workbook,name+points
+Jav. Williams,2026,499,javonte-williams,workbook,name+points
+Jer. Love,2026,BR,jeremiyah-love,workbook,name+points
 Jets,2011,CC,jets-dst,workbook,name+points
 Jets,2012,Arms,jets-dst,workbook,name+points
 Jets,2015,499,jets-dst,workbook,name+points (1 of 6 weeks differ)
@@ -1821,6 +1952,7 @@ K. Benjamin,2017,499,kelvin-benjamin,workbook,name+points
 K. Bourne,2021,CC,kendrick-bourne,workbook,name+points
 K. Coleman,2024,NH,keon-coleman,workbook,name+points
 K. Coleman,2025,LM,keon-coleman,workbook,name+points
+K. Concepcion,2026,Arms,kc-concepcion,workbook,name+points
 K. Cousins,2017,499,kirk-cousins,workbook,name+points
 K. Cousins,2017,Arms,kirk-cousins,workbook,name+points
 K. Cousins,2018,499,kirk-cousins,workbook,name+points
@@ -1831,6 +1963,7 @@ K. Cousins,2021,Arms,kirk-cousins,workbook,name+points
 K. Cousins,2022,BB,kirk-cousins,workbook,name+points
 K. Cousins,2022,LM,kirk-cousins,workbook,name+points
 K. Cousins,2024,BB,kirk-cousins,workbook,name+points
+K. Cousins,2026,NH,kirk-cousins,workbook,name+points
 K. Davis,2014,499,knile-davis,workbook,name+points
 K. Drake,2017,499,kenyan-drake,workbook,name+points
 K. Drake,2018,499,kenyan-drake,workbook,name+points
@@ -1846,6 +1979,7 @@ K. Fairbairn,2023,499,ka-imi-fairbairn,workbook,name+points
 K. Fairbairn,2024,CC,ka-imi-fairbairn,workbook,name+points
 K. Fairbairn,2025,CC,ka-imi-fairbairn,workbook,name+points
 K. Fairbairn,2025,LM,ka-imi-fairbairn,workbook,name+points
+K. Fairbairn,2026,NH,ka-imi-fairbairn,workbook,name+points
 K. Forbath,2014,CC,kai-forbath,workbook,name+points
 K. Golladay,2018,RM,kenny-golladay,workbook,name+points
 K. Golladay,2019,499,kenny-golladay,workbook,name+points
@@ -1886,11 +2020,13 @@ K. Pitts,2024,Arms,kyle-pitts,workbook,name+points
 K. Pitts,2024,CC,kyle-pitts,workbook,name+points
 K. Pitts,2025,499,kyle-pitts,workbook,name+points
 K. Pitts,2025,NH,kyle-pitts,workbook,name+points
+K. Pitts,2026,CC,kyle-pitts,workbook,name+points
 K. Rudolph,2012,CC,kyle-rudolph,workbook,name+points
 K. Rudolph,2016,NH,kyle-rudolph,workbook,name+points
 K. Rudolph,2017,Arms,kyle-rudolph,workbook,name+points
 K. Rudolph,2018,CC,kyle-rudolph,workbook,name+points
 K. Rudolph,2019,CC,kyle-rudolph,workbook,name+points
+K. Sadiq,2026,LM,kenyon-sadiq,workbook,name+points
 K. Shakir,2024,RM,khalil-shakir,workbook,name+points
 K. Shakir,2025,LM,khalil-shakir,workbook,name+points
 K. Toney,2022,RM,kadarius-toney,workbook,name+points
@@ -1899,9 +2035,11 @@ K. Walker III,2022,RM,kenneth-walker-iii,workbook,name+points
 K. Walker III,2023,RM,kenneth-walker-iii,workbook,name+points
 K. Walker III,2024,499,kenneth-walker-iii,workbook,name+points
 K. Walker III,2025,BB,kenneth-walker-iii,workbook,name+points
+K. Walker III,2026,BB,kenneth-walker-iii,workbook,name+points
 K. Williams,2015,Arms,karlos-williams,workbook,name+points
 K. Williams,2024,BB,kyren-williams,workbook,name+points
 K. Williams,2025,Arms,kyren-williams,workbook,name+points
+K. Williams,2026,LM,kyren-williams,workbook,name+points
 K. Wright,2014,RM,kendall-wright,workbook,name+points
 Ky. Williams,2023,BB,kyren-williams,workbook,name+points
 L. Bell,2013,499,le-veon-bell,workbook,name+points
@@ -1916,6 +2054,7 @@ L. Blount,2014,499,legarrette-blount,workbook,name+points
 L. Blount,2015,RM,legarrette-blount,workbook,name+points
 L. Blount,2016,BB,legarrette-blount,workbook,name+points
 L. Blount,2017,499,legarrette-blount,workbook,name+points
+L. Burden III,2026,BB,luther-burden-iii,workbook,name+points
 L. Donnell,2014,Arms,larry-donnell,workbook,name+points
 L. Donnell,2014,BB,larry-donnell,workbook,name+points
 L. Donnell,2014,RM,larry-donnell,workbook,name+points
@@ -1943,9 +2082,11 @@ L. Jackson,2022,LM,lamar-jackson,workbook,name+points
 L. Jackson,2023,LM,lamar-jackson,workbook,name+points
 L. Jackson,2024,LM,lamar-jackson,workbook,name+points
 L. Jackson,2025,LM,lamar-jackson,workbook,name+points
+L. Jackson,2026,LM,lamar-jackson,workbook,name+points
 L. McConkey,2024,499,ladd-mcconkey,workbook,name+points
 L. McConkey,2024,RM,ladd-mcconkey,workbook,name+points
 L. McConkey,2025,BR,ladd-mcconkey,workbook,name+points
+L. McConkey,2026,499,ladd-mcconkey,workbook,name+points
 L. McCoy,2012,499,lesean-mccoy,workbook,name+points
 L. McCoy,2013,499,lesean-mccoy,workbook,name+points
 L. McCoy,2014,499,lesean-mccoy,workbook,name+points
@@ -1991,6 +2132,8 @@ Lions,2024,BB,lions-dst,workbook,name+points
 Lions,2025,Arms,lions-dst,workbook,name+points
 Lions,2025,CC,lions-dst,workbook,name+points
 Lions,2025,LM,lions-dst,workbook,name+points
+Lions,2026,Arms,lions-dst,workbook,name+points
+Lions,2026,CC,lions-dst,workbook,name+points
 M. Ammendola,2023,499,matt-ammendola,workbook,name+points
 M. Andrews,2019,NH,mark-andrews,workbook,name+points
 M. Andrews,2019,RM,mark-andrews,workbook,name+points
@@ -2002,6 +2145,7 @@ M. Andrews,2022,NH,mark-andrews,workbook,name+points
 M. Andrews,2023,BR,mark-andrews,workbook,name+points
 M. Andrews,2024,RM,mark-andrews,workbook,name+points
 M. Andrews,2025,CC,mark-andrews,workbook,name+points
+M. Andrews,2026,Arms,mark-andrews,workbook,name+points
 M. Asiata,2014,499,matt-asiata,workbook,name+points
 M. Austin,2011,RM,miles-austin,workbook,name+points
 M. Ball,2014,BB,montee-ball,workbook,name+points
@@ -2071,6 +2215,7 @@ M. Evans,2023,BB,mike-evans,workbook,name+points
 M. Evans,2024,BR,mike-evans,workbook,name+points
 M. Evans,2024,NH,mike-evans,workbook,name+points
 M. Evans,2025,NH,mike-evans,workbook,name+points
+M. Evans,2026,Arms,mike-evans,workbook,name+points
 M. Floyd,2014,499,michael-floyd,workbook,name+points
 M. Forte,2011,RM,matt-forte,workbook,name+points
 M. Forte,2012,499,matt-forte,workbook,name+points
@@ -2091,14 +2236,17 @@ M. Gay,2023,499,matt-gay,workbook,name+points
 M. Gay,2023,Arms,matt-gay,workbook,name+points
 M. Gay,2023,NH,matt-gay,workbook,name+points
 M. Gay,2025,BR,matt-gay,workbook,name+points
+M. Gay,2026,Arms,matt-gay,workbook,name+points
 M. Gesicki,2020,LM,mike-gesicki,workbook,name+points
 M. Gesicki,2020,RM,mike-gesicki,workbook,name+points
 M. Gesicki,2021,BR,mike-gesicki,workbook,name+points
 M. Gesicki,2022,CC,mike-gesicki,workbook,name+points
 M. Gesicki,2024,RM,mike-gesicki,workbook,name+points
+M. Gesicki,2026,499,mike-gesicki,workbook,name+points
 M. Gillislee,2016,BB,mike-gillislee,workbook,name+points
 M. Gillislee,2017,499,mike-gillislee,workbook,name+points
 M. Gillislee,2017,BB,mike-gillislee,workbook,name+points
+M. Golden,2026,RM,matthew-golden,workbook,name+points
 M. Gordon,2016,Arms,melvin-gordon-iii,workbook,name+points
 M. Gordon,2017,BB,melvin-gordon-iii,workbook,name+points
 M. Gordon,2017,CC,melvin-gordon-iii,workbook,name+points
@@ -2128,6 +2276,7 @@ M. Jones-Drew,2012,CC,maurice-jones-drew,workbook,name+points
 M. Jones-Drew,2013,BB,maurice-jones-drew,workbook,name+points
 M. Jones-Drew,2013,CC,maurice-jones-drew,workbook,name+points
 M. Leshoure,2012,Arms,mikel-leshoure,workbook,name+points
+M. Lloyd,2026,499,marshawn-lloyd,workbook,name+points
 M. Lynch,2011,499,marshawn-lynch,workbook,name+points
 M. Lynch,2011,NH,marshawn-lynch,workbook,name+points
 M. Lynch,2012,Arms,marshawn-lynch,workbook,name+points
@@ -2146,6 +2295,7 @@ M. Mariota,2016,Arms,marcus-mariota,workbook,name+points
 M. Mariota,2017,BB,marcus-mariota,workbook,name+points
 M. Nabers,2024,BB,malik-nabers,workbook,name+points
 M. Nabers,2025,BB,malik-nabers,workbook,name+points
+M. Nabers,2026,BB,malik-nabers,workbook,name+points
 M. Nugent,2014,RM,mike-nugent,workbook,name+points
 M. Nugent,2016,499,mike-nugent,workbook,name+points
 M. Nugent,2019,NH,mike-nugent,workbook,name+points
@@ -2158,6 +2308,7 @@ M. Pittman,2024,Arms,michael-pittman-jr,workbook,name+points
 "M. Pittman, Jr.",2023,BR,michael-pittman-jr,workbook,name+points
 "M. Pittman, Jr.",2024,CC,michael-pittman-jr,workbook,name+points
 "M. Pittman, Jr.",2025,NH,michael-pittman-jr,workbook,name+points
+"M. Pittman, Jr.",2026,RM,michael-pittman-jr,workbook,name+points
 M. Prater,2013,CC,matt-prater,workbook,name+points
 M. Prater,2016,499,matt-prater,workbook,name+points
 M. Prater,2017,NH,matt-prater,workbook,name+points
@@ -2198,6 +2349,8 @@ M. Stafford,2020,LM,matt-stafford,workbook,name+points
 M. Stafford,2021,LM,matt-stafford,workbook,name+points
 M. Stafford,2022,NH,matt-stafford,workbook,name+points
 M. Stafford,2025,499,matt-stafford,workbook,name+points
+M. Stafford,2026,499,matt-stafford,workbook,name+points
+M. Stafford,2026,NH,matt-stafford,workbook,name+points
 M. Thomas,2016,NH,michael-thomas,workbook,name+points
 M. Thomas,2017,499,michael-thomas,workbook,name+points
 M. Thomas,2017,RM,michael-thomas,workbook,name+points
@@ -2228,6 +2381,7 @@ M. Williams,2021,RM,mike-williams,workbook,name+points
 M. Williams,2022,LM,mike-williams,workbook,name+points
 M. Willis,2022,RM,malik-willis,workbook,name+points
 M. Wilson,2025,CC,michael-wilson,workbook,name+points
+M. Wilson,2026,RM,michael-wilson,workbook,name+points
 M. Wright,2024,499,matthew-wright,workbook,name+points
 M.. Crabtree,2016,CC,michael-crabtree,workbook,name+points
 M.Crabtree,2015,NH,michael-crabtree,workbook,name+points
@@ -2254,6 +2408,7 @@ N. Chubb,2024,CC,nick-chubb,workbook,name+points
 N. Collins,2023,BB,nico-collins,workbook,name+points
 N. Collins,2024,CC,nico-collins,workbook,name+points
 N. Collins,2025,RM,nico-collins,workbook,name+points
+N. Collins,2026,RM,nico-collins,workbook,name+points
 N. Fant,2020,BR,noah-fant,workbook,name+points
 N. Fant,2021,Arms,noah-fant,workbook,name+points
 N. Foles,2014,Arms,nick-foles,workbook,name+points
@@ -2292,13 +2447,17 @@ N. Westbrook-Ikhine,2024,499,nick-westbrook-ikhine,workbook,name+points
 "O. Beckham, Jr.",2019,LM,odell-beckham-jr,workbook,name+points
 "O. Beckham, Jr.",2020,BR,odell-beckham-jr,workbook,name+points
 "O. Beckham, Jr.",2021,LM,odell-beckham-jr,workbook,name+points
+"O. Cooper, Jr.",2026,RM,omar-cooper-jr,workbook,name+points
 O. Daniels,2011,NH,owen-daniels,workbook,name+points
 O. Daniels,2012,RM,owen-daniels,workbook,name+points
 O. Daniels,2013,BB,owen-daniels,workbook,name+points
 O. Darkwa,2017,RM,orleans-darkwa,workbook,name+points
 O. Gadsden II,2025,NH,oronde-gadsden,workbook,name+points
+O. Gordon,2026,RM,ollie-gordon-ii,workbook,name+points
 O. Hampton,2025,499,omarion-hampton,workbook,name+points
 O. Hampton,2025,BB,omarion-hampton,workbook,name+points
+O. Hampton,2026,BB,omarion-hampton,workbook,name+points
+O. Hampton,2026,RM,omarion-hampton,workbook,name+points
 P. Barber,2019,Arms,peyton-barber,workbook,name+points
 P. Barber,2020,499,peyton-barber,workbook,name+points
 P. Dawson,2012,RM,phil-dawson,workbook,name+points
@@ -2311,6 +2470,7 @@ P. Freiermuth,2022,BR,pat-freiermuth,workbook,name+points
 P. Freiermuth,2022,RM,pat-freiermuth,workbook,name+points
 P. Freiermuth,2023,499,pat-freiermuth,workbook,name+points
 P. Freiermuth,2024,LM,pat-freiermuth,workbook,name+points
+P. Freiermuth,2026,499,pat-freiermuth,workbook,name+points
 P. Garcon,2011,NH,pierre-garcon,workbook,name+points
 P. Garcon,2013,CC,pierre-garcon,workbook,name+points
 P. Garcon,2014,BB,pierre-garcon,workbook,name+points
@@ -2330,6 +2490,7 @@ P. Mahomes,2023,BB,patrick-mahomes,workbook,name+points
 P. Mahomes,2024,BB,patrick-mahomes,workbook,name+points
 P. Mahomes,2024,BR,patrick-mahomes,workbook,name+points
 P. Mahomes,2025,BR,patrick-mahomes,workbook,name+points
+P. Mahomes,2026,BR,patrick-mahomes,workbook,name+points
 P. Manning,2012,Arms,peyton-manning,workbook,name+points
 P. Manning,2013,Arms,peyton-manning,workbook,name+points
 P. Manning,2014,Arms,peyton-manning,workbook,name+points
@@ -2338,6 +2499,7 @@ P. Manning,2015,BB,peyton-manning,workbook,name+points
 P. Nacua,2023,Arms,puka-nacua,workbook,name+points
 P. Nacua,2024,Arms,puka-nacua,workbook,name+points
 P. Nacua,2025,Arms,puka-nacua,workbook,name+points
+P. Nacua,2026,Arms,puka-nacua,workbook,name+points
 P. Rivers,2011,CC,philip-rivers,workbook,name+points
 P. Rivers,2013,CC,philip-rivers,workbook,name+points
 P. Rivers,2013,RM,philip-rivers,workbook,name+points
@@ -2349,6 +2511,7 @@ P. Rivers,2017,499,philip-rivers,workbook,name+points
 P. Rivers,2018,NH,philip-rivers,workbook,name+points
 P. Rivers,2019,Arms,philip-rivers,workbook,name+points
 P. Rivers,2019,CC,philip-rivers,workbook,name+points
+P. Washington,2026,499,parker-washington,workbook,name+points
 P.Rivers,2018,Arms,philip-rivers,workbook,name+points
 Packers,2011,499,packers-dst,workbook,name+points
 Packers,2012,499,packers-dst,workbook,name+points
@@ -2370,6 +2533,8 @@ Packers,2023,RM,packers-dst,workbook,name+points
 Packers,2024,Arms,packers-dst,workbook,name+points
 Packers,2025,LM,packers-dst,workbook,name+points
 Packers,2025,NH,packers-dst,workbook,name+points
+Packers,2026,BB,packers-dst,workbook,name+points
+Packers,2026,RM,packers-dst,workbook,name+points
 Panthers,2013,499,panthers-dst,workbook,name+points
 Panthers,2013,RM,panthers-dst,workbook,name+points
 Panthers,2015,BB,panthers-dst,workbook,name+points
@@ -2388,6 +2553,7 @@ Panthers,2022,RM,panthers-dst,workbook,name+points
 Panthers,2023,BB,panthers-dst,workbook,name+points
 Panthers,2025,BB,panthers-dst,workbook,name+points
 Panthers,2025,BR,panthers-dst,workbook,name+points
+Panthers,2026,RM,panthers-dst,workbook,name+points
 Patriots,2011,499,patriots-dst,workbook,name+points
 Patriots,2011,CC,patriots-dst,workbook,name+points
 Patriots,2012,CC,patriots-dst,workbook,name+points
@@ -2415,8 +2581,10 @@ Patriots,2023,NH,patriots-dst,workbook,name+points
 Patriots,2025,Arms,patriots-dst,workbook,name+points
 Patriots,2025,CC,patriots-dst,workbook,name+points
 Patriots,2025,RM,patriots-dst,workbook,name+points
+Patriots,2026,499,patriots-dst,workbook,name+points
 Q. Johnston,2025,RM,quentin-johnston,workbook,name+points
 Q. Judkins,2025,499,quinshon-judkins,workbook,name+points
+Q. Judkins,2026,RM,quinshon-judkins,workbook,name+points
 R. Aguayo,2016,RM,roberto-aguayo,workbook,name+points
 R. Anderson,2017,RM,robbie-anderson,workbook,name+points
 R. Anderson,2019,499,robbie-anderson,workbook,name+points
@@ -2443,6 +2611,7 @@ R. Doubs,2024,RM,romeo-doubs,workbook,name+points
 R. Dowdle,2024,LM,rico-dowdle,workbook,name+points
 R. Dowdle,2024,RM,rico-dowdle,workbook,name+points
 R. Dowdle,2025,Arms,rico-dowdle,workbook,name+points
+R. Fitzgerald,2026,RM,ryan-fitzgerald,workbook,name+points
 R. Fitzpatrick,2018,Arms,ryan-fitzpatrick,workbook,name+points
 R. Freeman,2018,499,royce-freeman,workbook,name+points
 R. Gould,2012,Arms,robbie-gould,workbook,name+points
@@ -2498,6 +2667,7 @@ R. Rice,2023,499,rashee-rice,workbook,name+points
 R. Rice,2023,BB,rashee-rice,workbook,name+points
 R. Rice,2024,Arms,rashee-rice,workbook,name+points
 R. Rice,2025,499,rashee-rice,workbook,name+points
+R. Rice,2026,NH,rashee-rice,workbook,name+points
 R. Rodgers,2015,Arms,richard-rodgers,workbook,name+points
 R. Shaheed,2024,CC,rashid-shaheed,workbook,name+points
 R. Stevenson,2022,BB,rhamondre-stevenson,workbook,name+points
@@ -2506,6 +2676,7 @@ R. Stevenson,2023,LM,rhamondre-stevenson,workbook,name+points
 R. Stevenson,2023,NH,rhamondre-stevenson,workbook,name+points
 R. Stevenson,2024,BR,rhamondre-stevenson,workbook,name+points
 R. Stevenson,2025,BB,rhamondre-stevenson,workbook,name+points
+R. Stevenson,2026,BB,rhamondre-stevenson,workbook,name+points
 R. Succop,2011,RM,ryan-succop,workbook,name+points
 R. Succop,2013,499,ryan-succop,workbook,name+points
 R. Succop,2017,NH,ryan-succop,workbook,name+points
@@ -2589,6 +2760,8 @@ Rams,2024,Arms,rams-dst,workbook,name+points
 Rams,2025,499,rams-dst,workbook,name+points
 Rams,2025,BB,rams-dst,workbook,name+points
 Rams,2025,BR,rams-dst,workbook,name+points
+Rams,2026,CC,rams-dst,workbook,name+points
+Rams,2026,RM,rams-dst,workbook,name+points
 Ravens,2011,NH,ravens-dst,workbook,name+points
 Ravens,2012,NH,ravens-dst,workbook,name+points
 Ravens,2013,NH,ravens-dst,workbook,name+points
@@ -2617,6 +2790,8 @@ Ravens,2023,RM,ravens-dst,workbook,name+points
 Ravens,2024,Arms,ravens-dst,workbook,name+points
 Ravens,2024,LM,ravens-dst,workbook,name+points
 Ravens,2025,BR,ravens-dst,workbook,name+points
+Ravens,2026,BB,ravens-dst,workbook,name+points
+Ravens,2026,BR,ravens-dst,workbook,name+points
 Redskins,2018,499,commanders-dst,workbook,name+points
 Redskins,2019,Arms,commanders-dst,workbook,name+points
 S Smith,2014,BB,steve-smith-sr,workbook,name+points
@@ -2628,6 +2803,7 @@ S. Barkley,2022,499,saquon-barkley,workbook,name+points
 S. Barkley,2023,499,saquon-barkley,workbook,name+points
 S. Barkley,2024,499,saquon-barkley,workbook,name+points
 S. Barkley,2025,499,saquon-barkley,workbook,name+points
+S. Barkley,2026,499,saquon-barkley,workbook,name+points
 S. Bradford,2015,499,sam-bradford,workbook,name+points
 S. Chandler,2012,Arms,scott-chandler,workbook,name+points
 S. Chandler,2015,NH,scott-chandler,workbook,name+points
@@ -2644,6 +2820,8 @@ S. Diggs,2022,Arms,stefon-diggs,workbook,name+points
 S. Diggs,2023,Arms,stefon-diggs,workbook,name+points
 S. Diggs,2024,Arms,stefon-diggs,workbook,name+points
 S. Diggs,2025,BB,stefon-diggs,workbook,name+points
+S. Diggs,2026,CC,stefon-diggs,workbook,name+points
+S. Diggs,2026,NH,stefon-diggs,workbook,name+points
 S. Ficken,2018,Arms,sam-ficken,workbook,name+points
 S. Gostkowski,2011,CC,stephen-gostkowski,workbook,name+points
 S. Gostkowski,2012,Arms,stephen-gostkowski,workbook,name+points
@@ -2682,6 +2860,8 @@ S. LaPorta,2023,NH,sam-laporta,workbook,name+points
 S. LaPorta,2024,BR,sam-laporta,workbook,name+points
 S. LaPorta,2024,CC,sam-laporta,workbook,name+points
 S. LaPorta,2025,LM,sam-laporta,workbook,name+points
+S. LaPorta,2026,CC,sam-laporta,workbook,name+points
+S. LaPorta,2026,RM,sam-laporta,workbook,name+points
 S. Michel,2018,499,sony-michel,workbook,name+points
 S. Michel,2019,499,sony-michel,workbook,name+points
 S. Michel,2020,499,sony-michel,workbook,name+points
@@ -2695,6 +2875,7 @@ S. Ridley,2014,CC,stevan-ridley,workbook,name+points
 S. Shepard,2016,Arms,sterling-shepard,workbook,name+points
 S. Shepard,2021,499,sterling-shepard,workbook,name+points
 S. Shrader,2025,NH,spencer-shrader,workbook,name+points
+S. Shrader,2026,499,spencer-shrader,workbook,name+points
 S. Smith,2011,CC,steve-smith-sr,workbook,name+points
 S. Smith,2012,NH,steve-smith-sr,workbook,name+points
 S. Smith,2014,499,steve-smith-sr,workbook,name+points
@@ -2739,6 +2920,7 @@ Seahawks,2023,499,seahawks-dst,workbook,name+points
 Seahawks,2024,499,seahawks-dst,workbook,name+points
 Seahawks,2024,BB,seahawks-dst,workbook,name+points
 Seahawks,2025,499,seahawks-dst,workbook,name+points
+Seahawks,2026,NH,seahawks-dst,workbook,name+points (1 of 10 weeks differ)
 St. Jackson,2011,CC,steven-jackson,workbook,name+points
 Steelers,2011,NH,steelers-dst,workbook,name+points
 Steelers,2012,499,steelers-dst,workbook,name+points
@@ -2759,8 +2941,10 @@ Steelers,2023,RM,steelers-dst,workbook,name+points
 Steelers,2024,LM,steelers-dst,workbook,name+points
 Steelers,2025,BB,steelers-dst,workbook,name+points
 Steelers,2025,CC,steelers-dst,workbook,name+points
+Steelers,2026,LM,steelers-dst,workbook,name+points
 T.  Hudson,2023,BB,tanner-hudson,workbook,name+points
 T. Allgeier,2023,CC,tyler-allgeier,workbook,name+points
+T. Allgier,2026,BR,tyler-allgeier,workbook,points+close-spelling (Tyler Allgeier)
 T. Austin,2013,499,tayvon-austin,workbook,name+points
 T. Bass,2021,Arms,tyler-bass,workbook,name+points
 T. Bass,2021,CC,tyler-bass,workbook,name+points
@@ -2768,6 +2952,8 @@ T. Bass,2022,Arms,tyler-bass,workbook,name+points
 T. Bass,2023,Arms,tyler-bass,workbook,name+points
 T. Bass,2024,499,tyler-bass,workbook,name+points
 T. Bass,2024,NH,tyler-bass,workbook,name+points
+T. Bass,2026,499,tyler-bass,workbook,name+points
+T. Bass,2026,LM,tyler-bass,workbook,name+points
 T. Benjamin,2015,NH,travis-benjamin,workbook,name+points
 T. Benjamin,2016,RM,travis-benjamin,workbook,name+points
 T. Benson,2025,Arms,trey-benson,workbook,name+points
@@ -2814,6 +3000,7 @@ T. Etienne Jr.,2022,CC,travis-etienne-jr,workbook,name+points
 "T. Etienne, Jr.",2023,BR,travis-etienne-jr,workbook,name+points
 "T. Etienne, Jr.",2024,BR,travis-etienne-jr,workbook,name+points
 "T. Etienne, Jr.",2025,BR,travis-etienne-jr,workbook,name+points
+"T. Etienne, Jr.",2026,BR,travis-etienne-jr,workbook,name+points
 T. Fulgham,2020,RM,travis-fulgham,workbook,name+points
 T. Gabriel,2016,NH,taylor-gabriel,workbook,name+points
 T. Gabriel,2018,NH,taylor-gabriel,workbook,name+points
@@ -2827,6 +3014,7 @@ T. Gurley,2018,Arms,todd-gurley-ii,workbook,name+points
 T. Gurley,2019,Arms,todd-gurley-ii,workbook,name+points
 T. Gurley,2020,Arms,todd-gurley-ii,workbook,name+points
 T. Henderson,2025,LM,treveyon-henderson,workbook,name+points
+T. Henderson,2026,LM,treveyon-henderson,workbook,name+points
 T. Higbee,2020,LM,tyler-higbee,workbook,name+points
 T. Higbee,2021,LM,tyler-higbee,workbook,name+points
 T. Higbee,2021,RM,tyler-higbee,workbook,name+points
@@ -2838,6 +3026,7 @@ T. Higgins,2023,Arms,tee-higgins,workbook,name+points
 T. Higgins,2024,Arms,tee-higgins,workbook,name+points
 T. Higgins,2024,RM,tee-higgins,workbook,name+points
 T. Higgins,2025,CC,tee-higgins,workbook,name+points
+T. Higgins,2026,BR,tee-higgins,workbook,name+points
 T. Hightower,2016,NH,tim-hightower,workbook,name+points
 T. Hill,2017,499,tyreek-hill,workbook,name+points
 T. Hill,2017,RM,tyreek-hill,workbook,name+points
@@ -2868,6 +3057,7 @@ T. Hockenson,2024,Arms,t-j-hockenson,workbook,name+points
 T. Hockenson,2024,NH,t-j-hockenson,workbook,name+points
 T. Hockenson,2025,Arms,t-j-hockenson,workbook,name+points
 T. Hockenson,2025,RM,t-j-hockenson,workbook,name+points
+T. Hockenson,2026,Arms,t-j-hockenson,workbook,name+points
 T. Johnson,2019,BB,ty-johnson,workbook,name+points
 T. Kelce,2014,CC,travis-kelce,workbook,name+points
 T. Kelce,2015,499,travis-kelce,workbook,name+points
@@ -2886,12 +3076,16 @@ T. Kelce,2023,CC,travis-kelce,workbook,name+points
 T. Kelce,2024,Arms,travis-kelce,workbook,name+points
 T. Kelce,2024,CC,travis-kelce,workbook,name+points
 T. Kelce,2025,BR,travis-kelce,workbook,name+points
+T. Kelce,2026,RM,travis-kelce,workbook,name+points
 T. Kraft,2024,BB,tucker-kraft,workbook,name+points
 T. Kraft,2025,Arms,tucker-kraft,workbook,name+points
+T. Kraft,2026,CC,tucker-kraft,workbook,name+points
 T. Lance,2021,499,trey-lance,workbook,name+points
 T. Lawrence,2022,499,trevor-lawrence,workbook,name+points
 T. Lawrence,2023,499,trevor-lawrence,workbook,name+points
 T. Lawrence,2023,LM,trevor-lawrence,workbook,name+points
+T. Lawrence,2026,LM,trevor-lawrence,workbook,name+points
+T. Lawrence,2026,RM,trevor-lawrence,workbook,name+points
 T. Lockett,2019,LM,tyler-lockett,workbook,name+points
 T. Lockett,2020,LM,tyler-lockett,workbook,name+points
 T. Lockett,2020,RM,tyler-lockett,workbook,name+points
@@ -2899,10 +3093,12 @@ T. Lockett,2021,499,tyler-lockett,workbook,name+points
 T. Lockett,2022,499,tyler-lockett,workbook,name+points
 T. Lockett,2023,BR,tyler-lockett,workbook,name+points
 T. Loop,2025,499,tyler-loop,workbook,name+points
+T. Loop,2026,BB,tyler-loop,workbook,name+points
 T. Mason,2014,RM,tre-mason,workbook,name+points
 T. McBride,2023,BB,trey-mcbride,workbook,name+points
 T. McBride,2024,RM,trey-mcbride,workbook,name+points
 T. McBride,2025,BB,trey-mcbride,workbook,name+points
+T. McBride,2026,BB,trey-mcbride,workbook,name+points
 T. McLaurin,2019,NH,terry-mclaurin,workbook,name+points
 T. McLaurin,2020,CC,terry-mclaurin,workbook,name+points
 T. McLaurin,2020,LM,terry-mclaurin,workbook,name+points
@@ -2911,12 +3107,15 @@ T. McLaurin,2022,CC,terry-mclaurin,workbook,name+points
 T. McLaurin,2023,LM,terry-mclaurin,workbook,name+points
 T. McLaurin,2024,RM,terry-mclaurin,workbook,name+points
 T. McLaurin,2025,CC,terry-mclaurin,workbook,name+points
+T. McLaurin,2026,LM,terry-mclaurin,workbook,name+points
 T. McMillan,2025,Arms,tetairoa-mcmillan,workbook,name+points
+T. McMillan,2026,Arms,tetairoa-mcmillan,workbook,name+points
 T. Montgomery,2017,499,ty-montgomery,workbook,name+points
 T. Pollard,2022,Arms,tony-pollard,workbook,name+points
 T. Pollard,2023,Arms,tony-pollard,workbook,name+points
 T. Pollard,2024,Arms,tony-pollard,workbook,name+points
 T. Pollard,2024,RM,tony-pollard,workbook,name+points
+T. Pollard,2026,499,tony-pollard,workbook,name+points
 T. Pryor,2013,499,terrelle-pryor-sr,workbook,name+points
 T. Pryor Sr.,2016,NH,terrelle-pryor-sr,workbook,name+points
 T. Pryor Sr.,2017,CC,terrelle-pryor-sr,workbook,name+points
@@ -2930,6 +3129,7 @@ T. Romo,2013,BB,tony-romo,workbook,name+points
 T. Romo,2014,BB,tony-romo,workbook,name+points
 T. Sermon,2021,499,trey-sermon,workbook,name+points
 T. Sermon,2024,RM,trey-sermon,workbook,name+points
+T. Shough,2026,RM,tyler-shough,workbook,name+points
 T. Smith,2012,499,torrey-smith,workbook,name+points
 T. Smith,2012,CC,torrey-smith,workbook,name+points
 T. Smith,2013,Arms,torrey-smith,workbook,name+points
@@ -2948,6 +3148,7 @@ T. Tracy,2024,CC,tyrone-tracy-jr,workbook,name+points
 T. Tracy,2025,BB,tyrone-tracy-jr,workbook,name+points
 T. Tracy,2025,CC,tyrone-tracy-jr,workbook,name+points
 T. Warren,2025,CC,tyler-warren,workbook,name+points
+T. Warren,2026,LM,tyler-warren,workbook,name+points
 T. West,2016,499,terrance-west,workbook,name+points
 T. Williams,2013,CC,terrance-williams,workbook,name+points
 T. Williams,2016,RM,tyrell-williams,workbook,name+points
@@ -2979,6 +3180,7 @@ Texans,2024,BR,texans-dst,workbook,name+points
 Texans,2024,RM,texans-dst,workbook,name+points
 Texans,2025,BB,texans-dst,workbook,name+points
 Texans,2025,NH,texans-dst,workbook,name+points
+Texans,2026,CC,texans-dst,workbook,name+points
 Th. Johnson,2025,RM,theo-johnson,workbook,name+points
 Titans,2013,CC,titans-dst,workbook,name+points
 Titans,2014,499,titans-dst,workbook,name+points
@@ -2995,6 +3197,7 @@ Titans,2021,BB,titans-dst,workbook,name+points
 Titans,2022,CC,titans-dst,workbook,name+points
 Titans,2023,RM,titans-dst,workbook,name+points
 Titans,2024,BR,titans-dst,workbook,name+points
+Titans,2026,RM,titans-dst,workbook,name+points
 Ty' Williams,2021,499,ty-son-williams,workbook,name+points
 Ty. Hill,2024,499,tyreek-hill,workbook,name+points
 Ty. Hill,2024,NH,tyreek-hill,workbook,name+points
@@ -3030,6 +3233,7 @@ Vikings,2023,CC,vikings-dst,workbook,name+points
 Vikings,2023,NH,vikings-dst,workbook,name+points
 Vikings,2024,NH,vikings-dst,workbook,name+points
 Vikings,2025,Arms,vikings-dst,workbook,name+points
+Vikings,2026,BB,vikings-dst,workbook,name+points
 W. Dissly,2018,CC,will-dissly,workbook,name+points
 W. Dissly,2019,RM,will-dissly,workbook,name+points
 W. Dissly,2020,BB,will-dissly,workbook,name+points
@@ -3051,10 +3255,13 @@ W. Lutz,2023,LM,wil-lutz,workbook,name+points
 W. Lutz,2024,BB,wil-lutz,workbook,name+points
 W. Lutz,2025,CC,wil-lutz,workbook,name+points
 W. Marks,2025,BB,woody-marks,workbook,name+points
+W. Marks,2026,CC,woody-marks,workbook,name+points
 W. McGahee,2012,Arms,willis-mcgahee,workbook,name+points
 W. Reichard,2024,499,will-reichard,workbook,name+points
 W. Reichard,2024,BB,will-reichard,workbook,name+points
 W. Reichard,2025,RM,will-reichard,workbook,name+points
+W. Reichard,2026,BB,will-reichard,workbook,name+points
+W. Reichard,2026,CC,will-reichard,workbook,name+points
 W. Snead,2016,CC,willie-snead-iv,workbook,name+points
 W. Welker,2011,499,wes-welker,workbook,name+points
 W. Welker,2012,CC,wes-welker,workbook,name+points
@@ -3064,8 +3271,10 @@ Washington,2020,BB,commanders-dst,workbook,name+points
 Washington,2020,LM,commanders-dst,workbook,name+points
 Washington,2020,RM,commanders-dst,workbook,name+points
 Washington,2021,499,commanders-dst,workbook,name+points
+X. Hutchinson,2026,RM,xavier-hutchinson,workbook,name+points
 X. Worthy,2024,499,xavier-worthy,workbook,name+points
 X. Worthy,2025,499,xavier-worthy,workbook,name+points
+X. Worthy,2026,BR,xavier-worthy,workbook,name+points
 Y. Koo,2019,CC,younghoe-koo,workbook,name+points
 Y. Koo,2020,BB,younghoe-koo,workbook,name+points
 Y. Koo,2021,BB,younghoe-koo,workbook,name+points
@@ -3075,6 +3284,7 @@ Y. Koo,2023,NH,younghoe-koo,workbook,name+points
 Y. Koo,2024,Arms,younghoe-koo,workbook,name+points
 Y. Koo,2024,BB,younghoe-koo,workbook,name+points
 Z. Charbonnet,2024,499,zach-charbonet,workbook,points+close-spelling (Zach Charbonet)
+Z. Charbonnet,2026,NH,zach-charbonnet,workbook,name+points
 Z. Ertz,2017,CC,zach-ertz,workbook,name+points
 Z. Ertz,2018,Arms,zach-ertz,workbook,name+points
 Z. Ertz,2019,CC,zach-ertz,workbook,name+points
@@ -3091,6 +3301,7 @@ Z. Flowers,2024,NH,zay-flowers,workbook,name+points
 Z. Flowers,2025,BB,zay-flowers,workbook,name+points
 Z. Flowers,2025,BR,zay-flowers,workbook,name+points
 Z. Flowers,2025,CC,zay-flowers,workbook,name+points
+Z. Flowers,2026,BB,zay-flowers,workbook,name+points
 Z. Gonzalez,2019,NH,zane-gonzalez,workbook,name+points
 Z. Gonzalez,2019,RM,zane-gonzalez,workbook,name+points
 Z. Gonzalez,2020,LM,zane-gonzalez,workbook,name+points

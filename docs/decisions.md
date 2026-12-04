@@ -99,6 +99,8 @@ site/            HTML/JS/CSS (client-rendered pages)
   stored as written in the panel.
 ### 2026
 - ESPN is the source of truth. The two workbook differences found in the audit (Arms Wk 4 sheet +6, NH Wk 5 sheet −1) resolve to the ESPN values.
+- Confirmed in 2d (2026-12-04, weeks 1–12): those are the only differences; at player level Arms Wk 4 Emeka Egbuka
+  (workbook 7, ESPN 1) and NH Wk 5 Seahawks D/ST (workbook 16, ESPN 17). Imported from ESPN; nothing to correct.
 ## 7. ESPN pull reference
  
 Open while logged in to ESPN (cookies are sent automatically) and save as JSON:

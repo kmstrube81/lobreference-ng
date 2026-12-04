@@ -56,8 +56,8 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
 - `make lint` (`ruff check` + `ruff format --check`; fix with `python -m ruff format .`) · `make test` (pytest) ·
   `make validate`.
 - `python -m ingest.validate [--data DIR]`: validate master CSVs (rule IDs S*/R*/L*/C* are listed in the module docstring).
-- `python -m ingest.drive`: rebuild every master CSV: 2011–2024 from `data/raw/drive/`, then 2025 from the workbook +
-  ESPN (`ingest/workbook_season.py`, needs the workbook aliases), then `data/corrections.yaml` (+ the committed
+- `python -m ingest.drive`: rebuild every master CSV: 2011–2024 from `data/raw/drive/`, then 2025 (workbook + ESPN)
+  and 2026+ (ESPN; finished weeks only) via `ingest/recent_seasons.py` (needs the workbook aliases), then `data/corrections.yaml` (+ the committed
   `docs/reconciliation/drive-vs-workbook.md` and `workbook-vs-espn.md`). Never hand-edit `data/*.csv`; a test fails if they drift from a fresh run.
   `players.csv` also takes every starter in the saved ESPN weeks (`ingest/players.py`), so after an ESPN pull rerun
   `ingest.drive` then `ingest.aliases`. ESPN spelling variants of existing players go in `ESPN_LINKS` (ask Kasey).
