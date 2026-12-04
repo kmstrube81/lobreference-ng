@@ -78,7 +78,7 @@ table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var
 .stat-table .hed2 { background: var(--lime); }
 .stat-table .rank { width: 3em; }
 .stat-table .name { text-align: left; }
-.stat-table td.name span { display: flex; align-items: center; }
+.stat-table td.name > span, .stat-table td.name > a > span { display: flex; align-items: center; }
 .logo { width: 25px; height: 25px; object-fit: contain; flex: none; margin: 0 6px 0 0; }
 .short { font-size: 12px; font-weight: 200; margin-left: 6px; color: var(--muted); }
 .abbr { display: none; }
@@ -212,7 +212,7 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
 .player-table th[data-key] { white-space: nowrap; }
 .player-table th[data-key]:hover, .player-table th[data-key]:focus { text-decoration: underline; }
 .player-table td.name { white-space: nowrap; }
-.player-table td.name span { gap: 6px; }
+.player-table td.name a > span { gap: 6px; }
 .player-table .headshot { width: 28px; height: 28px; }
 .player-table .num { width: 4.2em; }
 .columns { display: none; margin-bottom: 8px; }
@@ -232,5 +232,33 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
   .player-table th, .player-table td { padding: 4px 3px; font-size: 13px; }
   .player-table .num { width: auto; }
   .player-table .headshot { width: 22px; height: 22px; }
-  .player-table td.name span { white-space: normal; }
+  .player-table td.name a > span { white-space: normal; }
 }
+
+/* player profile */
+.controls input[type="search"] { font-size: 16px; padding: 4px 6px; width: 16em; max-width: 100%; }
+.profile { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 12px 0; }
+.profile-photo img { width: 140px; height: 105px; object-fit: cover; border-radius: 8px; background: #ddd; border: 1px solid #bbb; }
+.profile-main h1 { margin: 0; }
+.profile-main .pos { color: var(--muted); font-size: 0.7em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; padding: 3px 8px 3px 4px; background: #fff; border: 1px solid #bbb; border-radius: 14px; font-size: 13px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.card { background: #fff; border: 1px solid #bbb; border-radius: 6px; padding: 8px 12px; }
+.card h2 { font-size: 15px; margin: 0 0 6px; color: var(--green); text-transform: uppercase; }
+.kv { list-style: none; margin: 0; padding: 0; }
+.kv li { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 3px 0; border-bottom: 1px solid #eee; }
+.kv li span { flex: 1; color: var(--muted); }
+.bests li a { flex-basis: 100%; font-size: 13px; color: #333; }
+.badge { display: inline-block; margin: 0 6px 6px 0; padding: 4px 8px; border-radius: 6px; background: var(--stripe); }
+.badge .award { font-weight: bold; }
+.badge .years { font-size: 12px; color: var(--muted); }
+.tables.two { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 10px 0 14px; }
+.tables.two > table { flex: 1 1 380px; min-width: 0; background: #fff; }
+.stat-table tr.total td { font-weight: bold; border-top: 2px solid var(--line); }
+.stat-table td .note { font-size: 12px; }
+.log-pick { display: inline-block; margin: 6px 0 8px; font-weight: bold; }
+.stat-table.log td.win { color: var(--green); font-weight: bold; }
+.stat-table.log td.loss { color: #a33; }
+a.player-link { color: inherit; text-decoration: none; }
+a.player-link:hover { text-decoration: underline; }

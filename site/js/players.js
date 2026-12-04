@@ -85,7 +85,7 @@ function body(rows) {
   return rows
     .map(
       (r) => `<tr><td class="pos">${esc(r.position)}</td>
-      <td class="name"><span>${headshot(st.shots, r.player_id)}${esc(r.name)}</span></td>
+      <td class="name"><a class="player-link" href="player.html?player=${encodeURIComponent(r.player_id)}"><span>${headshot(st.shots, r.player_id)}${esc(r.name)}</span></a></td>
       ${["all", "team", "year"]
         .map((b) => STATS.map(([k]) => `<td class="num blk-${b}">${fmt(cell(r, b, k), k)}</td>`).join(""))
         .join("")}</tr>`,

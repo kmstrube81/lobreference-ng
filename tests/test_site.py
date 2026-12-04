@@ -164,3 +164,34 @@ def test_cache_busting(tmp_path):
             assert base.is_file(), (path.name, url)
             refs += 1
     assert refs >= len(PAGES) * 2
+
+
+def test_player_profile_contract(files):
+    """player.js: every player file has a regular-season record that matches its `won` flags, and every start's
+    `won` is 0/1 (null only for an exhibition tie); personal bests point at regular-season starts in the file."""
+    for card in files["players/index.json"]:
+        p = files[f"players/{card['player_id']}.json"]
+        reg = [s for s in p["starts"] if s["kind"] == "reg"]
+        assert all(s["won"] in (0, 1) for s in reg), card["player_id"]
+        assert all(s["won"] in (0, 1, None) for s in p["starts"]), card["player_id"]
+        assert p["record"] == {"wins": sum(s["won"] for s in reg), "losses": len(reg) - sum(s["won"] for s in reg)}
+        if p["bests"]:
+            games = {s["game_id"] for s in reg}
+            assert {p["bests"][k]["game_id"] for k in ("high", "low", "first")} <= games, card["player_id"]
+
+
+def test_player_record_matches_legacy(files):
+    """W/L record (his team's results in his regular-season starts) vs the legacy player Stats tabs, through 2024.
+    Justin Tucker's legacy 80-67 predates the bs11016 -> game 612 start correction (decisions §6); Mahomes' legacy
+    sheet only kept his 2024 starts (test_player_stats)."""
+    import csv
+
+    from ingest.common import RAW, slug
+
+    for name, expect in (("Aaron Rodgers", None), ("Carson Steele", None), ("Patriots DST", None),
+                         ("Justin Tucker", (81, 67))):  # fmt: skip
+        with (RAW / "drive" / "players-sample" / f"DATA_{name} - Stats.csv").open(encoding="utf-8-sig") as fh:
+            kv = {r[0]: r[1] for r in csv.reader(fh) if len(r) >= 2}
+        reg = [s for s in files[f"players/{slug(name)}.json"]["starts"] if s["kind"] == "reg" and s["season"] <= 2024]
+        got = (sum(s["won"] for s in reg), len(reg) - sum(s["won"] for s in reg))
+        assert got == (expect or (int(kv["wins"]), int(kv["losses"]))), name

@@ -3,12 +3,12 @@
 
 import { index } from "./data.js";
 
-// Pages appear here as they are ported (PLAN Phase 4b).
+// Pages appear here as they are ported (PLAN Phase 4b). `also`: other pages that highlight this tab.
 const PAGES = [
   { href: "standings.html", label: "Standings" },
   { href: "boxscores.html", label: "Box Scores" },
   { href: "playoffs.html", label: "Playoffs" },
-  { href: "players.html", label: "Players" },
+  { href: "players.html", label: "Players", also: ["player.html"] },
 ];
 
 /** Escape text for innerHTML. */
@@ -34,7 +34,8 @@ export function setParams(values, replace = false) {
 /** Header (title + nav) and footer around the page's <main>. */
 export function chrome() {
   const here = location.pathname.split("/").pop() || "index.html";
-  const nav = PAGES.map((p) => `<a class="tab${p.href === here ? " active" : ""}" href="${p.href}">${esc(p.label)}</a>`).join("");
+  const on = (p) => p.href === here || (p.also || []).includes(here);
+  const nav = PAGES.map((p) => `<a class="tab${on(p) ? " active" : ""}" href="${p.href}">${esc(p.label)}</a>`).join("");
   document.body.insertAdjacentHTML(
     "afterbegin",
     `<header class="site-header"><a class="brand" href="./">League of Brothers</a><nav class="tabs">${nav}</nav></header>
