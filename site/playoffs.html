@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Playoffs · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/playoffs.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <label>Season <select id="year" aria-label="Season"></select></label>
+        <div class="toggle" role="group" aria-label="View">
+          <button type="button" data-view="boxscore" aria-pressed="true">Box Score</button>
+          <button type="button" data-view="bracket" aria-pressed="false">Bracket</button>
+        </div>
+      </div>
+      <h1 id="headline">Playoffs</h1>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="playoffs"></div>
+    </main>
+  </body>
+</html>

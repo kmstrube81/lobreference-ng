@@ -106,3 +106,25 @@ def test_boxscores_contract(files):
                     for st in t["starters"]:
                         if st["player"] and images.get(st["player"]["player_id"]):
                             assert (SITE / images[st["player"]["player_id"]]).is_file()
+
+
+def test_playoffs_contract(files):
+    """playoffs.js: every listed playoff season has a file; each matchup's games exist and belong to it; every type
+    code has a title; the winner is one of the two sides (or null only for an exhibition tie); seeds on real games."""
+    js = (SITE / "js" / "playoffs.js").read_text(encoding="utf-8")
+    titled = {int(c) for c in re.findall(r"(\d+): \"", js.split("const TITLE")[1].split("};")[0])}
+    seasons = files["index.json"]["playoff_seasons"]
+    assert seasons == sorted(int(k[9:13]) for k in files if k.startswith("playoffs/"))
+    for year in seasons:
+        p = files[f"playoffs/{year}.json"]
+        games = {g["game_id"]: g for g in p["games"]}
+        assert {gid for m in p["matchups"] for gid in m["game_ids"]} == set(games), year
+        for m in p["matchups"]:
+            assert m["type_code"] in titled, (year, m["type_code"])
+            legs = [games[i] for i in m["game_ids"]]
+            assert all(g["type_code"] == m["type_code"] and g["away"]["side"] == m["away"] for g in legs), year
+            assert m["away_total"] == sum(g["away"]["final"] for g in legs), year
+            if m["winner"] is None:
+                assert legs[0]["exhibition"] and m["away_total"] == m["home_total"], year
+            else:
+                assert m["winner"] in (m["away"], m["home"]), year

@@ -5,8 +5,8 @@
 // - Season selector and a "Matchups: Week N" selector (script.js:539 insertWeeks).
 // - A scorebug per game of the week: both teams with logo and final score, the loser dimmed (script.js:123
 //   insertFinals), and a "Box Score" button; the selected game is highlighted.
-// - The box score: away lineup on the left, home lineup on the right (same column order, not mirrored), one row per slot (QB, RB, WR, WR/TE,
-//   TE, FLEX, FLEX, D/ST, K) with headshot, name, position and points; the home side ends with the HFA row
+// - The box score: away lineup on the left, home lineup on the right (same column order, not mirrored), one row
+//   per slot (QB, RB, WR, WR/TE, TE, FLEX, FLEX, D/ST, K) with headshot, name, position and points; the home side ends with the HFA row
 //   (index.html:225).
 // Changed / fixed:
 // - Slots come straight from the data, so the missing `break` after FLEX2 (audit §7 bug 6) can't recur, and 0-point
@@ -16,18 +16,13 @@
 // - Season, week and game are in the query string (?year=2024&week=3&game=640) so a box score can be linked.
 // - A season in progress opens on its latest week (the legacy page always opened week 1).
 // - Narrow screens stack the two lineups instead of squeezing them side by side.
+// - Players without a Drive headshot get ESPN's (hotlinked; lineup.js).
 
-import { boxscores, franchises, index, load, season } from "./data.js";
+import { boxscores, franchises, season } from "./data.js";
 import { chrome, esc, param, seasonSelector, setParams, status, teamLabel } from "./common.js";
+import { headshots, lineupTable } from "./lineup.js";
 
-const SLOT_LABEL = { QB: "QB", RB: "RB", WR: "WR", WRTE: "WR/TE", TE: "TE", FLEX1: "FLEX", FLEX2: "FLEX", DST: "D/ST", K: "K" };
-
-let ctx = {}; // {year, s, teams, names, images, weeks}
-
-async function images() {
-  const rows = await load("players/index.json");
-  return Object.fromEntries(rows.map((p) => [p.player_id, p.image]));
-}
+let ctx = {}; // {year, s, teams, names, shots, week, game}
 
 function scorebug(g, active) {
   const side = (t) => {
@@ -38,26 +33,17 @@ function scorebug(g, active) {
     <button type="button" data-game="${g.game_id}" aria-pressed="${active}">Box Score</button></div>`;
 }
 
-function lineup(t, home, placeholder) {
-  const won = !ctx.game.winner || ctx.game.winner === t.franchise_id;
-  const rows = t.starters
-    .map((st) => {
-      const p = st.player;
-      const img = p ? ctx.images[p.player_id] || placeholder : placeholder;
-      const who = p
-        ? `<img class="headshot" src="${esc(img)}" alt=""><span class="player">${esc(p.name)}<span class="pos">${esc(p.position)}</span></span>`
-        : '<span class="player empty">(empty)</span>';
-      return `<tr><td class="slot">${SLOT_LABEL[st.slot] || esc(st.slot)}</td><td class="who"><div>${who}</div></td><td class="pts">${st.points ?? 0}</td></tr>`;
-    })
-    .join("");
-  const hfa = home ? `<tr class="hfa"><td class="slot">HFA</td><td class="who"><div>Home-field advantage</div></td><td class="pts">${t.bonus ?? 0}</td></tr>` : "";
-  return `<table class="lineup ${home ? "home" : "away"}${won ? "" : " lost"}">
-    <thead><tr><th colspan="2"><div class="lineup-team">${teamLabel(ctx.teams[t.franchise_id], ctx.names[t.franchise_id], "logo-lg")}
-      <span class="side">${home ? "Home" : "Away"}</span></div></th><th class="pts total">${t.final}</th></tr></thead>
-    <tbody>${rows}${hfa}</tbody></table>`;
+function lineup(t, home) {
+  return lineupTable(t, ctx.shots, {
+    franchise: ctx.teams[t.franchise_id],
+    name: ctx.names[t.franchise_id],
+    sideLabel: home ? "Home" : "Away",
+    lost: Boolean(ctx.game.winner) && ctx.game.winner !== t.franchise_id,
+    hfa: home ? (t.bonus ?? 0) : null,
+  });
 }
 
-async function showGame(gameId, games, placeholder) {
+function showGame(gameId, games) {
   const g = games.find((x) => x.game_id === gameId) || games[0];
   ctx.game = g;
   for (const b of document.querySelectorAll("[data-game]")) {
@@ -67,7 +53,7 @@ async function showGame(gameId, games, placeholder) {
   }
   document.getElementById("boxscore").innerHTML =
     `<h2>Week ${g.week ?? ctx.week}: ${esc(ctx.names[g.away.franchise_id])} at ${esc(ctx.names[g.home.franchise_id])}</h2>
-     <div class="lineups">${lineup(g.away, false, placeholder)}${lineup(g.home, true, placeholder)}</div>`;
+     <div class="lineups">${lineup(g.away, false)}${lineup(g.home, true)}</div>`;
 }
 
 let renderId = 0;
@@ -77,9 +63,9 @@ async function render(year) {
   document.getElementById("scores").innerHTML = "";
   document.getElementById("boxscore").innerHTML = "";
   status("loading", "Loading games…");
-  let s, teams, imgs, idx;
+  let s, teams, shots;
   try {
-    [s, teams, imgs, idx] = await Promise.all([season(year), franchises(), images(), index()]);
+    [s, teams, shots] = await Promise.all([season(year), franchises(), headshots()]);
   } catch (err) {
     status("error", `Couldn't load ${year} (${err.message}).`);
     return;
@@ -97,7 +83,7 @@ async function render(year) {
   const asked = Number(param("week"));
   const week = weeks.includes(asked) ? asked : s.complete ? weeks[0] : weeks[weeks.length - 1];
   weekSel.value = String(week);
-  ctx = { year, s, teams, images: imgs, week, names: Object.fromEntries(s.teams.map((t) => [t.franchise_id, t.team_name])) };
+  ctx = { year, s, teams, shots, week, names: Object.fromEntries(s.teams.map((t) => [t.franchise_id, t.team_name])) };
 
   let bs;
   try {
@@ -111,15 +97,14 @@ async function render(year) {
   const gameId = Number(param("game"));
   const selected = games.some((g) => g.game_id === gameId) ? gameId : games[0].game_id;
   document.getElementById("scores").innerHTML = games.map((g) => scorebug(g, g.game_id === selected)).join("");
-  const placeholder = idx.images.placeholder;
   for (const b of document.querySelectorAll("[data-game]")) {
     b.addEventListener("click", () => {
       setParams({ year, week, game: b.dataset.game });
-      showGame(Number(b.dataset.game), games, placeholder);
+      showGame(Number(b.dataset.game), games);
       document.getElementById("boxscore").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
-  await showGame(selected, games, placeholder);
+  showGame(selected, games);
   status("done");
 }
 
@@ -127,7 +112,7 @@ async function main() {
   chrome();
   let year;
   try {
-    year = await seasonSelector("year", render, ["game"]);
+    year = await seasonSelector("year", render, { reset: ["game"] });
   } catch (err) {
     status("error", `Couldn't load the season list (${err.message}).`);
     return;

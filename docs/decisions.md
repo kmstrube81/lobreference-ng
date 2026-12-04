@@ -15,6 +15,7 @@
 | Browser data | Pre-built JSON per page/entity (season, team, player, all-time, starts) in shapes close to what the CodePen renderers already consume. No sql.js in the browser for now. |
 | ESPN access | Private league → `espn_s2` and `SWID` cookies stored as **GitHub Actions secrets**. League ID **959021**. Base URL `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/` (unofficial API; it has moved before). |
 | Ingest | (a) Scheduled Action pulls ESPN weekly during the season. (b) Fallback: drop an ESPN JSON or the weekly workbook into `inbox/` via GitHub web upload. Both run parse → normalize → validate → open a PR with a diff summary and warnings; merging deploys. |
+| Player headshots | Drive images via `data/raw/images/manifest.csv` first. Players with none use ESPN's public headshot CDN (`a.espncdn.com`, by `players.espn_id`), hotlinked from the browser and never copied into the repo (Kasey, 2026-12-04); if ESPN has none either, the LOB placeholder. |
 | Manual data (awards votes, trades, keepers) | GitHub Issue forms → Action appends CSV rows (or direct CSV edits in the GitHub web editor). Replaces Apps Script forms. |
  
 ## 2. Source of truth by season

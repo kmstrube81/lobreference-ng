@@ -77,7 +77,7 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
   "Site JSON"); never hand-edit `dist/`. `make serve`: preview on http://localhost:8000.
 - Front end (`site/`, no build step): pages are `site/<page>.html` + `site/js/<page>.js` (ES modules). Every page loads
   data only through `site/js/data.js` and gets its header, nav (`PAGES` list), footer, `?year=` routing and season
-  selector from `site/js/common.js`; shared styles in `site/css/site.css`. Add each ported page to `PAGES`.
+  selector from `site/js/common.js`; box score lineups and headshots (ESPN fallback) from `site/js/lineup.js`; shared styles in `site/css/site.css`. Add each ported page to `PAGES`.
   `tests/test_site.py` checks file references, imports, JS syntax (node) and the JSON fields the pages read.
 - Deploy: `.github/workflows/deploy.yml` runs `make build` on every push to `main` and publishes `dist/` to GitHub Pages.
 - Branches: one per task off `main`, PR into `main` (no stacked PRs); head branches auto-delete on merge.

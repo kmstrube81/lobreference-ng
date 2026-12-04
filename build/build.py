@@ -178,6 +178,9 @@ class Site:
         self.files["index.json"] = {
             "seasons": [s["season"] for s in self.seasons],
             "current_season": self.seasons[-1]["season"],
+            "playoff_seasons": [
+                r["season"] for r in q(self.db, "SELECT DISTINCT season FROM playoff_games ORDER BY season")
+            ],
             "franchises": franchises,
             "slots": list(SLOTS),
             "playoff_types": {str(k): v for k, v in sorted(PLAYOFF_TYPES.items())},
