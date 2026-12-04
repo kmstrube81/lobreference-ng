@@ -7,6 +7,7 @@ import { index } from "./data.js";
 const PAGES = [
   { href: "standings.html", label: "Standings" },
   { href: "boxscores.html", label: "Box Scores" },
+  { href: "playoffs.html", label: "Playoffs" },
 ];
 
 /** Escape text for innerHTML. */
@@ -62,15 +63,17 @@ export function status(state, message = "") {
 }
 
 /**
- * Fill <select id=...> with every season (newest first) and return the selected year: `?year=` if valid, else the
- * current season. `onChange(year)` runs after the query string is updated (and on browser back/forward). `reset` lists
- * query keys that a user's season change clears (e.g. a game id that belongs to the old season).
+ * Fill <select id=...> with the seasons (newest first; `years` limits them, e.g. seasons with playoffs) and return the
+ * selected year: `?year=` if valid, else the current season, else the newest listed. `onChange(year)` runs after the
+ * query string is updated (and on browser back/forward). `reset` lists query keys that a user's season change clears
+ * (e.g. a game id that belongs to the old season).
  */
-export async function seasonSelector(id, onChange, reset = []) {
+export async function seasonSelector(id, onChange, { reset = [], years: only = null } = {}) {
   const idx = await index();
-  const years = [...idx.seasons].sort((a, b) => b - a);
-  const asked = Number(param("year"));
-  const year = years.includes(asked) ? asked : idx.current_season;
+  const years = [...(only || idx.seasons)].sort((a, b) => b - a);
+  const fallback = years.includes(idx.current_season) ? idx.current_season : years[0];
+  const pick = () => (years.includes(Number(param("year"))) ? Number(param("year")) : fallback);
+  const year = pick();
   const sel = document.getElementById(id);
   sel.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join("");
   sel.value = String(year);
@@ -79,9 +82,8 @@ export async function seasonSelector(id, onChange, reset = []) {
     onChange(Number(sel.value));
   });
   window.addEventListener("popstate", () => {
-    const y = years.includes(Number(param("year"))) ? Number(param("year")) : idx.current_season;
-    sel.value = String(y);
-    onChange(y);
+    sel.value = String(pick());
+    onChange(pick());
   });
   return year;
 }

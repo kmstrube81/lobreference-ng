@@ -76,7 +76,7 @@ table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var
 .stat-table .rank { width: 3em; }
 .stat-table .name { text-align: left; }
 .stat-table td.name span { display: flex; align-items: center; }
-.logo { max-height: 25px; max-width: 25px; margin: 0 6px 0 0; }
+.logo { width: 25px; height: 25px; object-fit: contain; flex: none; margin: 0 6px 0 0; }
 .short { font-size: 12px; font-weight: 200; margin-left: 6px; color: var(--muted); }
 .abbr { display: none; }
 
@@ -143,20 +143,58 @@ table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var
 /* box scores: lineups */
 .boxscore h2 { font-size: 18px; margin: 16px 0 8px; }
 .lineups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
-table.lineup { flex: 1 1 360px; min-width: 0; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+/* fixed column widths and row heights so the away and home tables line up row for row, whatever the logo or name */
+.lineup .c-slot { width: 3.5em; }
+.lineup .c-pts { width: 3.5em; }
+.lineup thead th { height: 52px; }
+.lineup tbody td { height: 44px; }
 .lineup thead th { background: var(--green); color: #fff; padding: 6px; text-align: left; }
 .lineup-team { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.lineup-team .team-name, .lineup .player { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lineup-team .side { margin-left: auto; font-size: 12px; font-weight: normal; opacity: 0.85; }
 .lineup.lost thead th { background: #6f8f76; }
 .lineup.lost .logo-lg { opacity: 0.7; }
 .lineup td { padding: 4px 6px; border-bottom: 1px solid #ccc; font-size: 14px; }
 .lineup tbody tr:nth-child(even) { background: var(--alt); }
-.lineup .slot { width: 3.5em; color: var(--muted); font-size: 12px; }
+.lineup .slot { color: var(--muted); font-size: 12px; }
 .lineup .who div { display: flex; align-items: center; gap: 6px; }
-.lineup .pts { width: 3em; text-align: right; font-weight: bold; }
+.lineup .pts { text-align: right; font-weight: bold; }
 .lineup .total { font-size: 20px; text-align: right; }
 .lineup .hfa td { font-style: italic; color: var(--muted); }
 .headshot { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; background: #ddd; flex: none; }
-.logo-lg { max-height: 36px; max-width: 36px; background: #fff; border-radius: 4px; }
-.player .pos { margin-left: 6px; font-size: 12px; color: var(--muted); }
-.player.empty { color: var(--muted); }
+.logo-lg { width: 36px; height: 36px; object-fit: contain; flex: none; background: #fff; border-radius: 4px; }
+.lineup .pos { flex: none; font-size: 12px; color: var(--muted); }
+.lineup .player.empty { color: var(--muted); }
+
+/* playoffs: titled scorebugs (two-week games show each week, then the total) */
+.scorebug.playoff { flex-direction: column; align-items: stretch; gap: 4px; }
+.bug-title { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: var(--green); text-transform: uppercase; }
+.bug-title span { color: var(--muted); font-weight: normal; text-transform: none; }
+.bug-body { display: flex; align-items: center; gap: 8px; }
+.bug-body ul { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; }
+.leg { width: 2.2em; text-align: right; font-size: 13px; color: var(--muted); font-weight: normal; }
+.bug-team .bug-score { width: 2.4em; text-align: right; }
+.boxscore h3 { font-size: 15px; margin: 12px 0 6px; }
+
+/* playoffs: brackets */
+.brackets { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.bracket { background: #fff; border: 1px solid #bbb; border-radius: 6px; padding: 8px 10px; }
+.bracket h2 { font-size: 16px; margin: 0 0 6px; color: var(--green); }
+.rounds { display: flex; gap: 14px; overflow-x: auto; }
+.round { display: flex; flex-direction: column; justify-content: space-around; gap: 10px; min-width: 190px; flex: 1 1 0; }
+.round-title { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.bracket-game { list-style: none; margin: 0; padding: 0; border: 1px solid #999; border-radius: 4px; }
+.bracket-game li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; color: #777; }
+.bracket-game li + li { border-top: 1px solid #ddd; }
+.bracket-game li.winner { color: #111; font-weight: bold; }
+.bracket-game .team-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result { min-width: 150px; }
+.result-team { display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 16px; }
+
+@media (max-width: 600px) {
+  .rounds { flex-direction: column; }
+  .round { min-width: 0; }
+  .bug-body { flex-wrap: wrap; }
+  .bug-body button { flex: 1 1 100%; }
+}
