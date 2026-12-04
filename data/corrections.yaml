@@ -112,3 +112,20 @@
   to: cam-little
   reason: 2025 wk 2 RM kicker (10) was Cam Little; the workbook labels the row J. Bates, who wasn't on RM's roster.
   source: ESPN data/raw/espn/2025/week-02.json; Kasey 2026-12-03
+
+# ---------------------------------------------------------------- 2024 (decisions §6 2024; were data/known_issues.yaml)
+- type: start_game
+  table: starts
+  source_ref: bs11016
+  from: 613
+  to: 612
+  reason: 2024 LM K Justin Tucker (2) played wk 3 (BR at LM, game 612) but was filed under wk 4 game 613, leaving 612 without a home K and 613 with two.
+  source: decisions §6 2024; Drive DATA_Boxscore Finals games 612 (122 = 120 + 2) and 613 (87 = 85 + 2)
+
+- type: start_points
+  table: starts
+  source_ref: bs11070
+  from: 5
+  to: 7
+  reason: 2024 wk 4 RM K Blake Grupe scored 7; the workbook has 7 and the Drive final (74 = 72 + 2) only adds up with 7.
+  source: decisions §6 2024; Weekly Scoring workbook 2024 RM block wk 4; Drive DATA_Boxscore Finals game 615

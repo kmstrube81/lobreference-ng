@@ -13,7 +13,7 @@
 | 2b | Player identity + alias table | ☑ | `python -m ingest.aliases`: 3,106 of 3,108 labels mapped (2025 confirmed against ESPN starts); the 2 left are 2015 BB `D. Hopkins` (two players, no action). `ingest/players.py`: `players.espn_id`/`source`, 34 ESPN newcomers |
 | 2c | 2025 from workbook | ☑ | `ingest/workbook_season.py` (2025 games/starts/playoffs, only the §6 diffs vs ESPN) + `ingest/workbook_awards.py` (2024–2025 award votes, parser proven on 2023); Pro Bowl/Futures 2025 moved to 2e |
 | 2d | ESPN fetcher + 2026 backfill | ◐ | fetcher + `ingest.yml` built; 2025 weeks 1–16 pulled (PR #13). Left: 2026 games/starts from ESPN |
-| 2e | Corrections + full validation green | ☐ | |
+| 2e | Corrections + full validation green | ◐ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests. Left: 2024 playoffs + 2024/2025 Pro Bowl/Futures from the workbook panels |
 | 3a | CSV → SQLite → JSON build | ☐ | |
 | 3b | Derived stats + golden tests vs legacy | ☐ | |
 | 4a | Shared data module + standings page + Pages deploy | ☐ | |
@@ -177,12 +177,13 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
   DEF, K. Kasey: the labels are wrong, one FLEX is the WR/TE slot. Checked against positions: in all four lineups the
   second "RB" row is an RB and the FLEX pair is always one RB + one WR, so they map onto the 9 standard slots
   (2nd RB row → FLEX, FLEX WR → WRTE). Futures Game: 8 slots, no D/ST (2024 labels the WR/TE slot "WR"); ask Kasey
-  whether the missing D/ST is an empty slot.
+  whether the missing D/ST is an empty slot. **Kasey (2026-12-03): yes, an empty D/ST slot** (blank player, 0 points).
 - Resolve every entry in `data/known_issues.yaml` (corrections or Kasey's ruling) until the file is empty.
 - Already applied in 2a review (Kasey, 2026-12-02): finals for games 274 and 491, BB home in 2017 Fifth place
   (#41/#42), seeds carried over in 2020 #63 and 2021 #72. Game 366 is confirmed 2019 wk 12 (Arms and BB both played
   other teams in wk 11); only its Entries' week field says 11, which the master data doesn't store.
-- Still to check: entry bs11599 lists Calvin Ridley as RB (2024, FLEX; eligible either way).
+- ~~Still to check: entry bs11599 lists Calvin Ridley as RB~~: checked; only the Drive entry's position field says RB
+  (not stored), he started at FLEX2 where a WR is eligible. No fix needed.
 - `make validate` passes for 2011–2026. Expected-results tests pin the §6 outcomes
   (e.g. 2024 BB 11-3 / NH 8-6; 2025 NH beats Arms 110–110 at home in Wk 10; 2025 final records).
 
