@@ -198,3 +198,39 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
   .bug-body { flex-wrap: wrap; }
   .bug-body button { flex: 1 1 100%; }
 }
+
+/* player table */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 10px; margin: 6px 0 10px;
+  background: var(--green); color: #fff; border-radius: 4px; font-size: 14px; }
+.filters input[type="search"] { font-size: 16px; padding: 3px 6px; width: 12em; }
+.filters .check { display: flex; align-items: center; gap: 4px; }
+.table-wrap { overflow-x: auto; background: #fff; }
+.player-table th[data-key] { cursor: pointer; white-space: nowrap; }
+.player-table th[data-key]:hover, .player-table th[data-key]:focus { text-decoration: underline; }
+.player-table td.name { white-space: nowrap; }
+.player-table td.name span { gap: 6px; }
+.player-table .headshot { width: 28px; height: 28px; }
+.player-table .num { width: 4.2em; }
+.player-table .score { font-weight: bold; }
+.player-table .blk-team, .player-table .blk-year { border-left: 2px solid var(--line); }
+.player-table th.blk-team + th.blk-team, .player-table th.blk-year + th.blk-year,
+.player-table td.blk-team + td.blk-team, .player-table td.blk-year + td.blk-year { border-left: 0; }
+.columns { display: none; margin-bottom: 8px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 14px 0 4px; }
+.pager button { font: inherit; min-width: 2.4em; padding: 5px 8px; border: 1px solid #494a4f; border-radius: 3px; background: #fff; cursor: pointer; }
+.pager button.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* narrow screens: one 5-column block at a time (legacy "Toggle Columns") */
+@media (max-width: 900px) {
+  .columns { display: inline-flex; }
+  .player-table:not(.show-all) .blk-all,
+  .player-table:not(.show-team) .blk-team,
+  .player-table:not(.show-year) .blk-year { display: none; }
+  .player-table .blk-team, .player-table .blk-year { border-left: 0; }
+}
+@media (max-width: 480px) {
+  .player-table th, .player-table td { padding: 4px 3px; font-size: 13px; }
+  .player-table .num { width: auto; }
+  .player-table .headshot { width: 22px; height: 22px; }
+  .player-table td.name span { white-space: normal; }
+}

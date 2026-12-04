@@ -128,3 +128,20 @@ def test_playoffs_contract(files):
                 assert legs[0]["exhibition"] and m["away_total"] == m["home_total"], year
             else:
                 assert m["winner"] in (m["away"], m["home"]), year
+
+
+def test_player_table_contract(files):
+    """players.js: every row has an all-time stat row; franchise and season keys are ones the filters offer; every
+    position is one the POS filter lists; rows arrive in all-time rank order."""
+    idx = files["index.json"]
+    codes = {f["franchise_id"] for f in idx["franchises"]}
+    years = {str(y) for y in idx["seasons"]}
+    stat = {"points", "starts", "avg", "rank", "pos_rank"}
+    for scope in ("reg", "post", "championship"):
+        rows = files[f"player_stats/{scope}.json"]
+        assert rows, scope
+        assert [r["all"]["rank"] for r in rows] == sorted(r["all"]["rank"] for r in rows), scope
+        for r in rows:
+            assert r["position"] in {"QB", "RB", "WR", "TE", "DST", "K"}, r["player_id"]
+            assert set(r["all"]) >= stat and set(r["franchises"]) <= codes and set(r["seasons"]) <= years
+            assert all(set(v) >= stat for v in [*r["franchises"].values(), *r["seasons"].values()])
