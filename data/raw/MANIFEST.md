@@ -167,6 +167,9 @@ Personal member fields were stripped before commit (see `REDACTIONS.md`).
 
 | File | seasonId | scoringPeriodId | Teams | Members | Schedule rows | matchupPeriodIds | Top-level keys |
 |---|---:|---:|---:|---:|---:|---|---|
+| `espn/2024/season.json` | 2024 | 19 | 8 | 9 | 64 | 1–16 | draftDetail, gameId, id, members, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2024/week-15.json` | 2024 | 15 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
+| `espn/2024/week-16.json` | 2024 | 16 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2025/season.json` | 2025 | 19 | 8 | 9 | 64 | 1–16 | draftDetail, gameId, id, members, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2025/week-01.json` | 2025 | 1 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2025/week-02.json` | 2025 | 2 | 8 | 0 | 64 | 1–16 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
