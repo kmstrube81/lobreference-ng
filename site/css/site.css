@@ -6,6 +6,7 @@
   --lime: #7cc924;
   --panel: #f5f5f5;
   --alt: #efefef;
+  --stripe: #e3ecdf; /* alternate table rows: light green-grey, clearly darker than white */
   --line: #000;
   --muted: #666;
 }
@@ -69,7 +70,8 @@ select { font-size: 16px; padding: 4px; }
 table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
 .stat-table th, .stat-table td { padding: 5px; text-align: center; }
 .stat-table td { border-bottom: 1px solid var(--line); font-size: 14px; }
-.stat-table tbody tr:nth-child(even) { background: var(--alt); }
+.stat-table tbody tr:nth-child(even) { background: var(--stripe); }
+.stat-table tbody tr:hover { background: #d3e6c9; }
 .stat-table thead th { color: #fff; font-size: 15px; }
 .stat-table .hed1 { background: var(--green); }
 .stat-table .hed2 { background: var(--lime); }
@@ -156,7 +158,7 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
 .lineup.lost thead th { background: #6f8f76; }
 .lineup.lost .logo-lg { opacity: 0.7; }
 .lineup td { padding: 4px 6px; border-bottom: 1px solid #ccc; font-size: 14px; }
-.lineup tbody tr:nth-child(even) { background: var(--alt); }
+.lineup tbody tr:nth-child(even) { background: var(--stripe); }
 .lineup .slot { color: var(--muted); font-size: 12px; }
 .lineup .who div { display: flex; align-items: center; gap: 6px; }
 .lineup .pts { text-align: right; font-weight: bold; }
@@ -203,9 +205,10 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
 .filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 10px; margin: 6px 0 10px;
   background: var(--green); color: #fff; border-radius: 4px; font-size: 14px; }
 .filters input[type="search"] { font-size: 16px; padding: 3px 6px; width: 12em; }
-.filters .check { display: flex; align-items: center; gap: 4px; }
 .table-wrap { overflow-x: auto; background: #fff; }
-.player-table th[data-key] { cursor: pointer; white-space: nowrap; }
+/* sortable headers: pointer cursor (also over the label spans) and no text selection on click */
+.stat-table th[data-key], .stat-table th[data-key] * { cursor: pointer; user-select: none; }
+.player-table th[data-key] { white-space: nowrap; }
 .player-table th[data-key]:hover, .player-table th[data-key]:focus { text-decoration: underline; }
 .player-table td.name { white-space: nowrap; }
 .player-table td.name span { gap: 6px; }
@@ -220,8 +223,9 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
 .pager button { font: inherit; min-width: 2.4em; padding: 5px 8px; border: 1px solid #494a4f; border-radius: 3px; background: #fff; cursor: pointer; }
 .pager button.active { background: var(--green); color: #fff; border-color: var(--green); }
 
-/* narrow screens: one 5-column block at a time (legacy "Toggle Columns") */
-@media (max-width: 900px) {
+/* narrower than the full three-block table (~1140px wide): one 5-column block at a time (legacy "Toggle Columns"); the
+   block switch is shown only here */
+@media (max-width: 1140px) {
   .columns { display: inline-flex; }
   .player-table:not(.show-all) .blk-all,
   .player-table:not(.show-team) .blk-team,
