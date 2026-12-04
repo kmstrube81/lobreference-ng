@@ -209,3 +209,50 @@ def test_division_titles_vs_legacy_team_awards(files):
             return {y for y in years if 2012 <= y <= 2023 and (y, code) not in legacy_errors}
 
         assert keep(ours) == keep(legacy), code
+
+
+def test_team_scoring_tabs(files):
+    """teams/<code>.json players: per-season stats ranked among that franchise's players vs the legacy team Scoring
+    tabs (2011-2024). Skipped: "#NUM!" cells (formula errors in the legacy sheet); BB/NH 2024 (the DATA_2024 week-15
+    semifinal counted as a regular-season game, decisions §6); and 499 2024 ranks, which the legacy tab computed over a
+    partial list (five of the 499's seven 2024 kickers have blank 2024 cells, and "#NUM!" rows drop out of its ranking),
+    so e.g. Joey Slye is Rank 30 / PosRank 5 there and 33 / 7 here. Points and starts are still compared."""
+    sheets = {"499": "499", "Arms": "Arms", "Beaters": "BB", "Coalition": "CC", "Hippos": "NH", "Marshalls": "RM",
+              "Moose": "LM", "Raisers": "BR"}  # fmt: skip
+    compared = 0
+    for sheet, code in sheets.items():
+        team = {p["player_id"]: p for p in files[f"teams/{code}.json"]["players"]}
+        with (RAW / "drive" / "teams" / f"DATA_{sheet} - Scoring.csv").open(encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh):
+                p = team.get(slug(r["Player Name"]))
+                if p is None:  # listed with blank cells: never started for this franchise
+                    assert not any(v.strip() for k, v in r.items() if k[:4].isdigit()), (code, r["Player Name"])
+                    continue
+                for col in r:
+                    year = col[: -len(" Points")]
+                    if not (col.endswith(" Points") and year.isdigit()) or (code in ("BB", "NH") and year == "2024"):
+                        continue
+                    for stat, field in (("Points", "points"), ("Starts", "starts"), ("Rank", "rank"),
+                                        ("PosRank", "pos_rank")):  # fmt: skip
+                        legacy = (r[f"{year} {stat}"] or "").strip()
+                        if (
+                            not legacy
+                            or legacy == "#NUM!"
+                            or (code, year, field in ("rank", "pos_rank")) == ("499", "2024", True)
+                        ):
+                            continue
+                        compared += 1
+                        assert str(p["seasons"][year][field]) == legacy.split(".")[0], (code, r["Player Name"], year)
+    assert compared > 240
+
+
+def test_budgets_balance(files):
+    """Team budgets follow the legacy formula (teamprofile script.js:143): over every transaction, + cash received,
+    - cash paid. Cash only moves between parties, so the franchises' budgets equal what the other parties (Bank, Keeper,
+    ...) are net down."""
+    codes = {f["franchise_id"] for f in files["index.json"]["franchises"]}
+    others = 0
+    for t in build.q(build.load_db(), "SELECT * FROM transactions"):
+        a, b = t["party_a_cash"] or 0, t["party_b_cash"] or 0
+        others += (b - a if t["party_a"] not in codes else 0) + (a - b if t["party_b"] not in codes else 0)
+    assert sum(files[f"teams/{c}.json"]["totals"]["budget"] for c in codes) == -others

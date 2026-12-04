@@ -1,7 +1,8 @@
 // Player profile page (port of data/raw/legacy/codepen/playerprofile/src/script.js).
 //
 // Kept from the legacy page:
-// - Headshot, "POS, Name", the franchises he started for, and a player picker (script.js:663 insertPlayers).
+// - Headshot, "POS, Name" and the franchises he started for. (The legacy player picker, script.js:663, isn't kept:
+//   players are reached from links on the player table and box scores; Kasey, 2026-12-04.)
 // - Award badges grouped by award: "MVP (x4)" with the years (script.js:536).
 // - Career box: Total Points, Rank (Pos), W/L Record (his team's record in his regular-season starts) (script.js:571).
 // - Personal Bests: highest, lowest and first regular-season score, each with week, year and the matchup, his team
@@ -149,7 +150,6 @@ async function render(pid) {
   logSel.innerHTML = years.map((y) => `<option>${y}</option>`).join("");
   document.getElementById("log-wrap").hidden = !years.length;
   if (years.length) drawLog(years[0]);
-  document.getElementById("pick").value = "";
   status("done");
 }
 
@@ -164,21 +164,10 @@ async function main() {
   }
   ctx.playoffTypes = idx.playoff_types;
   ctx.scope = SCOPES[param("scope")] ? param("scope") : "reg";
-  const byName = Object.fromEntries(list.map((p) => [`${p.name} (${p.position})`, p.player_id]));
-  document.getElementById("names").innerHTML = Object.keys(byName)
-    .sort()
-    .map((n) => `<option value="${esc(n)}"></option>`)
-    .join("");
   const ids = new Set(list.map((p) => p.player_id));
   const leader = list.filter((p) => p.totals.reg).sort((a, b) => a.totals.reg.rank - b.totals.reg.rank)[0].player_id;
   const current = () => (ids.has(param("player")) ? param("player") : leader);
 
-  document.getElementById("pick").addEventListener("change", (e) => {
-    const pid = byName[e.target.value];
-    if (!pid) return;
-    setParams({ player: pid });
-    render(pid);
-  });
   for (const b of document.querySelectorAll("[data-scope]")) {
     b.addEventListener("click", () => {
       ctx.scope = b.dataset.scope;
