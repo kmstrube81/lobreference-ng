@@ -83,7 +83,7 @@ def _starts(name: str, game_table: str) -> Table:
             _int("game_id", ref=(game_table, "game_id")),
             _enum("side", SIDES),
             _enum("slot", SLOTS),
-            Col("player_id", "slug", ref=PLAYER_REF),
+            Col("player_id", "slug", nullable=True, ref=PLAYER_REF),  # blank = empty slot
             _int("points"),
             _text("source_ref", nullable=True),
         ),
@@ -160,7 +160,7 @@ TABLES: dict[str, Table] = {
                 _text("alias"),
                 _int("season", nullable=True),
                 Col("franchise_id", "code", nullable=True, ref=FRANCHISE_REF),
-                Col("player_id", "slug", ref=PLAYER_REF),
+                Col("player_id", "slug", nullable=True, ref=PLAYER_REF),  # blank = empty slot
                 _enum("source", SOURCES),
                 _text("note", nullable=True),
             ),

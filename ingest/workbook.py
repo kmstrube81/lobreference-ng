@@ -30,6 +30,8 @@ class TeamBlock:
     cell: str  # e.g. "A1"
     # (section, player label, week) -> points
     points: dict[tuple[str, str, int], int | float] = field(default_factory=dict)
+    # same key -> cell holding the value ("C45"), for starts.source_ref; the first cell if a label repeats
+    cells: dict[tuple[str, str, int], str] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
 
     def week_total(self, week: int) -> int | float:
@@ -98,6 +100,7 @@ def _read_block(grid: list[list], r0: int, c0: int, season: int, header: str) ->
                     if key in block.points:
                         block.problems.append(f"row {r + 1}: {text} appears twice in {section}; points added")
                     block.points[key] = block.points.get(key, 0) + v
+                    block.cells.setdefault(key, f"{_col_letter(c)}{r + 1}")
                 else:
                     block.problems.append(f"{_col_letter(c)}{r + 1}: non-numeric {v!r} for {text} wk {week}")
         elif section:  # empty label = end of section (its Total row)

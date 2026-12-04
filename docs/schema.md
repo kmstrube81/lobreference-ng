@@ -148,7 +148,7 @@ Filled by 2a (Drive Finals), 2c (workbook + ESPN 2025 pairings), 2d (ESPN).
 | `away_franchise` | `franchise_id` | |
 | `home_franchise` | `franchise_id` | |
 | `home_bonus` | int | Bonus actually applied in this game (normally `seasons.home_bonus`; stored per game so a one-off exception stays a fact, not a code path) |
-| `away_final` | int | Final score as recorded by the source |
+| `away_final` | int | Final score as recorded by the source (2025: ESPN matchup `totalPoints`; the starts come from the workbook, so R2 checks one against the other) |
 | `home_final` | int | Final score as recorded by the source (includes `home_bonus`) |
 | `source` | `source` | |
 
@@ -165,9 +165,9 @@ One row per player-start (9 per side per game). Filled by 2a (Drive Entries), 2c
 | `game_id` | int, **PK** | → `games` |
 | `side` | `side`, **PK** | |
 | `slot` | `slot`, **PK** | |
-| `player_id` | text | → `players` |
+| `player_id` | text, nullable | → `players`. Blank only for a slot the owner left empty, which scores 0 (decisions §6 2025; validate R5) |
 | `points` | int | |
-| `source_ref` | text, nullable | Traceability back to the raw row: Drive Entries `ID` (`bs1`…), ESPN `playerId`, or workbook `sheet!cell` |
+| `source_ref` | text, nullable | Traceability back to the raw row: Drive Entries `ID` (`bs1`…), ESPN `playerId`, or workbook `sheet!cell` (`2025!K148`; corrections find a start by it) |
 
 Season, week and franchise come from the game (no duplication). Bench and IR players are not stored.
 
@@ -207,6 +207,11 @@ ESPN), 2d (2026+).
 
 Code 4 is unused in the data; it is left unassigned rather than reused.
 
+From ESPN (2025+, `ingest/workbook_season.py` `playoff_type`), the same scheme as Drive 2019–2023: week 15 winners
+bracket = 2 (semifinal), losers consolation ladder = 6; week 16 winners bracket = 1, winners consolation ladder = 3,
+losers ladder = 5 between the two week-15 ladder winners and 7 between the two losers. Seeds are ESPN `playoffSeed`
+(5–8 for the consolation teams), `hfa_adjustment` the home side's matchup `adjustment`.
+
 ## playoff_starts
 
 Same shape and rules as `starts`, keyed to `playoff_games`. Pro Bowl (type 0) starts are stored but **excluded from
@@ -218,7 +223,7 @@ toward neither player point totals nor player awards (decisions §3).
 | `game_id` | int, **PK** | → `playoff_games` |
 | `side` | `side`, **PK** | |
 | `slot` | `slot`, **PK** | |
-| `player_id` | text | → `players` |
+| `player_id` | text, nullable | → `players`. Blank only for a slot the owner left empty, which scores 0 (decisions §6 2025; validate R5) |
 | `points` | int | |
 | `source_ref` | text, nullable | |
 

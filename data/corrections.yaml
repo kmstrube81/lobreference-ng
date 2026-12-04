@@ -95,3 +95,20 @@
   to: matt-prater
   reason: 2017 wk 13 NH kicker (-2) was Matt Prater; the workbook lists M. Prater and Kasey confirmed.
   source: Weekly Scoring workbook 2017 NH block wk 13 ("M. Prater"); Kasey 2026-12-03
+
+# ---------------------------------------------------------------- 2025 (decisions §6 2025)
+- type: start_points
+  table: starts
+  source_ref: 2025!K148
+  from: 7
+  to: 10
+  reason: 2025 wk 10 NH Emari Demercado scored 10 (ESPN boxscore); NH raw 108, a 110-110 tie NH wins at home.
+  source: ESPN data/raw/espn/2025/week-10.json; decisions §6 2025
+
+- type: start_player
+  table: starts
+  source_ref: 2025!C122
+  from: jake-bates
+  to: cam-little
+  reason: 2025 wk 2 RM kicker (10) was Cam Little; the workbook labels the row J. Bates, who wasn't on RM's roster.
+  source: ESPN data/raw/espn/2025/week-02.json; Kasey 2026-12-03

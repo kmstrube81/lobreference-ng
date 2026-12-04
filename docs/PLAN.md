@@ -11,7 +11,7 @@
 | 1 | Schema, skeleton, tooling | ☑ | `docs/schema.md` (reviewed), `Makefile`/`tasks.py`, `ingest/validate.py`, CI `check.yml` (required on `main`), CLAUDE.md Commands |
 | 2a | Drive 2011–2024 → CSV | ☑ | `python -m ingest.drive`; players built here too (Kasey); 15 known issues for 2e; `docs/reconciliation/drive-vs-workbook.md` |
 | 2b | Player identity + alias table | ☑ | `python -m ingest.aliases`: 3,106 of 3,108 labels mapped (2025 confirmed against ESPN starts); the 2 left are 2015 BB `D. Hopkins` (two players, no action). `ingest/players.py`: `players.espn_id`/`source`, 34 ESPN newcomers |
-| 2c | 2025 from workbook | ☐ | |
+| 2c | 2025 from workbook | ◐ | `ingest/workbook_season.py` (run by `ingest.drive`): 2025 games/starts (workbook, ESPN pairings + slots), playoffs wk 15–16 (ESPN); only §6 diffs vs ESPN. Left: award votes 2024–25; Pro Bowl/Futures 2025 moved to 2e |
 | 2d | ESPN fetcher + 2026 backfill | ◐ | fetcher + `ingest.yml` built; 2025 weeks 1–16 pulled (PR #13). Left: 2026 games/starts from ESPN |
 | 2e | Corrections + full validation green | ☐ | |
 | 3a | CSV → SQLite → JSON build | ☐ | |
@@ -172,6 +172,9 @@ legacy/codepen/, legacy/apps-script/   original front end + Apps Script
 - Add `position_exception` entries for players who started outside their main position (known: Taysom Hill 2021 QB,
   Terrelle Pryor Sr. 2013 QB; schema.md "Findings"), so slot eligibility (validate L10) passes.
 - Rebuild 2024 playoffs from the workbook panels listed in §6 (Pro Bowl and Futures Game included).
+- Also the 2025 Pro Bowl (Boneheads 175–Knuckleheads 95) and Futures Game (Expansionists 83–Originalists 60) from the
+  2025 panels (row 127; not in ESPN). Since 2024 these lineups don't fit the 9 slots (Pro Bowl QB, RB, RB, WR, TE,
+  FLEX, FLEX, DEF, K; Futures Game 8 slots, no D/ST): needs Kasey's call on how to store the slots.
 - Resolve every entry in `data/known_issues.yaml` (corrections or Kasey's ruling) until the file is empty.
 - Already applied in 2a review (Kasey, 2026-12-02): finals for games 274 and 491, BB home in 2017 Fifth place
   (#41/#42), seeds carried over in 2020 #63 and 2021 #72. Game 366 is confirmed 2019 wk 12 (Arms and BB both played
