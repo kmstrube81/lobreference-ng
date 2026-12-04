@@ -17,7 +17,7 @@
 | 3a | CSV → SQLite → JSON build | ☑ | `make build` (`build/build.py`): SQLite views for results / standings (unranked) / starts, 1,034 JSON files (7.7 MB) in ~3 s, byte-identical across builds; shapes in `docs/schema.md` "Site JSON"; `tests/test_build.py` |
 | 3b | Derived stats + golden tests vs legacy | ☑ | Seeds/division ranks (Constitution tiebreaker from 2019, recorded seeds before), playoff matchups, champions, award winners; player Points/Starts/Avg/Rank/PosRank (reg/post/championship × all/season/franchise), personal bests, badges, team/owner totals. Golden tests vs Player_Index tabs and team/owner/player Stats tabs: every difference is a listed correction or legacy bug (`tests/test_player_stats.py`) |
 | 4a | Shared data module + standings page + Pages deploy | ☑ | `site/js/data.js` (fetch-once cache), `site/js/common.js` (header/nav/footer, `?year=` routing, season selector, loading/error), `site/standings.html` (division + full views, phone layout), `.github/workflows/deploy.yml`; `tests/test_site.py`. **Checkpoint:** Kasey enables Pages (Source: GitHub Actions) and reviews the live page |
-| 4b | Port remaining pages | ☐ | |
+| 4b | Port remaining pages | ◐ | boxscores ☑ (`site/boxscores.html`; banner moved under the header on every page) · next: playoffboxscores |
 | 5a | Weekly ESPN ingest workflow | ☐ | |
 | 5b | Inbox upload ingest | ☐ | |
 | 5c | Issue forms for votes / trades / keepers | ☐ | |

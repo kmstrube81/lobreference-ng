@@ -4,7 +4,10 @@
 import { index } from "./data.js";
 
 // Pages appear here as they are ported (PLAN Phase 4b).
-const PAGES = [{ href: "standings.html", label: "Standings" }];
+const PAGES = [
+  { href: "standings.html", label: "Standings" },
+  { href: "boxscores.html", label: "Box Scores" },
+];
 
 /** Escape text for innerHTML. */
 export function esc(value) {
@@ -32,15 +35,22 @@ export function chrome() {
   const nav = PAGES.map((p) => `<a class="tab${p.href === here ? " active" : ""}" href="${p.href}">${esc(p.label)}</a>`).join("");
   document.body.insertAdjacentHTML(
     "afterbegin",
-    `<header class="site-header"><a class="brand" href="./">League of Brothers</a><nav class="tabs">${nav}</nav></header>`,
+    `<header class="site-header"><a class="brand" href="./">League of Brothers</a><nav class="tabs">${nav}</nav></header>
+    <div class="banner" role="img" aria-label="League of Brothers banner"></div>`,
   );
   document.body.insertAdjacentHTML(
     "beforeend",
-    `<footer class="site-footer"><div class="banner"></div>
+    `<footer class="site-footer">
       <p>Copyright ${new Date().getFullYear()} by Beatermetrics</p>
       <p><a href="https://www.freepik.com/free-vector/realistic-american-football-stadium_11807166.htm">Banner image in part by pikisuperstar</a> on Freepik</p>
     </footer>`,
   );
+}
+
+/** Logo + name for a franchise (index.json row; `name` is that season's team name). */
+export function teamLabel(f, name, cls = "logo") {
+  const logo = f && f.logo ? `<img class="${cls}" src="${esc(f.logo)}" alt="">` : "";
+  return `${logo}<span class="team-name">${esc(name)}</span>`;
 }
 
 /** Show a loading message, an error, or nothing (status "done"). */
@@ -53,9 +63,10 @@ export function status(state, message = "") {
 
 /**
  * Fill <select id=...> with every season (newest first) and return the selected year: `?year=` if valid, else the
- * current season. `onChange(year)` runs after the query string is updated.
+ * current season. `onChange(year)` runs after the query string is updated (and on browser back/forward). `reset` lists
+ * query keys that a user's season change clears (e.g. a game id that belongs to the old season).
  */
-export async function seasonSelector(id, onChange) {
+export async function seasonSelector(id, onChange, reset = []) {
   const idx = await index();
   const years = [...idx.seasons].sort((a, b) => b - a);
   const asked = Number(param("year"));
@@ -64,7 +75,7 @@ export async function seasonSelector(id, onChange) {
   sel.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join("");
   sel.value = String(year);
   sel.addEventListener("change", () => {
-    setParams({ year: sel.value });
+    setParams({ year: sel.value, ...Object.fromEntries(reset.map((k) => [k, null])) });
     onChange(Number(sel.value));
   });
   window.addEventListener("popstate", () => {

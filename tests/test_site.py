@@ -85,3 +85,24 @@ def test_standings_contract(files):
             for d in ("a", "b"):
                 ranks = sorted(r["division_rank"] for r in rows if division[r["franchise_id"]] == d)
                 assert ranks == list(range(1, len(ranks) + 1)), (year, d)
+
+
+def test_boxscores_contract(files):
+    """boxscores.js: one file per played week, nine slots a side, final = raw + bonus, winner is one of the two teams,
+    every headshot path exists."""
+    images = {p["player_id"]: p["image"] for p in files["players/index.json"]}
+    assert files["index.json"]["images"]["placeholder"]
+    for year in files["index.json"]["seasons"]:
+        s = files[f"seasons/{year}.json"]
+        for week in s["weeks_played"]:
+            bs = files[f"boxscores/{year}-{week:02}.json"]
+            assert bs["games"], (year, week)
+            for g in bs["games"]:
+                sides = (g["away"], g["home"])
+                assert g["winner"] in {t["franchise_id"] for t in sides}, g["game_id"]
+                for t in sides:
+                    assert len(t["starters"]) == 9, g["game_id"]
+                    assert t["final"] == t["raw"] + (t.get("bonus") or 0), g["game_id"]
+                    for st in t["starters"]:
+                        if st["player"] and images.get(st["player"]["player_id"]):
+                            assert (SITE / images[st["player"]["player_id"]]).is_file()
