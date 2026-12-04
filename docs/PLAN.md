@@ -14,7 +14,7 @@
 | 2c | 2025 from workbook | ☑ | `ingest/recent_seasons.py` (2025 games/starts/playoffs, only the §6 diffs vs ESPN) + `ingest/workbook_awards.py` (2024–2025 award votes, parser proven on 2023); Pro Bowl/Futures 2025 moved to 2e |
 | 2d | ESPN fetcher + 2026 backfill | ☑ | 2026 weeks 1–12 imported from ESPN (`ingest/recent_seasons.py`, finished weeks only); workbook 2026 labels mapped and cross-checked: only the 2 audit diffs, ESPN wins. Re-run ingest for weeks 13+ as the season finishes |
 | 2e | Corrections + full validation green | ☑ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests; `ingest/workbook_playoffs.py`: 2024 semis/Becker Bowl + 2024–2025 Pro Bowl/Futures from the workbook panels, 2024 consolation/third place from ESPN weeks 15–16 (panels match ESPN exactly; `docs/reconciliation/workbook-playoffs.md`). Validation: 0 errors, 0 warnings |
-| 3a | CSV → SQLite → JSON build | ☐ | |
+| 3a | CSV → SQLite → JSON build | ☑ | `make build` (`build/build.py`): SQLite views for results / standings (unranked) / starts, 1,034 JSON files (7.7 MB) in ~3 s, byte-identical across builds; shapes in `docs/schema.md` "Site JSON"; `tests/test_build.py` |
 | 3b | Derived stats + golden tests vs legacy | ☐ | |
 | 4a | Shared data module + standings page + Pages deploy | ☐ | |
 | 4b | Port remaining pages | ☐ | |

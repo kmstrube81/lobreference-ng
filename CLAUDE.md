@@ -73,5 +73,6 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
 - `python ingest/images.py`: re-match images and republish `site/assets/img/` + `data/images.csv`. Needs the
   **local-only** raw images in `data/raw/images/`; if they're missing (git checkouts can delete them), restore with
   `git restore --source=7c1d7f8 --worktree -- data/raw/images` then `git checkout -- data/raw/images/README.md`.
-- `make build` (CSV → SQLite → `dist/data/`, Phase 3a) · `make serve` (preview on http://localhost:8000).
+- `make build`: CSV → SQLite (`build/out/lob.sqlite`) → `dist/` (= `site/` + `data/*.json`, shapes in `docs/schema.md`
+  "Site JSON"); never hand-edit `dist/`. `make serve`: preview on http://localhost:8000.
 - Branches: one per task off `main`, PR into `main` (no stacked PRs); head branches auto-delete on merge.
