@@ -68,6 +68,21 @@
   - **Champion badge** (Kasey, 2026-12-04): every player who started for the champion in its championship run: the
     Becker Bowl or, from 2019, its semifinal. Transactions aren't allowed during the fantasy playoffs (only lineup
     changes), so a semifinal starter who sat in the final is still a champion (e.g. Josh Allen, CC 2020).
+  - **Budgets** (Kasey, 2026-12-04; for the budget reconciliation and the transactions page):
+    - Each team gets **$600 on January 1**; right after the deposit, anything over **$750 is forfeited** (a team at
+      $200 goes to $750). Before this system, all remaining budget was forfeited after the draft and $600 deposited
+      immediately after, so money was available for trades (the week-0 Bank rows in the Drive ledger).
+    - Money is spent on keepers, the auction draft, the rookie draft and the sophomore transfer portal, and can be
+      traded.
+    - **Keeper cost** = the player's full previous-season fantasy total (NFL weeks 1–17, or 1–18 once the schedule
+      went to 18 games) ÷ 2, rounded up. ESPN can't hold per-team budgets, so the keeper prices in ESPN's draft are
+      adjusted to balance; the ledger uses the formula.
+    - **Sophomore transfer portal** (not in the Constitution; the workbook calls it RFA): before the rookie draft, an
+      owner who ends the season with the player he took in that year's rookie draft can enter him in the portal. A
+      silent auction is held; the winner can trade his highest-value rookie draft pick to the owner for the player, if
+      the owner accepts, and the player joins the winner's roster at the winning bid.
+    - Odd deposits in the Drive ledger ($601–$603, no 2021 rows) are bookkeeping discrepancies made by the league
+      bank at the time; they stay as recorded.
   - **Championship player stats** (Kasey, 2026-12-04): the two Becker Bowl teams' starts in the final plus, from 2019,
     their semifinal. The semifinal is counted so a champion's run is two starts, as it was with the two-week finals of
     2011–2018 (which had no semifinal).
