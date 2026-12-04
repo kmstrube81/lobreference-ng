@@ -1,2 +1,3067 @@
 alias,season,franchise_id,player_id,source,note
+49ers,2011,RM,49ers-dst,workbook,name+points
+49ers,2012,RM,49ers-dst,workbook,name+points
+49ers,2013,Arms,49ers-dst,workbook,name+points
+49ers,2014,BB,49ers-dst,workbook,name+points
+49ers,2014,CC,49ers-dst,workbook,name+points
+49ers,2017,BB,49ers-dst,workbook,name+points
+49ers,2019,499,49ers-dst,workbook,name+points
+49ers,2020,BR,49ers-dst,workbook,name+points
+49ers,2020,NH,49ers-dst,workbook,name+points
+49ers,2021,BR,49ers-dst,workbook,name+points
+49ers,2022,Arms,49ers-dst,workbook,name+points
+49ers,2023,CC,49ers-dst,workbook,name+points
+49ers,2023,NH,49ers-dst,workbook,name+points
+49ers,2024,NH,49ers-dst,workbook,name+points
+49ers,2025,499,49ers-dst,workbook,name-only
+49ers,2025,CC,49ers-dst,workbook,name-only
+A. Abdullah,2015,RM,ameer-abdullah,workbook,name+points
+A. Abdullah,2017,RM,ameer-abdullah,workbook,name+points
+A. Blue,2015,499,alfred-blue,workbook,name+points
+A. Boldin,2012,NH,anquan-boldin,workbook,name+points
+A. Boldin,2013,NH,anquan-boldin,workbook,name+points
+A. Boldin,2014,Arms,anquan-boldin,workbook,name+points
+A. Bradshaw,2011,499,ahmad-bradshaw,workbook,name+points
+A. Bradshaw,2014,BB,ahmad-bradshaw,workbook,name+points
+A. Brown,2012,CC,antonio-brown,workbook,name+points
+A. Brown,2013,499,antonio-brown,workbook,name+points
+A. Brown,2013,Arms,andre-brown,workbook,name+points
+A. Brown,2014,499,antonio-brown,workbook,name+points
+A. Brown,2015,499,antonio-brown,workbook,name+points
+A. Brown,2016,499,antonio-brown,workbook,name+points
+A. Brown,2017,499,antonio-brown,workbook,name+points
+A. Brown,2018,499,antonio-brown,workbook,name+points
+A. Brown,2018,BB,antonio-brown,workbook,name+points
+A. Brown,2019,BR,antonio-brown,workbook,name+points
+A. Brown,2021,BB,antonio-brown,workbook,name+points
+A. Carlson,2024,BB,anders-carlson,workbook,name+points
+A. Collins,2017,RM,alex-collins,workbook,name+points
+A. Collins,2018,BB,alex-collins,workbook,name+points
+A. Collins,2018,NH,alex-collins,workbook,name+points
+A. Cooper,2015,499,amari-cooper,workbook,name+points
+A. Cooper,2015,RM,amari-cooper,workbook,name+points
+A. Cooper,2016,499,amari-cooper,workbook,name+points
+A. Cooper,2017,BB,amari-cooper,workbook,name+points
+A. Cooper,2018,CC,amari-cooper,workbook,name+points
+A. Cooper,2019,CC,amari-cooper,workbook,name+points
+A. Cooper,2020,Arms,amari-cooper,workbook,name+points
+A. Cooper,2020,NH,amari-cooper,workbook,name+points
+A. Cooper,2021,Arms,amari-cooper,workbook,name+points
+A. Cooper,2022,499,amari-cooper,workbook,name+points
+A. Cooper,2023,499,amari-cooper,workbook,name+points
+A. Cooper,2024,BB,amari-cooper,workbook,name+points
+A. Dalton,2014,BB,andy-dalton,workbook,name+points
+A. Dalton,2015,Arms,andy-dalton,workbook,name+points
+A. Dalton,2015,CC,andy-dalton,workbook,name+points
+A. Dalton,2020,Arms,andy-dalton,workbook,name+points
+A. Dillon,2021,BB,aj-dillon,workbook,name+points
+A. Dillon,2023,LM,aj-dillon,workbook,name+points
+A. Dillon,2023,NH,aj-dillon,workbook,name+points
+A. Ekeler,2018,BB,austin-ekeler,workbook,name+points
+A. Ekeler,2019,BB,austin-ekeler,workbook,name+points
+A. Ekeler,2020,BB,austin-ekeler,workbook,name+points
+A. Ekeler,2021,BB,austin-ekeler,workbook,name+points
+A. Ekeler,2022,BB,austin-ekeler,workbook,name+points
+A. Ekeler,2023,BB,austin-ekeler,workbook,name+points
+A. Ekeler,2024,BB,austin-ekeler,workbook,name+points
+A. Ekeler,2024,LM,austin-ekeler,workbook,name+points
+A. Ellington,2014,Arms,andre-ellington,workbook,name+points
+A. Foster,2011,CC,arian-foster,workbook,name+points
+A. Foster,2012,CC,arian-foster,workbook,name+points
+A. Foster,2013,CC,arian-foster,workbook,name+points
+A. Foster,2014,BB,arian-foster,workbook,name+points
+A. Foster,2014,CC,arian-foster,workbook,name+points
+A. Foster,2015,NH,arian-foster,workbook,name+points
+A. Foster,2016,CC,arian-foster,workbook,name+points
+A. Gates,2011,CC,antonio-gates,workbook,name+points
+A. Gates,2012,Arms,antonio-gates,workbook,name+points
+A. Gates,2013,BB,antonio-gates,workbook,name+points
+A. Gates,2014,Arms,antonio-gates,workbook,name+points
+A. Gates,2015,Arms,antonio-gates,workbook,name+points
+A. Gates,2016,Arms,antonio-gates,workbook,name+points
+A. Gibson,2020,499,antonio-gibson,workbook,name+points
+A. Gibson,2021,499,antonio-gibson,workbook,name+points
+A. Gibson,2021,RM,antonio-gibson,workbook,name+points
+A. Gibson,2022,LM,antonio-gibson,workbook,name+points
+A. Gibson,2022,NH,antonio-gibson,workbook,name+points
+A. Green,2012,499,a-j-green,workbook,name+points
+A. Green,2013,499,a-j-green,workbook,name+points
+A. Green,2014,CC,a-j-green,workbook,name+points
+A. Green,2015,Arms,a-j-green,workbook,name+points
+A. Green,2015,CC,a-j-green,workbook,name+points
+A. Green,2016,Arms,a-j-green,workbook,name+points
+A. Green,2017,Arms,a-j-green,workbook,name+points
+A. Green,2018,Arms,a-j-green,workbook,name+points
+A. Green,2020,Arms,a-j-green,workbook,name+points
+A. Henery,2011,NH,alex-henery,workbook,name+points
+A. Henery,2012,499,alex-henery,workbook,name+points
+A. Hernandez,2012,CC,aaron-hernandez,workbook,name+points
+A. Hooper,2019,RM,austin-hooper,workbook,name+points
+A. Hurns,2014,BB,allen-hurns,workbook,name+points
+A. Hurns,2015,CC,allen-hurns,workbook,name+points
+A. Jeffery,2013,BB,alshon-jeffery,workbook,name+points
+A. Jeffery,2014,BB,alshon-jeffery,workbook,name+points
+A. Jeffery,2015,CC,alshon-jeffery,workbook,name+points
+A. Jeffery,2016,Arms,alshon-jeffery,workbook,name+points
+A. Jeffery,2018,CC,alshon-jeffery,workbook,name+points
+A. Jeffery,2019,499,alshon-jeffery,workbook,name+points
+A. Jeffery,2019,NH,alshon-jeffery,workbook,name+points
+A. Jeffrery,2013,NH,alshon-jeffery,workbook,points+close-spelling (Alshon Jeffery)
+A. Jeffrey,2014,499,alshon-jeffery,workbook,points+close-spelling (Alshon Jeffery)
+A. Jeffrey,2015,NH,alshon-jeffery,workbook,points+close-spelling (Alshon Jeffery)
+A. Jeffrey,2017,NH,alshon-jeffery,workbook,points+close-spelling (Alshon Jeffery)
+A. Jeffrey,2019,BR,alshon-jeffery,workbook,points+close-spelling (Alshon Jeffery)
+A. Johnson,2013,BB,andre-johnson,workbook,name+points
+A. Johnson,2014,BB,andre-johnson,workbook,name+points
+A. Jones,2017,CC,aaron-jones,workbook,name+points
+A. Jones,2018,RM,aaron-jones,workbook,name+points
+A. Jones,2019,RM,aaron-jones,workbook,name+points
+A. Jones,2020,NH,aaron-jones,workbook,name+points
+A. Jones,2021,NH,aaron-jones,workbook,name+points
+A. Jones,2022,BB,aaron-jones,workbook,name+points
+A. Jones,2023,LM,aaron-jones,workbook,name+points
+A. Jones,2024,Arms,aaron-jones,workbook,name+points
+A. Jones,2025,CC,aaron-jones,workbook,name-only
+A. Kamara,2017,NH,alvin-kamara,workbook,name+points
+A. Kamara,2018,NH,alvin-kamara,workbook,name+points
+A. Kamara,2019,NH,alvin-kamara,workbook,name+points
+A. Kamara,2020,NH,alvin-kamara,workbook,name+points
+A. Kamara,2021,RM,alvin-kamara,workbook,name+points
+A. Kamara,2022,BR,alvin-kamara,workbook,name+points
+A. Kamara,2022,RM,alvin-kamara,workbook,name+points
+A. Kamara,2023,CC,alvin-kamara,workbook,name+points
+A. Kamara,2024,BB,alvin-kamara,workbook,name+points
+A. Kamara,2024,CC,alvin-kamara,workbook,name+points
+A. Kamara,2025,BB,alvin-kamara,workbook,name-only
+A. Lazard,2022,NH,allen-lazard,workbook,name+points
+A. Luck,2012,CC,andrew-luck,workbook,name+points
+A. Luck,2012,NH,andrew-luck,workbook,name+points
+A. Luck,2013,CC,andrew-luck,workbook,name+points
+A. Luck,2014,CC,andrew-luck,workbook,name+points
+A. Luck,2015,CC,andrew-luck,workbook,name+points
+A. Luck,2016,CC,andrew-luck,workbook,name+points
+A. Luck,2018,CC,andrew-luck,workbook,name+points
+A. Mattison,2020,CC,alexander-mattison,workbook,name+points
+A. Mattison,2021,CC,alexander-mattison,workbook,name+points
+A. Mattison,2023,499,alexander-mattison,workbook,name+points
+A. Mattison,2023,LM,alexander-mattison,workbook,name+points
+A. Mattison,2023,NH,alexander-mattison,workbook,name+points
+A. Morris,2012,RM,alfred-morris,workbook,name+points
+A. Morris,2013,RM,alfred-morris,workbook,name+points
+A. Morris,2014,RM,alfred-morris,workbook,name+points
+A. Morris,2017,CC,alfred-morris,workbook,name+points
+A. Peterson,2011,NH,adrian-peterson,workbook,name+points
+A. Peterson,2012,NH,adrian-peterson,workbook,name+points
+A. Peterson,2013,NH,adrian-peterson,workbook,name+points
+A. Peterson,2014,NH,adrian-peterson,workbook,name+points
+A. Peterson,2015,NH,adrian-peterson,workbook,name+points
+A. Peterson,2016,CC,adrian-peterson,workbook,name+points
+A. Peterson,2017,499,adrian-peterson,workbook,name+points
+A. Peterson,2017,NH,adrian-peterson,workbook,name+points
+A. Peterson,2018,499,adrian-peterson,workbook,name+points
+A. Peterson,2018,NH,adrian-peterson,workbook,name+points
+A. Richardson,2023,499,anthony-richardson,workbook,name+points
+A. Richardson,2024,499,anthony-richardson,workbook,name+points
+A. Robinson,2015,RM,allen-robinson-ii,workbook,name+points
+A. Robinson,2016,CC,allen-robinson-ii,workbook,name+points
+A. Robinson,2019,BR,allen-robinson-ii,workbook,name+points
+A. Robinson,2020,BB,allen-robinson-ii,workbook,name+points
+A. Robinson,2021,CC,allen-robinson-ii,workbook,name+points
+A. Robinson II,2022,499,allen-robinson-ii,workbook,name+points
+A. Rodgers,2011,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2012,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2013,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2014,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2015,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2016,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2017,CC,aaron-rodgers,workbook,name+points
+A. Rodgers,2018,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2019,BR,aaron-rodgers,workbook,name+points
+A. Rodgers,2019,CC,aaron-rodgers,workbook,name+points
+A. Rodgers,2020,LM,aaron-rodgers,workbook,name+points
+A. Rodgers,2020,RM,aaron-rodgers,workbook,name+points
+A. Rodgers,2021,BR,aaron-rodgers,workbook,name+points
+A. Rodgers,2021,CC,aaron-rodgers,workbook,name+points
+A. Rodgers,2025,CC,aaron-rodgers,workbook,name-only
+A. Seferian-Jenkins,2017,499,austin-seferian-jenkins,workbook,name+points
+A. Seferian-Jenkins,2017,BB,austin-seferian-jenkins,workbook,name+points
+A. Seibert,2019,Arms,austin-seibert,workbook,name+points
+A. Seibert,2019,CC,austin-seibert,workbook,name+points
+A. Siebert,2024,RM,austin-seibert,workbook,points+close-spelling (Austin Seibert)
+A. Smith,2013,RM,alex-smith,workbook,name+points
+A. Smith,2017,499,alex-smith,workbook,name+points
+A. St. Brown,2022,BB,amon-ra-st-brown,workbook,name+points
+A. St. Brown,2023,BR,amon-ra-st-brown,workbook,name+points
+A. St. Brown,2024,BB,amon-ra-st-brown,workbook,name+points
+A. St. Brown,2025,499,amon-ra-st-brown,workbook,name-only
+A. St. Brown,2025,BB,amon-ra-st-brown,workbook,name-only
+A. Thielen,2017,499,adam-thielen,workbook,name+points
+A. Thielen,2017,NH,adam-thielen,workbook,name+points
+A. Thielen,2018,NH,adam-thielen,workbook,name+points
+A. Thielen,2019,CC,adam-thielen,workbook,name+points
+A. Thielen,2019,NH,adam-thielen,workbook,name+points
+A. Thielen,2020,BR,adam-thielen,workbook,name+points
+A. Thielen,2021,Arms,adam-thielen,workbook,name+points
+A. Thielen,2023,CC,adam-thielen,workbook,name+points
+A. Vinateri,2013,NH,adam-vinatieri,workbook,points+close-spelling (Adam Vinatieri)
+A. Vinatieri,2011,NH,adam-vinatieri,workbook,name+points
+A. Vinatieri,2013,499,adam-vinatieri,workbook,name+points
+A. Vinatieri,2013,BB,adam-vinatieri,workbook,name+points
+A. Vinatieri,2013,CC,adam-vinatieri,workbook,name+points
+A. Vinatieri,2014,BB,adam-vinatieri,workbook,name+points
+A. Vinatieri,2014,NH,adam-vinatieri,workbook,name+points
+A. Vinatieri,2015,NH,adam-vinatieri,workbook,name+points
+A. Vinatieri,2016,Arms,adam-vinatieri,workbook,name+points
+A. Vinatieri,2018,Arms,adam-vinatieri,workbook,name+points
+A.J.  Brown,2020,RM,a-j-brown,workbook,name+points
+A.J. Brown,2019,RM,a-j-brown,workbook,name+points
+A.J. Brown,2020,CC,a-j-brown,workbook,name+points
+A.J. Brown,2021,499,a-j-brown,workbook,name+points
+A.J. Brown,2021,BB,a-j-brown,workbook,name+points
+A.J. Brown,2021,RM,a-j-brown,workbook,name+points
+A.J. Brown,2022,Arms,a-j-brown,workbook,name+points
+A.J. Brown,2023,CC,a-j-brown,workbook,name+points
+A.J. Brown,2024,CC,a-j-brown,workbook,name+points
+A.J. Green,2011,RM,a-j-green,workbook,name+points
+A.J. Green,2020,CC,a-j-green,workbook,name+points
+An. Johnson,2011,NH,andre-johnson,workbook,name+points
+B. Aiyuk,2020,Arms,brandon-aiyuk,workbook,name+points
+B. Aiyuk,2022,Arms,brandon-aiyuk,workbook,name+points
+B. Aiyuk,2023,CC,brandon-aiyuk,workbook,name+points
+B. Aiyuk,2023,NH,brandon-aiyuk,workbook,name+points
+B. Aiyuk,2024,Arms,brandon-aiyuk,workbook,name+points
+B. Aubrey,2023,RM,brandon-aubrey,workbook,name+points
+B. Aubrey,2024,BR,brandon-aubrey,workbook,name+points
+B. Aubrey,2025,BB,brandon-aubrey,workbook,name-only
+B. Bortles,2015,Arms,blake-bortles,workbook,name+points
+B. Bortles,2016,Arms,blake-bortles,workbook,name+points
+B. Bowers,2024,499,brock-bowers,workbook,name+points
+B. Bowers,2025,499,brock-bowers,workbook,name-only
+B. Celek,2013,RM,brent-celek,workbook,name+points
+B. Cooks,2014,Arms,brandin-cooks,workbook,name+points
+B. Cooks,2015,Arms,brandin-cooks,workbook,name+points
+B. Cooks,2015,RM,brandin-cooks,workbook,name+points
+B. Cooks,2016,BB,brandin-cooks,workbook,name+points
+B. Cooks,2017,BB,brandin-cooks,workbook,name+points
+B. Cooks,2017,RM,brandin-cooks,workbook,name+points
+B. Cooks,2018,Arms,brandin-cooks,workbook,name+points
+B. Cooks,2020,499,brandin-cooks,workbook,name+points
+B. Cooks,2021,CC,brandin-cooks,workbook,name+points
+B. Cooks,2022,BR,brandin-cooks,workbook,name+points
+B. Green-Ellis,2012,499,benjarvis-green-ellis,workbook,name+points
+B. Green-Ellis,2012,Arms,benjarvis-green-ellis,workbook,name+points
+B. Grupe,2024,Arms,blake-grupe,workbook,name+points
+B. Grupe,2024,RM,blake-grupe,workbook,name+points (1 of 2 weeks differ)
+B. Hall,2022,BR,breece-hall,workbook,name+points
+B. Hall,2023,BR,breece-hall,workbook,name+points
+B. Hall,2024,BR,breece-hall,workbook,name+points
+B. Hall,2025,BR,breece-hall,workbook,name-only
+B. Hartline,2012,Arms,brian-hartline,workbook,name+points
+B. Hill,2019,RM,brian-hill,workbook,name+points
+B. Irving,2024,BB,bucky-irving,workbook,name+points
+B. Irving,2025,Arms,bucky-irving,workbook,name-only
+B. Jarwin,2020,Arms,blake-jarwin,workbook,name+points
+B. LaFell,2014,RM,brandon-lafell,workbook,name+points
+B. LaFell,2015,BB,brandon-lafell,workbook,name+points
+B. Lloyd,2011,CC,brandon-lloyd,workbook,name+points
+B. Maher,2018,NH,brett-maher,workbook,name+points
+B. Maher,2019,NH,brett-maher,workbook,name+points
+B. Maher,2019,RM,brett-maher,workbook,name+points
+B. Maher,2022,NH,brett-maher,workbook,name+points
+B. Maher,2022,RM,brett-maher,workbook,name+points
+B. Maher,2023,NH,brett-maher,workbook,name+points
+B. Marshall,2012,Arms,brandon-marshall,workbook,name+points
+B. Marshall,2013,Arms,brandon-marshall,workbook,name+points
+B. Marshall,2014,Arms,brandon-marshall,workbook,name+points
+B. Marshall,2015,499,brandon-marshall,workbook,name+points
+B. Marshall,2015,CC,brandon-marshall,workbook,name+points
+B. Marshall,2015,RM,brandon-marshall,workbook,name+points
+B. Marshall,2016,BB,brandon-marshall,workbook,name+points
+B. Marshall,2017,499,brandon-marshall,workbook,name+points
+B. Mayfield,2019,Arms,baker-mayfield,workbook,name+points
+B. Mayfield,2019,BB,baker-mayfield,workbook,name+points
+B. Mayfield,2024,Arms,baker-mayfield,workbook,name+points
+B. Mayfield,2025,BB,baker-mayfield,workbook,name-only
+B. McManus,2014,BB,brandon-mcmanus,workbook,name+points
+B. McManus,2015,499,brandon-mcmanus,workbook,name+points
+B. McManus,2016,499,brandon-mcmanus,workbook,name+points
+B. McManus,2020,499,brandon-mcmanus,workbook,name+points
+B. McManus,2020,NH,brandon-mcmanus,workbook,name+points
+B. McManus,2021,BB,brandon-mcmanus,workbook,name+points
+B. McManus,2021,BR,brandon-mcmanus,workbook,name+points
+B. McManus,2021,NH,brandon-mcmanus,workbook,name+points
+B. McManus,2022,RM,brandon-mcmanus,workbook,name+points
+B. McManus,2023,BR,brandon-mcmanus,workbook,name+points
+B. Nix,2025,LM,bo-nix,workbook,name-only
+B. Oliver,2014,499,branden-oliver,workbook,name+points
+B. Pettigrew,2011,RM,brandon-pettigrew,workbook,name+points
+B. Pettigrew,2012,RM,brandon-pettigrew,workbook,name+points
+B. Powell,2013,CC,bilal-powell,workbook,name+points
+B. Powell,2017,499,bilal-powell,workbook,name+points
+B. Powell,2017,CC,bilal-powell,workbook,name+points
+B. Purdy,2023,Arms,brock-purdy,workbook,name+points
+B. Purdy,2023,RM,brock-purdy,workbook,name+points
+B. Purdy,2024,499,brock-purdy,workbook,name+points
+B. Purdy,2024,Arms,brock-purdy,workbook,name+points
+B. Rainey,2014,499,bobby-rainey-jr,workbook,name+points
+B. Robinson,2022,499,brian-robinson-jr,workbook,name+points
+B. Robinson,2022,NH,brian-robinson-jr,workbook,name+points
+"B. Robinson, Jr.",2023,CC,brian-robinson-jr,workbook,name+points
+B. Roethlisberger,2012,Arms,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2012,RM,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2014,BB,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2014,CC,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2016,NH,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2017,Arms,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2018,499,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2018,Arms,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2018,NH,ben-roethlisberger,workbook,name+points
+B. Roethlisberger,2020,LM,ben-roethlisberger,workbook,name+points
+B. Scarbrough,2019,NH,bo-scarbrough,workbook,name+points
+B. Scott,2020,BB,boston-scott,workbook,name+points
+B. Scott,2021,LM,boston-scott,workbook,name+points
+B. Snell,2020,RM,benny-snell,workbook,name+points
+B. Tate,2013,CC,ben-tate,workbook,name+points
+B. Tate,2014,RM,ben-tate,workbook,name+points
+B. Thomas Jr,2024,NH,brian-thomas-jr,workbook,name+points
+"B. Thomas, Jr.",2025,NH,brian-thomas-jr,workbook,name-only
+B. Walsh,2013,RM,blair-walsh,workbook,name+points
+B. Watson,2015,NH,benjamin-watson,workbook,name+points
+B. Wells,2011,499,beanie-wells,workbook,name+points
+B.Aiyuk,2021,BB,brandon-aiyuk,workbook,name+points
+B.Cooks,2015,CC,brandin-cooks,workbook,name+points
+B.McManus,2019,BB,brandon-mcmanus,workbook,name+points
+B.Nix,2024,CC,bo-nix,workbook,name+points
+Bears,2011,RM,bears-dst,workbook,name+points
+Bears,2012,Arms,bears-dst,workbook,name+points
+Bears,2013,BB,bears-dst,workbook,name+points
+Bears,2014,BB,bears-dst,workbook,name+points
+Bears,2014,NH,bears-dst,workbook,name+points
+Bears,2016,BB,bears-dst,workbook,name+points
+Bears,2018,RM,bears-dst,workbook,name+points
+Bears,2019,Arms,bears-dst,workbook,name+points (1 of 11 weeks differ)
+Bears,2020,RM,bears-dst,workbook,name+points
+Bears,2021,499,bears-dst,workbook,name+points
+Bears,2021,RM,bears-dst,workbook,name+points
+Bears,2022,BB,bears-dst,workbook,name+points
+Bears,2024,Arms,bears-dst,workbook,name+points
+Bears,2025,Arms,bears-dst,workbook,name-only
+Bengals,2011,CC,bengals-dst,workbook,name+points
+Bengals,2012,499,bengals-dst,workbook,name+points
+Bengals,2013,Arms,bengals-dst,workbook,name+points
+Bengals,2013,RM,bengals-dst,workbook,name+points
+Bengals,2014,499,bengals-dst,workbook,name+points
+Bengals,2014,BB,bengals-dst,workbook,name+points
+Bengals,2014,CC,bengals-dst,workbook,name+points
+Bengals,2015,499,bengals-dst,workbook,name+points
+Bengals,2016,RM,bengals-dst,workbook,name+points
+Bengals,2017,Arms,bengals-dst,workbook,name+points
+Bengals,2017,BB,bengals-dst,workbook,name+points
+Bengals,2017,CC,bengals-dst,workbook,name+points
+Bengals,2021,BB,bengals-dst,workbook,name+points
+Bengals,2021,BR,bengals-dst,workbook,name+points
+Bengals,2022,499,bengals-dst,workbook,name+points
+Bengals,2022,BR,bengals-dst,workbook,name+points
+Bengals,2022,RM,bengals-dst,workbook,name+points
+Bengals,2023,BB,bengals-dst,workbook,name+points
+Bengals,2024,499,bengals-dst,workbook,name+points
+Bengals,2024,RM,bengals-dst,workbook,name+points
+Bi. Robinson,2023,RM,bijan-robinson,workbook,name+points
+Bi. Robinson,2024,RM,bijan-robinson,workbook,name+points
+Bills,2012,Arms,bills-dst,workbook,name+points
+Bills,2013,RM,bills-dst,workbook,name+points
+Bills,2014,499,bills-dst,workbook,name+points
+Bills,2015,499,bills-dst,workbook,name+points
+Bills,2016,NH,bills-dst,workbook,name+points
+Bills,2017,RM,bills-dst,workbook,name+points
+Bills,2018,RM,bills-dst,workbook,name+points
+Bills,2019,499,bills-dst,workbook,name+points
+Bills,2019,BB,bills-dst,workbook,name+points
+Bills,2019,BR,bills-dst,workbook,name+points
+Bills,2020,499,bills-dst,workbook,name+points
+Bills,2020,LM,bills-dst,workbook,name+points
+Bills,2021,499,bills-dst,workbook,name+points
+Bills,2021,BB,bills-dst,workbook,name+points
+Bills,2022,Arms,bills-dst,workbook,name+points
+Bills,2022,CC,bills-dst,workbook,name+points
+Bills,2023,Arms,bills-dst,workbook,name+points
+Bills,2024,NH,bills-dst,workbook,name+points
+Bills,2025,BB,bills-dst,workbook,name-only
+Bills,2025,BR,bills-dst,workbook,name-only
+Bills,2025,LM,bills-dst,workbook,name-only
+Br. Robinson,2023,NH,brian-robinson-jr,workbook,name+points
+Br. Robinson,2024,BR,brian-robinson-jr,workbook,name+points
+Broncos,2012,CC,broncos-dst,workbook,name+points
+Broncos,2012,RM,broncos-dst,workbook,name+points
+Broncos,2013,499,broncos-dst,workbook,name+points
+Broncos,2013,Arms,broncos-dst,workbook,name+points
+Broncos,2014,CC,broncos-dst,workbook,name+points
+Broncos,2015,BB,broncos-dst,workbook,name+points
+Broncos,2016,Arms,broncos-dst,workbook,name+points
+Broncos,2017,BB,broncos-dst,workbook,name+points
+Broncos,2017,CC,broncos-dst,workbook,name+points
+Broncos,2018,499,broncos-dst,workbook,name+points
+Broncos,2018,BB,broncos-dst,workbook,name+points
+Broncos,2019,CC,broncos-dst,workbook,name+points
+Broncos,2021,BB,broncos-dst,workbook,name+points
+Broncos,2021,RM,broncos-dst,workbook,name+points
+Broncos,2022,NH,broncos-dst,workbook,name+points
+Broncos,2022,RM,broncos-dst,workbook,name+points
+Broncos,2023,BB,broncos-dst,workbook,name+points
+Broncos,2024,BB,broncos-dst,workbook,name+points
+Broncos,2024,CC,broncos-dst,workbook,name+points
+Broncos,2024,LM,ravens-dst,manual,"Workbook wk 9 label is wrong; the start was Ravens DST, as in Drive (Kasey 2026-12-03)"
+Broncos,2025,CC,broncos-dst,workbook,name-only
+Browns,2013,RM,browns-dst,workbook,name+points
+Browns,2014,CC,browns-dst,workbook,name+points
+Browns,2018,CC,browns-dst,workbook,name+points
+Browns,2019,499,browns-dst,workbook,name+points
+Browns,2019,RM,browns-dst,workbook,name+points
+Browns,2020,BB,browns-dst,workbook,name+points
+Browns,2021,LM,browns-dst,workbook,name+points
+Browns,2022,BR,browns-dst,workbook,name+points
+Browns,2022,RM,browns-dst,workbook,name+points
+Browns,2023,BB,browns-dst,workbook,name+points (1 of 5 weeks differ)
+Browns,2023,CC,browns-dst,workbook,name+points
+Browns,2024,CC,browns-dst,workbook,name+points
+Browns,2025,BB,browns-dst,workbook,name-only
+Browns,2025,RM,browns-dst,workbook,name-only
+Buccaneers,2013,RM,buccaneers-dst,workbook,name+points
+Buccaneers,2016,CC,buccaneers-dst,workbook,name+points
+Buccaneers,2020,BB,buccaneers-dst,workbook,name+points
+Buccaneers,2020,NH,buccaneers-dst,workbook,name+points
+Buccaneers,2021,NH,buccaneers-dst,workbook,name+points
+Buccaneers,2022,NH,buccaneers-dst,workbook,name+points
+Buccaneers,2023,CC,buccaneers-dst,workbook,name+points
+Buccaneers,2024,BR,buccaneers-dst,workbook,name+points
+Buccaneers,2025,CC,buccaneers-dst,workbook,name-only
+Buccaneers,2025,NH,buccaneers-dst,workbook,name-only
+C. Akers,2020,499,cam-akers,workbook,name+points
+C. Akers,2022,499,cam-akers,workbook,name+points
+C. Akers,2023,499,cam-akers,workbook,name+points
+C. Anderson,2015,Arms,c-j-anderson,workbook,name+points
+C. Anderson,2015,CC,c-j-anderson,workbook,name+points
+C. Anderson,2016,Arms,c-j-anderson,workbook,name+points
+C. Anderson,2017,499,c-j-anderson,workbook,name+points
+C. Beasley,2019,Arms,cole-beasley,workbook,name+points
+C. Beasley,2021,BB,cole-beasley,workbook,name+points
+C. Benson,2012,Arms,cedric-benson,workbook,name+points
+C. Boswell,2016,499,chris-boswell,workbook,name+points
+C. Boswell,2017,499,chris-boswell,workbook,name+points
+C. Boswell,2017,BB,chris-boswell,workbook,name+points
+C. Boswell,2018,CC,chris-boswell,workbook,name+points
+C. Boswell,2019,CC,chris-boswell,workbook,name+points
+C. Boswell,2020,RM,chris-boswell,workbook,name+points
+C. Boswell,2021,499,chris-boswell,workbook,name+points
+C. Boswell,2021,LM,chris-boswell,workbook,name+points
+C. Boswell,2021,NH,chris-boswell,workbook,name+points
+C. Boswell,2022,499,chris-boswell,workbook,name+points
+C. Boswell,2024,NH,chris-boswell,workbook,name+points
+C. Boswell,2025,NH,chris-boswell,workbook,name-only
+C. Boswell,2025,RM,chris-boswell,workbook,name-only
+C. Brate,2017,NH,cameron-brate,workbook,name+points
+C. Brate,2018,NH,cameron-brate,workbook,name+points
+C. Brown,2025,NH,chase-brown,workbook,name-only
+C. Brown,2025,RM,chase-brown,workbook,name-only
+C. Carson,2017,499,chris-carson,workbook,name+points
+C. Carson,2018,499,chris-carson,workbook,name+points
+C. Carson,2019,499,chris-carson,workbook,name+points
+C. Carson,2020,NH,chris-carson,workbook,name+points
+C. Carson,2021,NH,chris-carson,workbook,name+points
+C. Clay,2013,NH,charles-clay,workbook,name+points
+C. Clay,2015,NH,charles-clay,workbook,name+points
+C. Clay,2017,BB,charles-clay,workbook,name+points
+C. Claypool,2020,BB,chase-claypool,workbook,name+points
+C. Claypool,2021,LM,chase-claypool,workbook,name+points
+C. Davis,2020,NH,corey-davis,workbook,name+points
+C. Davis,2021,RM,corey-davis,workbook,name+points
+C. Dicker,2023,499,cameron-dicker,workbook,name+points
+C. Dicker,2024,BR,cameron-dicker,workbook,name+points
+C. Dicker,2025,Arms,cameron-dicker,workbook,name-only
+C. Edmonds,2019,CC,chase-edmonds,workbook,name+points
+C. Edmonds,2020,CC,chase-edmonds,workbook,name+points
+C. Edmonds,2021,BR,chase-edmonds,workbook,name+points
+C. Edmonds,2021,RM,chase-edmonds,workbook,name+points
+C. Edwards-Helaire,2020,499,clyde-edwards-helaire,workbook,name+points
+C. Edwards-Helaire,2020,NH,clyde-edwards-helaire,workbook,name+points
+C. Edwards-Helaire,2021,BB,clyde-edwards-helaire,workbook,name+points
+C. Edwards-Helaire,2022,BR,clyde-edwards-helaire,workbook,name+points
+C. Fleener,2014,BB,coby-fleener,workbook,name+points
+C. Fleener,2015,Arms,coby-fleener,workbook,name+points
+C. Fleener,2016,Arms,coby-fleener,workbook,name+points
+C. Fleener,2016,CC,coby-fleener,workbook,name+points
+C. Fleener,2016,RM,coby-fleener,workbook,name+points
+C. Fleener,2017,BB,coby-fleener,workbook,name+points
+C. Godwin,2019,CC,chris-godwin,workbook,name+points
+C. Godwin,2020,BB,chris-godwin,workbook,name+points
+C. Godwin,2021,LM,chris-godwin,workbook,name+points
+C. Godwin,2022,CC,chris-godwin,workbook,name+points
+C. Godwin,2022,NH,chris-godwin,workbook,name+points
+C. Godwin,2024,BR,chris-godwin,workbook,name+points
+C. Hogan,2017,CC,chris-hogan,workbook,name+points
+C. Hubbard,2021,499,chuba-hubbard,workbook,name+points
+C. Hubbard,2021,RM,chuba-hubbard,workbook,name+points
+C. Hubbard,2024,NH,chuba-hubbard,workbook,name+points
+C. Hubbard,2025,BR,chuba-hubbard,workbook,name-only
+C. Hyde,2015,CC,carlos-hyde,workbook,name+points
+C. Hyde,2017,BB,carlos-hyde,workbook,name+points
+C. Hyde,2018,499,carlos-hyde,workbook,name+points
+C. Hyde,2019,RM,carlos-hyde,workbook,name+points
+C. Ivory,2013,499,chris-ivory,workbook,name+points
+C. Ivory,2014,NH,chris-ivory,workbook,name+points
+C. Ivory,2015,499,chris-ivory,workbook,name+points
+C. Johnson,2011,499,chris-johnson,workbook,name+points
+C. Johnson,2012,Arms,chris-johnson,workbook,name+points
+C. Johnson,2012,CC,chris-johnson,workbook,name+points
+C. Johnson,2013,499,chris-johnson,workbook,name+points
+C. Johnson,2013,RM,calvin-johnson,workbook,name+points
+C. Johnson,2014,RM,calvin-johnson,workbook,name+points
+C. Johnson,2015,Arms,chris-johnson,workbook,name+points
+C. Kaepernick,2012,RM,colin-kaepernick,workbook,name+points
+C. Kaepernick,2013,BB,colin-kaepernick,workbook,name+points
+C. Kaepernick,2014,499,colin-kaepernick,workbook,name+points
+C. Kaepernick,2016,499,colin-kaepernick,workbook,name+points
+C. Keenum,2013,RM,case-keenum,workbook,name+points
+C. Kirk,2020,499,christian-kirk,workbook,name+points
+C. Kirk,2020,LM,christian-kirk,workbook,name+points
+C. Kirk,2022,RM,christian-kirk,workbook,name+points
+C. Kirk,2023,RM,christian-kirk,workbook,name+points
+C. Kmet,2022,499,cole-kmet,workbook,name+points
+C. Kmet,2023,499,cole-kmet,workbook,name+points
+C. Kmet,2023,NH,cole-kmet,workbook,name+points
+C. Kmet,2024,CC,cole-kmet,workbook,name+points
+C. Kupp,2017,RM,cooper-kupp,workbook,name+points
+C. Kupp,2018,RM,cooper-kupp,workbook,name+points
+C. Kupp,2019,RM,cooper-kupp,workbook,name+points
+C. Kupp,2020,CC,cooper-kupp,workbook,name+points
+C. Kupp,2020,RM,cooper-kupp,workbook,name+points
+C. Kupp,2021,LM,cooper-kupp,workbook,name+points
+C. Kupp,2022,499,cooper-kupp,workbook,name+points
+C. Kupp,2023,BB,cooper-kupp,workbook,name+points
+C. Kupp,2023,NH,cooper-kupp,workbook,name+points
+C. Kupp,2024,BB,cooper-kupp,workbook,name+points
+C. Lamb,2020,RM,ceedee-lamb,workbook,name+points
+C. Lamb,2021,NH,ceedee-lamb,workbook,name+points
+C. Lamb,2022,499,ceedee-lamb,workbook,name+points
+C. Lamb,2022,NH,ceedee-lamb,workbook,name+points
+C. Lamb,2023,RM,ceedee-lamb,workbook,name+points
+C. Lamb,2024,RM,ceedee-lamb,workbook,name+points
+C. Lamb,2025,NH,ceedee-lamb,workbook,name-only
+C. Lamb,2025,RM,ceedee-lamb,workbook,name-only
+C. McCaffrey,2017,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2018,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2019,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2020,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2021,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2022,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2023,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2024,RM,christian-mccaffrey,workbook,name+points
+C. McCaffrey,2025,RM,christian-mccaffrey,workbook,name-only
+C. McLaughlin,2022,NH,chase-mclaughlin,workbook,name+points
+C. McLaughlin,2024,499,chase-mclaughlin,workbook,name+points
+C. McLaughlin,2024,Arms,chase-mclaughlin,workbook,name+points
+C. McLaughlin,2025,BB,chase-mclaughlin,workbook,name-only
+C. McLaughlin,2025,BR,chase-mclaughlin,workbook,name-only
+C. McLaughlin,2025,CC,chase-mclaughlin,workbook,name-only
+C. McLaughlin,2025,LM,chase-mclaughlin,workbook,name-only
+C. Michael,2016,NH,christine-michael,workbook,name+points
+C. Newton,2011,CC,cam-newton,workbook,name+points
+C. Newton,2012,CC,cam-newton,workbook,name+points
+C. Newton,2013,CC,cam-newton,workbook,name+points
+C. Newton,2015,499,cam-newton,workbook,name+points
+C. Newton,2016,499,cam-newton,workbook,name+points
+C. Newton,2017,Arms,cam-newton,workbook,name+points
+C. Newton,2017,CC,cam-newton,workbook,name+points
+C. Newton,2017,RM,cam-newton,workbook,name+points
+C. Newton,2018,499,cam-newton,workbook,name+points
+C. Newton,2018,CC,cam-newton,workbook,name+points
+C. Newton,2020,CC,cam-newton,workbook,name+points
+C. Newton,2020,LM,cam-newton,workbook,name+points
+C. Olave,2022,BR,chris-olave,workbook,name+points
+C. Olave,2023,499,chris-olave,workbook,name+points
+C. Olave,2024,LM,chris-olave,workbook,name+points
+C. Olave,2025,BB,chris-olave,workbook,name-only
+C. Otton,2023,RM,cade-otton,workbook,name+points
+C. Otton,2024,499,cade-otton,workbook,name+points
+C. Otton,2025,499,cade-otton,workbook,name-only
+C. Palmer,2015,499,carson-palmer,workbook,name+points
+C. Parker,2014,BB,cody-parkey,workbook,points+close-spelling (Cody Parkey)
+C. Parker,2015,499,cody-parkey,workbook,points+close-spelling (Cody Parkey)
+C. Patterson,2021,NH,cordarrelle-patterson,workbook,name+points
+C. Patterson,2022,LM,cordarrelle-patterson,workbook,name+points
+C. Prosise,2016,NH,c-j-prosise,workbook,name+points
+C. Ridley,2018,CC,calvin-ridley,workbook,name+points
+C. Ridley,2019,BB,calvin-ridley,workbook,name+points
+C. Ridley,2020,BB,calvin-ridley,workbook,name+points
+C. Ridley,2021,BB,calvin-ridley,workbook,name+points
+C. Ridley,2023,499,calvin-ridley,workbook,name+points
+C. Ridley,2023,RM,calvin-ridley,workbook,name+points
+C. Ridley,2024,BR,calvin-ridley,workbook,name+points
+C. Ryland,2024,RM,chad-ryland,workbook,name+points
+C. Samuel,2019,BB,curtis-samuel,workbook,name+points
+C. Santos,2015,NH,cairo-santos,workbook,name+points
+C. Santos,2016,RM,cairo-santos,workbook,name+points
+C. Santos,2017,RM,cairo-santos,workbook,name+points
+C. Santos,2018,Arms,cairo-santos,workbook,name+points
+C. Santos,2022,499,cairo-santos,workbook,name+points
+C. Santos,2022,BR,cairo-santos,workbook,name+points
+C. Santos,2025,CC,cairo-santos,workbook,name-only
+C. Spiller,2012,499,c-j-spiller,workbook,name+points
+C. Spiller,2013,Arms,c-j-spiller,workbook,name+points
+C. Spiller,2014,Arms,c-j-spiller,workbook,name+points
+C. Steele,2024,RM,carson-steele,workbook,name+points
+C. Stroud,2023,499,c-j-stroud,workbook,name+points
+C. Stroud,2024,Arms,c-j-stroud,workbook,name+points
+C. Stroud,2024,NH,c-j-stroud,workbook,name+points
+C. Sturgis,2015,CC,caleb-sturgis,workbook,name+points
+C. Sturgis,2016,Arms,caleb-sturgis,workbook,name+points
+C. Sturgis,2017,499,caleb-sturgis,workbook,name+points
+C. Sutton,2019,NH,courtland-sutton,workbook,name+points
+C. Sutton,2021,CC,courtland-sutton,workbook,name+points
+C. Sutton,2021,RM,courtland-sutton,workbook,name+points
+C. Sutton,2022,CC,courtland-sutton,workbook,name+points
+C. Sutton,2023,Arms,courtland-sutton,workbook,name+points
+C. Sutton,2024,Arms,courtland-sutton,workbook,name+points
+C. Sutton,2024,CC,courtland-sutton,workbook,name+points
+C. Sutton,2025,Arms,courtland-sutton,workbook,name-only
+C. Sutton,2025,CC,courtland-sutton,workbook,name-only
+C. Thompson,2017,Arms,chris-thompson,workbook,name+points
+C. Tillman,2024,RM,cedric-tillman,workbook,name+points
+C. Uzomah,2021,Arms,c-j-uzomah,workbook,name+points
+C. Watson,2022,RM,christian-watson,workbook,name+points
+C. Watson,2023,RM,christian-watson,workbook,name+points
+C. Wentz,2017,499,carson-wentz,workbook,name+points
+C. Wentz,2018,CC,carson-wentz,workbook,name+points
+C. Wentz,2018,NH,carson-wentz,workbook,name+points
+C. Wentz,2020,Arms,carson-wentz,workbook,name+points
+C. West,2015,499,charcandrick-west,workbook,name+points
+C. West,2015,RM,charcandrick-west,workbook,name+points
+C. West,2016,CC,charcandrick-west,workbook,name+points
+C. Williams,2024,Arms,caleb-williams,workbook,name+points
+C. Williams,2024,NH,caleb-williams,workbook,name+points
+C. Williams,2025,499,caleb-williams,workbook,name-only
+C. York,2022,NH,cade-york,workbook,name+points
+C.Boswell,2018,499,chris-boswell,workbook,name+points
+C.Hyde,2016,BB,carlos-hyde,workbook,name+points
+Ca. Johnson,2011,RM,calvin-johnson,workbook,name+points
+Ca. Johnson,2012,RM,calvin-johnson,workbook,name+points
+Ca. Johnson,2015,BB,calvin-johnson,workbook,name+points
+Cardinals,2012,CC,cardinals-dst,workbook,name+points
+Cardinals,2013,CC,cardinals-dst,workbook,name+points
+Cardinals,2014,Arms,cardinals-dst,workbook,name+points
+Cardinals,2014,RM,cardinals-dst,workbook,name+points
+Cardinals,2015,NH,cardinals-dst,workbook,name+points
+Cardinals,2016,NH,cardinals-dst,workbook,name+points
+Cardinals,2017,NH,cardinals-dst,workbook,name+points
+Cardinals,2018,Arms,cardinals-dst,workbook,name+points
+Cardinals,2021,BB,cardinals-dst,workbook,name+points
+Cardinals,2021,CC,cardinals-dst,workbook,name+points
+Cardinals,2022,LM,cardinals-dst,workbook,name+points
+Cardinals,2024,RM,cardinals-dst,workbook,name+points
+Cardinals,2025,RM,cardinals-dst,workbook,name-only
+Ch.Brown,2024,RM,chase-brown,workbook,name+points
+Chargers,2012,RM,chargers-dst,workbook,name+points
+Chargers,2014,Arms,chargers-dst,workbook,name+points
+Chargers,2014,BB,chargers-dst,workbook,name+points
+Chargers,2017,CC,chargers-dst,workbook,name+points
+Chargers,2018,Arms,chargers-dst,workbook,name+points
+Chargers,2018,BB,chargers-dst,workbook,name+points
+Chargers,2018,NH,chargers-dst,workbook,name+points
+Chargers,2018,RM,chargers-dst,workbook,name+points
+Chargers,2019,499,chargers-dst,workbook,name+points
+Chargers,2019,CC,chargers-dst,workbook,name+points
+Chargers,2020,RM,chargers-dst,workbook,name+points
+Chargers,2021,BB,chargers-dst,workbook,name+points
+Chargers,2022,CC,chargers-dst,workbook,name+points
+Chargers,2024,499,chargers-dst,workbook,name+points
+Chargers,2025,Arms,chargers-dst,workbook,name-only
+Chargers,2025,BB,chargers-dst,workbook,name-only
+Chiefs,2011,RM,chiefs-dst,workbook,name+points
+Chiefs,2013,CC,chiefs-dst,workbook,name+points (1 of 7 weeks differ)
+Chiefs,2014,BB,chiefs-dst,workbook,name+points
+Chiefs,2014,CC,chiefs-dst,workbook,name+points
+Chiefs,2015,499,chiefs-dst,workbook,name+points
+Chiefs,2015,Arms,chiefs-dst,workbook,name+points
+Chiefs,2016,499,chiefs-dst,workbook,name+points
+Chiefs,2016,BB,chiefs-dst,workbook,name+points
+Chiefs,2016,RM,chiefs-dst,workbook,name+points
+Chiefs,2017,499,chiefs-dst,workbook,name+points
+Chiefs,2017,RM,chiefs-dst,workbook,name+points
+Chiefs,2018,Arms,chiefs-dst,workbook,name+points
+Chiefs,2019,BR,chiefs-dst,workbook,name+points
+Chiefs,2020,BB,chiefs-dst,workbook,name+points
+Chiefs,2020,BR,chiefs-dst,workbook,name+points
+Chiefs,2020,CC,chiefs-dst,workbook,name+points
+Chiefs,2021,LM,chiefs-dst,workbook,name+points
+Chiefs,2022,BR,chiefs-dst,workbook,name+points
+Chiefs,2023,BR,chiefs-dst,workbook,name+points
+Chiefs,2024,Arms,chiefs-dst,workbook,name+points
+Chiefs,2024,BB,chiefs-dst,workbook,name+points
+Chiefs,2025,BB,chiefs-dst,workbook,name-only
+Chiefs,2025,BR,chiefs-dst,workbook,name-only
+Chiefs,2025,CC,chiefs-dst,workbook,name-only
+Colts,2013,NH,colts-dst,workbook,name+points
+Colts,2014,NH,colts-dst,workbook,name+points
+Colts,2018,BB,colts-dst,workbook,name+points
+Colts,2018,CC,colts-dst,workbook,name+points
+Colts,2019,499,colts-dst,workbook,name+points
+Colts,2019,CC,colts-dst,workbook,name+points
+Colts,2019,NH,colts-dst,workbook,name+points
+Colts,2019,RM,colts-dst,workbook,name+points
+Colts,2020,BB,colts-dst,workbook,name+points
+Colts,2020,BR,colts-dst,workbook,name+points
+Colts,2021,BB,colts-dst,workbook,name+points
+Colts,2021,NH,colts-dst,workbook,name+points
+Colts,2021,RM,colts-dst,workbook,name+points
+Colts,2022,BB,colts-dst,workbook,name+points
+Colts,2022,CC,colts-dst,workbook,name+points
+Colts,2022,RM,colts-dst,workbook,name+points
+Colts,2024,RM,colts-dst,workbook,name+points
+Colts,2025,Arms,colts-dst,workbook,name-only
+Colts,2025,CC,colts-dst,workbook,name-only
+Colts,2025,NH,colts-dst,workbook,name-only
+Commanders,2022,499,commanders-dst,workbook,name+points
+Commanders,2022,Arms,commanders-dst,workbook,name+points
+Commanders,2022,NH,commanders-dst,workbook,name+points
+Commanders,2023,499,commanders-dst,workbook,name+points
+Commanders,2023,LM,commanders-dst,workbook,name+points
+Commanders,2024,499,commanders-dst,workbook,name+points
+Commanders,2024,BR,commanders-dst,workbook,name+points
+Commanders,2024,RM,commanders-dst,workbook,name+points
+Cowboys,2014,Arms,cowboys-dst,workbook,name+points
+Cowboys,2014,BB,cowboys-dst,workbook,name+points
+Cowboys,2016,RM,cowboys-dst,workbook,name+points
+Cowboys,2018,BB,cowboys-dst,workbook,name+points
+Cowboys,2019,LM,cowboys-dst,workbook,name+points
+Cowboys,2019,RM,cowboys-dst,workbook,name+points
+Cowboys,2021,Arms,cowboys-dst,workbook,name+points
+Cowboys,2021,BB,cowboys-dst,workbook,name+points
+Cowboys,2022,499,cowboys-dst,workbook,name+points
+Cowboys,2023,Arms,cowboys-dst,workbook,name+points
+Cowboys,2024,NH,cowboys-dst,workbook,name+points
+D' Foreman,2021,Arms,d-onta-foreman,workbook,name+points
+D' Foreman,2021,RM,d-onta-foreman,workbook,name+points
+D'Ern. Johnson,2021,NH,d-ernest-johnson,workbook,name+points
+D'Ern. Johnson,2021,RM,d-ernest-johnson,workbook,name+points
+"D, Walker",2016,CC,delanie-walker,workbook,name+points
+D. Achane,2023,CC,de-von-achane,workbook,name+points
+D. Achane,2023,NH,de-von-achane,workbook,name+points
+D. Achane,2024,NH,de-von-achane,workbook,name+points
+D. Achane,2025,NH,de-von-achane,workbook,name-only
+D. Achane,2025,RM,de-von-achane,workbook,name-only
+D. Adams,2015,RM,davante-adams,workbook,name+points
+D. Adams,2016,CC,davante-adams,workbook,name+points
+D. Adams,2017,CC,davante-adams,workbook,name+points
+D. Adams,2018,RM,davante-adams,workbook,name+points
+D. Adams,2019,Arms,davante-adams,workbook,name+points
+D. Adams,2019,BR,davante-adams,workbook,name+points
+D. Adams,2020,BR,davante-adams,workbook,name+points
+D. Adams,2021,BR,davante-adams,workbook,name+points
+D. Adams,2021,CC,davante-adams,workbook,name+points
+D. Adams,2022,BR,davante-adams,workbook,name+points
+D. Adams,2022,CC,davante-adams,workbook,name+points
+D. Adams,2023,CC,davante-adams,workbook,name+points
+D. Adams,2024,499,davante-adams,workbook,name+points
+D. Adams,2025,RM,davante-adams,workbook,name-only
+D. Akers,2011,RM,david-akers,workbook,name+points
+D. Akers,2012,RM,david-akers,workbook,name+points
+D. Akers,2013,499,david-akers,workbook,name+points
+D. Allen,2014,499,dwayne-allen,workbook,name+points
+D. Allen,2014,RM,dwayne-allen,workbook,name+points
+D. Allen,2016,NH,dwayne-allen,workbook,name+points
+D. Amendola,2012,RM,danny-amendola,workbook,name+points
+D. Amendola,2013,RM,danny-amendola,workbook,name+points
+D. Amendola,2015,Arms,danny-amendola,workbook,name+points
+D. Bailey,2012,BB,dan-bailey,workbook,name+points
+D. Bailey,2013,499,dan-bailey,workbook,name+points
+D. Bailey,2013,RM,dan-bailey,workbook,name+points
+D. Bailey,2014,BB,dan-bailey,workbook,name+points
+D. Bailey,2015,BB,dan-bailey,workbook,name+points
+D. Bailey,2015,RM,dan-bailey,workbook,name+points
+D. Bailey,2016,BB,dan-bailey,workbook,name+points
+D. Bailey,2016,CC,dan-bailey,workbook,name+points
+D. Bailey,2017,BB,dan-bailey,workbook,name+points
+D. Bailey,2018,499,dan-bailey,workbook,name+points
+D. Baldwin,2015,CC,doug-baldwin,workbook,name+points
+D. Baldwin,2016,499,doug-baldwin,workbook,name+points
+D. Baldwin,2016,BB,doug-baldwin,workbook,name+points
+D. Baldwin,2017,BB,doug-baldwin,workbook,name+points
+D. Baldwin,2018,Arms,doug-baldwin,workbook,name+points
+D. Booker,2016,CC,devontae-booker,workbook,name+points
+D. Booker,2021,499,devontae-booker,workbook,name+points
+D. Booker,2021,Arms,devontae-booker,workbook,name+points
+D. Booker,2021,RM,devontae-booker,workbook,name+points
+D. Bowe,2011,499,dwayne-bowe,workbook,name+points
+D. Bowe,2012,Arms,dwayne-bowe,workbook,name+points
+D. Brees,2011,NH,drew-brees,workbook,name+points
+D. Brees,2012,NH,drew-brees,workbook,name+points
+D. Brees,2013,NH,drew-brees,workbook,name+points
+D. Brees,2014,NH,drew-brees,workbook,name+points
+D. Brees,2015,Arms,drew-brees,workbook,name+points
+D. Brees,2015,CC,drew-brees,workbook,name+points
+D. Brees,2016,BB,drew-brees,workbook,name+points
+D. Brees,2017,BB,drew-brees,workbook,name+points
+D. Brees,2018,499,drew-brees,workbook,name+points
+D. Brees,2019,NH,drew-brees,workbook,name+points
+D. Brees,2020,CC,drew-brees,workbook,name+points
+D. Bryant,2011,CC,dez-bryant,workbook,name+points
+D. Bryant,2012,BB,dez-bryant,workbook,name+points
+D. Bryant,2013,BB,dez-bryant,workbook,name+points
+D. Bryant,2014,Arms,dez-bryant,workbook,name+points
+D. Bryant,2015,BB,dez-bryant,workbook,name+points
+D. Bryant,2016,Arms,dez-bryant,workbook,name+points
+D. Bryant,2017,CC,dez-bryant,workbook,name+points
+D. Carlson,2020,RM,daniel-carlson,workbook,name+points
+D. Carlson,2021,499,daniel-carlson,workbook,name+points
+D. Carlson,2021,CC,daniel-carlson,workbook,name+points
+D. Carlson,2021,LM,daniel-carlson,workbook,name+points
+D. Carlson,2022,BR,daniel-carlson,workbook,name+points
+D. Carlson,2023,BR,daniel-carlson,workbook,name+points
+D. Carr,2016,RM,derek-carr,workbook,name+points
+D. Carr,2017,RM,derek-carr,workbook,name+points
+D. Carr,2020,499,derek-carr,workbook,name+points
+D. Carr,2021,499,derek-carr,workbook,name+points
+D. Carr,2024,RM,derek-carr,workbook,name+points
+D. Chark,2020,Arms,dj-chark-jr,workbook,name+points
+D. Chark,2020,NH,dj-chark-jr,workbook,name+points
+"D. Chark, Jr.",2019,NH,dj-chark-jr,workbook,name+points
+D. Clark,2011,RM,dallas-clark,workbook,name+points
+D. Cook,2017,NH,dalvin-cook,workbook,name+points
+D. Cook,2018,CC,dalvin-cook,workbook,name+points
+D. Cook,2018,NH,dalvin-cook,workbook,name+points
+D. Cook,2019,BR,dalvin-cook,workbook,name+points
+D. Cook,2019,CC,dalvin-cook,workbook,name+points
+D. Cook,2020,CC,dalvin-cook,workbook,name+points
+D. Cook,2021,CC,dalvin-cook,workbook,name+points
+D. Cook,2022,CC,dalvin-cook,workbook,name+points
+D. Dallas,2020,RM,deejay-dallas,workbook,name+points
+D. Duvernay,2022,NH,devin-duvernay,workbook,name+points
+D. Duvernay,2022,RM,devin-duvernay,workbook,name+points
+D. Fells,2019,BR,darren-fells,workbook,name+points
+D. Foreman,2023,BB,d-onta-foreman,workbook,name+points
+D. Freeman,2015,NH,devonta-freeman,workbook,name+points
+D. Freeman,2016,NH,devonta-freeman,workbook,name+points
+D. Freeman,2017,BB,devonta-freeman,workbook,name+points
+D. Freeman,2017,CC,devonta-freeman,workbook,name+points
+D. Freeman,2018,NH,devonta-freeman,workbook,name+points
+D. Freeman,2019,LM,devonta-freeman,workbook,name+points
+D. Freeman,2021,LM,devonta-freeman,workbook,name+points
+D. Funchess,2017,RM,devin-funchess,workbook,name+points
+D. Goedert,2019,Arms,dallas-goedert,workbook,name+points
+D. Goedert,2020,NH,dallas-goedert,workbook,name+points
+D. Goedert,2021,RM,dallas-goedert,workbook,name+points
+D. Goedert,2022,NH,dallas-goedert,workbook,name+points
+D. Goedert,2023,CC,dallas-goedert,workbook,name+points
+D. Goedert,2023,LM,dallas-goedert,workbook,name+points
+D. Goedert,2024,BB,dallas-goedert,workbook,name+points
+D. Goedert,2025,BB,dallas-goedert,workbook,name-only
+D. Goedert,2025,CC,dallas-goedert,workbook,name-only
+D. Harris,2020,LM,damien-harris,workbook,name+points
+D. Harris,2021,CC,damien-harris,workbook,name+points
+D. Harris,2022,NH,damien-harris,workbook,name+points
+D. Henderson,2011,RM,devery-henderson,workbook,name+points
+D. Henderson,2020,Arms,darrell-henderson-jr,workbook,name+points
+D. Henderson,2021,BB,darrell-henderson-jr,workbook,name+points
+D. Henderson,2021,CC,darrell-henderson-jr,workbook,name+points
+D. Henry,2017,499,derrick-henry,workbook,name+points
+D. Henry,2017,CC,derrick-henry,workbook,name+points
+D. Henry,2018,499,derrick-henry,workbook,name+points
+D. Henry,2019,LM,derrick-henry,workbook,name+points
+D. Henry,2020,LM,derrick-henry,workbook,name+points
+D. Henry,2021,LM,derrick-henry,workbook,name+points
+D. Henry,2022,LM,derrick-henry,workbook,name+points
+D. Henry,2023,LM,derrick-henry,workbook,name+points
+D. Henry,2024,LM,derrick-henry,workbook,name+points
+D. Henry,2025,CC,derrick-henry,workbook,name-only
+D. Henry,2025,LM,derrick-henry,workbook,name-only
+D. Hopkins,2014,CC,deandre-hopkins,workbook,name+points
+D. Hopkins,2016,NH,dustin-hopkins,workbook,name+points
+D. Hopkins,2017,NH,deandre-hopkins,workbook,name+points
+D. Hopkins,2018,499,dustin-hopkins,workbook,name+points
+D. Hopkins,2018,CC,deandre-hopkins,workbook,name+points
+D. Hopkins,2018,RM,deandre-hopkins,workbook,name+points
+D. Hopkins,2019,499,deandre-hopkins,workbook,name+points
+D. Hopkins,2019,RM,deandre-hopkins,workbook,name+points
+D. Hopkins,2020,499,deandre-hopkins,workbook,name+points
+D. Hopkins,2020,NH,deandre-hopkins,workbook,name+points
+D. Hopkins,2021,Arms,deandre-hopkins,workbook,name+points
+D. Hopkins,2021,NH,deandre-hopkins,workbook,name+points
+D. Hopkins,2022,CC,deandre-hopkins,workbook,name+points
+D. Hopkins,2023,Arms,deandre-hopkins,workbook,name+points
+D. Hopkins,2023,BB,dustin-hopkins,workbook,name+points
+D. Hopkins,2024,NH,deandre-hopkins,workbook,name+points
+D. Jackson,2016,CC,desean-jackson,workbook,name+points
+D. Jackson,2019,NH,desean-jackson,workbook,name+points
+D. Johnson,2015,499,david-johnson,workbook,name+points
+D. Johnson,2016,499,david-johnson,workbook,name+points
+D. Johnson,2017,499,david-johnson,workbook,name+points
+D. Johnson,2018,RM,david-johnson,workbook,name+points
+D. Johnson,2019,BR,david-johnson,workbook,name+points
+D. Johnson,2020,BR,david-johnson,workbook,name+points
+D. Jones,2021,NH,daniel-jones,workbook,name+points
+D. Jones,2025,BR,daniel-jones,workbook,name-only
+D. Jones,2025,RM,daniel-jones,workbook,name-only
+D. Keller,2011,RM,dustin-keller,workbook,name+points
+D. Keller,2012,Arms,dustin-keller,workbook,name+points
+D. Kincaid,2023,NH,dalton-kincaid,workbook,name+points
+D. Kincaid,2023,RM,dalton-kincaid,workbook,name+points
+D. Kincaid,2024,NH,dalton-kincaid,workbook,name+points
+D. Kincaid,2025,NH,dalton-kincaid,workbook,name-only
+D. Knox,2021,CC,dawson-knox,workbook,name+points
+D. Knox,2022,BB,dawson-knox,workbook,name+points
+D. Knox,2022,BR,dawson-knox,workbook,name+points
+D. Knox,2022,NH,dawson-knox,workbook,name+points
+D. Knox,2022,RM,dawson-knox,workbook,name+points
+D. Lewis,2015,499,dion-lewis,workbook,name+points
+D. Lewis,2016,499,dion-lewis,workbook,name+points
+D. Lewis,2017,499,dion-lewis,workbook,name+points
+D. Lewis,2018,Arms,dion-lewis,workbook,name+points
+D. London,2022,LM,drake-london,workbook,name+points
+D. London,2024,LM,drake-london,workbook,name+points
+D. London,2025,499,drake-london,workbook,name-only
+D. Martin,2012,Arms,doug-martin,workbook,name+points
+D. Martin,2013,Arms,doug-martin,workbook,name+points
+D. Martin,2015,BB,doug-martin,workbook,name+points
+D. Martin,2015,CC,doug-martin,workbook,name+points
+D. Martin,2016,CC,doug-martin,workbook,name+points
+D. Martin,2017,BB,doug-martin,workbook,name+points
+D. Martin,2017,CC,doug-martin,workbook,name+points
+D. McFadden,2011,CC,darren-mcfadden,workbook,name+points
+D. McFadden,2012,CC,darren-mcfadden,workbook,name+points
+D. McFadden,2013,Arms,darren-mcfadden,workbook,name+points
+D. McFadden,2013,NH,darren-mcfadden,workbook,name+points
+D. McFadden,2015,499,darren-mcfadden,workbook,name+points
+D. Metcalf,2023,BB,dk-metcalf,workbook,name+points
+D. Metcalf,2024,LM,dk-metcalf,workbook,name+points
+D. Metcalf,2025,LM,dk-metcalf,workbook,name-only
+D. Moncrief,2015,Arms,donte-moncrief,workbook,name+points
+D. Montgomery,2019,Arms,david-montgomery,workbook,name+points
+D. Montgomery,2019,BB,david-montgomery,workbook,name+points
+D. Montgomery,2020,BB,david-montgomery,workbook,name+points
+D. Montgomery,2020,LM,david-montgomery,workbook,name+points
+D. Montgomery,2021,BR,david-montgomery,workbook,name+points
+D. Montgomery,2021,CC,david-montgomery,workbook,name+points
+D. Montgomery,2022,BR,david-montgomery,workbook,name+points
+D. Montgomery,2023,BR,david-montgomery,workbook,name+points
+D. Montgomery,2024,NH,david-montgomery,workbook,name+points
+D. Montgomery,2025,CC,david-montgomery,workbook,name-only
+D. Mooney,2021,BB,darnell-mooney,workbook,name+points
+D. Mooney,2021,RM,darnell-mooney,workbook,name+points
+D. Mooney,2024,NH,darnell-mooney,workbook,name+points
+D. Mooney,2024,RM,darnell-mooney,workbook,name+points
+D. Moore,2012,NH,denarius-moore,workbook,name+points
+D. Moore,2013,NH,denarius-moore,workbook,name+points
+D. Murray,2012,BB,demarco-murray,workbook,name+points
+D. Murray,2013,BB,demarco-murray,workbook,name+points
+D. Murray,2014,Arms,demarco-murray,workbook,name+points
+D. Murray,2015,499,demarco-murray,workbook,name+points
+D. Murray,2016,RM,demarco-murray,workbook,name+points
+D. Murray,2017,BB,demarco-murray,workbook,name+points
+D. Murray,2017,CC,demarco-murray,workbook,name+points
+D. Njoku,2018,499,david-njoku,workbook,name+points
+D. Njoku,2019,LM,david-njoku,workbook,name+points
+D. Njoku,2022,Arms,david-njoku,workbook,name+points
+D. Njoku,2022,RM,david-njoku,workbook,name+points
+D. Njoku,2023,BB,david-njoku,workbook,name+points
+D. Njoku,2023,NH,david-njoku,workbook,name+points
+D. Njoku,2024,BB,david-njoku,workbook,name+points
+D. Njoku,2024,LM,david-njoku,workbook,name+points
+D. Njoku,2025,LM,david-njoku,workbook,name-only
+D. Parker,2019,NH,devante-parker,workbook,name+points
+D. Parker,2020,BB,devante-parker,workbook,name+points
+D. Parker,2020,NH,devante-parker,workbook,name+points
+D. Pierce,2022,NH,dameon-pierce,workbook,name+points
+D. Pierce,2023,Arms,dameon-pierce,workbook,name+points
+D. Pitta,2016,RM,dennis-pitta,workbook,name+points
+D. Prescott,2016,NH,dak-prescott,workbook,name+points
+D. Prescott,2017,Arms,dak-prescott,workbook,name+points
+D. Prescott,2019,LM,dak-prescott,workbook,name+points
+D. Prescott,2020,Arms,dak-prescott,workbook,name+points
+D. Prescott,2021,Arms,dak-prescott,workbook,name+points
+D. Prescott,2021,BR,dak-prescott,workbook,name+points
+D. Prescott,2022,NH,dak-prescott,workbook,name+points
+D. Prescott,2023,499,dak-prescott,workbook,name+points
+D. Prescott,2024,499,dak-prescott,workbook,name+points
+D. Prescott,2024,RM,dak-prescott,workbook,name+points
+D. Prescott,2025,NH,dak-prescott,workbook,name-only
+D. Prescott,2025,RM,dak-prescott,workbook,name-only
+D. Robinson,2014,RM,denard-robinson,workbook,name+points
+D. Samuel,2019,RM,deebo-samuel,workbook,name+points
+D. Samuel,2020,RM,deebo-samuel,workbook,name+points
+D. Samuel,2021,NH,deebo-samuel,workbook,name+points
+D. Samuel,2022,NH,deebo-samuel,workbook,name+points
+D. Samuel,2023,LM,deebo-samuel,workbook,name+points
+D. Samuel,2024,LM,deebo-samuel,workbook,name+points
+D. Samuel,2025,NH,deebo-samuel,workbook,name-only
+D. Schultz,2021,Arms,dalton-schultz,workbook,name+points
+D. Schultz,2021,NH,dalton-schultz,workbook,name+points
+D. Schultz,2022,Arms,dalton-schultz,workbook,name+points
+D. Schultz,2022,BB,dalton-schultz,workbook,name+points
+D. Schultz,2023,CC,dalton-schultz,workbook,name+points
+D. Schultz,2024,LM,dalton-schultz,workbook,name+points
+D. Singletary,2019,NH,devin-singletary,workbook,name+points
+D. Singletary,2020,LM,devin-singletary,workbook,name+points
+D. Singletary,2022,BR,devin-singletary,workbook,name+points
+D. Singletary,2024,Arms,devin-singletary,workbook,name+points
+D. Slayton,2020,499,darius-slayton,workbook,name+points
+D. Slayton,2020,LM,darius-slayton,workbook,name+points
+D. Slayton,2022,BR,darius-slayton,workbook,name+points
+D. Sproles,2012,RM,darren-sproles,workbook,name+points
+D. Sproles,2013,BB,darren-sproles,workbook,name+points
+D. Sproles,2014,NH,darren-sproles,workbook,name+points
+D. Swift,2020,NH,d-andre-swift,workbook,name+points
+D. Swift,2021,BR,d-andre-swift,workbook,name+points
+D. Swift,2022,Arms,d-andre-swift,workbook,name+points
+D. Swift,2023,BB,d-andre-swift,workbook,name+points
+D. Swift,2024,Arms,d-andre-swift,workbook,name+points
+D. Swift,2025,BR,d-andre-swift,workbook,name-only
+D. Thomas,2014,BB,demaryius-thomas,workbook,name+points
+D. Thomas,2014,CC,demaryius-thomas,workbook,name+points
+D. Thomas,2016,CC,demaryius-thomas,workbook,name+points
+D. Thomas,2017,BB,demaryius-thomas,workbook,name+points
+D. Walker,2014,499,delanie-walker,workbook,name+points
+D. Walker,2014,BB,delanie-walker,workbook,name+points
+D. Walker,2014,NH,delanie-walker,workbook,name+points
+D. Walker,2017,499,delanie-walker,workbook,name+points
+D. Walker,2017,CC,delanie-walker,workbook,name+points
+D. Walker,2019,Arms,delanie-walker,workbook,name+points
+D. Waller,2019,NH,darren-waller,workbook,name+points
+D. Waller,2020,BR,darren-waller,workbook,name+points
+D. Waller,2021,BR,darren-waller,workbook,name+points
+D. Waller,2021,RM,darren-waller,workbook,name+points
+D. Waller,2022,BR,darren-waller,workbook,name+points
+D. Waller,2023,NH,darren-waller,workbook,name+points
+D. Waller,2025,RM,darren-waller,workbook,name-only
+D. Watson,2017,NH,deshaun-watson,workbook,name+points
+D. Watson,2018,NH,deshaun-watson,workbook,name+points
+D. Watson,2019,BR,deshaun-watson,workbook,name+points
+D. Watson,2019,CC,deshaun-watson,workbook,name+points
+D. Watson,2020,Arms,deshaun-watson,workbook,name+points
+D. Watson,2020,CC,deshaun-watson,workbook,name+points
+D. Watson,2020,NH,deshaun-watson,workbook,name+points
+D. Watson,2023,LM,deshaun-watson,workbook,name+points
+D. Westbrook,2019,BR,dede-westbrook,workbook,name+points
+D. Williams,2013,BB,deangelo-williams,workbook,name+points
+D. Williams,2015,BB,deangelo-williams,workbook,name+points
+D. Williams,2015,NH,deangelo-williams,workbook,name+points
+D. Williams,2015,RM,deangelo-williams,workbook,name+points
+D. Williams,2016,BB,deangelo-williams,workbook,name+points
+D. Williams,2019,499,damien-williams,workbook,name+points
+D. Williams,2019,BB,damien-williams,workbook,name+points
+D. Wilson,2013,BB,david-wilson,workbook,name+points
+D. Woodhead,2013,Arms,danny-woodhead,workbook,name+points
+D. Woodhead,2013,CC,danny-woodhead,workbook,name+points
+D. Woodhead,2015,Arms,danny-woodhead,workbook,name+points
+D.Hopkins,2014,NH,deandre-hopkins,workbook,name+points
+D.Hopkins,2016,BB,deandre-hopkins,workbook,name+points
+D.Walker,2015,CC,delanie-walker,workbook,name+points
+DJ Moore,2019,Arms,dj-moore,workbook,name+points
+DJ Moore,2020,CC,dj-moore,workbook,name+points
+DJ Moore,2021,BR,dj-moore,workbook,name+points
+DJ Moore,2022,BR,dj-moore,workbook,name+points
+DJ Moore,2022,LM,dj-moore,workbook,name+points
+DJ Moore,2023,CC,dj-moore,workbook,name+points
+DJ Moore,2023,RM,dj-moore,workbook,name+points
+DJ Moore,2025,BR,dj-moore,workbook,name-only
+DK Metcalf,2019,BB,dk-metcalf,workbook,name+points
+DK Metcalf,2020,LM,dk-metcalf,workbook,name+points
+DK Metcalf,2021,LM,dk-metcalf,workbook,name+points
+DK Metcalf,2022,LM,dk-metcalf,workbook,name+points
+"Da. Henderson, Jr.",2022,RM,darrell-henderson-jr,workbook,name+points
+Da. Smith,2021,499,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
+Da. Smith,2021,NH,devonta-smith,manual,Workbook abbreviation for DeVonta Smith (Kasey 2026-12-03)
+Da. Smith,2022,CC,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
+Da. Smith,2022,LM,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
+Da. Smith,2023,LM,devonta-smith,workbook,points+close-spelling (DeVonta Smith)
+Dam. Williams,2021,BB,damien-williams,workbook,name+points
+Dar. Williams,2021,499,darrel-williams,workbook,name+points
+Dar. Williams,2021,NH,darrel-williams,workbook,name+points
+Darrell Henderson,2023,BR,darrell-henderson-jr,workbook,name+points
+De. Jackson,2011,499,desean-jackson,workbook,name+points
+De. Jackson,2012,NH,desean-jackson,workbook,name+points
+De. Jackson,2013,RM,desean-jackson,workbook,name+points
+De. Jackson,2014,CC,desean-jackson,workbook,name+points
+De. Murray,2011,RM,demarco-murray,workbook,name+points
+De. Thomas,2012,CC,demaryius-thomas,workbook,name+points
+De. Thomas,2013,CC,demaryius-thomas,workbook,name+points
+De. Thomas,2015,Arms,demaryius-thomas,workbook,name+points
+Dev. Smith,2024,BR,devonta-smith,workbook,name+points
+Dev. Smith,2025,Arms,devonta-smith,workbook,name-only
+Di. Johnson,2019,BR,diontae-johnson,workbook,name+points
+Di. Johnson,2020,BB,diontae-johnson,workbook,name+points
+Di. Johnson,2021,RM,diontae-johnson,workbook,name+points
+Di. Johnson,2022,BR,diontae-johnson,workbook,name+points
+Di. Johnson,2023,BB,diontae-johnson,workbook,name+points
+Di. Johnson,2024,BB,diontae-johnson,workbook,name+points
+Di. Johnson,2024,NH,diontae-johnson,workbook,name+points
+Di.Johnson,2020,RM,diontae-johnson,workbook,name+points
+Dolphins,2012,499,dolphins-dst,workbook,name+points
+Dolphins,2012,Arms,dolphins-dst,workbook,name+points
+Dolphins,2014,BB,dolphins-dst,workbook,name+points
+Dolphins,2014,NH,dolphins-dst,workbook,name+points
+Dolphins,2015,CC,dolphins-dst,workbook,name+points
+Dolphins,2015,RM,dolphins-dst,workbook,name+points
+Dolphins,2016,499,dolphins-dst,workbook,name+points
+Dolphins,2016,BB,dolphins-dst,workbook,name+points
+Dolphins,2016,RM,dolphins-dst,workbook,name+points
+Dolphins,2017,RM,dolphins-dst,workbook,name+points
+Dolphins,2020,LM,dolphins-dst,workbook,name+points
+Dolphins,2020,RM,dolphins-dst,workbook,name+points
+Dolphins,2021,BB,dolphins-dst,workbook,name+points
+Dolphins,2021,RM,dolphins-dst,workbook,name+points
+Dolphins,2022,BR,dolphins-dst,workbook,name+points
+Dolphins,2023,RM,dolphins-dst,workbook,name+points
+Dolphins,2024,BR,dolphins-dst,workbook,name+points
+Dolphins,2024,RM,dolphins-dst,workbook,name+points
+E. Benjamin,2022,NH,eno-benjamin,workbook,name+points
+E. Decker,2012,RM,eric-decker,workbook,name+points
+E. Decker,2013,BB,eric-decker,workbook,name+points
+E. Decker,2013,RM,eric-decker,workbook,name+points
+E. Decker,2014,BB,eric-decker,workbook,name+points
+E. Decker,2016,CC,eric-decker,workbook,name+points
+E. Ebron,2015,CC,eric-ebron,workbook,name+points
+E. Ebron,2016,499,eric-ebron,workbook,name+points
+E. Ebron,2016,RM,eric-ebron,workbook,name+points
+E. Ebron,2018,499,eric-ebron,workbook,name+points
+E. Ebron,2018,RM,eric-ebron,workbook,name+points
+E. Ebron,2019,BB,eric-ebron,workbook,name+points
+E. Ebron,2019,CC,eric-ebron,workbook,name+points
+E. Ebron,2020,499,eric-ebron,workbook,name+points
+E. Ebron,2020,CC,eric-ebron,workbook,name+points
+E. Elliott,2016,BB,ezekiel-elliott,workbook,name+points
+E. Elliott,2017,BB,ezekiel-elliott,workbook,name+points
+E. Elliott,2017,CC,ezekiel-elliott,workbook,name+points
+E. Elliott,2018,CC,ezekiel-elliott,workbook,name+points
+E. Elliott,2019,CC,ezekiel-elliott,workbook,name+points
+E. Elliott,2020,Arms,ezekiel-elliott,workbook,name+points
+E. Elliott,2020,CC,ezekiel-elliott,workbook,name+points
+E. Elliott,2021,Arms,ezekiel-elliott,workbook,name+points
+E. Elliott,2022,BB,ezekiel-elliott,workbook,name+points
+E. Engram,2017,RM,evan-engram,workbook,name+points
+E. Engram,2018,CC,evan-engram,workbook,name+points
+E. Engram,2018,RM,evan-engram,workbook,name+points
+E. Engram,2019,RM,evan-engram,workbook,name+points
+E. Engram,2020,BB,evan-engram,workbook,name+points
+E. Engram,2020,CC,evan-engram,workbook,name+points
+E. Engram,2020,LM,evan-engram,workbook,name+points
+E. Engram,2022,BR,evan-engram,workbook,name+points
+E. Engram,2022,LM,evan-engram,workbook,name+points
+E. Engram,2023,BB,evan-engram,workbook,name+points
+E. Engram,2024,BB,evan-engram,workbook,name+points
+E. Engram,2025,Arms,evan-engram,workbook,name-only
+E. Lacy,2013,CC,eddie-lacy,workbook,name+points
+E. Lacy,2013,RM,eddie-lacy,workbook,name+points
+E. Lacy,2014,Arms,eddie-lacy,workbook,name+points
+E. Lacy,2015,Arms,eddie-lacy,workbook,name+points
+E. Lacy,2015,BB,eddie-lacy,workbook,name+points
+E. Lacy,2015,CC,eddie-lacy,workbook,name+points
+E. Lacy,2016,CC,eddie-lacy,workbook,name+points
+E. Manning,2011,RM,eli-manning,workbook,name+points
+E. Manning,2012,499,eli-manning,workbook,name+points
+E. Manning,2015,499,eli-manning,workbook,name+points
+E. Manning,2015,Arms,eli-manning,workbook,name+points
+E. Manning,2015,CC,eli-manning,workbook,name+points
+E. Manning,2016,CC,eli-manning,workbook,name+points
+E. McPherson,2022,Arms,evan-mcpherson,workbook,name+points
+E. McPherson,2023,BB,evan-mcpherson,workbook,name+points
+E. McPherson,2024,BB,evan-mcpherson,workbook,name+points
+E. Mitchell,2021,499,elijah-mitchell,workbook,name+points
+E. Mitchell,2021,BB,elijah-mitchell,workbook,name+points
+E. Mitchell,2022,NH,elijah-mitchell,workbook,name+points
+E. Moore,2021,CC,elijah-moore,workbook,name+points
+E. Pineiro,2019,BB,eddie-pineiro,workbook,name+points
+E. Pineiro,2025,499,eddie-pineiro,workbook,name-only
+E. Royal,2013,CC,eddie-royal,workbook,name+points
+E. Sanders,2014,499,emmanuel-sanders,workbook,name+points
+E. Sanders,2015,NH,emmanuel-sanders,workbook,name+points
+E. Sanders,2016,Arms,emmanuel-sanders,workbook,name+points
+E. Sanders,2016,BB,emmanuel-sanders,workbook,name+points
+E. Sanders,2017,CC,emmanuel-sanders,workbook,name+points
+E. Sanders,2018,NH,emmanuel-sanders,workbook,name+points
+E. Sanders,2020,Arms,emmanuel-sanders,workbook,name+points
+E. Sanders,2021,CC,emmanuel-sanders,workbook,name+points
+E. Sanders,2021,LM,emmanuel-sanders,workbook,name+points
+Eagles,2011,499,eagles-dst,workbook,name+points
+Eagles,2012,499,eagles-dst,workbook,name+points
+Eagles,2014,CC,eagles-dst,workbook,name+points
+Eagles,2014,NH,eagles-dst,workbook,name+points
+Eagles,2016,BB,eagles-dst,workbook,name+points
+Eagles,2017,BB,eagles-dst,workbook,name+points
+Eagles,2017,RM,eagles-dst,workbook,name+points
+Eagles,2018,499,eagles-dst,workbook,name+points
+Eagles,2018,CC,eagles-dst,workbook,name+points
+Eagles,2019,499,eagles-dst,workbook,name+points
+Eagles,2019,BR,eagles-dst,workbook,name+points
+Eagles,2020,NH,eagles-dst,workbook,name+points
+Eagles,2020,RM,eagles-dst,workbook,name+points
+Eagles,2022,BB,eagles-dst,workbook,name+points
+Eagles,2022,CC,eagles-dst,workbook,name+points
+Eagles,2023,NH,eagles-dst,workbook,name+points
+Eagles,2024,CC,eagles-dst,workbook,name+points
+Eagles,2024,RM,eagles-dst,workbook,name+points
+Eagles,2025,Arms,eagles-dst,workbook,name-only
+F. Davis,2012,Arms,fred-davis,workbook,name+points
+F. Gore,2011,RM,frank-gore,workbook,name+points
+F. Gore,2012,RM,frank-gore,workbook,name+points
+F. Gore,2013,RM,frank-gore,workbook,name+points
+F. Gore,2014,499,frank-gore,workbook,name+points
+F. Gore,2014,NH,frank-gore,workbook,name+points
+F. Gore,2015,BB,frank-gore,workbook,name+points
+F. Gore,2016,Arms,frank-gore,workbook,name+points
+F. Gore,2019,BB,frank-gore,workbook,name+points
+F. Gore,2019,NH,frank-gore,workbook,name+points
+F. Jackson,2011,CC,fred-jackson,workbook,name+points
+F. Jackson,2012,499,fred-jackson,workbook,name+points
+F. Jackson,2012,RM,fred-jackson,workbook,name+points
+F. Jackson,2013,Arms,fred-jackson,workbook,name+points
+F. Jackson,2013,CC,fred-jackson,workbook,name+points
+F. Moreau,2022,RM,foster-moreau,workbook,name+points
+Falcons,2011,499,falcons-dst,workbook,name+points
+Falcons,2012,NH,falcons-dst,workbook,name+points
+Falcons,2013,NH,falcons-dst,workbook,name+points
+Falcons,2015,Arms,falcons-dst,workbook,name+points
+Falcons,2015,CC,falcons-dst,workbook,name+points
+Falcons,2016,Arms,falcons-dst,workbook,name+points
+Falcons,2022,BR,falcons-dst,workbook,name+points
+Falcons,2023,499,falcons-dst,workbook,name+points
+Falcons,2025,BR,falcons-dst,workbook,name-only
+Falcons,2025,NH,falcons-dst,workbook,name-only
+G. Barnidge,2015,Arms,gary-barnidge,workbook,name+points
+G. Barnidge,2016,NH,gary-barnidge,workbook,name+points
+G. Barnidge,2016,RM,gary-barnidge,workbook,name+points
+G. Bernard,2013,Arms,giovanni-bernard,workbook,name+points
+G. Bernard,2013,NH,giovanni-bernard,workbook,name+points
+G. Bernard,2014,NH,giovanni-bernard,workbook,name+points
+G. Bernard,2015,CC,giovanni-bernard,workbook,name+points
+G. Bernard,2018,BB,giovanni-bernard,workbook,name+points
+G. Bernard,2020,NH,giovanni-bernard,workbook,name+points
+G. Cano,2015,CC,graham-gano,workbook,points+close-spelling (Graham Gano)
+G. Davis,2022,LM,gabe-davis,workbook,name+points
+G. Davis,2023,RM,gabe-davis,workbook,name+points
+G. Dulcich,2022,BB,greg-dulcich,workbook,name+points
+G. Edwards,2018,BB,gus-edwards,workbook,name+points
+G. Edwards,2023,NH,gus-edwards,workbook,name+points
+G. Everett,2019,CC,gerald-everett,workbook,name+points
+G. Everett,2020,LM,gerald-everett,workbook,name+points
+G. Everett,2022,RM,gerald-everett,workbook,name+points
+G. Gano,2017,RM,graham-gano,workbook,name+points
+G. Gano,2018,BB,graham-gano,workbook,name+points
+G. Gano,2021,BR,graham-gano,workbook,name+points
+G. Gano,2022,CC,graham-gano,workbook,name+points
+G. Gano,2022,LM,graham-gano,workbook,name+points
+G. Hartley,2012,NH,garrett-hartley,workbook,name+points
+G. Hartley,2013,NH,garrett-hartley,workbook,name+points
+G. Jennings,2011,CC,greg-jennings,workbook,name+points
+G. Joseph,2021,LM,greg-joseph,workbook,name+points
+G. Joseph,2022,RM,greg-joseph,workbook,name+points
+G. Kittle,2018,CC,george-kittle,workbook,name+points
+G. Kittle,2019,BB,george-kittle,workbook,name+points
+G. Kittle,2020,NH,george-kittle,workbook,name+points
+G. Kittle,2021,499,george-kittle,workbook,name+points
+G. Kittle,2021,NH,george-kittle,workbook,name+points
+G. Kittle,2022,499,george-kittle,workbook,name+points
+G. Kittle,2023,LM,george-kittle,workbook,name+points
+G. Kittle,2024,BB,george-kittle,workbook,name+points
+G. Kittle,2024,BR,george-kittle,workbook,name+points
+G. Kittle,2025,NH,george-kittle,workbook,name-only
+G. Minshew,2019,499,gardner-minshew,workbook,name+points
+G. Olsen,2012,CC,greg-olsen,workbook,name+points
+G. Olsen,2013,Arms,greg-olsen,workbook,name+points
+G. Olsen,2013,RM,greg-olsen,workbook,name+points
+G. Olsen,2014,CC,greg-olsen,workbook,name+points
+G. Olsen,2015,Arms,greg-olsen,workbook,name+points
+G. Olsen,2015,BB,greg-olsen,workbook,name+points
+G. Olsen,2016,BB,greg-olsen,workbook,name+points
+G. Olsen,2017,CC,greg-olsen,workbook,name+points
+G. Olsen,2018,Arms,greg-olsen,workbook,name+points
+G. Olsen,2018,BB,greg-olsen,workbook,name+points
+G. Olsen,2018,CC,greg-olsen,workbook,name+points
+G. Olsen,2019,LM,greg-olsen,workbook,name+points
+G. Pickens,2022,RM,george-pickens,workbook,name+points
+G. Pickens,2023,CC,george-pickens,workbook,name+points
+G. Pickens,2023,NH,george-pickens,workbook,name+points
+G. Pickens,2024,499,george-pickens,workbook,name+points
+G. Pickens,2024,NH,george-pickens,workbook,name+points
+G. Pickens,2025,NH,george-pickens,workbook,name-only
+G. Smith,2022,Arms,geno-smith,workbook,name+points
+G. Smith,2022,NH,geno-smith,workbook,name+points
+G. Smith,2023,BB,geno-smith,workbook,name+points
+G. Smith,2024,LM,geno-smith,workbook,name+points
+G. Tate,2014,RM,golden-tate,workbook,name+points
+G. Tavecchio,2017,499,giorgio-tavecchio,workbook,name+points
+G. Wilson,2022,Arms,garrett-wilson,workbook,name+points
+G. Wilson,2022,CC,garrett-wilson,workbook,name+points
+G. Wilson,2022,NH,garrett-wilson,workbook,name+points
+G. Wilson,2023,NH,garrett-wilson,workbook,name+points
+G. Wilson,2024,499,garrett-wilson,workbook,name+points
+G. Wilson,2024,NH,garrett-wilson,workbook,name+points
+G. Wilson,2025,LM,garrett-wilson,workbook,name-only
+G. Zeurlein,2017,499,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
+G. Zeurlein,2017,BB,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
+G. Zeurlein,2018,Arms,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
+G. Zeurlein,2019,RM,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
+G. Zeurlein,2021,Arms,greg-zuerlein,workbook,points+close-spelling (Greg Zuerlein)
+G. Zuerlein,2012,Arms,greg-zuerlein,workbook,name+points
+G. Zuerlein,2019,NH,greg-zuerlein,workbook,name+points
+G. Zuerlein,2020,BB,greg-zuerlein,workbook,name+points
+G. Zuerlein,2023,NH,greg-zuerlein,workbook,name+points
+Giants,2012,499,giants-dst,workbook,name+points
+Giants,2014,Arms,giants-dst,workbook,name+points
+Giants,2016,RM,giants-dst,workbook,name+points
+Giants,2020,Arms,giants-dst,workbook,name+points
+Giants,2021,BB,giants-dst,workbook,name+points
+Giants,2022,BR,giants-dst,workbook,name+points
+Giants,2022,RM,giants-dst,workbook,name+points
+Giants,2023,BR,giants-dst,workbook,name+points
+Giants,2024,RM,giants-dst,workbook,name+points
+H. Butker,2017,RM,harrison-butker,workbook,name+points
+H. Butker,2018,RM,harrison-butker,workbook,name+points
+H. Butker,2019,Arms,harrison-butker,workbook,name+points
+H. Butker,2020,Arms,harrison-butker,workbook,name+points
+H. Butker,2020,BR,harrison-butker,workbook,name+points
+H. Butker,2021,BB,harrison-butker,workbook,name+points
+H. Butker,2021,CC,harrison-butker,workbook,name+points
+H. Butker,2021,RM,harrison-butker,workbook,name+points
+H. Butker,2022,BB,harrison-butker,workbook,name+points
+H. Butker,2022,RM,harrison-butker,workbook,name+points
+H. Butker,2023,BB,harrison-butker,workbook,name+points
+H. Butker,2023,NH,harrison-butker,workbook,name+points
+H. Butker,2023,RM,harrison-butker,workbook,name+points
+H. Butker,2024,Arms,harrison-butker,workbook,name+points
+H. Butker,2025,499,harrison-butker,workbook,name-only
+H. Butker,2025,BR,harrison-butker,workbook,name-only
+H. Butker,2025,CC,harrison-butker,workbook,name-only
+H. Douglas,2013,CC,harry-douglas,workbook,name+points
+H. Douglas,2013,RM,harry-douglas,workbook,name+points
+H. Henry,2017,499,hunter-henry,workbook,name+points
+H. Henry,2017,BB,hunter-henry,workbook,name+points
+H. Henry,2019,Arms,hunter-henry,workbook,name+points
+H. Henry,2020,Arms,hunter-henry,workbook,name+points
+H. Henry,2023,Arms,hunter-henry,workbook,name+points
+H. Henry,2024,BB,hunter-henry,workbook,name+points
+H. Henry,2024,BR,hunter-henry,workbook,name+points
+H. Henry,2025,RM,hunter-henry,workbook,name-only
+H. Hurst,2020,RM,hayden-hurst,workbook,name+points
+H. Miller,2012,499,heath-miller,workbook,name+points
+H. Miller,2015,NH,heath-miller,workbook,name+points
+H. Nicks,2011,499,hakeem-nicks,workbook,name+points
+H. Nicks,2012,BB,hakeem-nicks,workbook,name+points
+H. Nicks,2013,CC,hakeem-nicks,workbook,name+points
+H. Renfrow,2020,Arms,hunter-renfrow,workbook,name+points
+H. Renfrow,2021,Arms,hunter-renfrow,workbook,name+points
+H. Renfrow,2021,BB,hunter-renfrow,workbook,name+points
+H. Renfrow,2021,BR,hunter-renfrow,workbook,name+points
+H. Ruggs,2020,Arms,henry-ruggs-iii,workbook,name+points
+I. Crowell,2014,499,isaiah-crowell,workbook,name+points
+I. Crowell,2016,499,isaiah-crowell,workbook,name+points
+I. Crowell,2016,CC,isaiah-crowell,workbook,name+points
+I. Crowell,2018,Arms,isaiah-crowell,workbook,name+points
+I. Likely,2022,BB,isaiah-likely,workbook,name+points
+I. Likely,2023,NH,isaiah-likely,workbook,name+points
+I. Likely,2024,NH,isaiah-likely,workbook,name+points
+I. Pacheco,2023,RM,isiah-pacheco,workbook,name+points
+I. Pacheco,2024,Arms,isiah-pacheco,workbook,name+points
+I. Pacheco,2025,Arms,isiah-pacheco,workbook,name-only
+J. Addison,2023,NH,jordan-addison,workbook,name+points
+J. Addison,2023,RM,jordan-addison,workbook,name+points
+J. Addison,2024,RM,jordan-addison,workbook,name+points
+J. Addison,2025,CC,jordan-addison,workbook,name-only
+J. Ajayi,2016,CC,jay-ajayi,workbook,name+points
+J. Ajayi,2017,NH,jay-ajayi,workbook,name+points
+J. Ajayi,2018,Arms,jay-ajayi,workbook,name+points
+J. Allen,2017,499,javorius-allen,workbook,name+points
+J. Allen,2019,RM,josh-allen,workbook,name+points
+J. Allen,2020,CC,josh-allen,workbook,name+points
+J. Allen,2021,BR,josh-allen,workbook,name+points
+J. Allen,2021,CC,josh-allen,workbook,name+points
+J. Allen,2022,BR,josh-allen,workbook,name+points
+J. Allen,2023,BR,josh-allen,workbook,name+points
+J. Allen,2024,BR,josh-allen,workbook,name+points
+J. Allen,2024,CC,josh-allen,workbook,name+points
+J. Allen,2025,CC,josh-allen,workbook,name-only
+J. Bates,2024,RM,jake-bates,workbook,name+points
+J. Bates,2025,Arms,jake-bates,workbook,name-only
+J. Bates,2025,LM,jake-bates,workbook,name-only
+J. Bates,2025,RM,jake-bates,workbook,name-only
+J. Bell,2013,499,joique-bell,workbook,name+points
+J. Best,2011,RM,jahvid-best,workbook,name+points
+J. Boykin,2013,Arms,jarret-boykin,workbook,name+points
+J. Boykin,2013,RM,jarret-boykin,workbook,name+points
+J. Brown,2015,499,josh-brown,workbook,name+points
+J. Brown,2015,Arms,josh-brown,workbook,name+points
+J. Brown,2015,RM,josh-brown,workbook,name+points
+J. Brown,2016,RM,josh-brown,workbook,name+points
+J. Brown,2018,Arms,john-brown,workbook,name+points
+J. Brown,2020,NH,john-brown,workbook,name+points
+J. Browning,2023,NH,jake-browning,workbook,name+points
+J. Burrow,2020,499,joe-burrow,workbook,name+points
+J. Burrow,2021,BR,joe-burrow,workbook,name+points
+J. Burrow,2021,RM,joe-burrow,workbook,name+points
+J. Burrow,2022,Arms,joe-burrow,workbook,name+points
+J. Burrow,2023,Arms,joe-burrow,workbook,name+points
+J. Burrow,2023,NH,joe-burrow,workbook,name+points
+J. Burrow,2024,Arms,joe-burrow,workbook,name+points
+J. Burrow,2024,NH,joe-burrow,workbook,name+points
+J. Cameron,2013,499,jordan-cameron,workbook,name+points
+J. Casey,2012,RM,james-casey,workbook,name+points
+J. Charles,2011,CC,jamaal-charles,workbook,name+points
+J. Charles,2012,CC,jamaal-charles,workbook,name+points
+J. Charles,2013,CC,jamaal-charles,workbook,name+points
+J. Charles,2014,CC,jamaal-charles,workbook,name+points
+J. Charles,2015,CC,jamaal-charles,workbook,name+points
+J. Charles,2016,CC,jamaal-charles,workbook,name+points
+J. Charles,2017,CC,jamaal-charles,workbook,name+points
+J. Chase,2021,NH,ja-marr-chase,workbook,name+points
+J. Chase,2022,NH,ja-marr-chase,workbook,name+points
+J. Chase,2023,CC,ja-marr-chase,workbook,name+points
+J. Chase,2023,NH,ja-marr-chase,workbook,name+points
+J. Chase,2024,BB,ja-marr-chase,workbook,name+points
+J. Chase,2025,BB,ja-marr-chase,workbook,name-only
+J. Conner,2018,RM,james-conner,workbook,name+points
+J. Conner,2019,499,james-conner,workbook,name+points
+J. Conner,2019,RM,james-conner,workbook,name+points
+J. Conner,2020,BB,james-conner,workbook,name+points
+J. Conner,2020,RM,james-conner,workbook,name+points
+J. Conner,2021,BB,james-conner,workbook,name+points
+J. Conner,2021,CC,james-conner,workbook,name+points
+J. Conner,2022,NH,james-conner,workbook,name+points
+J. Conner,2023,499,james-conner,workbook,name+points
+J. Conner,2023,BR,james-conner,workbook,name+points
+J. Conner,2023,NH,james-conner,workbook,name+points
+J. Conner,2024,499,james-conner,workbook,name+points
+J. Conner,2025,BB,james-conner,workbook,name-only
+J. Cook,2013,BB,jared-cook,workbook,name+points
+J. Cook,2017,499,jared-cook,workbook,name+points
+J. Cook,2018,RM,jared-cook,workbook,name+points
+J. Cook,2019,BR,jared-cook,workbook,name+points
+J. Cook,2020,CC,jared-cook,workbook,name+points
+J. Cook,2021,BR,jared-cook,workbook,name+points
+J. Cook,2021,RM,jared-cook,workbook,name+points
+J. Cook,2022,RM,james-cook,workbook,name+points
+J. Cook,2023,RM,james-cook,workbook,name+points
+J. Cook,2024,CC,james-cook,workbook,name+points
+J. Cook,2025,CC,james-cook,workbook,name-only
+J. Crowder,2016,Arms,jamison-crowder,workbook,name+points
+J. Crowder,2019,RM,jamison-crowder,workbook,name+points
+J. Crowder,2020,NH,jamison-crowder,workbook,name+points
+J. Cutler,2015,BB,jay-cutler,workbook,name+points
+J. Cutler,2016,CC,jay-cutler,workbook,name+points
+J. Daniels,2024,RM,jayden-daniels,workbook,name+points
+J. Daniels,2025,Arms,jayden-daniels,workbook,name-only
+J. Daniels,2025,BB,jayden-daniels,workbook,name-only
+J. Dobbins,2023,LM,j-k-dobbins,workbook,name+points
+J. Dobbins,2024,CC,j-k-dobbins,workbook,name+points
+J. Dobbins,2025,NH,j-k-dobbins,workbook,name-only
+J. Downs,2023,RM,josh-downs,workbook,name+points
+J. Downs,2024,LM,josh-downs,workbook,name+points
+J. Doyle,2016,RM,jack-doyle,workbook,name+points
+J. Doyle,2017,BB,jack-doyle,workbook,name+points
+J. Doyle,2018,BB,jack-doyle,workbook,name+points
+J. Edelman,2013,RM,julian-edelman,workbook,name+points
+J. Edelman,2014,NH,julian-edelman,workbook,name+points
+J. Edelman,2015,499,julian-edelman,workbook,name+points
+J. Edelman,2016,NH,julian-edelman,workbook,name+points
+J. Edelman,2019,LM,julian-edelman,workbook,name+points
+J. Edelman,2020,BR,julian-edelman,workbook,name+points
+J. Elliott,2017,CC,jake-elliot,workbook,points+close-spelling (Jake Elliot)
+J. Elliott,2017,NH,jake-elliot,workbook,points+close-spelling (Jake Elliot)
+J. Elliott,2022,CC,jake-elliot,workbook,points+close-spelling (Jake Elliot)
+J. Elliott,2023,LM,jake-elliot,workbook,points+close-spelling (Jake Elliot)
+J. Elliott,2024,RM,jake-elliot,workbook,points+close-spelling (Jake Elliot)
+J. Ferguson,2024,BR,jake-ferguson,workbook,name+points
+J. Ferguson,2025,Arms,jake-ferguson,workbook,name-only
+J. Fields,2022,CC,justin-fields,workbook,name+points
+J. Fields,2023,NH,justin-fields,workbook,name+points
+J. Fields,2024,BB,justin-fields,workbook,name+points
+J. Fields,2025,499,justin-fields,workbook,name-only
+J. Fields,2025,BB,justin-fields,workbook,name-only
+J. Finley,2011,499,jermichael-finley,workbook,name+points
+J. Finley,2013,NH,jermichael-finley,workbook,name+points
+J. Flacco,2013,BB,joe-flacco,workbook,name+points
+J. Ford,2023,BB,jerome-ford,workbook,name+points
+J. Ford,2023,NH,jerome-ford,workbook,name+points
+J. Ford,2024,RM,jerome-ford,workbook,name+points
+J. Forsett,2014,BB,justin-forsett,workbook,name+points
+J. Forsett,2015,BB,justin-forsett,workbook,name+points
+J. Garoppolo,2021,BB,jimmy-garoppolo,workbook,name+points
+J. Gibbs,2023,NH,jahmyr-gibbs,workbook,name+points
+J. Gibbs,2024,NH,jahmyr-gibbs,workbook,name+points
+J. Gibbs,2025,NH,jahmyr-gibbs,workbook,name-only
+J. Goff,2017,RM,jared-goff,workbook,name+points
+J. Goff,2018,RM,jared-goff,workbook,name+points
+J. Goff,2019,RM,jared-goff,workbook,name+points
+J. Goff,2020,BB,jared-goff,workbook,name+points
+J. Goff,2020,RM,jared-goff,workbook,name+points
+J. Goff,2022,NH,jared-goff,workbook,name+points
+J. Goff,2023,499,jared-goff,workbook,name+points
+J. Goff,2024,RM,jared-goff,workbook,name+points
+J. Goff,2025,RM,jared-goff,workbook,name-only
+J. Gordon,2013,499,josh-gordon,workbook,name+points
+J. Gordon,2017,BB,josh-gordon,workbook,name+points
+J. Gordon,2018,NH,josh-gordon,workbook,name+points
+J. Graham,2011,CC,jimmy-graham,workbook,name+points
+J. Graham,2012,499,jimmy-graham,workbook,name+points
+J. Graham,2013,499,jimmy-graham,workbook,name+points
+J. Graham,2014,499,jimmy-graham,workbook,name+points
+J. Graham,2015,499,jimmy-graham,workbook,name+points
+J. Graham,2016,499,jimmy-graham,workbook,name+points
+J. Graham,2017,Arms,jimmy-graham,workbook,name+points
+J. Graham,2017,CC,jimmy-graham,workbook,name+points
+J. Graham,2018,BB,jimmy-graham,workbook,name+points
+J. Graham,2018,RM,jimmy-graham,workbook,name+points
+J. Graham,2019,LM,jimmy-graham,workbook,name+points
+J. Graham,2020,BB,jimmy-graham,workbook,name+points
+J. Gray,2014,499,jonas-gray,workbook,name+points
+J. Gresham,2012,NH,jermaine-gresham,workbook,name+points
+J. Gresham,2012,RM,jermaine-gresham,workbook,name+points
+J. Hanson,2011,RM,jason-hanson,workbook,name+points (1 of 8 weeks differ)
+J. Hanson,2012,499,jason-hanson,workbook,name+points
+J. Hasty,2020,499,jamycal-hasty,workbook,name+points
+J. Herbert,2020,RM,justin-herbert,workbook,name+points
+J. Herbert,2021,RM,justin-herbert,workbook,name+points
+J. Herbert,2022,RM,justin-herbert,workbook,name+points
+J. Herbert,2023,RM,justin-herbert,workbook,name+points
+J. Herbert,2024,499,justin-herbert,workbook,name+points
+J. Herbert,2024,LM,justin-herbert,workbook,name+points
+J. Herbert,2025,NH,justin-herbert,workbook,name-only
+J. Herbert,2025,RM,justin-herbert,workbook,name-only
+J. Hill,2014,NH,jeremy-hill,workbook,name+points
+J. Hill,2015,499,jeremy-hill,workbook,name+points
+J. Hill,2015,BB,jeremy-hill,workbook,name+points
+J. Hill,2016,499,jeremy-hill,workbook,name+points
+J. Hollister,2019,NH,jacob-hollister,workbook,name+points
+J. Howard,2016,RM,jordan-howard,workbook,name+points
+J. Howard,2017,Arms,jordan-howard,workbook,name+points
+J. Howard,2018,CC,jordan-howard,workbook,name+points
+J. Howard,2019,Arms,jordan-howard,workbook,name+points
+J. Howard,2021,NH,jordan-howard,workbook,name+points
+J. Hurts,2021,499,jalen-hurts,workbook,name+points
+J. Hurts,2022,499,jalen-hurts,workbook,name+points
+J. Hurts,2023,CC,jalen-hurts,workbook,name+points
+J. Hurts,2024,BB,jalen-hurts,workbook,name+points
+J. Hurts,2024,CC,jalen-hurts,workbook,name+points
+J. Hurts,2025,Arms,jalen-hurts,workbook,name-only
+J. Jackson,2020,RM,justin-jackson,workbook,name+points
+J. Jacobs,2019,BR,josh-jacobs,workbook,name+points
+J. Jacobs,2020,BR,josh-jacobs,workbook,name+points
+J. Jacobs,2021,BR,josh-jacobs,workbook,name+points
+J. Jacobs,2022,499,josh-jacobs,workbook,name+points
+J. Jacobs,2023,499,josh-jacobs,workbook,name+points
+J. Jacobs,2024,499,josh-jacobs,workbook,name+points
+J. Jacobs,2025,499,josh-jacobs,workbook,name-only
+J. James,2016,RM,jesse-james,workbook,name+points
+J. Jefferson,2020,RM,justin-jefferson,workbook,name+points
+J. Jefferson,2021,Arms,justin-jefferson,workbook,name+points
+J. Jefferson,2021,BB,justin-jefferson,workbook,name+points
+J. Jefferson,2022,BB,justin-jefferson,workbook,name+points
+J. Jefferson,2023,BB,justin-jefferson,workbook,name+points
+J. Jefferson,2024,BB,justin-jefferson,workbook,name+points
+J. Jefferson,2024,BR,justin-jefferson,workbook,name+points
+J. Jefferson,2024,CC,justin-jefferson,workbook,name+points
+J. Jefferson,2025,BR,justin-jefferson,workbook,name-only
+J. Jeudy,2022,RM,jerry-jeudy,workbook,name+points
+J. Jeudy,2024,CC,jerry-jeudy,workbook,name+points
+J. Jones,2013,499,julio-jones,workbook,name+points
+J. Jones,2015,RM,james-jones,workbook,name+points
+J. Kasay,2011,499,john-kasay,workbook,name+points
+J. Kelley,2020,RM,joshua-kelley,workbook,name+points
+J. Kelley,2023,BB,joshua-kelley,workbook,name+points
+J. Lambo,2015,RM,josh-lambo,workbook,name+points
+J. Lambo,2016,RM,josh-lambo,workbook,name+points
+J. Lambo,2019,NH,josh-lambo,workbook,name+points
+J. Lambo,2020,BB,josh-lambo,workbook,name+points
+J. Lambo,2021,499,josh-lambo,workbook,name+points
+J. Landry,2015,CC,jarvis-landry,workbook,name+points
+J. Landry,2015,RM,jarvis-landry,workbook,name+points
+J. Landry,2018,BB,jarvis-landry,workbook,name+points
+J. Landry,2019,CC,jarvis-landry,workbook,name+points
+J. Landry,2020,LM,jarvis-landry,workbook,name+points
+J. Landry,2021,499,jarvis-landry,workbook,name+points
+J. Langford,2015,BB,jeremy-langford,workbook,name+points
+J. Love,2023,Arms,jordan-love,workbook,name+points
+J. Love,2023,NH,jordan-love,workbook,name+points
+J. Love,2024,CC,jordan-love,workbook,name+points
+J. Love,2025,499,jordan-love,workbook,name-only
+J. Maclin,2014,BB,jeremy-maclin,workbook,name+points
+J. Maclin,2015,BB,jeremy-maclin,workbook,name+points
+J. Maclin,2016,BB,jeremy-maclin,workbook,name+points
+J. Mason,2024,BR,jordan-mason,workbook,name+points
+J. Matthews,2015,499,jordan-matthews,workbook,name+points
+J. Matthews,2016,CC,jordan-matthews,workbook,name+points
+J. McKinnon,2017,NH,jerick-mckinnon,workbook,name+points
+J. McKinnon,2020,499,jerick-mckinnon,workbook,name+points
+J. Meyers,2020,LM,jakobi-meyers,workbook,name+points
+J. Meyers,2021,BB,jakobi-meyers,workbook,name+points
+J. Meyers,2022,RM,jakobi-meyers,workbook,name+points
+J. Meyers,2023,NH,jakobi-meyers,workbook,name+points
+J. Meyers,2025,499,jakobi-meyers,workbook,name-only
+J. Mixon,2017,499,joe-mixon,workbook,name+points
+J. Mixon,2017,RM,joe-mixon,workbook,name+points
+J. Mixon,2018,BB,joe-mixon,workbook,name+points
+J. Mixon,2019,BB,joe-mixon,workbook,name+points
+J. Mixon,2020,Arms,joe-mixon,workbook,name+points
+J. Mixon,2021,Arms,joe-mixon,workbook,name+points
+J. Mixon,2021,NH,joe-mixon,workbook,name+points
+J. Mixon,2022,BR,joe-mixon,workbook,name+points
+J. Mixon,2023,CC,joe-mixon,workbook,name+points
+J. Mixon,2023,NH,joe-mixon,workbook,name+points
+J. Mixon,2024,RM,joe-mixon,workbook,name+points
+J. Moody,2023,RM,jake-moody,workbook,name+points
+J. Moody,2024,499,jake-moody,workbook,name+points
+J. Moody,2024,BB,jake-moody,workbook,name+points
+J. Myers,2018,499,jason-myers,workbook,name+points
+J. Myers,2019,499,jason-myers,workbook,name+points
+J. Myers,2019,CC,jason-myers,workbook,name+points
+J. Myers,2020,499,jason-myers,workbook,name+points
+J. Myers,2020,Arms,jason-myers,workbook,name+points
+J. Myers,2022,499,jason-myers,workbook,name+points (1 of 6 weeks differ)
+J. Myers,2025,CC,jason-myers,workbook,name-only
+J. Myers,2025,LM,jason-myers,workbook,name-only
+J. Nelson,2011,RM,jordy-nelson,workbook,name+points
+J. Nelson,2012,RM,jordy-nelson,workbook,name+points
+J. Nelson,2013,RM,jordy-nelson,workbook,name+points
+J. Nelson,2014,RM,jordy-nelson,workbook,name+points
+J. Nelson,2016,RM,jordy-nelson,workbook,name+points
+J. Nelson,2017,Arms,jordy-nelson,workbook,name+points
+J. Palmer,2022,RM,joshua-palmer,workbook,name+points
+J. Palmer,2023,RM,joshua-palmer,workbook,name+points
+J. Randle,2015,RM,joseph-randle,workbook,name+points
+J. Reed,2013,RM,jordan-reed,workbook,name+points
+J. Reed,2015,CC,jordan-reed,workbook,name+points
+J. Reed,2015,RM,jordan-reed,workbook,name+points
+J. Reed,2016,Arms,jordan-reed,workbook,name+points
+J. Reed,2017,499,jordan-reed,workbook,name+points
+J. Reed,2024,CC,jayden-reed,workbook,name+points
+J. Robinson,2020,CC,james-robinson,workbook,name+points
+J. Robinson,2021,BR,james-robinson,workbook,name+points
+J. Robinson,2022,CC,james-robinson,workbook,name+points
+J. Rodgers,2016,CC,jacquizz-rodgers,workbook,name+points
+J. Rodgers,2017,RM,jacquizz-rodgers,workbook,name+points
+J. Romo,2024,499,john-parker-romo,workbook,name+points
+J. Romo,2024,BB,john-parker-romo,workbook,name+points
+J. Samuels,2019,BB,jaylen-samuels,workbook,name+points
+J. Samuels,2019,NH,jaylen-samuels,workbook,name+points
+J. Sanders,2019,BR,jason-sanders,workbook,name+points
+J. Sanders,2020,NH,jason-sanders,workbook,name+points
+J. Sanders,2021,NH,jason-sanders,workbook,name+points
+J. Sanders,2022,RM,jason-sanders,workbook,name+points
+J. Sanders,2023,CC,jason-sanders,workbook,name+points
+J. Sanders,2024,CC,jason-sanders,workbook,name+points
+J. Sanders,2024,NH,jason-sanders,workbook,name+points
+J. Singletary,2023,Arms,devin-singletary,manual,Workbook label for Devin Singletary (Kasey 2026-12-03)
+J. Slye,2019,BB,joey-slye,workbook,name+points
+J. Slye,2024,499,joey-slye,workbook,name+points
+J. Smith,2020,499,jonnu-smith,workbook,name+points
+J. Smith,2020,BR,jonnu-smith,workbook,name+points
+J. Smith,2024,NH,jonnu-smith,workbook,name+points
+J. Smith-Njigba,2024,499,jaxon-smith-njigba,workbook,name+points
+J. Smith-Njigba,2024,CC,jaxon-smith-njigba,workbook,name+points
+J. Smith-Njigba,2025,499,jaxon-smith-njigba,workbook,name-only
+J. Smith-Schuster,2017,Arms,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2018,NH,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2019,CC,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2019,NH,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2020,499,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2020,NH,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2020,RM,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2022,Arms,juju-smith-schuster,workbook,name+points
+J. Smith-Schuster,2022,RM,juju-smith-schuster,workbook,name+points
+J. Starks,2013,499,james-starks,workbook,name+points
+J. Starks,2015,Arms,james-starks,workbook,name+points
+J. Stewart,2015,CC,jonathan-stewart,workbook,name+points
+J. Stewart,2015,RM,jonathan-stewart,workbook,name+points
+J. Stewart,2016,BB,jonathan-stewart,workbook,name+points
+J. Stewart,2016,RM,jonathan-stewart,workbook,name+points
+J. Tamme,2014,RM,jacob-tamme,workbook,name+points
+J. Tamme,2016,NH,jacob-tamme,workbook,name+points
+J. Taylor,2020,Arms,jonathan-taylor,workbook,name+points
+J. Taylor,2021,Arms,jonathan-taylor,workbook,name+points
+J. Taylor,2022,Arms,jonathan-taylor,workbook,name+points
+J. Taylor,2023,Arms,jonathan-taylor,workbook,name+points
+J. Taylor,2023,CC,jonathan-taylor,workbook,name+points
+J. Taylor,2024,CC,jonathan-taylor,workbook,name+points
+J. Taylor,2025,CC,jonathan-taylor,workbook,name-only
+J. Thomas,2013,RM,julius-thomas,workbook,name+points
+J. Thomas,2014,RM,julius-thomas,workbook,name+points
+J. Thomas,2015,CC,julius-thomas,workbook,name+points
+J. Tucker,2012,499,justin-tucker,workbook,name+points
+J. Tucker,2013,499,justin-tucker,workbook,name+points
+J. Tucker,2013,RM,justin-tucker,workbook,name+points
+J. Tucker,2014,CC,justin-tucker,workbook,name+points
+J. Tucker,2015,CC,justin-tucker,workbook,name+points
+J. Tucker,2016,NH,justin-tucker,workbook,name+points
+J. Tucker,2017,BB,justin-tucker,workbook,name+points
+J. Tucker,2017,NH,justin-tucker,workbook,name+points
+J. Tucker,2017,RM,justin-tucker,workbook,name+points
+J. Tucker,2018,BB,justin-tucker,workbook,name+points
+J. Tucker,2019,BR,justin-tucker,workbook,name+points
+J. Tucker,2020,CC,justin-tucker,workbook,name+points
+J. Tucker,2021,RM,justin-tucker,workbook,name+points
+J. Tucker,2022,LM,justin-tucker,workbook,name+points
+J. Tucker,2023,CC,justin-tucker,workbook,name+points
+J. Tucker,2024,LM,justin-tucker,workbook,name+points (1 of 13 weeks differ)
+J. Waddle,2021,BR,jaylen-waddle,workbook,name+points
+J. Waddle,2022,BB,jaylen-waddle,workbook,name+points
+J. Waddle,2022,RM,jaylen-waddle,workbook,name+points
+J. Waddle,2023,LM,jaylen-waddle,workbook,name+points
+J. Waddle,2024,LM,jaylen-waddle,workbook,name+points
+J. Waddle,2025,BR,jaylen-waddle,workbook,name-only
+J. White,2018,499,james-white,workbook,name+points
+J. White,2019,NH,james-white,workbook,name+points
+J. Williams,2017,499,jamaal-williams,workbook,name+points
+J. Williams,2019,RM,jamaal-williams,workbook,name+points
+J. Williams,2020,NH,jamaal-williams,workbook,name+points
+J. Wilson,2021,BB,jeff-wilson-jr,workbook,name+points
+"J. Wilson, Jr.",2022,499,jeff-wilson-jr,workbook,name+points
+J. Winston,2015,Arms,jameis-winston,workbook,name+points
+J. Winston,2016,499,jameis-winston,workbook,name+points
+J. Winston,2017,499,jameis-winston,workbook,name+points
+J. Winston,2019,Arms,jameis-winston,workbook,name+points
+J. Winston,2019,BB,jameis-winston,workbook,name+points
+J. Winston,2019,BR,jameis-winston,workbook,name+points
+J. Witten,2011,499,jason-witten,workbook,name+points
+J. Witten,2013,CC,jason-witten,workbook,name+points
+J. Witten,2014,BB,jason-witten,workbook,name+points
+J. Witten,2014,RM,jason-witten,workbook,name+points
+J. Witten,2015,NH,jason-witten,workbook,name+points
+J. Witten,2016,Arms,jason-witten,workbook,name+points
+J. Witten,2016,CC,jason-witten,workbook,name+points
+J. Witten,2017,499,jason-witten,workbook,name+points
+J.Hill,2016,CC,jeremy-hill,workbook,name+points
+JK Dobbins,2020,RM,j-k-dobbins,workbook,name+points
+Ja. Jones,2012,RM,james-jones,workbook,name+points
+Ja. Jones,2014,CC,james-jones,workbook,name+points
+Ja. Jones,2015,NH,james-jones,workbook,name+points
+Jaguars,2017,BB,jaguars-dst,workbook,name+points
+Jaguars,2018,499,jaguars-dst,workbook,name+points
+Jaguars,2019,Arms,jaguars-dst,workbook,name+points
+Jaguars,2019,NH,jaguars-dst,workbook,name+points
+Jaguars,2022,RM,jaguars-dst,workbook,name+points
+Jaguars,2023,CC,jaguars-dst,workbook,name+points
+Jaguars,2023,RM,jaguars-dst,workbook,name+points
+Jaguars,2025,RM,jaguars-dst,workbook,name-only
 Jahon Dotson,,,jahan-dotson,drive,Typo in DATA_Transactions; the only Dotson in Player_Index is Jahan Dotson
+Jam. Williams,2022,CC,jamaal-williams,workbook,name+points (1 of 4 weeks differ)
+Jam. Williams,2022,NH,jamaal-williams,workbook,name+points
+Jam. Williams,2023,BB,jamaal-williams,workbook,name+points
+Jam. Williams,2024,RM,jameson-williams,workbook,name+points
+Jam. Williams,2025,LM,jameson-williams,workbook,name-only
+Jav. Williams,2021,RM,javonte-williams,workbook,name+points
+Jav. Williams,2022,RM,javonte-williams,workbook,name+points
+Jav. Williams,2023,499,javonte-williams,workbook,name+points
+Jav. Williams,2023,BR,javonte-williams,workbook,name+points
+Jav. Williams,2023,CC,javonte-williams,workbook,name+points
+Jav. Williams,2024,LM,javonte-williams,workbook,name+points
+Jav. Williams,2025,LM,javonte-williams,workbook,name-only
+Jets,2011,CC,jets-dst,workbook,name+points
+Jets,2012,Arms,jets-dst,workbook,name+points
+Jets,2015,499,jets-dst,workbook,name+points (1 of 6 weeks differ)
+Jets,2015,CC,jets-dst,workbook,name+points
+Jets,2016,499,jets-dst,workbook,name+points
+Jets,2016,RM,jets-dst,workbook,name+points
+Jets,2017,499,jets-dst,workbook,name+points
+Jets,2018,NH,jets-dst,workbook,name+points
+Jets,2019,RM,jets-dst,workbook,name+points
+Jets,2022,CC,jets-dst,workbook,name+points
+Jets,2023,CC,jets-dst,workbook,name+points
+Jets,2023,NH,jets-dst,workbook,name+points
+Jets,2024,CC,jets-dst,workbook,name+points
+Ju. Jones,2011,NH,julio-jones,workbook,name+points
+Ju. Jones,2012,499,julio-jones,workbook,name+points
+Ju. Jones,2014,NH,julio-jones,workbook,name+points
+Ju. Jones,2015,NH,julio-jones,workbook,name+points
+Ju. Jones,2016,NH,julio-jones,workbook,name+points
+Ju. Jones,2017,NH,julio-jones,workbook,name+points
+Ju. Jones,2018,BB,julio-jones,workbook,name+points
+Ju. Jones,2019,BB,julio-jones,workbook,name+points
+Ju. Jones,2019,LM,julio-jones,workbook,name+points
+Ju. Jones,2021,BR,julio-jones,workbook,name+points
+Ju.Jones,2020,LM,julio-jones,workbook,name+points
+K. Aiken,2015,Arms,kamar-aiken,workbook,name+points
+K. Allen,2013,CC,keenan-allen,workbook,name+points
+K. Allen,2013,RM,keenan-allen,workbook,name+points
+K. Allen,2014,RM,keenan-allen,workbook,name+points
+K. Allen,2015,BB,keenan-allen,workbook,name+points
+K. Allen,2016,CC,keenan-allen,workbook,name+points
+K. Allen,2017,499,keenan-allen,workbook,name+points
+K. Allen,2017,CC,keenan-allen,workbook,name+points
+K. Allen,2018,Arms,keenan-allen,workbook,name+points
+K. Allen,2019,LM,keenan-allen,workbook,name+points
+K. Allen,2020,CC,keenan-allen,workbook,name+points
+K. Allen,2020,RM,keenan-allen,workbook,name+points
+K. Allen,2021,RM,keenan-allen,workbook,name+points
+K. Allen,2022,RM,keenan-allen,workbook,name+points
+K. Allen,2023,LM,keenan-allen,workbook,name+points
+K. Allen,2024,Arms,keenan-allen,workbook,name+points
+K. Allen,2025,RM,keenan-allen,workbook,name-only
+K. Benjamin,2014,RM,kelvin-benjamin,workbook,name+points
+K. Benjamin,2016,499,kelvin-benjamin,workbook,name+points
+K. Benjamin,2017,499,kelvin-benjamin,workbook,name+points
+K. Bourne,2021,CC,kendrick-bourne,workbook,name+points
+K. Coleman,2024,NH,keon-coleman,workbook,name+points
+K. Coleman,2025,LM,keon-coleman,workbook,name-only
+K. Cousins,2017,499,kirk-cousins,workbook,name+points
+K. Cousins,2017,Arms,kirk-cousins,workbook,name+points
+K. Cousins,2018,499,kirk-cousins,workbook,name+points
+K. Cousins,2019,BB,kirk-cousins,workbook,name+points
+K. Cousins,2019,NH,kirk-cousins,workbook,name+points
+K. Cousins,2020,Arms,kirk-cousins,workbook,name+points
+K. Cousins,2021,Arms,kirk-cousins,workbook,name+points
+K. Cousins,2022,BB,kirk-cousins,workbook,name+points
+K. Cousins,2022,LM,kirk-cousins,workbook,name+points
+K. Cousins,2024,BB,kirk-cousins,workbook,name+points
+K. Davis,2014,499,knile-davis,workbook,name+points
+K. Drake,2017,499,kenyan-drake,workbook,name+points
+K. Drake,2018,499,kenyan-drake,workbook,name+points
+K. Drake,2018,CC,kenyan-drake,workbook,name+points
+K. Drake,2019,Arms,kenyan-drake,workbook,name+points
+K. Drake,2019,BR,kenyan-drake,workbook,name+points
+K. Drake,2020,BR,kenyan-drake,workbook,name+points
+K. Drake,2022,RM,kenyan-drake,workbook,name+points
+K. Fairbairn,2018,499,ka-imi-fairbairn,workbook,name+points
+K. Fairbairn,2018,CC,ka-imi-fairbairn,workbook,name+points
+K. Fairbairn,2019,BB,ka-imi-fairbairn,workbook,name+points
+K. Fairbairn,2023,499,ka-imi-fairbairn,workbook,name+points
+K. Fairbairn,2024,CC,ka-imi-fairbairn,workbook,name+points
+K. Fairbairn,2025,CC,ka-imi-fairbairn,workbook,name-only
+K. Fairbairn,2025,LM,ka-imi-fairbairn,workbook,name-only
+K. Forbath,2014,CC,kai-forbath,workbook,name+points
+K. Golladay,2018,RM,kenny-golladay,workbook,name+points
+K. Golladay,2019,499,kenny-golladay,workbook,name+points
+K. Golladay,2020,Arms,kenny-golladay,workbook,name+points
+K. Golladay,2020,NH,kenny-golladay,workbook,name+points
+K. Herbert,2021,BB,khalil-herbert,workbook,name+points
+K. Herbert,2022,NH,khalil-herbert,workbook,name+points
+K. Herbert,2022,RM,khalil-herbert,workbook,name+points
+K. Hunt,2017,NH,kareem-hunt,workbook,name+points
+K. Hunt,2018,499,kareem-hunt,workbook,name+points
+K. Hunt,2018,BB,kareem-hunt,workbook,name+points
+K. Hunt,2020,BR,kareem-hunt,workbook,name+points
+K. Hunt,2020,RM,kareem-hunt,workbook,name+points
+K. Hunt,2021,BB,kareem-hunt,workbook,name+points
+K. Hunt,2021,LM,kareem-hunt,workbook,name+points
+K. Hunt,2024,Arms,kareem-hunt,workbook,name+points
+K. Hunt,2024,NH,kareem-hunt,workbook,name+points
+K. Hunt,2025,RM,kareem-hunt,workbook,name-only
+K. Johnson,2018,CC,kerryon-johnson,workbook,name+points
+K. Johnson,2019,CC,kerryon-johnson,workbook,name+points
+K. Moreno,2013,CC,knowshon-moreno,workbook,name+points
+K. Moreno,2014,NH,knowshon-moreno,workbook,name+points
+K. Murray,2019,LM,kyler-murray,workbook,name+points
+K. Murray,2020,NH,kyler-murray,workbook,name+points
+K. Murray,2021,Arms,kyler-murray,workbook,name+points
+K. Murray,2021,NH,kyler-murray,workbook,name+points
+K. Murray,2022,CC,kyler-murray,workbook,name+points
+K. Murray,2022,NH,kyler-murray,workbook,name+points
+K. Murray,2023,NH,kyler-murray,workbook,name+points
+K. Murray,2024,RM,kyler-murray,workbook,name+points
+K. Pitts,2021,LM,kyle-pitts,workbook,name+points
+K. Pitts,2022,LM,kyle-pitts,workbook,name+points
+K. Pitts,2023,499,kyle-pitts,workbook,name+points
+K. Pitts,2023,Arms,kyle-pitts,workbook,name+points
+K. Pitts,2024,499,kyle-pitts,workbook,name+points
+K. Pitts,2024,Arms,kyle-pitts,workbook,name+points
+K. Pitts,2024,CC,kyle-pitts,workbook,name+points
+K. Pitts,2025,499,kyle-pitts,workbook,name-only
+K. Pitts,2025,NH,kyle-pitts,workbook,name-only
+K. Rudolph,2012,CC,kyle-rudolph,workbook,name+points
+K. Rudolph,2016,NH,kyle-rudolph,workbook,name+points
+K. Rudolph,2017,Arms,kyle-rudolph,workbook,name+points
+K. Rudolph,2018,CC,kyle-rudolph,workbook,name+points
+K. Rudolph,2019,CC,kyle-rudolph,workbook,name+points
+K. Shakir,2024,RM,khalil-shakir,workbook,name+points
+K. Shakir,2025,LM,khalil-shakir,workbook,name-only
+K. Toney,2022,RM,kadarius-toney,workbook,name+points
+K. Walker III,2022,RM,kenneth-walker-iii,workbook,name+points
+K. Walker III,2023,RM,kenneth-walker-iii,workbook,name+points
+K. Walker III,2024,499,kenneth-walker-iii,workbook,name+points
+K. Walker III,2025,BB,kenneth-walker-iii,workbook,name-only
+K. Williams,2015,Arms,karlos-williams,workbook,name+points
+K. Williams,2024,BB,kyren-williams,workbook,name+points
+K. Wright,2014,RM,kendall-wright,workbook,name+points
+Ky. Williams,2023,BB,kyren-williams,workbook,name+points
+L. Bell,2013,499,le-veon-bell,workbook,name+points
+L. Bell,2014,RM,le-veon-bell,workbook,name+points
+L. Bell,2015,RM,le-veon-bell,workbook,name+points
+L. Bell,2016,RM,le-veon-bell,workbook,name+points
+L. Bell,2017,RM,le-veon-bell,workbook,name+points
+L. Bell,2019,CC,le-veon-bell,workbook,name+points
+L. Bell,2020,BB,le-veon-bell,workbook,name+points
+L. Blount,2011,RM,legarrette-blount,workbook,name+points
+L. Blount,2014,499,legarrette-blount,workbook,name+points
+L. Blount,2015,RM,legarrette-blount,workbook,name+points
+L. Blount,2016,BB,legarrette-blount,workbook,name+points
+L. Blount,2017,499,legarrette-blount,workbook,name+points
+L. Donnell,2014,Arms,larry-donnell,workbook,name+points
+L. Donnell,2014,BB,larry-donnell,workbook,name+points
+L. Donnell,2014,RM,larry-donnell,workbook,name+points
+L. Fitgerald,2017,CC,larry-fitzgerald,workbook,points+close-spelling (Larry Fitzgerald)
+L. Fitzgerald,2011,NH,larry-fitzgerald,workbook,name+points
+L. Fitzgerald,2012,Arms,larry-fitzgerald,workbook,name+points
+L. Fitzgerald,2013,Arms,larry-fitzgerald,workbook,name+points
+L. Fitzgerald,2015,CC,larry-fitzgerald,workbook,name+points
+L. Fitzgerald,2016,499,larry-fitzgerald,workbook,name+points
+L. Fitzgerald,2017,RM,larry-fitzgerald,workbook,name+points
+L. Fitzgerald,2019,499,larry-fitzgerald,workbook,name+points
+L. Fournette,2017,Arms,leonard-fournette,workbook,name+points
+L. Fournette,2018,Arms,leonard-fournette,workbook,name+points
+L. Fournette,2019,BB,leonard-fournette,workbook,name+points
+L. Fournette,2019,LM,leonard-fournette,workbook,name+points
+L. Fournette,2021,499,leonard-fournette,workbook,name+points
+L. Fournette,2022,CC,leonard-fournette,workbook,name+points
+L. Fournette,2022,NH,leonard-fournette,workbook,name+points
+L. Green,2016,RM,ladarius-green,workbook,name+points
+L. Jackson,2018,BB,lamar-jackson,workbook,name+points
+L. Jackson,2019,499,lamar-jackson,workbook,name+points
+L. Jackson,2020,499,lamar-jackson,workbook,name+points
+L. Jackson,2021,LM,lamar-jackson,workbook,name+points
+L. Jackson,2022,LM,lamar-jackson,workbook,name+points
+L. Jackson,2023,LM,lamar-jackson,workbook,name+points
+L. Jackson,2024,LM,lamar-jackson,workbook,name+points
+L. Jackson,2025,LM,lamar-jackson,workbook,name-only
+L. McConkey,2024,499,ladd-mcconkey,workbook,name+points
+L. McConkey,2024,RM,ladd-mcconkey,workbook,name+points
+L. McConkey,2025,BR,ladd-mcconkey,workbook,name-only
+L. McCoy,2012,499,lesean-mccoy,workbook,name+points
+L. McCoy,2013,499,lesean-mccoy,workbook,name+points
+L. McCoy,2014,499,lesean-mccoy,workbook,name+points
+L. McCoy,2015,NH,lesean-mccoy,workbook,name+points
+L. McCoy,2016,NH,lesean-mccoy,workbook,name+points
+L. McCoy,2017,Arms,lesean-mccoy,workbook,name+points
+L. McCoy,2018,499,lesean-mccoy,workbook,name+points
+L. McCoy,2018,BB,lesean-mccoy,workbook,name+points
+L. McCoy,2018,CC,lesean-mccoy,workbook,name+points
+L. McCoy,2019,Arms,lesean-mccoy,workbook,name+points
+L. McCoy,2019,BB,lesean-mccoy,workbook,name+points
+L. McCoy,2019,NH,lesean-mccoy,workbook,name+points
+L. McCoy,2019,RM,lesean-mccoy,workbook,name+points
+L. Miller,2014,RM,lamar-miller,workbook,name+points
+L. Miller,2015,Arms,lamar-miller,workbook,name+points
+L. Miller,2015,CC,lamar-miller,workbook,name+points
+L. Miller,2016,499,lamar-miller,workbook,name+points
+L. Miller,2017,NH,lamar-miller,workbook,name+points
+L. Miller,2018,BB,lamar-miller,workbook,name+points
+L. Miller,2018,NH,lamar-miller,workbook,name+points
+L. Murray,2015,Arms,latavius-murray,workbook,name+points (1 of 9 weeks differ)
+L. Murray,2016,Arms,latavius-murray,workbook,name+points
+L. Murray,2017,CC,latavius-murray,workbook,name+points
+L. Murray,2018,499,latavius-murray,workbook,name+points
+L. Murray,2018,NH,latavius-murray,workbook,name+points
+L. Murray,2019,Arms,latavius-murray,workbook,name+points
+L. Murray,2019,NH,latavius-murray,workbook,name+points
+"L. Shenault, Jr.",2020,499,laviska-shenault-jr,workbook,name+points
+L. Thomas,2020,499,logan-thomas,workbook,name+points
+L. Thomas,2021,BR,logan-thomas,workbook,name+points
+L. Thomas,2022,Arms,logan-thomas,workbook,name+points
+L. Thomas,2023,Arms,logan-thomas,workbook,name+points
+L. Tynes,2012,CC,lawerence-tynes,workbook,name+points
+La. Murray,2023,BR,latavius-murray,workbook,name+points
+Le. McCoy,2011,499,lesean-mccoy,workbook,name+points
+Lions,2011,RM,lions-dst,workbook,name+points
+Lions,2014,499,lions-dst,workbook,name+points
+Lions,2017,NH,lions-dst,workbook,name+points
+Lions,2018,BB,lions-dst,workbook,name+points
+Lions,2020,RM,lions-dst,workbook,name+points
+Lions,2023,CC,lions-dst,workbook,name+points
+Lions,2024,BB,lions-dst,workbook,name+points
+Lions,2025,Arms,lions-dst,workbook,name-only
+Lions,2025,CC,lions-dst,workbook,name-only
+Lions,2025,LM,lions-dst,workbook,name-only
+M. Ammendola,2023,499,matt-ammendola,workbook,name+points
+M. Andrews,2019,NH,mark-andrews,workbook,name+points
+M. Andrews,2019,RM,mark-andrews,workbook,name+points
+M. Andrews,2020,BB,mark-andrews,workbook,name+points
+M. Andrews,2020,RM,mark-andrews,workbook,name+points
+M. Andrews,2021,499,mark-andrews,workbook,name+points
+M. Andrews,2021,BB,mark-andrews,workbook,name+points
+M. Andrews,2022,NH,mark-andrews,workbook,name+points
+M. Andrews,2023,BR,mark-andrews,workbook,name+points
+M. Andrews,2024,RM,mark-andrews,workbook,name+points
+M. Andrews,2025,CC,mark-andrews,workbook,name-only
+M. Asiata,2014,499,matt-asiata,workbook,name+points
+M. Austin,2011,RM,miles-austin,workbook,name+points
+M. Ball,2014,BB,montee-ball,workbook,name+points
+M. Bennett,2012,RM,martellus-bennet,workbook,points+close-spelling (Martellus Bennet)
+M. Bennett,2013,NH,martellus-bennet,workbook,points+close-spelling (Martellus Bennet)
+M. Bennett,2014,BB,martellus-bennet,workbook,points+close-spelling (Martellus Bennet)
+M. Bennett,2015,CC,martellus-bennet,workbook,points+close-spelling (Martellus Bennet)
+M. Bennett,2016,499,martellus-bennet,workbook,points+close-spelling (Martellus Bennet)
+M. Breida,2018,BB,matt-breida,workbook,name+points
+M. Breida,2019,499,matt-breida,workbook,name+points
+M. Breida,2020,RM,matt-breida,workbook,name+points
+M. Bryant,2011,499,matt-bryant,workbook,name+points
+M. Bryant,2012,CC,matt-bryant,workbook,name+points
+M. Bryant,2013,CC,matt-bryant,workbook,name+points
+M. Bryant,2014,499,matt-bryant,workbook,name+points
+M. Bryant,2014,Arms,martavis-bryant,workbook,name+points
+M. Bryant,2015,Arms,martavis-bryant,workbook,name+points
+M. Bryant,2015,CC,matt-bryant,workbook,name+points
+M. Bryant,2015,RM,matt-bryant,workbook,name+points
+M. Bryant,2016,CC,matt-bryant,workbook,name+points
+M. Bryant,2016,RM,matt-bryant,workbook,name+points
+M. Bryant,2017,CC,matt-bryant,workbook,name+points
+M. Bryant,2017,RM,martavis-bryant,workbook,name+points
+M. Bryant,2018,NH,matt-bryant,workbook,name+points
+M. Bryant,2018,RM,matt-bryant,workbook,name+points
+M. Bryant,2019,BB,matt-bryant,workbook,name+points
+M. Bryant,2019,CC,matt-bryant,workbook,name+points
+M. Bush,2011,499,michael-bush,workbook,name+points
+M. Bush,2012,499,michael-bush,workbook,name+points
+M. Callaway,2021,CC,marquez-callaway,workbook,name+points
+M. Carter,2021,NH,michael-carter,workbook,name+points
+M. Carter,2022,RM,michael-carter,workbook,name+points
+M. Colston,2011,RM,marques-colston,workbook,name+points
+M. Colston,2012,RM,marques-colston,workbook,name+points
+M. Colston,2013,NH,marques-colston,workbook,name+points
+M. Crabtree,2014,Arms,michael-crabtree,workbook,name+points
+M. Crabtree,2016,NH,michael-crabtree,workbook,name+points
+M. Crabtree,2017,NH,michael-crabtree,workbook,name+points
+M. Crosby,2011,CC,mason-crosby,workbook,name+points
+M. Crosby,2012,CC,mason-crosby,workbook,name+points
+M. Crosby,2012,RM,mason-crosby,workbook,name+points
+M. Crosby,2013,CC,mason-crosby,workbook,name+points
+M. Crosby,2013,RM,mason-crosby,workbook,name+points
+M. Crosby,2014,NH,mason-crosby,workbook,name+points
+M. Crosby,2015,499,mason-crosby,workbook,name+points
+M. Crosby,2015,NH,mason-crosby,workbook,name+points
+M. Crosby,2016,CC,mason-crosby,workbook,name+points
+M. Crosby,2018,NH,mason-crosby,workbook,name+points
+M. Crosby,2019,CC,mason-crosby,workbook,name+points
+M. Crosby,2020,NH,mason-crosby,workbook,name+points
+M. Crosby,2020,RM,mason-crosby,workbook,name+points
+M. Crosby,2021,BB,mason-crosby,workbook,name+points
+M. Davis,2020,RM,mike-davis,workbook,name+points
+M. Davis,2021,LM,mike-davis,workbook,name+points
+M. Evans,2015,CC,mike-evans,workbook,name+points
+M. Evans,2016,BB,mike-evans,workbook,name+points
+M. Evans,2017,BB,mike-evans,workbook,name+points
+M. Evans,2018,CC,mike-evans,workbook,name+points
+M. Evans,2018,NH,mike-evans,workbook,name+points
+M. Evans,2019,BB,mike-evans,workbook,name+points
+M. Evans,2020,CC,mike-evans,workbook,name+points
+M. Evans,2020,NH,mike-evans,workbook,name+points
+M. Evans,2021,BB,mike-evans,workbook,name+points
+M. Evans,2021,CC,mike-evans,workbook,name+points
+M. Evans,2022,Arms,mike-evans,workbook,name+points
+M. Evans,2023,BB,mike-evans,workbook,name+points
+M. Evans,2024,BR,mike-evans,workbook,name+points
+M. Evans,2024,NH,mike-evans,workbook,name+points
+M. Evans,2025,NH,mike-evans,workbook,name-only
+M. Floyd,2014,499,michael-floyd,workbook,name+points
+M. Forte,2011,RM,matt-forte,workbook,name+points
+M. Forte,2012,499,matt-forte,workbook,name+points
+M. Forte,2013,NH,matt-forte,workbook,name+points
+M. Forte,2014,CC,matt-forte,workbook,name+points
+M. Forte,2015,BB,matt-forte,workbook,name+points
+M. Forte,2016,RM,matt-forte,workbook,name+points
+M. Gallup,2019,RM,michael-gallup,workbook,name+points
+M. Gallup,2020,Arms,michael-gallup,workbook,name+points
+M. Gallup,2020,CC,michael-gallup,workbook,name+points
+M. Gallup,2021,Arms,michael-gallup,workbook,name+points
+M. Gaskin,2020,RM,myles-gaskin,workbook,name+points
+M. Gay,2019,BB,matt-gay,workbook,name+points
+M. Gay,2019,LM,matt-gay,workbook,name+points
+M. Gay,2021,BB,matt-gay,workbook,name+points
+M. Gay,2022,499,matt-gay,workbook,name+points
+M. Gay,2023,499,matt-gay,workbook,name+points
+M. Gay,2023,Arms,matt-gay,workbook,name+points
+M. Gay,2023,NH,matt-gay,workbook,name+points
+M. Gay,2025,BR,matt-gay,workbook,name-only
+M. Gesicki,2020,LM,mike-gesicki,workbook,name+points
+M. Gesicki,2020,RM,mike-gesicki,workbook,name+points
+M. Gesicki,2021,BR,mike-gesicki,workbook,name+points
+M. Gesicki,2022,CC,mike-gesicki,workbook,name+points
+M. Gesicki,2024,RM,mike-gesicki,workbook,name+points
+M. Gillislee,2016,BB,mike-gillislee,workbook,name+points
+M. Gillislee,2017,499,mike-gillislee,workbook,name+points
+M. Gillislee,2017,BB,mike-gillislee,workbook,name+points
+M. Gordon,2016,Arms,melvin-gordon-iii,workbook,name+points
+M. Gordon,2017,BB,melvin-gordon-iii,workbook,name+points
+M. Gordon,2017,CC,melvin-gordon-iii,workbook,name+points
+M. Gordon,2018,BB,melvin-gordon-iii,workbook,name+points
+M. Gordon,2019,Arms,melvin-gordon-iii,workbook,name+points
+M. Gordon,2020,499,melvin-gordon-iii,workbook,name+points
+M. Gordon,2020,LM,melvin-gordon-iii,workbook,name+points
+M. Gordon,2020,RM,melvin-gordon-iii,workbook,name+points
+M. Harrison Jr.,2025,BB,marvin-harrison-jr,workbook,name-only
+"M. Harrison, Jr.",2024,BR,marvin-harrison-jr,workbook,name+points
+M. Ingram,2014,CC,mark-ingram-ii,workbook,name+points
+M. Ingram,2015,CC,mark-ingram-ii,workbook,name+points
+M. Ingram,2015,RM,mark-ingram-ii,workbook,name+points
+M. Ingram,2016,NH,mark-ingram-ii,workbook,name+points
+M. Ingram,2017,499,mark-ingram-ii,workbook,name+points
+M. Ingram,2018,BB,mark-ingram-ii,workbook,name+points
+M. Ingram,2019,499,mark-ingram-ii,workbook,name+points
+M. Jones,2016,Arms,marvin-jones-jr,workbook,name+points
+M. Jones,2016,RM,matt-jones,workbook,name+points
+M. Jones,2019,Arms,marvin-jones-jr,workbook,name+points
+M. Jones,2021,NH,mac-jones,workbook,name+points
+"M. Jones, Jr.",2017,Arms,marvin-jones-jr,workbook,name+points
+"M. Jones, Jr.",2017,RM,marvin-jones-jr,workbook,name+points
+"M. Jones, Jr.",2019,CC,marvin-jones-jr,workbook,name+points
+M. Jones-Drew,2011,RM,maurice-jones-drew,workbook,name+points
+M. Jones-Drew,2012,CC,maurice-jones-drew,workbook,name+points
+M. Jones-Drew,2013,BB,maurice-jones-drew,workbook,name+points
+M. Jones-Drew,2013,CC,maurice-jones-drew,workbook,name+points
+M. Leshoure,2012,Arms,mikel-leshoure,workbook,name+points
+M. Lynch,2011,499,marshawn-lynch,workbook,name+points
+M. Lynch,2011,NH,marshawn-lynch,workbook,name+points
+M. Lynch,2012,Arms,marshawn-lynch,workbook,name+points
+M. Lynch,2013,BB,marshawn-lynch,workbook,name+points
+M. Lynch,2014,BB,marshawn-lynch,workbook,name+points
+M. Lynch,2015,BB,marshawn-lynch,workbook,name+points
+M. Lynch,2017,499,marshawn-lynch,workbook,name+points
+M. Lynch,2017,BB,marshawn-lynch,workbook,name+points
+M. Lynch,2017,CC,marshawn-lynch,workbook,name+points
+M. Lynch,2018,Arms,marshawn-lynch,workbook,name+points
+M. Mack,2018,BB,marlon-mack,workbook,name+points
+M. Mack,2019,LM,marlon-mack,workbook,name+points
+M. Mack,2020,499,marlon-mack,workbook,name+points
+M. Mariota,2016,499,marcus-mariota,workbook,name+points
+M. Mariota,2016,Arms,marcus-mariota,workbook,name+points
+M. Mariota,2017,BB,marcus-mariota,workbook,name+points
+M. Nabers,2024,BB,malik-nabers,workbook,name+points
+M. Nabers,2025,BB,malik-nabers,workbook,name-only
+M. Nugent,2014,RM,mike-nugent,workbook,name+points
+M. Nugent,2016,499,mike-nugent,workbook,name+points
+M. Nugent,2019,NH,mike-nugent,workbook,name+points
+M. Pittman,2021,BR,michael-pittman-jr,workbook,name+points
+M. Pittman,2021,CC,michael-pittman-jr,workbook,name+points
+M. Pittman,2024,Arms,michael-pittman-jr,workbook,name+points
+"M. Pittman, Jr.",2022,CC,michael-pittman-jr,workbook,name+points
+"M. Pittman, Jr.",2022,NH,michael-pittman-jr,workbook,name+points
+"M. Pittman, Jr.",2023,BR,michael-pittman-jr,workbook,name+points
+"M. Pittman, Jr.",2024,CC,michael-pittman-jr,workbook,name+points
+"M. Pittman, Jr.",2025,NH,michael-pittman-jr,workbook,name-only
+M. Prater,2013,CC,matt-prater,workbook,name+points
+M. Prater,2016,499,matt-prater,workbook,name+points
+M. Prater,2017,NH,matt-prater,workbook,name+points
+M. Prater,2017,RM,matt-prater,workbook,name+points
+M. Prater,2018,Arms,matt-prater,workbook,name+points
+M. Prater,2019,CC,matt-prater,workbook,name+points
+M. Prater,2019,LM,matt-prater,workbook,name+points
+M. Prater,2020,BR,matt-prater,workbook,name+points
+M. Prater,2020,LM,matt-prater,workbook,name+points
+M. Prater,2021,NH,matt-prater,workbook,name+points
+M. Prater,2025,BR,matt-prater,workbook,name-only
+M. Ryan,2012,Arms,matt-ryan,workbook,name+points
+M. Ryan,2013,Arms,matt-ryan,workbook,name+points
+M. Ryan,2014,NH,matt-ryan,workbook,name+points
+M. Ryan,2015,RM,matt-ryan,workbook,name+points
+M. Ryan,2016,Arms,matt-ryan,workbook,name+points
+M. Ryan,2018,499,matt-ryan,workbook,name+points
+M. Ryan,2018,CC,matt-ryan,workbook,name+points
+M. Ryan,2019,Arms,matt-ryan,workbook,name+points
+M. Ryan,2021,CC,matt-ryan,workbook,name+points
+M. Sanders,2020,BB,miles-sanders,workbook,name+points
+M. Sanders,2021,LM,miles-sanders,workbook,name+points
+M. Sanders,2021,NH,miles-sanders,workbook,name+points
+M. Sanders,2022,499,miles-sanders,workbook,name+points
+M. Sanders,2023,BR,miles-sanders,workbook,name+points
+M. Sanu,2014,BB,mohamed-sanu,workbook,name+points
+M. Schaub,2011,499,matt-schaub,workbook,name+points
+M. Stafford,2011,NH,matt-stafford,workbook,name+points
+M. Stafford,2012,BB,matt-stafford,workbook,name+points
+M. Stafford,2013,499,matt-stafford,workbook,name+points
+M. Stafford,2014,BB,matt-stafford,workbook,name+points (1 of 9 weeks differ)
+M. Stafford,2016,Arms,matt-stafford,workbook,name+points
+M. Stafford,2017,499,matt-stafford,workbook,name+points
+M. Stafford,2017,Arms,matt-stafford,workbook,name+points
+M. Stafford,2017,NH,matt-stafford,workbook,name+points
+M. Stafford,2019,Arms,matt-stafford,workbook,name+points
+M. Stafford,2020,LM,matt-stafford,workbook,name+points
+M. Stafford,2021,LM,matt-stafford,workbook,name+points
+M. Stafford,2022,NH,matt-stafford,workbook,name+points
+M. Stafford,2025,499,matt-stafford,workbook,name-only
+M. Thomas,2016,NH,michael-thomas,workbook,name+points
+M. Thomas,2017,499,michael-thomas,workbook,name+points
+M. Thomas,2017,RM,michael-thomas,workbook,name+points
+M. Thomas,2018,499,michael-thomas,workbook,name+points
+M. Thomas,2019,BR,michael-thomas,workbook,name+points
+M. Thomas,2020,Arms,michael-thomas,workbook,name+points
+M. Thomas,2022,LM,michael-thomas,workbook,name+points
+M. Trubisky,2018,Arms,mitch-trubisky,workbook,name+points
+M. Trubisky,2020,499,mitch-trubisky,workbook,name+points
+M. Turner,2011,NH,michael-turner,workbook,name+points (1 of 12 weeks differ)
+M. Turner,2012,NH,michael-turner,workbook,name+points
+M. Valdes-Scantling,2019,Arms,marquez-valdes-scantling,workbook,name+points
+M. Valdes-Scantling,2020,RM,marquez-valdes-scantling,workbook,name+points
+M. Valdes-Scantling,2022,BR,marquez-valdes-scantling,workbook,name+points
+M. Vick,2011,CC,mike-vick,workbook,name+points
+M. Vick,2012,CC,mike-vick,workbook,name+points
+M. Vick,2013,499,mike-vick,workbook,name+points
+M. Wallace,2011,499,mike-wallace,workbook,name+points
+M. Wallace,2012,499,mike-wallace,workbook,name+points
+M. Wallace,2014,499,mike-wallace,workbook,name+points
+M. Walton,2019,BB,mark-walton,workbook,name+points
+M. Williams,2012,CC,mike-t-williams,workbook,name+points
+M. Williams,2019,499,mike-williams,workbook,name+points
+M. Williams,2019,NH,mike-williams,workbook,name+points
+M. Williams,2020,Arms,mike-williams,workbook,name+points
+M. Williams,2020,RM,mike-williams,workbook,name+points
+M. Williams,2021,RM,mike-williams,workbook,name+points
+M. Williams,2022,LM,mike-williams,workbook,name+points
+M. Willis,2022,RM,malik-willis,workbook,name+points
+M. Wright,2024,499,matthew-wright,workbook,name+points
+M.. Crabtree,2016,CC,michael-crabtree,workbook,name+points
+M.Crabtree,2015,NH,michael-crabtree,workbook,name+points
+M.Gaskin,2021,LM,myles-gaskin,workbook,name+points
+M.Gay,2021,499,matt-gay,workbook,name+points
+Mar. Brown,2019,Arms,marquise-brown,workbook,name+points
+Mar. Brown,2020,BB,marquise-brown,workbook,name+points
+Mar. Brown,2021,NH,marquise-brown,workbook,name+points
+Mar. Brown,2022,BB,marquise-brown,workbook,name+points
+Mar. Brown,2022,RM,marquise-brown,workbook,name+points
+Mar. Brown,2025,NH,marquise-brown,workbook,name-only
+Mar. Jones,2021,RM,marvin-jones-jr,workbook,name+points
+N. Agholor,2017,499,nelson-agholor,workbook,name+points
+N. Agholor,2019,NH,nelson-agholor,workbook,name+points
+N. Agholor,2020,Arms,nelson-agholor,workbook,name+points
+N. Chubb,2018,NH,nick-chubb,workbook,name+points
+N. Chubb,2019,NH,nick-chubb,workbook,name+points
+N. Chubb,2020,CC,nick-chubb,workbook,name+points
+N. Chubb,2020,RM,nick-chubb,workbook,name+points
+N. Chubb,2021,CC,nick-chubb,workbook,name+points
+N. Chubb,2022,CC,nick-chubb,workbook,name+points
+N. Chubb,2023,CC,nick-chubb,workbook,name+points
+N. Chubb,2024,CC,nick-chubb,workbook,name+points
+N. Collins,2023,BB,nico-collins,workbook,name+points
+N. Collins,2024,CC,nico-collins,workbook,name+points
+N. Collins,2025,RM,nico-collins,workbook,name-only
+N. Fant,2020,BR,noah-fant,workbook,name+points
+N. Fant,2021,Arms,noah-fant,workbook,name+points
+N. Foles,2014,Arms,nick-foles,workbook,name+points
+N. Foles,2020,BR,nick-foles,workbook,name+points
+N. Folk,2013,RM,nick-folk,workbook,name+points
+N. Folk,2015,BB,nick-folk,workbook,name+points
+N. Folk,2021,Arms,nick-folk,workbook,name+points
+N. Folk,2021,NH,nick-folk,workbook,name+points
+N. Folk,2022,BB,nick-folk,workbook,name+points
+N. Folk,2022,CC,nick-folk,workbook,name+points
+N. Folk,2022,NH,nick-folk,workbook,name+points
+N. Folk,2023,499,nick-folk,workbook,name+points
+N. Folk,2024,LM,nick-folk,workbook,name+points
+N. Harris,2021,Arms,najee-harris,workbook,name+points
+N. Harris,2022,Arms,najee-harris,workbook,name+points
+N. Harris,2023,Arms,najee-harris,workbook,name+points
+N. Harris,2024,Arms,najee-harris,workbook,name+points
+N. Harris,2024,BB,najee-harris,workbook,name+points
+N. Harris,2024,RM,najee-harris,workbook,name+points
+N. Hines,2020,499,nyheim-hines,workbook,name+points
+N. Hines,2020,Arms,nyheim-hines,workbook,name+points
+N. Kaeding,2011,RM,nate-kaeding,workbook,name+points
+N. Novak,2013,NH,nick-novak,workbook,name+points
+N. Novak,2013,RM,nick-novak,workbook,name+points
+N. Novak,2014,RM,nick-novak,workbook,name+points
+N. Pauls,2014,NH,niles-paul,workbook,points+close-spelling (Niles Paul)
+N. Washington,2013,Arms,nate-washington,workbook,name+points
+N. Westbrook-Ikhine,2024,499,nick-westbrook-ikhine,workbook,name+points
+"O. Beckham, Jr.",2015,RM,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2016,RM,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2017,499,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2017,RM,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2018,499,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2018,CC,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2019,499,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2019,LM,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2020,BR,odell-beckham-jr,workbook,name+points
+"O. Beckham, Jr.",2021,LM,odell-beckham-jr,workbook,name+points
+O. Daniels,2011,NH,owen-daniels,workbook,name+points
+O. Daniels,2012,RM,owen-daniels,workbook,name+points
+O. Daniels,2013,BB,owen-daniels,workbook,name+points
+O. Darkwa,2017,RM,orleans-darkwa,workbook,name+points
+P. Barber,2019,Arms,peyton-barber,workbook,name+points
+P. Barber,2020,499,peyton-barber,workbook,name+points
+P. Dawson,2012,RM,phil-dawson,workbook,name+points
+P. Dawson,2014,Arms,phil-dawson,workbook,name+points
+P. Dawson,2017,BB,phil-dawson,workbook,name+points
+P. Dorsett,2019,CC,phillip-dorsett,workbook,name+points
+P. Freiermuth,2021,BR,pat-freiermuth,workbook,name+points
+P. Freiermuth,2021,NH,pat-freiermuth,workbook,name+points
+P. Freiermuth,2022,BR,pat-freiermuth,workbook,name+points
+P. Freiermuth,2022,RM,pat-freiermuth,workbook,name+points
+P. Freiermuth,2023,499,pat-freiermuth,workbook,name+points
+P. Freiermuth,2024,LM,pat-freiermuth,workbook,name+points
+P. Garcon,2011,NH,pierre-garcon,workbook,name+points
+P. Garcon,2013,CC,pierre-garcon,workbook,name+points
+P. Garcon,2014,BB,pierre-garcon,workbook,name+points
+P. Harvin,2011,CC,percy-harvin,workbook,name+points
+P. Harvin,2012,499,percy-harvin,workbook,name+points
+P. Hillis,2011,499,peyton-hillis,workbook,name+points
+P. Hillis,2013,Arms,peyton-hillis,workbook,name+points
+P. Lindsay,2018,NH,phillip-lindsay,workbook,name+points
+P. Lindsay,2019,BB,phillip-lindsay,workbook,name+points
+P. Lindsay,2019,NH,phillip-lindsay,workbook,name+points
+P. Mahomes,2018,BB,patrick-mahomes,workbook,name+points
+P. Mahomes,2019,BB,patrick-mahomes,workbook,name+points
+P. Mahomes,2020,BB,patrick-mahomes,workbook,name+points
+P. Mahomes,2021,BB,patrick-mahomes,workbook,name+points
+P. Mahomes,2022,BB,patrick-mahomes,workbook,name+points
+P. Mahomes,2023,BB,patrick-mahomes,workbook,name+points
+P. Mahomes,2024,BB,patrick-mahomes,workbook,name+points
+P. Mahomes,2024,BR,patrick-mahomes,workbook,name+points
+P. Mahomes,2025,BR,patrick-mahomes,workbook,name-only
+P. Manning,2012,Arms,peyton-manning,workbook,name+points
+P. Manning,2013,Arms,peyton-manning,workbook,name+points
+P. Manning,2014,Arms,peyton-manning,workbook,name+points
+P. Manning,2015,Arms,peyton-manning,workbook,name+points
+P. Manning,2015,BB,peyton-manning,workbook,name+points
+P. Nacua,2023,Arms,puka-nacua,workbook,name+points
+P. Nacua,2024,Arms,puka-nacua,workbook,name+points
+P. Nacua,2025,Arms,puka-nacua,workbook,name-only
+P. Rivers,2011,CC,philip-rivers,workbook,name+points
+P. Rivers,2013,CC,philip-rivers,workbook,name+points
+P. Rivers,2013,RM,philip-rivers,workbook,name+points
+P. Rivers,2014,499,philip-rivers,workbook,name+points
+P. Rivers,2015,BB,philip-rivers,workbook,name+points
+P. Rivers,2015,CC,philip-rivers,workbook,name+points
+P. Rivers,2016,BB,philip-rivers,workbook,name+points
+P. Rivers,2017,499,philip-rivers,workbook,name+points
+P. Rivers,2018,NH,philip-rivers,workbook,name+points
+P. Rivers,2019,Arms,philip-rivers,workbook,name+points
+P. Rivers,2019,CC,philip-rivers,workbook,name+points
+P.Rivers,2018,Arms,philip-rivers,workbook,name+points
+Packers,2011,499,packers-dst,workbook,name+points
+Packers,2012,499,packers-dst,workbook,name+points
+Packers,2012,CC,packers-dst,workbook,name+points
+Packers,2014,Arms,packers-dst,workbook,name+points
+Packers,2015,499,packers-dst,workbook,name+points
+Packers,2015,CC,packers-dst,workbook,name+points
+Packers,2017,RM,packers-dst,workbook,name+points
+Packers,2018,Arms,packers-dst,workbook,name+points
+Packers,2019,BB,packers-dst,workbook,name+points
+Packers,2019,CC,packers-dst,workbook,name+points
+Packers,2019,NH,packers-dst,workbook,name+points
+Packers,2019,RM,packers-dst,workbook,name+points
+Packers,2020,499,packers-dst,workbook,name+points
+Packers,2021,CC,packers-dst,workbook,name+points
+Packers,2022,LM,packers-dst,workbook,name+points
+Packers,2023,BB,packers-dst,workbook,name+points
+Packers,2023,RM,packers-dst,workbook,name+points
+Packers,2024,Arms,packers-dst,workbook,name+points
+Packers,2025,LM,packers-dst,workbook,name-only
+Packers,2025,NH,packers-dst,workbook,name-only
+Panthers,2013,499,panthers-dst,workbook,name+points
+Panthers,2013,RM,panthers-dst,workbook,name+points
+Panthers,2015,BB,panthers-dst,workbook,name+points
+Panthers,2015,CC,panthers-dst,workbook,name+points
+Panthers,2016,BB,panthers-dst,workbook,name+points
+Panthers,2016,CC,panthers-dst,workbook,name+points
+Panthers,2017,Arms,panthers-dst,workbook,name+points
+Panthers,2018,Arms,panthers-dst,workbook,name+points
+Panthers,2018,CC,panthers-dst,workbook,name+points
+Panthers,2019,499,panthers-dst,workbook,name+points
+Panthers,2019,BR,panthers-dst,workbook,name+points
+Panthers,2019,NH,panthers-dst,workbook,name+points
+Panthers,2020,499,panthers-dst,workbook,name+points
+Panthers,2021,NH,panthers-dst,workbook,name+points
+Panthers,2022,RM,panthers-dst,workbook,name+points
+Panthers,2023,BB,panthers-dst,workbook,name+points
+Panthers,2025,BB,panthers-dst,workbook,name-only
+Panthers,2025,BR,panthers-dst,workbook,name-only
+Patriots,2011,499,patriots-dst,workbook,name+points
+Patriots,2011,CC,patriots-dst,workbook,name+points
+Patriots,2012,CC,patriots-dst,workbook,name+points
+Patriots,2013,499,patriots-dst,workbook,name+points
+Patriots,2014,RM,patriots-dst,workbook,name+points
+Patriots,2015,RM,patriots-dst,workbook,name+points
+Patriots,2016,499,patriots-dst,workbook,name+points
+Patriots,2016,Arms,patriots-dst,workbook,name+points
+Patriots,2016,BB,patriots-dst,workbook,name+points
+Patriots,2016,RM,patriots-dst,workbook,name+points
+Patriots,2017,BB,patriots-dst,workbook,name+points
+Patriots,2017,RM,patriots-dst,workbook,name+points
+Patriots,2018,BB,patriots-dst,workbook,name+points
+Patriots,2018,NH,patriots-dst,workbook,name+points
+Patriots,2019,BB,patriots-dst,workbook,name+points
+Patriots,2020,499,patriots-dst,workbook,name+points
+Patriots,2020,Arms,patriots-dst,workbook,name+points
+Patriots,2021,499,patriots-dst,workbook,name+points
+Patriots,2021,CC,patriots-dst,workbook,name+points
+Patriots,2022,BB,patriots-dst,workbook,name+points
+Patriots,2022,NH,patriots-dst,workbook,name+points
+Patriots,2022,RM,patriots-dst,workbook,name+points
+Patriots,2023,BB,patriots-dst,workbook,name+points
+Patriots,2023,NH,patriots-dst,workbook,name+points
+Patriots,2025,Arms,patriots-dst,workbook,name-only
+Patriots,2025,CC,patriots-dst,workbook,name-only
+Patriots,2025,RM,patriots-dst,workbook,name-only
+Q. Johnston,2025,RM,quentin-johnston,workbook,name-only
+R. Aguayo,2016,RM,roberto-aguayo,workbook,name+points
+R. Anderson,2017,RM,robbie-anderson,workbook,name+points
+R. Anderson,2019,499,robbie-anderson,workbook,name+points
+R. Anderson,2020,LM,robbie-anderson,workbook,name+points
+R. Anderson,2020,RM,robbie-anderson,workbook,name+points
+R. Anderson,2022,NH,robbie-anderson,workbook,name+points
+R. Blankenship,2020,BB,rodrigo-blankeship,workbook,points+close-spelling (Rodrigo Blankeship)
+R. Blankenship,2021,LM,rodrigo-blankeship,workbook,points+close-spelling (Rodrigo Blankeship)
+R. Bullock,2020,499,randy-bullock,workbook,name+points
+R. Burkhead,2017,499,rex-burkhead,workbook,name+points
+R. Burkhead,2018,499,rex-burkhead,workbook,name+points
+R. Bush,2011,CC,reggie-bush,workbook,name+points
+R. Bush,2012,Arms,reggie-bush,workbook,name+points
+R. Bush,2013,499,reggie-bush,workbook,name+points
+R. Bush,2014,BB,reggie-bush,workbook,name+points
+R. Cobb,2012,NH,randall-cobb,workbook,name+points
+R. Cobb,2013,NH,randall-cobb,workbook,name+points
+R. Cobb,2014,NH,randall-cobb,workbook,name+points
+R. Cobb,2015,NH,randall-cobb,workbook,name+points
+R. Cobb,2016,Arms,randall-cobb,workbook,name+points
+R. Cooper,2013,CC,riley-cooper,workbook,name+points
+R. Doubs,2023,RM,romeo-doubs,workbook,name+points
+R. Doubs,2024,RM,romeo-doubs,workbook,name+points
+R. Dowdle,2024,LM,rico-dowdle,workbook,name+points
+R. Dowdle,2024,RM,rico-dowdle,workbook,name+points
+R. Dowdle,2025,Arms,rico-dowdle,workbook,name-only
+R. Fitzpatrick,2018,Arms,ryan-fitzpatrick,workbook,name+points
+R. Freeman,2018,499,royce-freeman,workbook,name+points
+R. Gould,2012,Arms,robbie-gould,workbook,name+points
+R. Gould,2013,RM,robbie-gould,workbook,name+points
+R. Gould,2015,NH,robbie-gould,workbook,name+points
+R. Gould,2018,NH,robbie-gould,workbook,name+points
+R. Gould,2021,CC,robbie-gould,workbook,name+points
+R. Gould,2022,CC,robbie-gould,workbook,name+points
+R. Griffin,2012,NH,robert-griffin-iii,workbook,name+points
+R. Griffin,2013,NH,robert-griffin-iii,workbook,name+points
+R. Griffin,2019,RM,ryan-griffin,workbook,name+points
+R. Gronkowski,2011,CC,rob-gronkowski,workbook,name+points
+R. Gronkowski,2012,CC,rob-gronkowski,workbook,name+points
+R. Gronkowski,2013,Arms,rob-gronkowski,workbook,name+points
+R. Gronkowski,2014,Arms,rob-gronkowski,workbook,name+points
+R. Gronkowski,2015,RM,rob-gronkowski,workbook,name+points
+R. Gronkowski,2016,RM,rob-gronkowski,workbook,name+points
+R. Gronkowski,2017,BB,rob-gronkowski,workbook,name+points
+R. Gronkowski,2017,RM,rob-gronkowski,workbook,name+points
+R. Gronkowski,2018,BB,rob-gronkowski,workbook,name+points
+R. Gronkowski,2020,BR,rob-gronkowski,workbook,name+points
+R. Gronkowski,2020,NH,rob-gronkowski,workbook,name+points
+R. Gronkowski,2021,NH,rob-gronkowski,workbook,name+points
+R. Higgins,2020,499,rashard-higgins,workbook,name+points
+R. Hillman,2014,499,ronnie-hillman,workbook,name+points
+R. Jennings,2013,Arms,rashad-jennings,workbook,name+points
+R. Jennings,2014,BB,rashad-jennings,workbook,name+points
+R. Jennings,2014,NH,rashad-jennings,workbook,name+points
+R. Jones,2020,BR,ronald-jones-ii,workbook,name+points
+R. Jones II,2019,BR,ronald-jones-ii,workbook,name+points
+R. Kelley,2016,Arms,rob-kelley,workbook,name+points
+R. Mathews,2012,Arms,ryan-matthews,workbook,points+close-spelling (Ryan Matthews)
+R. Mathews,2013,499,ryan-matthews,workbook,points+close-spelling (Ryan Matthews)
+R. Mendenhall,2011,499,rashard-mendenhall,workbook,name+points
+R. Moore,2021,CC,rondale-moore,workbook,name+points
+R. Moore,2022,RM,rondale-moore,workbook,name+points
+R. Mostert,2020,BB,raheem-mostert,workbook,name+points
+R. Mostert,2020,LM,raheem-mostert,workbook,name+points
+R. Mostert,2021,499,raheem-mostert,workbook,name+points
+R. Mostert,2022,BR,raheem-mostert,workbook,name+points
+R. Mostert,2022,LM,raheem-mostert,workbook,name+points
+R. Mostert,2023,499,raheem-mostert,workbook,name+points
+R. Mostert,2024,BR,raheem-mostert,workbook,name+points
+R. Odunze,2024,LM,rome-odunze,workbook,name+points
+R. Odunze,2025,LM,rome-odunze,workbook,name-only
+R. Penny,2022,BB,rashaad-penny,workbook,name+points
+R. Rice,2011,NH,ray-rice,workbook,name+points
+R. Rice,2012,NH,ray-rice,workbook,name+points
+R. Rice,2013,NH,ray-rice,workbook,name+points
+R. Rice,2023,499,rashee-rice,workbook,name+points
+R. Rice,2023,BB,rashee-rice,workbook,name+points
+R. Rice,2024,Arms,rashee-rice,workbook,name+points
+R. Rice,2025,499,rashee-rice,workbook,name-only
+R. Rodgers,2015,Arms,richard-rodgers,workbook,name+points
+R. Shaheed,2024,CC,rashid-shaheed,workbook,name+points
+R. Stevenson,2022,BB,rhamondre-stevenson,workbook,name+points
+R. Stevenson,2022,RM,rhamondre-stevenson,workbook,name+points
+R. Stevenson,2023,LM,rhamondre-stevenson,workbook,name+points
+R. Stevenson,2023,NH,rhamondre-stevenson,workbook,name+points
+R. Stevenson,2024,BR,rhamondre-stevenson,workbook,name+points
+R. Stevenson,2025,BB,rhamondre-stevenson,workbook,name-only
+R. Succop,2011,RM,ryan-succop,workbook,name+points
+R. Succop,2013,499,ryan-succop,workbook,name+points
+R. Succop,2017,NH,ryan-succop,workbook,name+points
+R. Succop,2018,499,ryan-succop,workbook,name+points
+R. Succop,2020,Arms,ryan-succop,workbook,name+points
+R. Succop,2021,Arms,ryan-succop,workbook,name+points
+R. Succop,2022,CC,ryan-succop,workbook,name+points
+R. Succop,2022,NH,ryan-succop,workbook,name+points
+R. Succop,2022,RM,ryan-succop,workbook,name+points
+R. Tannehill,2015,Arms,ryan-tannehill,workbook,name+points
+R. Tannehill,2019,Arms,ryan-tannehill,workbook,name+points
+R. Tannehill,2020,Arms,ryan-tannehill,workbook,name+points
+R. Tannehill,2020,NH,ryan-tannehill,workbook,name+points
+R. Tonyan,2020,Arms,robert-tonyan,workbook,name+points
+R. Tonyan,2020,RM,robert-tonyan,workbook,name+points
+R. Tonyan,2021,499,robert-tonyan,workbook,name+points
+R. Tonyan,2021,Arms,robert-tonyan,workbook,name+points
+R. Wayne,2011,CC,reggie-wayne,workbook,name+points
+R. Wayne,2012,RM,reggie-wayne,workbook,name+points
+R. Wayne,2013,499,reggie-wayne,workbook,name+points
+R. Wayne,2014,BB,reggie-wayne,workbook,name+points
+R. Wayne,2014,RM,reggie-wayne,workbook,name+points
+R. White,2011,RM,roddy-white,workbook,name+points
+R. White,2012,NH,roddy-white,workbook,name+points
+R. White,2014,499,roddy-white,workbook,name+points
+R. White,2023,CC,rachaad-white,workbook,name+points
+R. White,2023,NH,rachaad-white,workbook,name+points
+R. White,2024,BB,rachaad-white,workbook,name+points
+R. White,2025,BB,rachaad-white,workbook,name-only
+R. White,2025,CC,rachaad-white,workbook,name-only
+R. Wilson,2013,BB,russell-wilson,workbook,name+points
+R. Wilson,2014,499,russell-wilson,workbook,name+points
+R. Wilson,2015,BB,russell-wilson,workbook,name+points
+R. Wilson,2016,499,russell-wilson,workbook,name+points
+R. Wilson,2016,Arms,russell-wilson,workbook,name+points
+R. Wilson,2017,499,russell-wilson,workbook,name+points
+R. Wilson,2017,BB,russell-wilson,workbook,name+points
+R. Wilson,2017,CC,russell-wilson,workbook,name+points
+R. Wilson,2019,NH,russell-wilson,workbook,name+points
+R. Wilson,2019,RM,russell-wilson,workbook,name+points
+R. Wilson,2020,BR,russell-wilson,workbook,name+points
+R. Wilson,2021,BR,russell-wilson,workbook,name+points
+R. Wilson,2021,CC,russell-wilson,workbook,name+points
+R. Wilson,2022,CC,russell-wilson,workbook,name+points
+R. Wilson,2023,BR,russell-wilson,workbook,name+points
+R. Woods,2017,CC,robert-woods,workbook,name+points
+R. Woods,2018,RM,robert-woods,workbook,name+points
+R. Woods,2019,Arms,robert-woods,workbook,name+points
+R. Woods,2019,CC,robert-woods,workbook,name+points
+R. Woods,2020,BR,robert-woods,workbook,name+points
+R. Woods,2021,BB,robert-woods,workbook,name+points
+Raiders,2013,BB,raiders-dst,workbook,name+points
+Raiders,2017,RM,raiders-dst,workbook,name+points
+Raiders,2020,RM,raiders-dst,workbook,name+points
+Raiders,2021,499,raiders-dst,workbook,name+points
+Raiders,2022,RM,raiders-dst,workbook,name+points
+Raiders,2023,499,raiders-dst,workbook,name+points
+Raiders,2023,CC,raiders-dst,workbook,name+points
+Raiders,2024,RM,raiders-dst,workbook,name+points
+Raiders,2025,BB,raiders-dst,workbook,name-only
+Rams,2012,499,rams-dst,workbook,name+points
+Rams,2013,NH,rams-dst,workbook,name+points
+Rams,2015,NH,rams-dst,workbook,name+points
+Rams,2016,499,rams-dst,workbook,name+points
+Rams,2016,CC,rams-dst,workbook,name+points
+Rams,2017,499,rams-dst,workbook,name+points
+Rams,2017,CC,rams-dst,workbook,name+points
+Rams,2017,RM,rams-dst,workbook,name+points
+Rams,2018,499,rams-dst,workbook,name+points
+Rams,2018,CC,rams-dst,workbook,name+points
+Rams,2018,NH,rams-dst,workbook,name+points
+Rams,2019,LM,rams-dst,workbook,name+points
+Rams,2020,Arms,rams-dst,workbook,name+points
+Rams,2020,NH,rams-dst,workbook,name+points
+Rams,2020,RM,rams-dst,workbook,name+points
+Rams,2021,Arms,rams-dst,workbook,name+points
+Rams,2022,CC,rams-dst,workbook,name+points
+Rams,2023,CC,rams-dst,workbook,name+points
+Rams,2023,RM,rams-dst,workbook,name+points
+Rams,2024,Arms,rams-dst,workbook,name+points
+Rams,2025,499,rams-dst,workbook,name-only
+Rams,2025,BB,rams-dst,workbook,name-only
+Rams,2025,BR,rams-dst,workbook,name-only
+Ravens,2011,NH,ravens-dst,workbook,name+points
+Ravens,2012,NH,ravens-dst,workbook,name+points
+Ravens,2013,NH,ravens-dst,workbook,name+points
+Ravens,2014,RM,ravens-dst,workbook,name+points
+Ravens,2015,499,ravens-dst,workbook,name+points
+Ravens,2015,RM,ravens-dst,workbook,name+points
+Ravens,2016,RM,ravens-dst,workbook,name+points
+Ravens,2017,499,ravens-dst,workbook,name+points
+Ravens,2017,Arms,ravens-dst,workbook,name+points
+Ravens,2017,NH,ravens-dst,workbook,name+points
+Ravens,2018,BB,ravens-dst,workbook,name+points
+Ravens,2018,CC,ravens-dst,workbook,name+points
+Ravens,2019,BB,ravens-dst,workbook,name+points
+Ravens,2019,CC,ravens-dst,workbook,name+points
+Ravens,2019,NH,ravens-dst,workbook,name+points
+Ravens,2020,Arms,ravens-dst,workbook,name+points
+Ravens,2020,NH,ravens-dst,workbook,name+points
+Ravens,2021,BR,ravens-dst,workbook,name+points
+Ravens,2022,499,ravens-dst,workbook,name+points
+Ravens,2022,BB,ravens-dst,workbook,name+points
+Ravens,2022,BR,ravens-dst,workbook,name+points
+Ravens,2023,499,ravens-dst,workbook,name+points
+Ravens,2023,BB,ravens-dst,workbook,name+points
+Ravens,2023,BR,ravens-dst,workbook,name+points
+Ravens,2023,RM,ravens-dst,workbook,name+points
+Ravens,2024,Arms,ravens-dst,workbook,name+points
+Ravens,2024,LM,ravens-dst,workbook,name+points
+Ravens,2025,BR,ravens-dst,workbook,name-only
+Redskins,2018,499,commanders-dst,workbook,name+points
+Redskins,2019,Arms,commanders-dst,workbook,name+points
+S Smith,2014,BB,steve-smith-sr,workbook,name+points
+S. Barkley,2018,CC,saquon-barkley,workbook,name+points
+S. Barkley,2019,CC,saquon-barkley,workbook,name+points
+S. Barkley,2020,CC,saquon-barkley,workbook,name+points
+S. Barkley,2021,499,saquon-barkley,workbook,name+points
+S. Barkley,2022,499,saquon-barkley,workbook,name+points
+S. Barkley,2023,499,saquon-barkley,workbook,name+points
+S. Barkley,2024,499,saquon-barkley,workbook,name+points
+S. Barkley,2025,499,saquon-barkley,workbook,name-only
+S. Bradford,2015,499,sam-bradford,workbook,name+points
+S. Chandler,2012,Arms,scott-chandler,workbook,name+points
+S. Chandler,2015,NH,scott-chandler,workbook,name+points
+S. Darnold,2019,CC,sam-darnold,workbook,name+points
+S. Darnold,2024,CC,sam-darnold,workbook,name+points
+S. Diggs,2016,499,stefon-diggs,workbook,name+points
+S. Diggs,2017,BB,stefon-diggs,workbook,name+points
+S. Diggs,2017,RM,stefon-diggs,workbook,name+points
+S. Diggs,2018,BB,stefon-diggs,workbook,name+points
+S. Diggs,2019,LM,stefon-diggs,workbook,name+points
+S. Diggs,2020,LM,stefon-diggs,workbook,name+points
+S. Diggs,2021,LM,stefon-diggs,workbook,name+points
+S. Diggs,2022,Arms,stefon-diggs,workbook,name+points
+S. Diggs,2023,Arms,stefon-diggs,workbook,name+points
+S. Diggs,2024,Arms,stefon-diggs,workbook,name+points
+S. Diggs,2025,BB,stefon-diggs,workbook,name-only
+S. Ficken,2018,Arms,sam-ficken,workbook,name+points
+S. Gostkowski,2011,CC,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2012,Arms,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2013,Arms,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2014,499,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2014,RM,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2015,Arms,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2016,BB,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2017,Arms,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2018,499,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2018,CC,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2019,LM,stephen-gostkowski,workbook,name+points
+S. Gostkowski,2020,BR,stephen-gostkowski,workbook,name+points
+S. Graham,2012,499,shayne-graham,workbook,name+points
+S. Graham,2012,Arms,shayne-graham,workbook,name+points
+S. Greene,2012,BB,shonn-greene,workbook,name+points
+S. Hauschka,2013,Arms,steven-hauschka,workbook,name+points
+S. Hauschka,2014,Arms,steven-hauschka,workbook,name+points
+S. Hauschka,2015,BB,steven-hauschka,workbook,name+points
+S. Hauschka,2015,RM,steven-hauschka,workbook,name+points
+S. Hauschka,2016,BB,steven-hauschka,workbook,name+points
+S. Hauschka,2017,Arms,steven-hauschka,workbook,name+points
+S. Holmes,2011,NH,santonio-holmes,workbook,name+points
+S. Holmes,2012,499,santonio-holmes,workbook,name+points
+S. Howell,2023,CC,sam-howell,workbook,name+points
+S. Howell,2023,RM,sam-howell,workbook,name+points
+S. Jackson,2012,BB,steven-jackson,workbook,name+points
+S. Jackson,2013,BB,steven-jackson,workbook,name+points
+S. Janikowski,2011,499,sebastian-janikowski,workbook,name+points
+S. Janikowski,2012,NH,sebastian-janikowski,workbook,name+points
+S. Janikowski,2016,CC,sebastian-janikowski,workbook,name+points
+S. Johnson,2011,499,stevie-johnson,workbook,name+points
+S. Johnson,2015,BB,stevie-johnson,workbook,name+points
+S. LaPorta,2023,BR,sam-laporta,workbook,name+points
+S. LaPorta,2023,NH,sam-laporta,workbook,name+points
+S. LaPorta,2024,BR,sam-laporta,workbook,name+points
+S. LaPorta,2024,CC,sam-laporta,workbook,name+points
+S. LaPorta,2025,LM,sam-laporta,workbook,name-only
+S. Michel,2018,499,sony-michel,workbook,name+points
+S. Michel,2019,499,sony-michel,workbook,name+points
+S. Michel,2020,499,sony-michel,workbook,name+points
+S. Michel,2021,BB,sony-michel,workbook,name+points
+S. Moore,2023,BR,skyy-moore,workbook,name+points
+S. Perine,2017,NH,samaje-perine,workbook,name+points
+S. Ridley,2012,499,stevan-ridley,workbook,name+points
+S. Ridley,2013,499,stevan-ridley,workbook,name+points
+S. Ridley,2013,Arms,stevan-ridley,workbook,name+points
+S. Ridley,2014,CC,stevan-ridley,workbook,name+points
+S. Shepard,2016,Arms,sterling-shepard,workbook,name+points
+S. Shepard,2021,499,sterling-shepard,workbook,name+points
+S. Smith,2011,CC,steve-smith-sr,workbook,name+points
+S. Smith,2012,NH,steve-smith-sr,workbook,name+points
+S. Smith,2014,499,steve-smith-sr,workbook,name+points
+S. Smith,2015,Arms,steve-smith-sr,workbook,name+points
+S. Suisham,2012,NH,shaun-suisham,workbook,name+points
+S. Vereen,2013,RM,shane-vereen,workbook,name+points
+S. Vereen,2014,Arms,shane-vereen,workbook,name+points
+S. Ware,2015,499,spencer-ware,workbook,name+points
+S. Ware,2016,499,spencer-ware,workbook,name+points
+S. Ware,2016,BB,spencer-ware,workbook,name+points
+S. Ware,2016,CC,spencer-ware,workbook,name+points
+S. Ware,2018,BB,spencer-ware,workbook,name+points
+S. Watkins,2014,499,sammy-watkins,workbook,name+points
+S. Watkins,2018,NH,sammy-watkins,workbook,name+points
+S. Watkins,2019,BB,sammy-watkins,workbook,name+points
+S.Janikowski,2013,BB,sebastian-janikowski,workbook,name+points
+Saints,2011,RM,saints-dst,workbook,name+points
+Saints,2013,NH,saints-dst,workbook,name+points
+Saints,2018,NH,saints-dst,workbook,name+points
+Saints,2019,CC,saints-dst,workbook,name+points
+Saints,2019,RM,saints-dst,workbook,name+points
+Saints,2020,BB,saints-dst,workbook,name+points
+Saints,2021,BB,saints-dst,workbook,name+points
+Saints,2021,CC,saints-dst,workbook,name+points
+Saints,2021,RM,saints-dst,workbook,name+points
+Saints,2022,CC,saints-dst,workbook,name+points
+Saints,2022,RM,saints-dst,workbook,name+points
+Saints,2023,LM,saints-dst,workbook,name+points
+Saints,2024,499,saints-dst,workbook,name+points
+Saints,2024,BB,saints-dst,workbook,name+points
+Seahawks,2012,BB,seahawks-dst,workbook,name+points
+Seahawks,2013,Arms,seahawks-dst,workbook,name+points
+Seahawks,2014,Arms,seahawks-dst,workbook,name+points
+Seahawks,2015,Arms,seahawks-dst,workbook,name+points
+Seahawks,2016,CC,seahawks-dst,workbook,name+points
+Seahawks,2017,CC,seahawks-dst,workbook,name+points
+Seahawks,2018,BB,seahawks-dst,workbook,name+points
+Seahawks,2020,BB,seahawks-dst,workbook,name+points
+Seahawks,2022,499,seahawks-dst,workbook,name+points
+Seahawks,2023,499,seahawks-dst,workbook,name+points
+Seahawks,2024,499,seahawks-dst,workbook,name+points
+Seahawks,2024,BB,seahawks-dst,workbook,name+points
+Seahawks,2025,499,seahawks-dst,workbook,name-only
+St. Jackson,2011,CC,steven-jackson,workbook,name+points
+Steelers,2011,NH,steelers-dst,workbook,name+points
+Steelers,2012,499,steelers-dst,workbook,name+points
+Steelers,2013,CC,steelers-dst,workbook,name+points
+Steelers,2014,CC,steelers-dst,workbook,name+points
+Steelers,2017,Arms,steelers-dst,workbook,name+points
+Steelers,2017,NH,steelers-dst,workbook,name+points
+Steelers,2018,Arms,steelers-dst,workbook,name+points
+Steelers,2018,RM,steelers-dst,workbook,name+points
+Steelers,2019,NH,steelers-dst,workbook,name+points
+Steelers,2020,CC,steelers-dst,workbook,name+points
+Steelers,2021,Arms,steelers-dst,workbook,name+points
+Steelers,2021,RM,steelers-dst,workbook,name+points
+Steelers,2022,NH,steelers-dst,workbook,name+points
+Steelers,2022,RM,steelers-dst,workbook,name+points
+Steelers,2023,BR,steelers-dst,workbook,name+points
+Steelers,2023,RM,steelers-dst,workbook,name+points
+Steelers,2024,LM,steelers-dst,workbook,name+points
+Steelers,2025,BB,steelers-dst,workbook,name-only
+Steelers,2025,CC,steelers-dst,workbook,name-only
+T.  Hudson,2023,BB,tanner-hudson,workbook,name+points
+T. Allgeier,2023,CC,tyler-allgeier,workbook,name+points
+T. Austin,2013,499,tayvon-austin,workbook,name+points
+T. Bass,2021,Arms,tyler-bass,workbook,name+points
+T. Bass,2021,CC,tyler-bass,workbook,name+points
+T. Bass,2022,Arms,tyler-bass,workbook,name+points
+T. Bass,2023,Arms,tyler-bass,workbook,name+points
+T. Bass,2024,499,tyler-bass,workbook,name+points
+T. Bass,2024,NH,tyler-bass,workbook,name+points
+T. Benjamin,2015,NH,travis-benjamin,workbook,name+points
+T. Benjamin,2016,RM,travis-benjamin,workbook,name+points
+T. Boyd,2018,499,tyler-boyd,workbook,name+points
+T. Boyd,2019,499,tyler-boyd,workbook,name+points
+T. Boyd,2020,499,tyler-boyd,workbook,name+points
+T. Boyd,2022,LM,tyler-boyd,workbook,name+points
+T. Brady,2011,499,tom-brady,workbook,name+points
+T. Brady,2012,499,tom-brady,workbook,name+points
+T. Brady,2013,499,tom-brady,workbook,name+points
+T. Brady,2014,499,tom-brady,workbook,name+points
+T. Brady,2014,RM,tom-brady,workbook,name+points
+T. Brady,2015,NH,tom-brady,workbook,name+points
+T. Brady,2016,NH,tom-brady,workbook,name+points
+T. Brady,2017,NH,tom-brady,workbook,name+points
+T. Brady,2018,Arms,tom-brady,workbook,name+points
+T. Brady,2019,BR,tom-brady,workbook,name+points
+T. Brady,2020,LM,tom-brady,workbook,name+points
+T. Brady,2021,Arms,tom-brady,workbook,name+points
+T. Brady,2021,NH,tom-brady,workbook,name+points
+T. Brady,2022,BR,tom-brady,workbook,name+points
+T. Burton,2018,499,trey-burton,workbook,name+points
+T. Burton,2020,RM,trey-burton,workbook,name+points
+T. Chandler,2023,499,ty-chandler,workbook,name+points
+T. Cohen,2017,499,tarik-cohen,workbook,name+points
+T. Cohen,2018,Arms,tarik-cohen,workbook,name+points
+T. Cohen,2019,BR,tarik-cohen,workbook,name+points
+T. Cohen,2019,LM,tarik-cohen,workbook,name+points
+T. Coleman,2015,NH,tevin-coleman,workbook,name+points
+T. Coleman,2017,RM,tevin-coleman,workbook,name+points
+T. Coleman,2018,CC,tevin-coleman,workbook,name+points
+T. Coleman,2018,NH,tevin-coleman,workbook,name+points
+T. Coleman,2018,RM,tevin-coleman,workbook,name+points
+T. Coleman,2019,Arms,tevin-coleman,workbook,name+points
+T. Conklin,2021,BB,tyler-conklin,workbook,name+points
+T. Dell,2023,BR,tank-dell,workbook,name+points
+T. Dell,2024,LM,tank-dell,workbook,name+points
+T. Eifert,2015,499,tyler-eifert,workbook,name+points
+T. Eifert,2016,CC,tyler-eifert,workbook,name+points
+T. Eifert,2018,RM,tyler-eifert,workbook,name+points
+T. Etienne Jr.,2022,CC,travis-etienne-jr,workbook,name+points
+"T. Etienne, Jr.",2022,499,travis-etienne-jr,workbook,name+points
+"T. Etienne, Jr.",2022,BR,travis-etienne-jr,workbook,name+points
+"T. Etienne, Jr.",2023,BR,travis-etienne-jr,workbook,name+points
+"T. Etienne, Jr.",2024,BR,travis-etienne-jr,workbook,name+points
+"T. Etienne, Jr.",2025,BR,travis-etienne-jr,workbook,name-only
+T. Fulgham,2020,RM,travis-fulgham,workbook,name+points
+T. Gabriel,2016,NH,taylor-gabriel,workbook,name+points
+T. Gabriel,2018,NH,taylor-gabriel,workbook,name+points
+T. Gonzalez,2011,NH,tony-gonzalez,workbook,name+points
+T. Gonzalez,2012,NH,tony-gonzalez,workbook,name+points
+T. Gonzalez,2013,Arms,tony-gonzalez,workbook,name+points
+T. Gurley,2015,Arms,todd-gurley-ii,workbook,name+points
+T. Gurley,2016,Arms,todd-gurley-ii,workbook,name+points
+T. Gurley,2017,Arms,todd-gurley-ii,workbook,name+points
+T. Gurley,2018,Arms,todd-gurley-ii,workbook,name+points
+T. Gurley,2019,Arms,todd-gurley-ii,workbook,name+points
+T. Gurley,2020,Arms,todd-gurley-ii,workbook,name+points
+T. Higbee,2020,LM,tyler-higbee,workbook,name+points
+T. Higbee,2021,LM,tyler-higbee,workbook,name+points
+T. Higbee,2021,RM,tyler-higbee,workbook,name+points
+T. Higbee,2022,BB,tyler-higbee,workbook,name+points
+T. Higbee,2023,CC,tyler-higbee,workbook,name+points
+T. Higgins,2020,RM,tee-higgins,workbook,name+points
+T. Higgins,2022,BB,tee-higgins,workbook,name+points
+T. Higgins,2023,Arms,tee-higgins,workbook,name+points
+T. Higgins,2024,Arms,tee-higgins,workbook,name+points
+T. Higgins,2024,RM,tee-higgins,workbook,name+points
+T. Higgins,2025,CC,tee-higgins,workbook,name-only
+T. Hightower,2016,NH,tim-hightower,workbook,name+points
+T. Hill,2017,499,tyreek-hill,workbook,name+points
+T. Hill,2017,RM,tyreek-hill,workbook,name+points
+T. Hill,2018,499,tyreek-hill,workbook,name+points
+T. Hill,2019,499,tyreek-hill,workbook,name+points
+T. Hill,2020,499,tyreek-hill,workbook,name+points
+T. Hill,2020,LM,taysom-hill,workbook,name+points
+T. Hill,2021,499,tyreek-hill,workbook,name+points
+T. Hill,2022,499,tyreek-hill,workbook,name+points
+T. Hill,2023,499,tyreek-hill,workbook,name+points
+T. Hill,2025,NH,tyreek-hill,workbook,name-only
+T. Hilton,2013,Arms,t-y-hilton,workbook,name+points
+T. Hilton,2014,CC,t-y-hilton,workbook,name+points
+T. Hilton,2015,499,t-y-hilton,workbook,name+points
+T. Hilton,2016,NH,t-y-hilton,workbook,name+points
+T. Hilton,2017,Arms,t-y-hilton,workbook,name+points
+T. Hilton,2018,RM,t-y-hilton,workbook,name+points
+T. Hilton,2019,BB,t-y-hilton,workbook,name+points
+T. Hilton,2020,BB,t-y-hilton,workbook,name+points
+T. Hockenson,2019,NH,t-j-hockenson,workbook,name+points
+T. Hockenson,2020,NH,t-j-hockenson,workbook,name+points
+T. Hockenson,2020,RM,t-j-hockenson,workbook,name+points
+T. Hockenson,2021,BB,t-j-hockenson,workbook,name+points
+T. Hockenson,2022,Arms,t-j-hockenson,workbook,name+points
+T. Hockenson,2022,BB,t-j-hockenson,workbook,name+points
+T. Hockenson,2023,RM,t-j-hockenson,workbook,name+points
+T. Hockenson,2024,Arms,t-j-hockenson,workbook,name+points
+T. Hockenson,2024,NH,t-j-hockenson,workbook,name+points
+T. Hockenson,2025,Arms,t-j-hockenson,workbook,name-only
+T. Hockenson,2025,RM,t-j-hockenson,workbook,name-only
+T. Johnson,2019,BB,ty-johnson,workbook,name+points
+T. Kelce,2014,CC,travis-kelce,workbook,name+points
+T. Kelce,2015,499,travis-kelce,workbook,name+points
+T. Kelce,2015,BB,travis-kelce,workbook,name+points
+T. Kelce,2016,NH,travis-kelce,workbook,name+points
+T. Kelce,2017,NH,travis-kelce,workbook,name+points
+T. Kelce,2018,499,travis-kelce,workbook,name+points
+T. Kelce,2018,NH,travis-kelce,workbook,name+points
+T. Kelce,2019,499,travis-kelce,workbook,name+points
+T. Kelce,2020,499,travis-kelce,workbook,name+points
+T. Kelce,2020,CC,travis-kelce,workbook,name+points
+T. Kelce,2021,CC,travis-kelce,workbook,name+points
+T. Kelce,2022,CC,travis-kelce,workbook,name+points
+T. Kelce,2023,Arms,travis-kelce,workbook,name+points
+T. Kelce,2023,CC,travis-kelce,workbook,name+points
+T. Kelce,2024,Arms,travis-kelce,workbook,name+points
+T. Kelce,2024,CC,travis-kelce,workbook,name+points
+T. Kelce,2025,BR,travis-kelce,workbook,name-only
+T. Kraft,2024,BB,tucker-kraft,workbook,name+points
+T. Kraft,2025,Arms,tucker-kraft,workbook,name-only
+T. Lance,2021,499,trey-lance,workbook,name+points
+T. Lawrence,2022,499,trevor-lawrence,workbook,name+points
+T. Lawrence,2023,499,trevor-lawrence,workbook,name+points
+T. Lawrence,2023,LM,trevor-lawrence,workbook,name+points
+T. Lockett,2019,LM,tyler-lockett,workbook,name+points
+T. Lockett,2020,LM,tyler-lockett,workbook,name+points
+T. Lockett,2020,RM,tyler-lockett,workbook,name+points
+T. Lockett,2021,499,tyler-lockett,workbook,name+points
+T. Lockett,2022,499,tyler-lockett,workbook,name+points
+T. Lockett,2023,BR,tyler-lockett,workbook,name+points
+T. Mason,2014,RM,tre-mason,workbook,name+points
+T. McBride,2023,BB,trey-mcbride,workbook,name+points
+T. McBride,2024,RM,trey-mcbride,workbook,name+points
+T. McBride,2025,BB,trey-mcbride,workbook,name-only
+T. McLaurin,2019,NH,terry-mclaurin,workbook,name+points
+T. McLaurin,2020,CC,terry-mclaurin,workbook,name+points
+T. McLaurin,2020,LM,terry-mclaurin,workbook,name+points
+T. McLaurin,2021,499,terry-mclaurin,workbook,name+points
+T. McLaurin,2022,CC,terry-mclaurin,workbook,name+points
+T. McLaurin,2023,LM,terry-mclaurin,workbook,name+points
+T. McLaurin,2024,RM,terry-mclaurin,workbook,name+points
+T. McLaurin,2025,CC,terry-mclaurin,workbook,name-only
+T. Montgomery,2017,499,ty-montgomery,workbook,name+points
+T. Pollard,2022,Arms,tony-pollard,workbook,name+points
+T. Pollard,2023,Arms,tony-pollard,workbook,name+points
+T. Pollard,2024,Arms,tony-pollard,workbook,name+points
+T. Pollard,2024,RM,tony-pollard,workbook,name+points
+T. Pryor,2013,499,terrelle-pryor-sr,workbook,name+points
+T. Pryor Sr.,2016,NH,terrelle-pryor-sr,workbook,name+points
+T. Pryor Sr.,2017,CC,terrelle-pryor-sr,workbook,name+points
+T. Rawls,2015,Arms,thomas-rawls,workbook,name+points
+T. Rawls,2016,NH,thomas-rawls,workbook,name+points
+T. Rawls,2016,RM,thomas-rawls,workbook,name+points
+T. Richardson,2012,RM,trent-richardson,workbook,name+points
+T. Richardson,2013,RM,trent-richardson,workbook,name+points
+T. Romo,2011,CC,tony-romo,workbook,name+points
+T. Romo,2013,BB,tony-romo,workbook,name+points
+T. Romo,2014,BB,tony-romo,workbook,name+points
+T. Sermon,2021,499,trey-sermon,workbook,name+points
+T. Sermon,2024,RM,trey-sermon,workbook,name+points
+T. Smith,2012,499,torrey-smith,workbook,name+points
+T. Smith,2012,CC,torrey-smith,workbook,name+points
+T. Smith,2013,Arms,torrey-smith,workbook,name+points
+T. Smith,2014,Arms,torrey-smith,workbook,name+points
+T. Smith,2020,Arms,tre-quan-smith,workbook,name+points
+T. Tagovailoa,2020,499,tua-tagovailoa,workbook,name+points
+T. Tagovailoa,2021,Arms,tua-tagovailoa,workbook,name+points
+T. Tagovailoa,2022,CC,tua-tagovailoa,workbook,name+points
+T. Tagovailoa,2022,NH,tua-tagovailoa,workbook,name+points
+T. Tagovailoa,2023,Arms,tua-tagovailoa,workbook,name+points
+T. Tagovailoa,2024,NH,tua-tagovailoa,workbook,name+points
+T. Taylor,2015,NH,tyrod-taylor,workbook,name+points
+T. Taylor,2021,NH,tyrod-taylor,workbook,name+points
+T. Tebow,2013,RM,tim-tebow,workbook,name+points
+T. Tracy,2024,CC,tyrone-tracy-jr,workbook,name+points
+T. Tracy,2025,BB,tyrone-tracy-jr,workbook,name-only
+T. Tracy,2025,CC,tyrone-tracy-jr,workbook,name-only
+T. West,2016,499,terrance-west,workbook,name+points
+T. Williams,2013,CC,terrance-williams,workbook,name+points
+T. Williams,2016,RM,tyrell-williams,workbook,name+points
+T. Williams,2019,NH,tyrell-williams,workbook,name+points
+T. Yeldon,2015,499,t-j-yeldon,workbook,name+points
+T. Yeldon,2015,RM,t-j-yeldon,workbook,name+points
+T. Yeldon,2018,CC,t-j-yeldon,workbook,name+points
+Ta. Hill,2021,499,taysom-hill,workbook,name+points
+Ta. Hill,2023,499,taysom-hill,workbook,name+points
+Ta. Hill,2023,CC,taysom-hill,workbook,name+points
+Ta. Hill,2024,BB,taysom-hill,workbook,name+points
+Tay. Hill,2022,LM,taysom-hill,workbook,name+points
+Te. Higgins,2021,BB,tee-higgins,workbook,name+points
+Ter. Williams,2014,BB,terrance-williams,workbook,name+points
+Texans,2011,499,texans-dst,workbook,name+points
+Texans,2012,CC,texans-dst,workbook,name+points
+Texans,2013,CC,texans-dst,workbook,name+points
+Texans,2014,BB,texans-dst,workbook,name+points
+Texans,2014,CC,texans-dst,workbook,name+points
+Texans,2015,NH,texans-dst,workbook,name+points
+Texans,2016,499,texans-dst,workbook,name+points
+Texans,2016,BB,texans-dst,workbook,name+points
+Texans,2017,NH,texans-dst,workbook,name+points
+Texans,2018,NH,texans-dst,workbook,name+points
+Texans,2019,CC,texans-dst,workbook,name+points
+Texans,2020,LM,texans-dst,workbook,name+points
+Texans,2023,CC,texans-dst,workbook,name+points
+Texans,2024,BR,texans-dst,workbook,name+points
+Texans,2024,RM,texans-dst,workbook,name+points
+Texans,2025,BB,texans-dst,workbook,name-only
+Texans,2025,NH,texans-dst,workbook,name-only
+Titans,2013,CC,titans-dst,workbook,name+points
+Titans,2014,499,titans-dst,workbook,name+points
+Titans,2015,CC,titans-dst,workbook,name+points
+Titans,2016,RM,titans-dst,workbook,name+points
+Titans,2017,499,titans-dst,workbook,name+points
+Titans,2017,RM,titans-dst,workbook,name+points
+Titans,2018,BB,titans-dst,workbook,name+points
+Titans,2019,499,titans-dst,workbook,name+points
+Titans,2019,NH,titans-dst,workbook,name+points
+Titans,2020,BB,titans-dst,workbook,name+points
+Titans,2021,499,titans-dst,workbook,name+points
+Titans,2021,BB,titans-dst,workbook,name+points
+Titans,2022,CC,titans-dst,workbook,name+points
+Titans,2023,RM,titans-dst,workbook,name+points
+Titans,2024,BR,titans-dst,workbook,name+points
+Ty' Williams,2021,499,ty-son-williams,workbook,name+points
+Ty. Hill,2024,499,tyreek-hill,workbook,name+points
+Ty. Hill,2024,NH,tyreek-hill,workbook,name+points
+V. Cruz,2012,NH,victor-cruz,workbook,name+points
+V. Cruz,2013,Arms,victor-cruz,workbook,name+points
+V. Cruz,2014,NH,victor-cruz,workbook,name+points
+V. Cruz,2016,NH,victor-cruz,workbook,name+points
+V. Davis,2011,499,vernon-davis,workbook,name+points
+V. Davis,2012,BB,vernon-davis,workbook,name+points
+V. Davis,2013,CC,vernon-davis,workbook,name+points
+V. Davis,2014,NH,vernon-davis,workbook,name+points
+V. Green,2013,RM,virgil-green,workbook,name+points
+V. Jackson,2011,NH,vincent-jackson,workbook,name+points
+V. Jackson,2012,Arms,vincent-jackson,workbook,name+points
+V. Jackson,2013,BB,vincent-jackson,workbook,name+points
+V. Jackson,2015,Arms,vincent-jackson,workbook,name+points
+V. McDonald,2018,499,vance-mcdonald,workbook,name+points
+V. McDonald,2019,499,vance-mcdonald,workbook,name+points
+V. McDonald,2019,NH,vance-mcdonald,workbook,name+points
+Vikings,2012,499,vikings-dst,workbook,name+points
+Vikings,2014,499,vikings-dst,workbook,name+points
+Vikings,2015,CC,vikings-dst,workbook,name+points
+Vikings,2016,499,vikings-dst,workbook,name+points
+Vikings,2017,499,vikings-dst,workbook,name+points
+Vikings,2018,499,vikings-dst,workbook,name+points
+Vikings,2018,Arms,vikings-dst,workbook,name+points
+Vikings,2018,CC,vikings-dst,workbook,name+points
+Vikings,2019,BR,vikings-dst,workbook,name+points
+Vikings,2020,499,vikings-dst,workbook,name+points
+Vikings,2020,RM,vikings-dst,workbook,name+points
+Vikings,2022,CC,vikings-dst,workbook,name+points
+Vikings,2023,CC,vikings-dst,workbook,name+points
+Vikings,2023,NH,vikings-dst,workbook,name+points
+Vikings,2024,NH,vikings-dst,workbook,name+points
+Vikings,2025,Arms,vikings-dst,workbook,name-only
+W. Dissly,2018,CC,will-dissly,workbook,name+points
+W. Dissly,2019,RM,will-dissly,workbook,name+points
+W. Dissly,2020,BB,will-dissly,workbook,name+points
+W. Fuller,2020,499,will-fuller-v,workbook,name+points
+W. Fuller V,2017,BB,will-fuller-v,workbook,name+points
+W. Fuller V,2018,NH,will-fuller-v,workbook,name+points
+W. Fuller V,2019,BB,will-fuller-v,workbook,name+points
+W. Gallman,2019,NH,wayne-gallman,workbook,name+points
+W. Gallman,2020,Arms,wayne-gallman,workbook,name+points
+W. Levis,2023,NH,will-levis,workbook,name+points
+W. Lutz,2017,BB,wil-lutz,workbook,name+points
+W. Lutz,2018,499,wil-lutz,workbook,name+points
+W. Lutz,2018,NH,wil-lutz,workbook,name+points
+W. Lutz,2019,499,wil-lutz,workbook,name+points
+W. Lutz,2020,499,wil-lutz,workbook,name+points
+W. Lutz,2020,CC,wil-lutz,workbook,name+points
+W. Lutz,2020,NH,wil-lutz,workbook,name+points
+W. Lutz,2023,LM,wil-lutz,workbook,name+points
+W. Lutz,2024,BB,wil-lutz,workbook,name+points
+W. Lutz,2025,CC,wil-lutz,workbook,name-only
+W. McGahee,2012,Arms,willis-mcgahee,workbook,name+points
+W. Reichard,2024,499,will-reichard,workbook,name+points
+W. Reichard,2024,BB,will-reichard,workbook,name+points
+W. Reichard,2025,RM,will-reichard,workbook,name-only
+W. Snead,2016,CC,willie-snead-iv,workbook,name+points
+W. Welker,2011,499,wes-welker,workbook,name+points
+W. Welker,2012,CC,wes-welker,workbook,name+points
+W. Welker,2013,NH,wes-welker,workbook,name+points
+W. Welker,2014,NH,wes-welker,workbook,name+points
+Washington,2020,BB,commanders-dst,workbook,name+points
+Washington,2020,LM,commanders-dst,workbook,name+points
+Washington,2020,RM,commanders-dst,workbook,name+points
+Washington,2021,499,commanders-dst,workbook,name+points
+X. Worthy,2024,499,xavier-worthy,workbook,name+points
+X. Worthy,2025,499,xavier-worthy,workbook,name-only
+Y. Koo,2019,CC,younghoe-koo,workbook,name+points
+Y. Koo,2020,BB,younghoe-koo,workbook,name+points
+Y. Koo,2021,BB,younghoe-koo,workbook,name+points
+Y. Koo,2022,BB,younghoe-koo,workbook,name+points
+Y. Koo,2022,CC,younghoe-koo,workbook,name+points
+Y. Koo,2023,NH,younghoe-koo,workbook,name+points
+Y. Koo,2024,Arms,younghoe-koo,workbook,name+points
+Y. Koo,2024,BB,younghoe-koo,workbook,name+points
+Z. Charbonnet,2024,499,zach-charbonet,workbook,points+close-spelling (Zach Charbonet)
+Z. Ertz,2017,CC,zach-ertz,workbook,name+points
+Z. Ertz,2018,Arms,zach-ertz,workbook,name+points
+Z. Ertz,2019,CC,zach-ertz,workbook,name+points
+Z. Ertz,2020,499,zach-ertz,workbook,name+points
+Z. Ertz,2020,BB,zach-ertz,workbook,name+points
+Z. Ertz,2021,NH,zach-ertz,workbook,name+points
+Z. Ertz,2022,499,zach-ertz,workbook,name+points
+Z. Ertz,2023,BR,zach-ertz,workbook,name+points
+Z. Ertz,2024,Arms,zach-ertz,workbook,name+points
+Z. Ertz,2025,NH,zach-ertz,workbook,name-only
+Z. Flowers,2023,RM,zay-flowers,workbook,name+points
+Z. Flowers,2024,499,zay-flowers,workbook,name+points
+Z. Flowers,2024,NH,zay-flowers,workbook,name+points
+Z. Flowers,2025,BB,zay-flowers,workbook,name-only
+Z. Flowers,2025,BR,zay-flowers,workbook,name-only
+Z. Flowers,2025,CC,zay-flowers,workbook,name-only
+Z. Gonzalez,2019,NH,zane-gonzalez,workbook,name+points
+Z. Gonzalez,2019,RM,zane-gonzalez,workbook,name+points
+Z. Gonzalez,2020,LM,zane-gonzalez,workbook,name+points
+Z. Miller,2016,499,zach-miller,workbook,name+points
+Z. Miller,2016,BB,zach-miller,workbook,name+points
+Z. Miller,2016,CC,zach-miller,workbook,name+points
+Z. Moss,2021,499,zack-moss,workbook,name+points
+Z. Moss,2023,CC,zack-moss,workbook,name+points
+Z. Moss,2024,CC,zack-moss,workbook,name+points
+Z. Moss,2024,RM,zack-moss,workbook,name+points
+Z. Pascal,2019,BB,zach-pascal,workbook,name+points
+Z. Stacy,2013,Arms,zac-stacy,workbook,name+points
+Z. Stacy,2014,RM,zac-stacy,workbook,name+points
+Z. Sudfeld,2013,RM,zach-sudfeld,workbook,name+points
+Z. White,2024,Arms,zamir-white,workbook,name+points

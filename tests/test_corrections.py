@@ -90,3 +90,10 @@ def test_start_points_refuses_unknown_ref():
     with pytest.raises(corrections.CorrectionError, match="found 0 starts"):
         corrections.apply({"starts": []}, [entry(type="start_points", table="starts", source_ref="bs9",
                                                  **{"from": 1, "to": 2})], print)  # fmt: skip
+
+
+def test_start_player_changes_who_started():
+    t = {"starts": [{"source_ref": "bs4932", "player_id": "matt-bryant", "points": -2}]}
+    corrections.apply(t, [entry(type="start_player", table="starts", source_ref="bs4932",
+                                **{"from": "matt-bryant", "to": "matt-prater"})], lambda m: None)  # fmt: skip
+    assert t["starts"][0]["player_id"] == "matt-prater" and t["starts"][0]["points"] == -2

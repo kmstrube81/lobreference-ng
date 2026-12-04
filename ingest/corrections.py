@@ -9,6 +9,7 @@ Entry types (docs/schema.md "Corrections file"):
   playoff_swap_sides   {game_id}: swap home/away for a playoff game, with its seeds, finals and starts
   playoff_seed         {game_id, side: away|home, from, to}
   start_points         {table: starts|playoff_starts, source_ref, from, to}: one start's points, found by its raw ID
+  start_player         {table: starts|playoff_starts, source_ref, from, to}: who made that start (player_ids)
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ import yaml
 from ingest.common import DATA
 
 CORRECTIONS = DATA / "corrections.yaml"
-IMPORTER_TYPES = {"game_final", "playoff_swap_sides", "playoff_seed", "start_points"}
+IMPORTER_TYPES = {"game_final", "playoff_swap_sides", "playoff_seed", "start_points", "start_player"}
 VALIDATION_TYPES = {"position_exception"}
 KNOWN_TYPES = IMPORTER_TYPES | VALIDATION_TYPES
 
@@ -69,12 +70,17 @@ def apply(tables: dict[str, list[dict]], entries: list[dict], log) -> int:
             _expect(e, g[col], f"playoff game {e['game_id']} {col}")
             g[col] = e["to"]
             log(f"correction: playoff game {e['game_id']} {col} {e['from']} -> {e['to']} ({e['reason']})")
-        elif kind == "start_points":
+        elif kind in ("start_points", "start_player"):
             hits = [s for s in tables.get(e["table"], []) if s.get("source_ref") == e["source_ref"]]
             if len(hits) != 1:
                 raise CorrectionError(f"{e['table']} {e['source_ref']}: found {len(hits)} starts, expected 1")
-            _expect(e, hits[0]["points"], f"{e['table']} {e['source_ref']} points")
-            hits[0]["points"] = e["to"]
+            col = "points" if kind == "start_points" else "player_id"
+            _expect(e, hits[0][col], f"{e['table']} {e['source_ref']} {col}")
+            hits[0][col] = e["to"]
+            if kind == "start_player":
+                log(f"correction: {e['table']} {e['source_ref']} player {e['from']} -> {e['to']} ({e['reason']})")
+                applied += 1
+                continue
             log(f"correction: {e['table']} {e['source_ref']} ({hits[0]['player_id']}) points {e['from']} -> {e['to']} "
                 f"({e['reason']})")  # fmt: skip
         elif kind == "playoff_swap_sides":
