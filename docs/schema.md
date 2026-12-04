@@ -248,18 +248,18 @@ way). Filled by 2a; later by the trades/keepers Issue forms (5c).
 
 ## award_votes
 
-One row per vote. Filled by 2a (DATA_Awards, 2011–2023), 2c (workbook panels 2024–2025, per PLAN.md), 5c (Issue
-forms, 2026+).
+One row per vote. Filled by 2a (DATA_Awards, 2011–2023), 2c (workbook panels 2024–2025, `ingest/workbook_awards.py`,
+proven on 2023), 5c (Issue forms, 2026+).
 
 | Column | Type | Notes |
 |---|---|---|
 | `vote_id` | int, **PK** | Drive `voteid` kept; new votes continue the sequence |
-| `award` | `MVP` \| `OOTY` \| `HOF` \| `BAKER` \| `CUTLER` | MVP, Owner of the Year, Hall of Fame, Baker Mayfield Award, Jay Cutler Award |
+| `award` | `MVP` \| `OOTY` \| `HOF` \| `BAKER` \| `CUTLER` \| `ROOKIE` | MVP, Owner of the Year, Hall of Fame, Baker Mayfield Award, Jay Cutler Award, Kareem Hunt Rookie of the Year (from 2025; Kasey 2026-12-03) |
 | `season` | int | Drive `award year` |
-| `nominee` | text | exactly as voted (Jay Cutler nominees include non-roster entries such as `ESPN`, `Duck Hodges`) |
+| `nominee` | text | exactly as voted (Jay Cutler nominees include non-roster entries such as `ESPN`, `Duck Hodges`; from 2024 the workbook panel text, e.g. `Bills - Taylor Rapp, Safety`, not reformatted). OOTY: the owner's display name (`owners.name`, e.g. `Mr. Moose`), also for 2024+ where the panels write real names |
 | `player_id` | text, nullable | set when `nominee` resolves to a player (MVP, HOF, BAKER always; CUTLER when possible) |
 | `owner_id` | text, nullable | set for OOTY |
-| `vote_value` | int | as recorded: MVP/OOTY 5 / 3 / 1 (OOTY also has one 0); HOF 1 = yes, 0 = no; BAKER/CUTLER 1 |
+| `vote_value` | number | as recorded: MVP/OOTY 5 / 3 / 1 (OOTY also has one 0; 2024 MVP has 0.5 where a voter split a 3rd choice, Kasey 2026-12-03); HOF 1 = a yes vote, 0 = the inductee's blurb row (Drive only; "no" votes were never recorded); BAKER/CUTLER/ROOKIE 1 |
 | `blurb` | text, nullable | |
 
 Winners, point totals and Hall of Fame induction thresholds are derived in Phase 3 from rules Kasey confirms

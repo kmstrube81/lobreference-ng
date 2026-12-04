@@ -28,7 +28,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from ingest import players, workbook_season
+from ingest import players, workbook_awards, workbook_season
 from ingest.common import DATA, RAW, REPORTS, ROOT, norm, read_kv, read_table, slug, write_table
 
 DRIVE = RAW / "drive"
@@ -458,6 +458,7 @@ class Importer:
         self.build_playoffs()
         self.build_transactions()
         self.build_awards()
+        workbook_awards.build(self.tables, self.note)  # 2024–2025 award votes (Phase 2c)
         self.workbook_seasons = workbook_season.build(self.tables, self.note, self.team_name)  # 2025 (Phase 2c)
         corrections.apply(self.tables, corrections.load(), self.note)
 
