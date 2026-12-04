@@ -12,7 +12,9 @@ ends; co-owners each get the game). Titles go to the owner(s) in the title game'
 owner(s) in the last regular-season week. Owner of the Year wins come from the award results.
 
 Player badges (legacy player Stats `awards`): MVP / Draft Dud / Jay Cutler / Rookie of the Year / Hall of Fame wins,
-"Champion" (started for the champion in the Becker Bowl), "Pro Bowl" (started in the Pro Bowl). The Futures Game
+"Champion" (started for the champion in its championship run: the Becker Bowl or, from 2019, its semifinal; rosters
+are frozen in the playoffs, so a semifinal starter is part of the title team, Kasey 2026-12-04), "Pro Bowl" (started in
+the Pro Bowl). The Futures Game
 counts toward no award (decisions §3).
 """
 
@@ -99,6 +101,6 @@ def player_badges(award_results: list[dict], starts: list[dict], champions: dict
             continue
         if s["type_code"] == 0:
             out[s["player_id"]].add((s["season"], "Pro Bowl"))
-        elif s["type_code"] == 1 and champions.get(s["season"]) == s["team"]:
+        elif s["type_code"] in (1, 2) and champions.get(s["season"]) == s["team"]:
             out[s["player_id"]].add((s["season"], "Champion"))
     return {pid: [{"season": y, "award": a} for y, a in sorted(v)] for pid, v in out.items()}
