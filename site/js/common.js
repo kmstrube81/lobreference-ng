@@ -8,6 +8,7 @@ const PAGES = [
   { href: "standings.html", label: "Standings" },
   { href: "boxscores.html", label: "Box Scores" },
   { href: "playoffs.html", label: "Playoffs" },
+  { href: "players.html", label: "Players" },
 ];
 
 /** Escape text for innerHTML. */

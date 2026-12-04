@@ -17,7 +17,8 @@ export async function headshots() {
   return { src, placeholder: idx.images.placeholder };
 }
 
-function headshot(shots, playerId) {
+/** <img> for a player's headshot, falling back to the placeholder if the image fails. */
+export function headshot(shots, playerId) {
   const ph = esc(shots.placeholder);
   const url = shots.src[playerId] || shots.placeholder;
   return `<img class="headshot" src="${esc(url)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${ph}'">`;
