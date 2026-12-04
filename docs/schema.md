@@ -175,7 +175,7 @@ Season, week and franchise come from the game (no duplication). Bench and IR pla
 
 All postseason and exhibition games: playoffs, consolation games, Pro Bowl, Futures Game. Never feed standings.
 Filled by 2a (DATA_Boxscore_Playoffs Final, 2011–2023), 2e (2024 playoffs and the 2024–2025 Pro Bowl / Futures Game
-from the workbook panels, `ingest/workbook_playoffs.py`, decisions §6), 2c (2025 from ESPN), 2d (2026+). Game IDs after
+from the workbook panels, the 2024 consolation/third-place games from ESPN, `ingest/workbook_playoffs.py`, decisions §6), 2c (2025 from ESPN), 2d (2026+). Game IDs after
 Drive's 1–92 are assigned in date order. Pro Bowl: `BONE` away, `KNUCK` home, seed 1 for the division of the overall #1
 seed (as Drive stores 2015–2023). Futures Game: `EXP` away, `ORIG` home, no seeds.
 

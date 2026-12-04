@@ -27,6 +27,11 @@ def test_2024_games_match_decisions_6():
         ("15", "2", "NH", "BB", "4", "1", "14", "108", "133", "workbook"),  # BB 119 + 14 HFA
         ("15", "2", "499", "CC", "3", "2", "14", "86", "153", "workbook"),  # CC 139 + 14 HFA
         ("16", "1", "CC", "BB", "2", "1", "0", "142", "109", "workbook"),  # Becker Bowl XIV
+        ("15", "6", "LM", "RM", "6", "5", "0", "78", "47", "espn"),  # consolation ladder (ESPN pull, not in panels)
+        ("15", "6", "Arms", "BR", "8", "7", "0", "76", "95", "espn"),
+        ("16", "3", "NH", "499", "4", "3", "0", "140", "126", "espn"),  # third place
+        ("16", "5", "BR", "LM", "7", "6", "0", "111", "89", "espn"),  # ladder winners
+        ("16", "7", "Arms", "RM", "8", "5", "0", "54", "92", "espn"),  # ladder losers
         ("17", "0", "BONE", "KNUCK", "1", "2", "0", "116", "101", "workbook"),  # #1 seed BB is a Bonehead
         ("18", "8", "EXP", "ORIG", "", "", "0", "78", "132", "workbook"),
     }
@@ -80,7 +85,17 @@ def test_becker_bowl_bills_17_and_total_panel_diff_reported():
     assert _lineup(g, "home")["DST"] == ("bills-dst", "17")
     recon = workbook_playoffs.RECON.read_text(encoding="utf-8")
     assert "**2 differences.**" in recon
-    assert "2024 wk 16 BB Bills DST: total-scoring panel 16, game panel 17 [2024!BD106]" in recon
+    assert "**0 differences.**" in recon  # panels vs ESPN weeks 15-16
+
+
+def test_panel_games_take_espn_slots():
+    g = next(g for g in _games(2024) if g["type_code"] == "1")
+    bb = _lineup(g, "home")
+    # panel order would give Irving FLEX1, St. Brown WR, Chase WRTE, Nabers FLEX2; ESPN's real slots differ
+    assert (bb["WR"][0], bb["WRTE"][0], bb["FLEX1"][0], bb["FLEX2"][0]) == (
+        "ja-marr-chase", "amon-ra-st-brown", "malik-nabers", "bucky-irving")  # fmt: skip
+    starts = [s for s in read_table(DATA / "playoff_starts.csv") if s["game_id"] == g["game_id"]]
+    assert all(s["source_ref"].startswith("2024!") for s in starts)  # rows still cite the workbook cells
 
 
 def test_unlabelled_slots():

@@ -9,7 +9,15 @@ add up to the recorded finals and are the ones imported).
 - 2024 wk 16 BB Bills DST: total-scoring panel 16, game panel 17 [2024!BD106]
 - 2024 BB Bills DST: total-scoring panel Wk 15 + Wk 16 = 16, Total 17 [2024!BE106]
 
-Player names read with a close spelling:
+## Panels vs the ESPN pull of weeks 15–16
+
+Each panel game compared with ESPN (finals, seeds, HFA, every starter's points). When a side matches, ESPN's
+slots replace the panel-order slots. The consolation games come from ESPN.
+
+**0 differences.**
+
+
+## Player names read with a close spelling
 
 - 2024!AQ75: 'Jaxson Smith-Njigba' read as Jaxon Smith-Njigba (spelling within 2 letters)
 - 2024!AM103: 'Jaxson Smith-Njigba' read as Jaxon Smith-Njigba (spelling within 2 letters)

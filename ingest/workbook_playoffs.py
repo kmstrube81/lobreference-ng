@@ -1,6 +1,8 @@
 """Phase 2e: playoff and exhibition games from the workbook side panels (decisions §6).
 
-  2024  semifinals, Becker Bowl XIV, Pro Bowl, Futures Game (DATA_Boxscore_Playoffs stops at 2023)
+  2024  semifinals, Becker Bowl XIV, Pro Bowl, Futures Game (DATA_Boxscore_Playoffs stops at 2023), plus the
+        consolation ladder and third-place games from the saved ESPN pull of weeks 15–16 (not in the panels); the
+        panel games are checked against that pull and take ESPN's slots
   2025  Pro Bowl, Futures Game (not on ESPN; the 2025 playoffs come from ESPN in ingest/recent_seasons.py)
 
 Run by `python -m ingest.drive`: 2024 straight after the Drive tables, 2025 from recent_seasons right after that
@@ -26,9 +28,12 @@ first, as the away side is in every other panel), Originalists home, no seeds.
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
-from ingest.common import ROOT, norm
+from ingest import espn
+from ingest.common import RAW, ROOT, norm
 from ingest.workbook import _col_letter
 from ingest.workbook_awards import Panels, _num, _text
 
@@ -37,6 +42,7 @@ RECON = ROOT / "docs" / "reconciliation" / "workbook-playoffs.md"
 AM, AO, AP, AQ, AR, AS, AT, AU = 38, 40, 41, 42, 43, 44, 45, 46
 AW, AX, AY, AZ, BA, BB, BC, BD, BE = 48, 49, 50, 51, 52, 53, 54, 55, 56
 PRO_BOWL_WEEK, FUTURES_WEEK = 17, 18
+SOURCE_NAME = {"espn": "ESPN", "workbook": "the workbook"}
 SEED_TEAM_RE = re.compile(r"^\((\d)\)\s*(.+)$")
 STOP = {"", "Homefield", "Did Not Play"}
 PRO_BOWL_LABELS = ("QB", "RB", "RB", "WR", "TE", "FLEX", "FLEX", "DEF", "K")
@@ -54,6 +60,7 @@ class PlayoffPanels:
         self.panels = Panels(tables["players"], tables["owners"], tables["owner_tenure"])
         self.position = {p["player_id"]: p["position"] for p in tables["players"]}
         self.checks: list[str] = []
+        self.espn_checks: list[str] = []
 
     # ------------------------------------------------------------ helpers
     def _cell(self, season: int, r: int, c: int):
@@ -108,7 +115,7 @@ class PlayoffPanels:
             s["slot"] = slot
         return lineup
 
-    def _add_game(self, g: dict, sides: dict[str, list[dict]], where: str) -> None:
+    def _add_game(self, g: dict, sides: dict[str, list[dict]], where: str, source: str = "workbook") -> None:
         g["game_id"] = max(x["game_id"] for x in self.tables["playoff_games"]) + 1
         for side, lineup in sides.items():
             total = sum(s["points"] for s in lineup) + (g["hfa_adjustment"] if side == "home" else 0)
@@ -121,9 +128,9 @@ class PlayoffPanels:
                 self.tables["playoff_starts"].append({"game_id": g["game_id"], "side": side, "slot": s["slot"],
                                                       "player_id": s["player_id"], "points": s["points"],
                                                       "source_ref": s["source_ref"]})  # fmt: skip
-        self.tables["playoff_games"].append({**g, "source": "workbook"})
+        self.tables["playoff_games"].append({**g, "source": source})
         self.note(f"{g['season']} wk {g['week']} type {g['type_code']}: {g['away_side']} {g['away_final']} at "
-                  f"{g['home_side']} {g['home_final']} from the workbook panel ({where})")  # fmt: skip
+                  f"{g['home_side']} {g['home_final']} from {SOURCE_NAME[source]} ({where})")  # fmt: skip
 
     # ------------------------------------------------------------ playoffs (2024)
     def playoffs(self, season: int) -> None:
@@ -134,6 +141,7 @@ class PlayoffPanels:
         week1 = max(s["reg_season_weeks"] for s in self.tables["seasons"] if s["season"] == season) + 1
         seeds: dict[str, int] = {}
         games = {}
+        pending: list[tuple[dict, dict, str, str]] = []  # (game, sides, where, source), added in week order
         for i, r0 in enumerate(rows):
             where = self._ref(season, r0, AP)
             head = [r for r in range(r0 + 1, r0 + 5) if SEED_TEAM_RE.match(_text(self._cell(season, r, AO)))]
@@ -162,9 +170,90 @@ class PlayoffPanels:
             g["hfa_adjustment"] = hfa["home"]
             if g["home_seed"] > g["away_seed"]:
                 raise PlayoffPanelError(f"{where}: home seed {g['home_seed']} is lower than away {g['away_seed']}")
-            self._add_game(g, sides, where)
+            pending.append((g, sides, where, "workbook"))
             games[g["type_code"], g["away_side"], g["home_side"]] = (g, sides)
         self._cross_check(season, games)
+        pending += self._espn_playoffs(season, week1, pending)
+        for g, sides, where, source in sorted(pending, key=lambda p: p[0]["week"]):  # stable: panels first
+            self._add_game(g, sides, where, source)
+
+    def _espn_playoffs(self, season: int, week1: int, panel_games: list[tuple], espn_dir: Path | None = None) -> list:
+        """The saved ESPN pull of the playoff weeks (2024 weeks 15–16, run by Kasey 2026-12-04): the games the panels
+        don't have (consolation ladder, third place) come from ESPN; the panel games are checked against it and take
+        ESPN's slots when the players and points are the same (the panels have no slot labels)."""
+        from ingest.recent_seasons import playoff_type
+
+        espn_dir = espn_dir or RAW / "espn" / str(season)
+        if not (espn_dir / "season.json").exists():
+            return []
+        data = json.loads((espn_dir / "season.json").read_text(encoding="utf-8"))
+        seeds = {espn.FRANCHISE[t["id"]]: t["playoffSeed"] for t in data["teams"]}
+        by_espn = {p["espn_id"]: p["player_id"] for p in self.tables["players"] if p["espn_id"] is not None}
+        panel = {(g["week"], g["away_side"], g["home_side"]): (g, sides) for g, sides, _, _ in panel_games}
+        matched, out, ladder_winners = set(), [], set()
+        for r in sorted(espn.parse_schedule(data), key=lambda r: (r["period"], r["espn_id"])):
+            week = r["period"]
+            if week < week1:
+                continue
+            if not r["decided"]:
+                raise PlayoffPanelError(f"{season} wk {week}: ESPN game not final")
+            sides = (r["away_franchise"], r["home_franchise"])
+            typ = playoff_type(r["tier"], week, week1, ladder_winners, sides)
+            if typ == 6:  # home wins ties (decisions §3)
+                ladder_winners.add(sides[1] if r["home_total"] >= r["away_total"] else sides[0])
+            path = espn_dir / f"week-{week:02d}.json"
+            rows = espn.parse_lineups(json.loads(path.read_text(encoding="utf-8")), week)
+            lineups = {}
+            for side, code in zip(("away", "home"), sides, strict=True):
+                lineups[side] = []
+                for x in rows:
+                    if x["franchise_id"] != code:
+                        continue
+                    if not float(x["points"]).is_integer():
+                        raise PlayoffPanelError(f"{season} wk {week} {x['full_name']}: fractional points")
+                    pid = None if x["espn_player_id"] is None else by_espn[x["espn_player_id"]]
+                    ref = None if pid is None else str(x["espn_player_id"])
+                    lineups[side].append({"slot": x["slot"], "player_id": pid, "points": int(x["points"]),
+                                          "source_ref": ref})  # fmt: skip
+            where = f"ESPN {season} wk {week} {sides[0]} at {sides[1]}"
+            key = (week, *sides)
+            if key in panel:
+                matched.add(key)
+                self._compare(panel[key], r, lineups, seeds, typ, where)
+                continue
+            if r["tier"] == "WINNERS_BRACKET":
+                raise PlayoffPanelError(f"{where}: a winners-bracket game with no workbook panel")
+            if r["away_adjustment"] or r["home_adjustment"]:
+                raise PlayoffPanelError(f"{where}: unexpected adjustment {r}")
+            g = {"season": season, "week": week, "type_code": typ, "away_side": sides[0], "home_side": sides[1],
+                 "away_seed": seeds[sides[0]], "home_seed": seeds[sides[1]], "hfa_adjustment": 0,
+                 "away_final": int(r["away_total"]), "home_final": int(r["home_total"])}  # fmt: skip
+            out.append((g, lineups, where, "espn"))
+        for key in sorted(set(panel) - matched):
+            self.espn_checks.append(f"{season} wk {key[0]} {key[1]} at {key[2]}: workbook panel game not on ESPN")
+        return out
+
+    def _compare(self, panel_game: tuple, r: dict, lineups: dict, seeds: dict, typ: int, where: str) -> None:
+        g, sides = panel_game
+        espn_game = {"type_code": typ, "away_seed": seeds[g["away_side"]], "home_seed": seeds[g["home_side"]],
+                     "hfa_adjustment": int(r["home_adjustment"]), "away_final": int(r["away_total"]),
+                     "home_final": int(r["home_total"])}  # fmt: skip
+        for k, v in espn_game.items():
+            if g[k] != v:
+                self.espn_checks.append(f"{where}: {k} workbook {g[k]}, ESPN {v}")
+        for side, lineup in sides.items():
+            mine = {s["player_id"]: s["points"] for s in lineup}
+            theirs = {s["player_id"]: s["points"] for s in lineups[side]}
+            if mine != theirs:
+                for pid in sorted(set(mine) | set(theirs), key=str):
+                    if mine.get(pid) != theirs.get(pid):
+                        self.espn_checks.append(f"{where} {side} {pid}: workbook {mine.get(pid)!r}, "
+                                                f"ESPN {theirs.get(pid)!r}")  # fmt: skip
+                continue
+            slot = {s["player_id"]: s["slot"] for s in lineups[side]}
+            for s in lineup:
+                s["slot"] = slot[s["player_id"]]
+            self.note(f"{where} {side}: workbook panel matches ESPN; ESPN's slots used")
 
     def _cross_check(self, season: int, games: dict) -> None:
         """The "Semi-Finals/Becker Bowl Total Scoring" panel: per finalist, each player's Wk 15 / Wk 16 points."""
@@ -283,7 +372,12 @@ class PlayoffPanels:
                  "(which", "add up to the recorded finals and are the ones imported).", "",
                  f"**{len(self.checks)} differences.**", ""]  # fmt: skip
         lines += [f"- {c}" for c in self.checks]
-        lines += ["", "Player names read with a close spelling:", ""]
+        lines += ["", "## Panels vs the ESPN pull of weeks 15–16", "",
+                  "Each panel game compared with ESPN (finals, seeds, HFA, every starter's points). When a side "
+                  "matches, ESPN's", "slots replace the panel-order slots. The consolation games come from ESPN.", "",
+                  f"**{len(self.espn_checks)} differences.**", ""]  # fmt: skip
+        lines += [f"- {c}" for c in self.espn_checks]
+        lines += ["", "## Player names read with a close spelling", ""]
         lines += [f"- {n}" for n in self.panels.notes] or ["- none"]
         RECON.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 

@@ -13,7 +13,7 @@
 | 2b | Player identity + alias table | ☑ | `python -m ingest.aliases`: 3,106 of 3,108 labels mapped (2025 confirmed against ESPN starts); the 2 left are 2015 BB `D. Hopkins` (two players, no action). `ingest/players.py`: `players.espn_id`/`source`, 34 ESPN newcomers |
 | 2c | 2025 from workbook | ☑ | `ingest/recent_seasons.py` (2025 games/starts/playoffs, only the §6 diffs vs ESPN) + `ingest/workbook_awards.py` (2024–2025 award votes, parser proven on 2023); Pro Bowl/Futures 2025 moved to 2e |
 | 2d | ESPN fetcher + 2026 backfill | ☑ | 2026 weeks 1–12 imported from ESPN (`ingest/recent_seasons.py`, finished weeks only); workbook 2026 labels mapped and cross-checked: only the 2 audit diffs, ESPN wins. Re-run ingest for weeks 13+ as the season finishes |
-| 2e | Corrections + full validation green | ☑ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests; `ingest/workbook_playoffs.py`: 2024 semis/Becker Bowl + 2024–2025 Pro Bowl/Futures from the workbook panels (`docs/reconciliation/workbook-playoffs.md`). Validation: 0 errors, 0 warnings |
+| 2e | Corrections + full validation green | ☑ | `data/known_issues.yaml` empty (bs11016 → game 612 via new `start_game` correction, Grupe 5 → 7); §6 expected-results tests; `ingest/workbook_playoffs.py`: 2024 semis/Becker Bowl + 2024–2025 Pro Bowl/Futures from the workbook panels, 2024 consolation/third place from ESPN weeks 15–16 (panels match ESPN exactly; `docs/reconciliation/workbook-playoffs.md`). Validation: 0 errors, 0 warnings |
 | 3a | CSV → SQLite → JSON build | ☐ | |
 | 3b | Derived stats + golden tests vs legacy | ☐ | |
 | 4a | Shared data module + standings page + Pages deploy | ☐ | |

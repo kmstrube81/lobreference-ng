@@ -22,7 +22,7 @@
 | Seasons | Source of truth | Cross-checks |
 |---|---|---|
 | 2011–2023 | Google Drive DATA_* sheets (export once to CSV) | Workbook weekly sums (audit found per-season diffs ≤16 pts, review as needed) |
-| 2024 | Drive sheets, corrected per §6 | ESPN 2024 pull still useful to confirm matchup pairings |
+| 2024 | Drive sheets, corrected per §6; playoffs from the workbook panels + ESPN weeks 15–16 | ESPN regular-season pull still optional (matchup pairings) |
 | 2025 | **Weekly Scoring workbook**, corrected per §6 | ESPN 2025 season pull (Kasey uploaded it in chat on 2026-12-02; the Action will re-pull it into the repo): all 112 regular-season team-weeks and all playoff scores checked |
 | 2026+ | **ESPN** | Workbook used only as a secondary check |
  
@@ -77,19 +77,23 @@ site/            HTML/JS/CSS (client-rendered pages)
 - **Exhibition lineups from 2024** (Kasey, 2026-12-03): the Pro Bowl panels' slot labels are wrong; the second "RB"
   row is a FLEX and the FLEX WR is the WR/TE slot (checked: true in all four 2024–25 lineups). The Futures Game has
   no D/ST: store it as an empty D/ST slot (blank player, 0 points).
-- **Imported in 2e** (`ingest/workbook_playoffs.py`, playoff game IDs 93–97; 2025's Pro Bowl/Futures are 106–107). Every
-  side adds up to the panel final (semis with the panel's "Homefield" 14, which is the 5 + 3×3 formula). The 2024
-  "Semi-Finals/Becker Bowl Total Scoring" panel has one slip: BB Bills D/ST Wk 16 is 16 there, but 17 in the Becker
-  Bowl panel, the panel's own Total column and the 109 final; 17 is used, no correction needed
-  (`docs/reconciliation/workbook-playoffs.md`). Third place and the consolation games aren't in the panels, so 2024
-  has no type 3/5/6/7 games (an ESPN 2024 pull of weeks 15–16 could add them).
-- Storage conventions for these panels (no league rule involved; tell me if you want them different):
-  - The semifinal/Becker Bowl panels list players by position without slot labels. Slots are assigned in panel order:
-    the first QB/RB/WR/TE/D/ST/K takes its own slot, the next WR or TE takes WR/TE, any other RB/WR/TE takes FLEX1
-    then FLEX2. Points and totals don't depend on this.
+- **Imported in 2e** (`ingest/workbook_playoffs.py`; 2024 playoff game IDs 93–102, 2025's Pro Bowl/Futures 111–112).
+  Every panel side adds up to the panel final (semis with the panel's "Homefield" 14, which is the 5 + 3×3 formula).
+  The 2024 "Semi-Finals/Becker Bowl Total Scoring" panel has one slip: BB Bills D/ST Wk 16 is 16 there, but 17 in the
+  Becker Bowl panel, the panel's own Total column, the 109 final and ESPN; 17 is used, no correction needed
+  (`docs/reconciliation/workbook-playoffs.md`).
+- **ESPN 2024 weeks 15–16** (Kasey ran the ingest, 2026-12-04; ESPN kept player points and every lineup adds up to
+  ESPN's team score): the semifinal and Becker Bowl panels match ESPN exactly (finals, seeds, HFA, every starter's
+  points), and those games take ESPN's slots (the panels have no slot labels). The games the panels don't have come
+  from ESPN, with the 2025 type mapping: consolation ladder (6) LM 78 at RM 47, Arms 76 at BR 95; third place (3)
+  NH 140 at 499 126; fifth (5) BR 111 at LM 89; seventh (7) Arms 54 at RM 92. New ESPN players: J.J. McCarthy, Ko Kieft
+  (both RM, wk 15, 0 points).
+- Storage conventions (no league rule involved; tell me if you want them different):
   - Pro Bowl: Boneheads away, Knuckleheads home, seed 1 for the division of the overall #1 playoff seed (how all eight
     Drive Pro Bowls 2015–2023 are stored). Futures Game: Expansionists away (listed first, as away sides are in the
     other panels), Originalists home, no seeds.
+  - Fallback only (unused now that ESPN gives the 2024 slots): a panel without slot labels gets slots in panel order:
+    the first QB/RB/WR/TE/D/ST/K takes its own slot, the next WR or TE takes WR/TE, other RB/WR/TE take FLEX1, FLEX2.
 ### 2025
 - **Ninja Hippos Wk 10: Emari Demercado 7 → 10** in the workbook (ESPN boxscore). NH Wk 10 raw becomes 108, the game is a **110–110 tie that NH wins at home** over the Arms (matches the Jay Cutler Award writeup). NH season raw total 1,491 (matches the Grand Totals panel).
 - Every other 2025 regular-season team-week (111 of 112) matches ESPN exactly. Playoff scores match too: semis RM 144 (136+8)–CC 140, 499 108 (100+8)–NH 87; Becker Bowl XV RM 119–499 107.
@@ -119,7 +123,7 @@ site/            HTML/JS/CSS (client-rendered pages)
 Open while logged in to ESPN (cookies are sent automatically) and save as JSON:
 - Season matchups/standings: `.../seasons/{YEAR}/segments/0/leagues/959021?view=mTeam&view=mMatchupScore&view=mSettings`
 - Weekly lineups with player points: `.../seasons/{YEAR}/segments/0/leagues/959021?view=mBoxscore&view=mMatchupScore&scoringPeriodId={WEEK}`. In the response: `schedule[].home|away.rosterForCurrentScoringPeriod.entries[]` → `lineupSlotId` (20 = bench, 21 = IR), `playerPoolEntry.player.fullName`, `playerPoolEntry.appliedStatTotal`.
-- Still optional: 2024 season pull (to confirm matchup pairings).
+- Still optional: 2024 regular-season pull (weeks 1–14, to confirm matchup pairings). Weeks 15–16 pulled 2026-12-04.
 ## 8. Phases
  
 1. Schema + repo skeleton.
