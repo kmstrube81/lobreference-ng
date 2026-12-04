@@ -54,6 +54,11 @@ Problems:
 | DATA_Team_Index | Index | table | 8 | 9 | — | Name, Location, Stadium Name, Abbreviation, ID, Scoring GID, Stats GID, Short Code, … (+1) |
 | DATA_Transactions | Sheet1 | table | 1568 | 11 | 2013–2024 | transactionid, week, year, party a, party a players, party a cash, party a picks, party b, … (+3) |
 
+### `drive/markdown/` — 0 sheets, 0 tab CSVs
+
+| Sheet | Tab | Format | Data rows | Cols | Years | Header / first keys |
+|---|---|---|---:|---:|---|---|
+
 ### `drive/owners/` — 10 sheets, 10 tab CSVs
 
 | Sheet | Tab | Format | Data rows | Cols | Years | Header / first keys |

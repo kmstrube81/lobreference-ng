@@ -302,18 +302,18 @@ Postseason rows include the Pro Bowl (type 0) and Futures Game (type 8). Pages m
 | File | Shape | Replaces (CodePen, audit §6) |
 |---|---|---|
 | `index.json` | `{seasons[], current_season, franchises[] (franchises row + logo), slots[], playoff_types{code: name}, images{ui role: path}}` | Team/Season/Image index sheets |
-| `seasons/{year}.json` | seasons row + `{divisions{a,b}, teams[] {franchise_id, team_name, division, owner_ids[]}, weeks_played[], complete, standings[], schedule[]}`. `standings[]` (by `franchise_id`, **unranked**): `{franchise_id, wins, losses, pf, pa, pf_raw, pa_raw, div_wins, div_losses, home_wins, home_losses, away_wins, away_losses}`, where `pf`/`pa` are finals (with home bonus) and `pf_raw`/`pa_raw` are starter sums (the legacy `pointsfor`); division record null in 2011 (no divisions). `schedule[]`: `{game_id, week, away_franchise, home_franchise, home_bonus, away_final, home_final, away_raw, home_raw, winner}` | season Standings tab (key/value), Boxscore Finals (queries.html) |
+| `seasons/{year}.json` | seasons row + `{divisions{a,b}, teams[] {franchise_id, team_name, division, owner_ids[]}, weeks_played[], complete, standings[], schedule[]}`. `standings[]`: `{franchise_id, wins, losses, pf, pa, pf_raw, pa_raw, div_wins, div_losses, home_wins, home_losses, away_wins, away_losses}`, where `pf`/`pa` are finals (with home bonus) and `pf_raw`/`pa_raw` are starter sums (the legacy `pointsfor`); division record null in 2011 (no divisions); each row also has `division_rank` and `seed`, and the list is ordered by seed. `seeding`: `{source (recorded \| computed), computed_matches, tiebreakers[] (which step split each tie), error}`. Seeds are the recorded playoff seeds when the season has playoffs, otherwise computed with the Constitution tiebreaker (`build/standings.py`). `champion`: franchise id or null. `schedule[]`: `{game_id, week, away_franchise, home_franchise, home_bonus, away_final, home_final, away_raw, home_raw, winner}` | season Standings tab (key/value), Boxscore Finals (queries.html) |
 | `boxscores/{year}-{week:02}.json` | `{season, week, games[] {game_id, winner, away{franchise_id, final, raw, starters[]}, home{… , bonus}}}` | boxscores.html (Entries + Finals) |
-| `playoffs/{year}.json` | `{season, games[] {game_id, week, type_code, type, exhibition, winner, away{side, seed, final, raw, starters[]}, home{…, hfa}}}` | playoffboxscores.html |
+| `playoffs/{year}.json` | `{season, games[] {game_id, week, type_code, type, exhibition, away{side, seed, final, raw, starters[]}, home{…, hfa}}, matchups[] {type_code, type, weeks[], game_ids[], away, home, away_seed, home_seed, away_total, home_total, winner, decided_by}}`. A two-week game is one matchup (totals summed), and ties go to the home team; exhibition ties have no winner (`build/derived.py`) | playoffboxscores.html |
 | `players/index.json` | `[{player_id, name, position, espn_id, image, first_season, last_season}]` | Player_Index |
 | `players/{id}.json` | index card + `{aliases[], award_votes[] {season, award, vote_value, blurb}, starts[]}` (start rows without `player_id`) | player file + Stats tab (playerprofile.html) |
 | `teams/{code}.json` | franchises row + `{logo, seasons[] {season, team_name, division, wins, losses, pf, pa, pf_raw, pa_raw}, owners[] (tenure), playoff_games[] {game_id, season, week, type_code}}` | team file (teamprofile.html) |
 | `owners.json` | `[{owner_id, name, tenure[] {franchise_id, start_season, start_week, end_season, end_week}}]` | Owners_Index |
-| `awards.json` | `[{season, award, votes[] (award_votes rows)}]` by season, award | Awards sheet |
+| `awards.json` | `[{season, award, nominees[] {nominee, player_id, owner_id, total, votes}, winners[] (nominee names), threshold (HOF only), votes[] (award_votes rows)}]` by season, award | Awards sheet |
 | `transactions/{year}.json` | `{season, transactions[]}` (transactions rows; `party_*_players` / `party_*_picks` as lists) | Transactions sheet (Draft Log) |
 | `starts/{year}.json` | `[start row]`: regular season first, then postseason; by week, game, side, slot | Boxscore Entries (playerQueries.html) |
 
-Phase 3b adds the derived stats: ranks and tiebreakers, player totals, ranks, personal bests and award winners.
+Phase 3b part 2 adds player totals, ranks, personal bests and team/owner aggregates.
 
 ## Corrections file (`data/corrections.yaml`)
 

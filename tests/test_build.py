@@ -75,7 +75,8 @@ def test_boxscore_finals_add_up(files):
 
 def test_playoffs_2024(files):
     games = files["playoffs/2024.json"]["games"]
-    assert [(g["week"], g["type"], g["winner"]) for g in games] == [
+    winners = {tuple(m["game_ids"]): m["winner"] for m in files["playoffs/2024.json"]["matchups"]}
+    assert [(g["week"], g["type"], winners[(g["game_id"],)]) for g in games] == [
         (15, "Wild Card", "BB"), (15, "Wild Card", "CC"), (15, "Fifth", "LM"), (15, "Seventh", "BR"),
         (16, "Championship", "CC"), (16, "Third", "NH"), (17, "Pro Bowl", "BONE"), (18, "Futures Game", "ORIG"),
     ]  # fmt: skip
