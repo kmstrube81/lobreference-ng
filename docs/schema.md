@@ -103,13 +103,16 @@ co-owners are allowed (CC 2017 wk 3 – 2019 wk 7: Mr. Coalition and Annie Getch
 
 ## players
 
-One row per NFL player (or team defense) ever started. Filled by 2b from Player_Index (full names).
+One row per NFL player (or team defense) ever started. Built by `ingest/players.py` (run by `ingest.drive`) from
+Player_Index (full names) plus every starter in the saved ESPN weekly JSON (Kasey, 2026-12-03).
 
 | Column | Type | Notes |
 |---|---|---|
-| `player_id` | text, **PK** | slug of full name; a second distinct player with the same slug gets `-2`, `-3`… Never reused. |
-| `full_name` | text | Player_Index `Name` (e.g. `Aaron Rodgers`, `Patriots DST`) |
-| `position` | `position` | Player_Index `Position`: the player's main position. Slot eligibility is checked against it; seasons where he played elsewhere need a `position_exception` (see Corrections file). |
+| `player_id` | text, **PK** | slug of full name; a second distinct player with the same slug gets `-2`, `-3`… Never reused, never changed (Matthew Stafford keeps `matt-stafford`). |
+| `full_name` | text | Player_Index `Name` (e.g. `Aaron Rodgers`, `Patriots DST`); ESPN's `fullName` for ESPN-only players and for the players linked in `ESPN_LINKS` (Kasey: use ESPN's spelling, e.g. `Hollywood Brown`). |
+| `position` | `position` | Player_Index `Position` / ESPN `defaultPositionId`: the player's main position. Slot eligibility is checked against it; seasons where he played elsewhere need a `position_exception` (see Corrections file). |
+| `espn_id` | int, nullable, unique | ESPN player id (negative for D/ST). Set for everyone who started in a saved ESPN week; blank for players last started before 2025. Linked by identical name + position, or by `ESPN_LINKS` in `ingest/players.py` for different spellings. |
+| `source` | `source` | `drive` (Player_Index) or `espn` (first started in 2025 or later, not in Player_Index). |
 
 Player_Index `Status` and `Ranked` are not carried over: they were Apps Script processing/sort flags (Kasey). Headshots live in `data/images.csv` (Phase 0),
 which 2b re-keys from player name to `player_id`.

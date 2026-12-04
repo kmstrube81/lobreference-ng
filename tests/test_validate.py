@@ -16,7 +16,7 @@ POS = {"QB": "QB", "RB": "RB", "WR": "WR", "WRTE": "TE", "TE": "TE", "FLEX1": "R
 
 
 def _players(prefix: str) -> list[list]:
-    return [[f"{prefix}-{s.lower()}", f"{prefix} {s}", POS[s]] for s in SLOTS]
+    return [[f"{prefix}-{s.lower()}", f"{prefix} {s}", POS[s], None, "drive"] for s in SLOTS]
 
 
 def _starts(game_id: int, pts_away: int, pts_home: int) -> list[list]:
@@ -132,6 +132,14 @@ def mutate(path: str, value):
 )
 def test_each_rule_catches_its_violation(tmp_path, change, rule):
     assert rule in rules(run(tmp_path, change))
+
+
+def test_espn_id_is_unique_but_may_be_blank_on_many_rows(tmp_path):
+    t = valid()  # every fixture player has a blank espn_id: not a duplicate
+    assert "S4" not in rules(run(tmp_path, t))
+    col = TABLES["players"].columns.index("espn_id")
+    t["players"][0][col] = t["players"][1][col] = 4241372
+    assert "S4" in rules(run(tmp_path, t))
 
 
 def test_missing_start_breaks_lineup(tmp_path):

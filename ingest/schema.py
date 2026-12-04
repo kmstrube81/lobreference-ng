@@ -144,8 +144,15 @@ TABLES: dict[str, Table] = {
         ),
         Table(
             "players",
-            (Col("player_id", "slug"), _text("full_name"), _enum("position", POSITIONS)),
+            (
+                Col("player_id", "slug"),
+                _text("full_name"),
+                _enum("position", POSITIONS),
+                _int("espn_id", nullable=True),
+                _enum("source", SOURCES),
+            ),
             pk=("player_id",),
+            unique=(("espn_id",),),
         ),
         Table(
             "player_aliases",

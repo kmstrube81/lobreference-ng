@@ -62,3 +62,29 @@ def test_committed_workbook_aliases_match_a_fresh_run():
         if r["source"] == "workbook"
     }
     assert fresh == committed, "data/player_aliases.csv is stale: run python -m ingest.aliases"
+
+
+# ---------------------------------------------------------------- 2025: confirmed against ESPN starts
+@pytest.fixture(scope="module")
+def occ2025():
+    occs, _ = aliases.run()
+    return {(o.franchise, o.label): o for o in occs if o.season == 2025}
+
+
+def test_every_2025_label_is_confirmed_by_espn(occ2025):
+    assert all(o.player_id for o in occ2025.values())
+    assert not any(o.method.startswith("name-only") for o in occ2025.values())
+
+
+@pytest.mark.parametrize(
+    ("key", "player_id", "method"),
+    [
+        (("NH", "Mar. Brown"), "marquise-brown", "name+points"),  # ESPN "Hollywood Brown"; Player_Index name kept
+        (("BB", "Buccanneers"), "buccaneers-dst", "points+close-spelling"),  # workbook misspelling
+        (("NH", "E. Demercado"), "emari-demercado", "name+week"),  # Wk 10 7 vs ESPN 10 (decisions §6)
+        (("RM", "J. Bates"), "jake-bates", "name+points (1 of 2"),  # Wk 2 was Cam Little (decisions §6, fixed in 2c)
+    ],
+)
+def test_2025_edge_cases(occ2025, key, player_id, method):
+    o = occ2025[key]
+    assert (o.player_id, o.method[: len(method)]) == (player_id, method)

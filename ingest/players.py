@@ -1,0 +1,104 @@
+"""Build the `players` table from Drive's Player_Index plus every starter in the saved ESPN weekly JSON.
+
+One builder owns `data/players.csv` (called by `ingest.drive`), so no importer edits another's rows
+(Kasey, 2026-12-03):
+
+  source=drive  every Player_Index row (player_id = slug of the name, `-2`, `-3`… for repeats).
+  espn_id       ESPN's player id, linked to a Drive row when the names are the same (ignoring case, punctuation and
+                "D/ST" vs "DST") and so are the positions, or through ESPN_LINKS (players ESPN spells differently).
+                Linked rows take ESPN's spelling only for ESPN_LINKS; exact matches keep the Drive name.
+  source=espn   an ESPN starter with no Drive row (2025 rookies, veterans first started in 2025+).
+
+Never guessed (CLAUDE.md): an ESPN starter whose name matches two Drive rows, or who looks like a variant of an
+existing player (same position, surname and first initial), stops the build until ESPN_LINKS or ESPN_DISTINCT says
+which it is.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from ingest import espn
+from ingest.common import RAW, norm, slug
+
+# ESPN id -> player_id for players ESPN names differently from Player_Index (Kasey, 2026-12-03: link them and use
+# ESPN's spelling as the display name).
+ESPN_LINKS = {
+    3042519: "aaron-jones",  # Aaron Jones Sr.
+    4379399: "james-cook",  # James Cook III
+    4360248: "kyle-pitts",  # Kyle Pitts Sr.
+    12483: "matt-stafford",  # Matthew Stafford
+    4241372: "marquise-brown",  # Hollywood Brown (workbook "Mar. Brown")
+    4034949: "eddie-pineiro",  # Eddy Pineiro
+}
+# ESPN ids confirmed to be a different person from a same-surname, same-initial player already in Player_Index.
+ESPN_DISTINCT: set[int] = set()
+SUFFIX_RE = re.compile(r",?\s+(Jr\.?|Sr\.?|II|III|IV|V)$")
+
+
+class PlayerIdentityError(RuntimeError):
+    pass
+
+
+def name_key(name: str) -> str:
+    return norm(name.replace("D/ST", "DST"))
+
+
+def _surname_initial(name: str) -> tuple[str, str]:
+    parts = SUFFIX_RE.sub("", name).split()
+    return norm(parts[-1]), norm(parts[0])[:1]
+
+
+def espn_starters(espn_dir: Path = RAW / "espn") -> dict[int, dict]:
+    """ESPN id -> {full_name, position} for everyone who started in a saved week file; the latest name wins."""
+    out: dict[int, dict] = {}
+    for path in sorted(espn_dir.glob("*/week-*.json")):
+        week = int(path.stem.split("-")[1])
+        for r in espn.parse_lineups(json.loads(path.read_text(encoding="utf-8")), week):
+            if r["espn_player_id"] is None:  # empty slot
+                continue
+            if r["position"] is None:
+                raise PlayerIdentityError(f"{path.name}: {r['full_name']} has an unknown ESPN position")
+            out[r["espn_player_id"]] = {"full_name": r["full_name"], "position": r["position"]}
+    return out
+
+
+def build(drive_rows: list[dict], espn_dir: Path = RAW / "espn") -> list[dict]:
+    """drive_rows: {player_id, full_name, position} from Player_Index. Returns the full players table."""
+    rows = {r["player_id"]: {**r, "espn_id": None, "source": "drive"} for r in drive_rows}
+    by_key: dict[str, list[str]] = {}
+    for pid, r in rows.items():
+        by_key.setdefault(name_key(r["full_name"]), []).append(pid)
+    problems = []
+    for eid, p in sorted(espn_starters(espn_dir).items()):
+        name, pos = p["full_name"], p["position"]
+        if eid in ESPN_LINKS:
+            pid = ESPN_LINKS[eid]
+            rows[pid].update(full_name=name, espn_id=eid)
+            continue
+        same = [pid for pid in by_key.get(name_key(name), []) if rows[pid]["position"] == pos]
+        if len(same) == 1:
+            rows[same[0]]["espn_id"] = eid
+            continue
+        if len(same) > 1:
+            problems.append(f"ESPN {eid} {name} ({pos}) matches several players: {same}")
+            continue
+        variants = [
+            pid
+            for pid, r in rows.items()
+            if r["source"] == "drive"
+            and r["position"] == pos
+            and _surname_initial(r["full_name"]) == _surname_initial(name)
+        ]
+        if variants and eid not in ESPN_DISTINCT:
+            problems.append(f"ESPN {eid} {name} ({pos}) may be {variants}: add to ESPN_LINKS or ESPN_DISTINCT")
+            continue
+        pid, n = slug(name), 2
+        while pid in rows:
+            pid, n = f"{slug(name)}-{n}", n + 1
+        rows[pid] = {"player_id": pid, "full_name": name, "position": pos, "espn_id": eid, "source": "espn"}
+    if problems:
+        raise PlayerIdentityError("player identity needs Kasey:\n  " + "\n  ".join(problems))
+    return list(rows.values())

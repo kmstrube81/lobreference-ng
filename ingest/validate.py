@@ -142,7 +142,10 @@ def check_keys_and_refs(data: dict[str, list[Row]], rep: Report) -> None:
     for name, rows in data.items():
         table: Table = TABLES[name]
         for cols in (table.pk, *table.unique):
-            seen: Counter = Counter(tuple(r[c] for c in cols) for r in rows)
+            # Like SQL UNIQUE, a nullable unique column (players.espn_id) may be blank on many rows.
+            seen: Counter = Counter(
+                tuple(r[c] for c in cols) for r in rows if cols == table.pk or all(r[c] is not None for c in cols)
+            )
             for k, n in seen.items():
                 if n > 1:
                     rep.err("S4", f"{name}.csv: {n} rows share {dict(zip(cols, k, strict=True))}")

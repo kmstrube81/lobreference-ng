@@ -9,9 +9,11 @@ team-seasons (docs/schema.md player_aliases). Never guessed (CLAUDE.md):
                              player started for the same franchise in a week the label scored, with the same points
                              ("name+points"). If no name-compatible player fits but exactly one player matches the
                              points every week, that is a *suggestion* for Kasey, not an alias.
-  2025–2026 (no Drive)       resolved when exactly one existing player is name-compatible and plays the section's
-                             position ("name-only"). Anything else goes to the review list; new players are added from
-                             ESPN in 2c/2d.
+  2025 (no Drive)            the same rules, against ESPN starts (data/raw/espn/<season>/week-NN.json, mapped to
+                             player_id through players.espn_id). Players new in 2025 come from ESPN (ingest/players.py).
+  either era                 a name-compatible player who started for the franchise in every one of the label's
+                             weeks, but never with the same points, is "name+week": the player is certain and the
+                             points are a scoring error for the reconciliation / corrections, not an identity question.
 
 Outputs: data/player_aliases.csv (keeps non-workbook rows), docs/reconciliation/workbook-aliases.md (summary +
 review list, committed), reports/phase2/needs_alias_workbook.csv (review list as CSV, gitignored).
@@ -20,6 +22,7 @@ review list, committed), reports/phase2/needs_alias_workbook.csv (review list as
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -27,8 +30,9 @@ from dataclasses import dataclass, field
 
 import openpyxl
 
-from ingest.common import DATA, REPORTS, ROOT, norm, read_table, write_table
-from ingest.drive import ESPN_TEAM_ID, LINEAGE
+from ingest import espn
+from ingest.common import DATA, RAW, REPORTS, ROOT, norm, read_table, slug, write_table
+from ingest.drive import ESPN_TEAM_ID, IDX, LINEAGE
 from ingest.workbook import WORKBOOK, read_blocks
 
 DOC = ROOT / "docs" / "reconciliation" / "workbook-aliases.md"
@@ -37,7 +41,8 @@ SECTION_POSITION = {"QUARTERBACK": "QB", "RUNNING BACK": "RB", "WIDE RECEIVER": 
                     "DEF/SP": "DST", "KICKER": "K"}  # fmt: skip
 SUFFIX_RE = re.compile(r",?\s+(Jr\.?|Sr\.?|II|III|IV|V)$")  # "Odell Beckham Jr.", label "O. Beckham, Jr."
 LABEL_RE = re.compile(r"^((?:[A-Za-z]{1,4}[.,])+)\s*(.+)$")  # "Ju. Jones", "A.J. Green", "D.Hopkins", "D, Walker"
-FIRST_SEASON_WITHOUT_DRIVE = 2025
+FIRST_SEASON_WITHOUT_DRIVE = 2025  # from here, labels are checked against ESPN starts instead of Drive
+REGULAR_WEEKS = 14  # the workbook's week columns; ESPN playoff weeks aren't in the team blocks
 # The same NFL franchise under earlier names (a fact about the team, not a guess; points still have to match).
 DST_FORMER_NAMES = {"Redskins": "Commanders", "Washington": "Commanders", "Football Team": "Commanders"}
 LAST_SEASON = 2025  # 2026+ comes from ESPN (decisions §2); its workbook labels are cross-checked against ESPN in 2d
@@ -123,13 +128,29 @@ class Resolver:
         self.players = read_table(DATA / "players.csv")
         self.position = {p["player_id"]: p["position"] for p in self.players}
         self.full = {p["player_id"]: p["full_name"] for p in self.players}
+        # Every name a player has gone by: players.csv shows ESPN's spelling for ESPN_LINKS players ("Hollywood
+        # Brown"), but older workbook labels use the Player_Index name ("M. Brown" for Marquise Brown).
+        self.names = {pid: {full} for pid, full in self.full.items()}
+        for p in read_table(IDX / "DATA_Player_Index - Index.csv"):
+            pid = slug(p["Name"])
+            if pid in self.names:
+                self.names[pid].add(p["Name"])
         games = {int(g["game_id"]): g for g in read_table(DATA / "games.csv")}
-        # (season, franchise, week) -> {player_id: points}
-        self.drive: dict[tuple[int, str, int], dict[str, int]] = defaultdict(dict)
+        # (season, franchise, week) -> {player_id: points}: Drive starts for 2011–2024, ESPN starts from 2025.
+        self.starts: dict[tuple[int, str, int], dict[str, int]] = defaultdict(dict)
         for s in read_table(DATA / "starts.csv"):
             g = games[int(s["game_id"])]
             fr = g[f"{s['side']}_franchise"]
-            self.drive[(int(g["season"]), fr, int(g["week"]))][s["player_id"]] = int(s["points"])
+            self.starts[(int(g["season"]), fr, int(g["week"]))][s["player_id"]] = int(s["points"])
+        by_espn = {int(p["espn_id"]): p["player_id"] for p in self.players if p["espn_id"]}
+        for path in sorted((RAW / "espn").glob("*/week-*.json")):
+            season, week = int(path.parent.name), int(path.stem.split("-")[1])
+            if season < FIRST_SEASON_WITHOUT_DRIVE or week > REGULAR_WEEKS:
+                continue
+            for r in espn.parse_lineups(json.loads(path.read_text(encoding="utf-8")), week):
+                if r["espn_player_id"] is not None:
+                    pts = int(r["points"]) if float(r["points"]).is_integer() else r["points"]
+                    self.starts[(season, r["franchise_id"], week)][by_espn[r["espn_player_id"]]] = pts
 
     def team_name(self, code: str, season: int) -> str:
         current = {"BB": "USA Brother Beaters", "499": "Aaron's 499", "NH": "Ninja Hippos", "RM": "Raging Marshalls",
@@ -156,22 +177,19 @@ class Resolver:
                 out.extend(occ.values())
         return out
 
+    def named(self, label: str, section: str) -> list[str]:
+        return [pid for pid, ns in self.names.items() if any(name_compatible(label, section, n) for n in ns)]
+
     def resolve(self, o: Occurrence) -> None:
         pos = SECTION_POSITION[o.section]
-        named = [pid for pid, full in self.full.items() if name_compatible(o.label, o.section, full)]
-        if o.season >= FIRST_SEASON_WITHOUT_DRIVE:
-            fits = [pid for pid in named if self.position[pid] == pos] or named
-            if len(fits) == 1:
-                o.player_id, o.method = fits[0], "name-only"
-            else:
-                o.problem = "no existing player matches the name" if not fits else "several players match the name"
-                o.suggestion = ", ".join(sorted(fits))
-            return
-        # Drive overlap: which players started for this franchise with the same points in the label's weeks?
+        named = self.named(o.label, o.section)
+        # Which players started for this franchise in the label's weeks, and in how many with the same points?
         hits: Counter = Counter()
+        started: Counter = Counter()
         for week, pts in o.weeks.items():
-            for pid, dpts in self.drive.get((o.season, o.franchise, week), {}).items():
-                if dpts == pts:
+            for pid, spts in self.starts.get((o.season, o.franchise, week), {}).items():
+                started[pid] += 1
+                if spts == pts:
                     hits[pid] += 1
         confirmed = [pid for pid in named if hits[pid]]
         if len(confirmed) == 1:
@@ -184,8 +202,14 @@ class Resolver:
             o.problem = "several name-compatible players match the points"
             o.suggestion = ", ".join(sorted(confirmed))
             return
+        # The named player started for this team in every one of the label's weeks, but every week's points differ
+        # (a scoring error in the workbook, e.g. 2025 NH Wk 10 Demercado 7 vs 10, decisions §6).
+        every_week = [pid for pid in named if started[pid] == len(o.weeks)]
+        if len(every_week) == 1:
+            o.player_id, o.method = every_week[0], f"name+week (points differ in all {len(o.weeks)} weeks)"
+            return
         all_weeks = [pid for pid, n in hits.items() if n == len(o.weeks) and self.position[pid] == pos]
-        close = [pid for pid in all_weeks if close_spelling(o.label, o.section, self.full[pid])]
+        close = [pid for pid in all_weeks if any(close_spelling(o.label, o.section, n) for n in self.names[pid])]
         if len(all_weeks) == 1 and close:
             o.player_id, o.method = close[0], f"points+close-spelling ({self.full[close[0]]})"
             return
@@ -247,8 +271,8 @@ def write_doc(occs: list[Occurrence]) -> None:
         "# Workbook player labels → player_id",
         "",
         "*Generated by `python -m ingest.aliases`; do not hand-edit.* Every workbook label is mapped per",
-        "(label, season, franchise). 2011–2024 labels are confirmed against Drive starts (same franchise, week and",
-        "points); 2025 labels by name only (provisional). Rules: `ingest/aliases.py` docstring.",
+        "(label, season, franchise), confirmed against the starts of the same franchise and week: Drive for",
+        "2011–2024, ESPN for 2025 (same points, or for `name+week` the same week only). Rules: `ingest/aliases.py`.",
         "",
         f"**{len(occs)} label occurrences; {len(occs) - len(review)} resolved "
         f"({', '.join(f'{k} {v}' for k, v in sorted(methods.items()))}); {len(review)} need Kasey.**",
@@ -265,10 +289,10 @@ def write_doc(occs: list[Occurrence]) -> None:
         )
     lines += [
         "",
-        f"## Resolved, but some weeks' points differ from Drive ({len(differ)})",
+        f"## Resolved, but some weeks' points differ from the starts ({len(differ)})",
         "",
         "The player is certain (name + other weeks match); the differing weeks are scoring discrepancies, already",
-        "covered by the Drive-vs-workbook reconciliation.",
+        "covered by the Drive-vs-workbook reconciliation (2011–2024) or decisions §6 (2025).",
         "",
         "| Season | Team | Label | player_id | Note |",
         "|---|---|---|---|---|",
