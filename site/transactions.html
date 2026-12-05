@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transactions · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/transactions.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <label>Season <select id="year" aria-label="Season"></select></label>
+        <label>Team <select id="team" aria-label="Team"></select></label>
+        <div class="toggle" role="group" aria-label="View">
+          <button type="button" data-view="draft" aria-pressed="true">Draft</button>
+          <button type="button" data-view="trades" aria-pressed="false">Trades</button>
+          <button type="button" data-view="budgets" aria-pressed="false">Budgets</button>
+        </div>
+      </div>
+      <h1 id="headline">Transactions</h1>
+      <p id="note" class="note"></p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="view"></div>
+    </main>
+  </body>
+</html>
