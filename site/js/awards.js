@@ -27,9 +27,11 @@ export const coNote = (a) => (a.winners.length > 1 ? `<p class="note">Co-winners
 
 /**
  * Wire up an award page: loads awards.json, fills the Year select with the award's seasons, and draws either
- * `allView(rows)` or `seasonView(row)` (?year=). `prepare(rows)` loads anything else the views need first.
+ * `allView(rows)` or `seasonView(row)` (?year=). `prepare(rows)` loads anything else the views need first. With
+ * `latest`, a page with no ?year= opens the newest season and the All button is ?year=all (the legacy Hall of Fame
+ * page opened a class, not a list); `heading(year)` overrides the "<year> <title>" headline.
  */
-export async function awardPage({ code, title, note, prepare, allView, seasonView }) {
+export async function awardPage({ code, title, note, prepare, allView, seasonView, latest = false, heading = null }) {
   chrome();
   let rows;
   try {
@@ -39,23 +41,24 @@ export async function awardPage({ code, title, note, prepare, allView, seasonVie
     status("error", `Couldn't load the awards (${err.message}).`);
     return;
   }
+  const newest = Math.max(...rows.map((a) => a.season));
   const draw = () => {
-    const year = Number(param("year"));
+    const year = latest && !param("year") ? newest : Number(param("year"));
     const a = rows.find((x) => x.season === year);
     document.getElementById("all").setAttribute("aria-pressed", String(!a));
     document.getElementById("year").value = a ? String(year) : "";
-    document.getElementById("headline").textContent = a ? `${year} ${title}` : title;
+    document.getElementById("headline").textContent = a ? (heading ? heading(year) : `${year} ${title}`) : title;
     document.getElementById("note").textContent = a ? "" : note;
     document.getElementById("view").innerHTML = a ? seasonView(a) : allView([...rows].sort((x, y) => y.season - x.season));
   };
   const sel = document.getElementById("year");
   sel.innerHTML += [...rows].sort((a, b) => b.season - a.season).map((a) => `<option value="${a.season}">${a.season}</option>`).join("");
   sel.addEventListener("change", () => {
-    setParams({ year: sel.value || null });
+    setParams({ year: sel.value || (latest ? "all" : null) });
     draw();
   });
   document.getElementById("all").addEventListener("click", () => {
-    setParams({ year: null });
+    setParams({ year: latest ? "all" : null });
     draw();
   });
   document.getElementById("view").addEventListener("click", (e) => {
