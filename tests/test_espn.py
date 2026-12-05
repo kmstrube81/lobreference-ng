@@ -246,17 +246,46 @@ def test_player_filter_header():
 
     f = json.loads(espn.player_filter([3, 1, 2])["X-Fantasy-Filter"])
     assert f == {"players": {"filterIds": {"value": [1, 2, 3]}, "limit": 3}}
+    f = json.loads(espn.player_filter([2, 1], stats_season=2023, limit=False)["X-Fantasy-Filter"])
+    top = {"value": 16, "additionalValue": ["002023", "102023"]}
+    assert f == {"players": {"filterIds": {"value": [1, 2]}, "filterStatsForTopScoringPeriodIds": top}}
 
 
 def test_fetch_draft_writes_both_files(monkeypatch, tmp_path):
     calls = []
 
     def fake_fetch(season, params, session=None, headers=None, check_league=True):
-        calls.append((season, params, bool(headers), check_league))
-        return DRAFT if season == 2026 else TOTALS
+        calls.append((season, params[0][1], check_league))
+        return DRAFT if params[0][1] == "mDraftDetail" else TOTALS
 
     monkeypatch.setattr(espn, "fetch_json", fake_fetch)
     monkeypatch.setattr(espn, "ESPN_DIR", tmp_path)
     paths = espn.fetch_draft(2026)
     assert [p.name for p in paths] == ["draft.json", "player-totals-2025.json"]
-    assert calls[0][0] == 2026 and calls[1] == (2025, [("view", "kona_player_info")], True, False)
+    assert calls[1] == (2026, "kona_playercard", False)
+
+
+def test_fetch_draft_falls_back_and_keeps_the_draft(monkeypatch, tmp_path):
+    """A 400 from one request shape moves on to the next; if none works, the draft is still saved."""
+    import requests
+
+    tried = []
+
+    def fake_fetch(season, params, session=None, headers=None, check_league=True):
+        view = params[0][1]
+        if view == "mDraftDetail":
+            return DRAFT
+        tried.append((season, view))
+        if view == "kona_player_info":
+            return TOTALS
+        raise requests.HTTPError("400 Client Error")
+
+    monkeypatch.setattr(espn, "fetch_json", fake_fetch)
+    monkeypatch.setattr(espn, "ESPN_DIR", tmp_path)
+    paths = espn.fetch_draft(2026)
+    assert tried == [(2026, "kona_playercard"), (2025, "kona_playercard"), (2025, "kona_player_info")]
+    assert [p.name for p in paths] == ["draft.json", "player-totals-2025.json"]
+
+    tried.clear()
+    monkeypatch.setattr(espn, "fetch_json", lambda s, p, **k: DRAFT if p[0][1] == "mDraftDetail" else {"players": []})
+    assert [p.name for p in espn.fetch_draft(2026)] == ["draft.json"]
