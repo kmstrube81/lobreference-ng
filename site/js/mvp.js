@@ -13,19 +13,12 @@
 //   winners).
 // - Stat lines come from overview/{year}.json (the same numbers as the player table's season rows).
 
-import { load } from "./data.js";
-import { chrome, esc, param, setParams, status } from "./common.js";
+import { index, load } from "./data.js";
+import { esc } from "./common.js";
 import { headshot, headshots } from "./lineup.js";
+import { awardPage, coNote, firsts, ordinal, pts, ranked } from "./awards.js";
 
-let ctx = {}; // {mvp: [award rows], teams, shots, ov: {year: overview}}
-
-function ordinal(n) {
-  const t = n % 100;
-  return `${n}${t >= 11 && t <= 13 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"}`;
-}
-
-const firsts = (a, name) => a.votes.filter((v) => v.nominee === name && v.vote_value === 5).length;
-const pts = (n) => (Number.isInteger(n) ? n : n.toFixed(1));
+let ctx = {}; // {teams, shots, ov: {year: overview}}
 
 function line(year, pid) {
   return ctx.ov[year]?.players[pid] || null;
@@ -49,9 +42,8 @@ const STAT_HEAD = `<th>Pts</th><th><span class="long">Starts</span><span class="
   <th><span class="long">PosRk</span><span class="abbr">PRk</span></th>`;
 
 // ------------------------------------------------------------------ all winners
-function allWinners() {
-  const rows = [...ctx.mvp]
-    .sort((a, b) => b.season - a.season)
+function allWinners(awards) {
+  const rows = awards
     .flatMap((a) =>
       a.winners.map((w) => {
         const n = a.nominees.find((x) => x.nominee === w);
@@ -86,15 +78,13 @@ function winnerCard(a, n) {
 
 function season(a) {
   const won = new Set(a.winners);
-  const sorted = [...a.nominees].sort((x, y) => y.total - x.total);
-  const place = new Map();
-  sorted.forEach((n, i) => place.set(n.nominee, i && sorted[i - 1].total === n.total ? place.get(sorted[i - 1].nominee) : i + 1));
-  const others = sorted.filter((n) => !won.has(n.nominee));
+  const others = ranked(a).filter((n) => !won.has(n.nominee));
   const rows = others
     .map((n) => {
       const f = firsts(a, n.nominee);
-      return `<tr><td>${ordinal(place.get(n.nominee))}</td><td class="pos">${esc(line(a.season, n.player_id)?.position || "")}</td>
-        <td class="name">${who(a.season, n, f ? ` <span class="firsts">(${f})</span>` : "")}</td><td>${pts(n.total)}</td>${stats(n.player_id ? line(a.season, n.player_id) : null)}</tr>`;
+      const p = n.player_id ? line(a.season, n.player_id) : null;
+      return `<tr><td>${ordinal(n.place)}</td><td class="pos">${esc(p?.position || "")}</td>
+        <td class="name">${who(a.season, n, f ? ` <span class="firsts">(${f})</span>` : "")}</td><td>${pts(n.total)}</td>${stats(p)}</tr>`;
     })
     .join("");
   const also = others.length
@@ -102,55 +92,21 @@ function season(a) {
       <tr class="hed2"><th>Place</th><th class="pos">Pos</th><th class="name">Name <span class="firsts">(1st-place votes)</span></th><th title="vote points">Votes</th>${STAT_HEAD}</tr></thead>
       <tbody>${rows}</tbody></table></div>`
     : "";
-  const co = a.winners.length > 1 ? `<p class="note">Co-winners: tied at ${pts(sorted[0].total)} vote points.</p>` : "";
-  return co + a.winners.map((w) => winnerCard(a, a.nominees.find((n) => n.nominee === w))).join("") + also;
+  return coNote(a) + a.winners.map((w) => winnerCard(a, a.nominees.find((n) => n.nominee === w))).join("") + also;
 }
 
 // ------------------------------------------------------------------ page
-function draw() {
-  const year = Number(param("year"));
-  const a = ctx.mvp.find((x) => x.season === year);
-  document.getElementById("all").setAttribute("aria-pressed", String(!a));
-  document.getElementById("year").value = a ? String(year) : "";
-  document.getElementById("headline").textContent = a ? `${year} League of Brothers MVP` : "League of Brothers MVP";
-  document.getElementById("note").textContent = a ? "" : "Voted by the owners after each season. Pick a year for the full vote.";
-  document.getElementById("view").innerHTML = a ? season(a) : allWinners();
-}
-
-async function main() {
-  chrome();
-  let awards, idx;
-  try {
-    [awards, ctx.shots, idx] = await Promise.all([load("awards.json"), headshots(), load("index.json")]);
-    ctx.mvp = awards.filter((a) => a.award === "MVP");
+awardPage({
+  code: "MVP",
+  title: "League of Brothers MVP",
+  note: "Voted by the owners after each season. Pick a year for the full vote.",
+  prepare: async (rows) => {
+    let idx;
+    [ctx.shots, idx] = await Promise.all([headshots(), index()]);
     ctx.teams = Object.fromEntries(idx.franchises.map((f) => [f.franchise_id, f]));
-    const ovs = await Promise.all(ctx.mvp.map((a) => load(`overview/${a.season}.json`)));
+    const ovs = await Promise.all(rows.map((a) => load(`overview/${a.season}.json`)));
     ctx.ov = Object.fromEntries(ovs.map((o) => [o.season, o]));
-  } catch (err) {
-    status("error", `Couldn't load the awards (${err.message}).`);
-    return;
-  }
-  const sel = document.getElementById("year");
-  sel.innerHTML += [...ctx.mvp].sort((a, b) => b.season - a.season).map((a) => `<option value="${a.season}">${a.season}</option>`).join("");
-  sel.addEventListener("change", () => {
-    setParams({ year: sel.value || null });
-    draw();
-  });
-  document.getElementById("all").addEventListener("click", () => {
-    setParams({ year: null });
-    draw();
-  });
-  document.getElementById("view").addEventListener("click", (e) => {
-    const y = e.target.closest("[data-year]");
-    if (!y) return;
-    e.preventDefault();
-    setParams({ year: y.dataset.year });
-    draw();
-    window.scrollTo(0, 0);
-  });
-  window.addEventListener("popstate", draw);
-  draw();
-  status("done");
-}
-
-main();
+  },
+  allView: allWinners,
+  seasonView: season,
+});
