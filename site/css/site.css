@@ -380,5 +380,7 @@ a.bug-link:hover { border-color: var(--green); }
 .mini-bug .at { flex: 0 0 1em; color: var(--muted); font-weight: normal; }
 @media (max-width: 600px) {
   .query-table td.when .yr { display: block; }
+  .query-table td.when { white-space: normal; font-size: 13px; }
+  .mini-bug .team-name { max-width: 34vw; }
   .rule-label { flex-basis: 8em; }
 }

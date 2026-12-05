@@ -110,7 +110,8 @@ def test_boxscores_contract(files):
 
 def test_queries_contract(files):
     """queries.js: every played schedule game has integer finals, a week in the regular season and a winner from the
-    two teams, and each team's W/L over the schedule equals its standings record (the finder's records add up)."""
+    two teams, and each team's W/L over the schedule equals its standings record (the finder's records add up). Playoff
+    matchups (one row each, two-week games summed) have a winner and totals that match their games."""
     for year in files["index.json"]["seasons"]:
         s = files[f"seasons/{year}.json"]
         record = {}
@@ -125,6 +126,18 @@ def test_queries_contract(files):
                 w, lo = record.get(t, (0, 0))
                 record[t] = (w + (g["winner"] == t), lo + (g["winner"] != t))
         assert record == {r["franchise_id"]: (r["wins"], r["losses"]) for r in s["standings"]}, year
+    # Playoff rows: one per non-exhibition matchup, totals = the legs' finals, a winner from the two teams.
+    for year in files["index.json"]["playoff_seasons"]:
+        p = files[f"playoffs/{year}.json"]
+        games = {g["game_id"]: g for g in p["games"]}
+        for m in p["matchups"]:
+            legs = [games[i] for i in m["game_ids"]]
+            if any(g["exhibition"] for g in legs):
+                continue
+            assert m["winner"] in {m["away"], m["home"]}, (year, m["game_ids"])
+            assert m["away_total"] == sum(g["away"]["final"] for g in legs), (year, m["game_ids"])
+            assert m["home_total"] == sum(g["home"]["final"] for g in legs), (year, m["game_ids"])
+            assert m["weeks"] == [g["week"] for g in legs], (year, m["game_ids"])
 
 
 def test_playoffs_contract(files):
