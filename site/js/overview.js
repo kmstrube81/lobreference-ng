@@ -14,8 +14,8 @@
 //   exist and threw, audit §7 bug 1). Finish is the playoff seed, as the legacy standings rank was.
 // - Ties for an award show every winner. New: the Kareem Hunt Rookie of the Year panel (2025+), vote totals,
 //   the champion's name above the score bug, and links to box scores, players and teams.
-// - Top scorers are a player's season total (all his teams listed), the same Rank as the player table; the legacy
-//   list ranked each player-team split separately.
+// - Top scorers stay as in the legacy list: what each player scored for each team (a traded player can appear once per
+//   team; Kasey, 2026-12-05), ranked by points with ties sharing a rank, ties at 20th all shown.
 // - Standings are in playoff-seed order (Constitution tiebreakers, as on the standings page).
 
 import { boxscores, franchises, index, load, playoffs, season } from "./data.js";
@@ -178,10 +178,11 @@ function budgetsPanel(tx) {
 // ------------------------------------------------------------------ top scorers, standings
 function topScorers() {
   const body = ctx.ov.top_scorers
-    .map((pid) => {
-      const p = ctx.ov.players[pid];
-      return `<tr><td class="rank">${p.rank}</td><td class="pos">${esc(p.position)}</td><td class="name">${playerName(pid)}</td>
-        <td>${p.points}</td><td>${p.starts}</td><td>${p.avg.toFixed(2)}</td></tr>`;
+    .map((r) => {
+      const p = ctx.ov.players[r.player_id];
+      const who = `<span class="who">${headshot(ctx.shots, r.player_id)}<a class="player-link" href="player.html?player=${encodeURIComponent(r.player_id)}">${esc(p.name)}</a><span class="short">${esc(r.team)}</span></span>`;
+      return `<tr><td class="rank">${r.rank}</td><td class="pos">${esc(p.position)}</td><td class="name">${who}</td>
+        <td>${r.points}</td><td>${r.starts}</td><td>${r.avg.toFixed(2)}</td></tr>`;
     })
     .join("");
   const head = `<th class="rank">Rk</th><th class="pos">Pos</th><th class="name">Name</th><th>Pts</th>

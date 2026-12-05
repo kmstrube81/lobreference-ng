@@ -238,15 +238,16 @@ def test_transactions_contract(files):
 
 
 def test_overview_contract(files):
-    """overview.js: every season has an overview file; top scorers are in rank order through rank 20 and carry a season
-    line; every player award nominee (MVP, Baker, Cutler, Rookie) has an entry; every OOTY winner owns a team that
+    """overview.js: every season has an overview file; top scorers are player-team pairs in points order through rank
+    20; every player award nominee (MVP, Baker, Cutler, Rookie) has an entry; every OOTY winner owns a team that
     season."""
     awards = files["awards.json"]
     for year in files["index.json"]["seasons"]:
         o = files[f"overview/{year}.json"]
-        ranks = [o["players"][p]["rank"] for p in o["top_scorers"]]
-        assert ranks == sorted(ranks) and all(r <= 20 for r in ranks), year
-        assert all({"points", "starts", "avg", "teams"} <= set(o["players"][p]) for p in o["top_scorers"]), year
+        top = o["top_scorers"]
+        assert [r["points"] for r in top] == sorted((r["points"] for r in top), reverse=True), year
+        assert all(1 <= r["rank"] <= 20 and r["player_id"] in o["players"] for r in top), year
+        assert all(r["team"] in o["players"][r["player_id"]]["teams"] for r in top), year
         teams = files[f"seasons/{year}.json"]["teams"]
         for a in (a for a in awards if a["season"] == year):
             if a["award"] in ("MVP", "BAKER", "CUTLER", "ROOKIE"):
