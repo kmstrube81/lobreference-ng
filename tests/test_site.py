@@ -235,3 +235,24 @@ def test_transactions_contract(files):
     last = files[f"transactions/{idx['transaction_seasons'][-1]}.json"]["budgets"]
     for code, b in last.items():
         assert b["end"] == files[f"teams/{code}.json"]["totals"]["budget"], code
+
+
+def test_overview_contract(files):
+    """overview.js: every season has an overview file; top scorers are player-team pairs in points order through rank
+    20; every player award nominee (MVP, Baker, Cutler, Rookie) has an entry; every OOTY winner owns a team that
+    season."""
+    awards = files["awards.json"]
+    for year in files["index.json"]["seasons"]:
+        o = files[f"overview/{year}.json"]
+        top = o["top_scorers"]
+        assert [r["points"] for r in top] == sorted((r["points"] for r in top), reverse=True), year
+        assert all(1 <= r["rank"] <= 20 and r["player_id"] in o["players"] for r in top), year
+        assert all(r["team"] in o["players"][r["player_id"]]["teams"] for r in top), year
+        teams = files[f"seasons/{year}.json"]["teams"]
+        for a in (a for a in awards if a["season"] == year):
+            if a["award"] in ("MVP", "BAKER", "CUTLER", "ROOKIE"):
+                named = {n["player_id"] for n in a["nominees"] if n["player_id"]}
+                assert named <= set(o["players"]), (year, a["award"])
+            if a["award"] == "OOTY":
+                won = {n["owner_id"] for n in a["nominees"] if n["nominee"] in a["winners"]}
+                assert all(any(w in t["owner_ids"] for t in teams) for w in won), year

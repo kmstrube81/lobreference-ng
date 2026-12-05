@@ -449,6 +449,43 @@ class Site:
                 ),  # fmt: skip
             }
 
+    def overview(self) -> None:
+        """overview/{year}.json: the Overview page's player panels. `top_scorers` = the season's top regular-season
+        player-team pairs, as the legacy list ranked them (overview script.js:1257 insertTopScorers: each player's
+        points for each team he started for, ranked by points, tied points sharing a rank): every pair through rank
+        20 (ties included; the legacy list stopped after 20 rows). `players` = name, position and season line (all
+        teams) for those players and every award nominee who is a player (MVP, Baker, Cutler, Rookie), with the teams
+        he started for that season (Kasey, 2026-12-05: pairs show who was most valuable to his team)."""
+        teams: dict[tuple[int, str], list[str]] = defaultdict(list)
+        pairs: dict[int, list[dict]] = defaultdict(list)
+        sql = ("SELECT season, player_id, team, MIN(week) AS first, SUM(points) AS points, COUNT(*) AS starts "
+               "FROM v_starts WHERE kind = 'reg' AND player_id IS NOT NULL GROUP BY season, player_id, team "
+               "ORDER BY first, team")  # fmt: skip
+        for r in q(self.db, sql):
+            teams[(r["season"], r["player_id"])].append(r["team"])
+            pairs[r["season"]].append({"player_id": r["player_id"], "team": r["team"], "points": r["points"],
+                                       "starts": r["starts"], "avg": round(r["points"] / r["starts"], 2)})  # fmt: skip
+        nominees: dict[int, set[str]] = defaultdict(set)
+        for a in self.files["awards.json"]:
+            if a["award"] in ("MVP", "BAKER", "CUTLER", "ROOKIE"):
+                nominees[a["season"]] |= {n["player_id"] for n in a["nominees"] if n["player_id"]}
+        for s in self.seasons:
+            year = s["season"]
+            rows = self.stats["reg"]["seasons"].get(year, {})
+            ranked = sorted(pairs[year], key=lambda r: (-r["points"], r["player_id"], r["team"]))
+            top = []
+            for i, r in enumerate(ranked):
+                r["rank"] = top[-1]["rank"] if top and top[-1]["points"] == r["points"] else i + 1
+                if r["rank"] > 20:
+                    break
+                top.append(r)
+            players_out = {}
+            for pid in sorted({*(r["player_id"] for r in top), *nominees[year]}):
+                ref = self.player_ref(pid)
+                players_out[pid] = {"name": ref["name"], "position": ref["position"], **rows.get(pid, {}),
+                                    "teams": teams[(year, pid)]}  # fmt: skip
+            self.files[f"overview/{year}.json"] = {"season": year, "top_scorers": top, "players": players_out}
+
     def transactions(self) -> None:
         """transactions/{year}.json: the year's ledger rows (the Draft Log), plus what the transactions page shows next
         to them: the year's teams, each franchise's budget on January 1 (after that year's deposit; the legacy Draft
@@ -510,6 +547,7 @@ class Site:
         self.players_files()
         self.teams()
         self.transactions()
+        self.overview()
         return dict(sorted(self.files.items()))
 
 

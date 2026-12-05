@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Season Overview · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/overview.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <label>Season <select id="year" aria-label="Season"></select></label>
+      </div>
+      <h1 id="headline">Season Overview</h1>
+      <p id="note" class="note"></p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <section id="games" class="scores"></section>
+      <div class="overview">
+        <div id="left" class="ov-col"></div>
+        <div id="right" class="ov-col"></div>
+      </div>
+      <div id="standings" class="table-wrap"></div>
+    </main>
+  </body>
+</html>
