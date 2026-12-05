@@ -20,6 +20,7 @@
 import { franchises, index, load, player as loadPlayer } from "./data.js";
 import { chrome, esc, param, setParams, status, teamLabel } from "./common.js";
 import { headshots } from "./lineup.js";
+import { badges } from "./awards.js";
 
 const SCOPES = { reg: "Regular Season", post: "Postseason", championship: "Championship" };
 const SLOT_LABEL = { QB: "QB", RB: "RB", WR: "WR", WRTE: "WR/TE", TE: "TE", FLEX1: "FLEX", FLEX2: "FLEX", DST: "D/ST", K: "K" };
@@ -67,12 +68,7 @@ function careerBox(p) {
 }
 
 function awardsBox(p) {
-  const by = {};
-  for (const a of p.awards) (by[a.award] ||= []).push(a.season);
-  const badges = Object.entries(by)
-    .map(([name, ys]) => `<div class="badge"><div class="award">${esc(name)}${ys.length > 1 ? ` (x${ys.length})` : ""}</div><div class="years">${ys.join(", ")}</div></div>`)
-    .join("");
-  return `<div class="card"><h2>Awards</h2>${badges || '<p class="note">None yet.</p>'}</div>`;
+  return `<div class="card"><h2>Awards</h2>${badges(p.awards) || '<p class="note">None yet.</p>'}</div>`;
 }
 
 function bestsBox(p) {

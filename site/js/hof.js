@@ -11,15 +11,16 @@
 // - The inductees are stacked cards instead of a one-at-a-time carousel, so a whole class shows on a phone without
 //   tapping through. A class with no inductee (2017) says so.
 // - New: "All Inductees" (?year=all), every inductee by class with his career line; vote counts out of the
-//   threshold; player and team links. Stats are the player table's (player_stats/reg.json): team rows rank him among
+//   threshold; player and team links; each inductee's award badges, as on his player page (playerprofile
+//   script.js:536). Stats are the player table's (player_stats/reg.json): team rows rank him among
 //   that franchise's players, the Total row among all players.
 
-import { index, load } from "./data.js";
+import { index, load, player } from "./data.js";
 import { esc } from "./common.js";
 import { headshot, headshots } from "./lineup.js";
-import { awardPage } from "./awards.js";
+import { awardPage, badges } from "./awards.js";
 
-let ctx = {}; // {stats: {pid: player_stats row}, teams, shots}
+let ctx = {}; // {stats: {pid: player_stats row}, teams, shots, badges: {pid: [{season, award}]}}
 
 const STAT_HEAD = `<th>Pts</th><th><span class="long">Starts</span><span class="abbr">GS</span></th><th>Avg</th><th>Rk</th>
   <th><span class="long">PosRk</span><span class="abbr">PRk</span></th>`;
@@ -54,6 +55,7 @@ function card(a, n) {
           <h2><span class="pos">${esc(s?.position || "")}</span> ${playerLink(n.player_id, s?.name || n.nominee)}</h2>
           <p class="note">${teams.map(([c]) => esc(ctx.teams[c]?.name || c)).join(", ")}</p>
           <p>${n.total} votes (${a.threshold} needed)</p>
+          ${badges(ctx.badges[n.player_id]) ? `<div class="hof-badges">${badges(ctx.badges[n.player_id])}</div>` : ""}
         </div>
       </div>
       <div class="table-wrap"><table class="stat-table award-table"><thead><tr class="hed1"><th colspan="6">Career Stats</th></tr>
@@ -102,9 +104,16 @@ awardPage({
   heading: (year) => `LOB Hall of Fame Class of ${year}`,
   note: "Every inductee, by class, with his career regular-season line. Pick a class for the vote.",
   latest: true,
-  prepare: async () => {
-    let idx, rows;
-    [ctx.shots, idx, rows] = await Promise.all([headshots(), index(), load("player_stats/reg.json")]);
+  prepare: async (awards) => {
+    let idx, rows, profiles;
+    const ids = [...new Set(awards.flatMap((a) => a.nominees.filter((n) => n.player_id && a.winners.includes(n.nominee)).map((n) => n.player_id)))];
+    [ctx.shots, idx, rows, profiles] = await Promise.all([
+      headshots(),
+      index(),
+      load("player_stats/reg.json"),
+      Promise.all(ids.map((id) => player(id))),
+    ]);
+    ctx.badges = Object.fromEntries(profiles.map((p, i) => [ids[i], p.awards]));
     ctx.teams = Object.fromEntries(idx.franchises.map((f) => [f.franchise_id, f]));
     ctx.stats = Object.fromEntries(rows.map((r) => [r.player_id, r]));
   },
