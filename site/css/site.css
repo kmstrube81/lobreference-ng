@@ -357,3 +357,26 @@ a.bug-link:hover { border-color: var(--green); }
 .hof-card .award-winner { margin: 4px 0 10px; }
 .hof-card .award-table { max-width: 720px; }
 .hof-blurb { margin: 8px 0 2px; line-height: 1.4; }
+
+/* Game finder (queries.html) */
+.query-form { margin: 0 0 8px; }
+.query-form .controls { margin-bottom: 8px; }
+.query-rules { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; max-width: 460px; }
+.rule { display: flex; align-items: center; gap: 6px; }
+.rule[hidden] { display: none; }
+.rule-label { flex: 0 0 11em; }
+.rule input { font-size: 16px; width: 4.5em; padding: 3px 4px; }
+.link-button { background: none; border: 0; padding: 0; color: var(--green); text-decoration: underline; font-size: 14px; cursor: pointer; }
+.query-table td.when { white-space: nowrap; }
+.query-table td.result { font-weight: bold; }
+.query-table td.result.win { color: var(--green); }
+.query-table td.result.loss { color: #b00; }
+.query-table td.game, .query-table th.name { text-align: left; min-width: 0; width: 100%; }
+.mini-bug { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.mini-bug .bug-team { padding: 1px 0; }
+.mini-bug .bug-score { font-size: 15px; }
+.mini-bug .at { flex: 0 0 1em; color: var(--muted); font-weight: normal; }
+@media (max-width: 600px) {
+  .query-table td.when .yr { display: block; }
+  .rule-label { flex-basis: 8em; }
+}
