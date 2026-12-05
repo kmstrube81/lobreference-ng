@@ -112,11 +112,32 @@ def draft_params() -> list[tuple[str, str]]:
     return [("view", "mDraftDetail"), ("view", "mTeam"), ("view", "mSettings")]
 
 
-def player_filter(espn_ids: list[int]) -> dict:
-    """X-Fantasy-Filter header for kona_player_info: just these players (season stats come back per player)."""
-    return {
-        "X-Fantasy-Filter": json.dumps({"players": {"filterIds": {"value": sorted(espn_ids)}, "limit": len(espn_ids)}})
-    }
+def player_filter(espn_ids: list[int], stats_season: int | None = None, limit: bool = True) -> dict:
+    """X-Fantasy-Filter header: just these players. With `stats_season`, also ask for that season's actual totals
+    ("00<year>" = statSourceId 0 + season split, the form the community espn_api client uses for kona_playercard)."""
+    players: dict = {"filterIds": {"value": sorted(espn_ids)}}
+    if limit:
+        players["limit"] = len(espn_ids)
+    if stats_season is not None:
+        players["filterStatsForTopScoringPeriodIds"] = {
+            "value": 16,
+            "additionalValue": [f"00{stats_season}", f"10{stats_season}"],
+        }
+    return {"X-Fantasy-Filter": json.dumps({"players": players})}
+
+
+def totals_attempts(season: int, ids: list[int]) -> list[tuple[str, int, list[tuple[str, str]], dict]]:
+    """Request shapes for the previous season's player totals, tried in order (ESPN's player endpoints are
+    undocumented; the first plain kona_player_info request on the previous season's league returned HTTP 400)."""
+    prev = season - 1
+    return [
+        ("kona_playercard on the draft season's league", season, [("view", "kona_playercard")],
+         player_filter(ids, stats_season=prev, limit=False)),
+        ("kona_playercard on the previous season's league", prev, [("view", "kona_playercard")],
+         player_filter(ids, stats_season=prev, limit=False)),
+        ("kona_player_info on the previous season's league", prev, [("view", "kona_player_info")],
+         player_filter(ids, limit=False)),
+    ]  # fmt: skip
 
 
 # ---------------------------------------------------------------- privacy (CLAUDE.md: public repo)
@@ -277,13 +298,25 @@ def fetch_draft(season: int) -> list[Path]:
     written = [save(data, ESPN_DIR / str(season) / "draft.json")]
     prev = season - 1
     ids = sorted({p["espn_id"] for p in picks})
-    totals = fetch_json(prev, [("view", "kona_player_info")], headers=player_filter(ids), check_league=False)
-    found = parse_season_totals(totals, prev)
-    if not found:
-        raise EspnSchemaError(f"{prev}: ESPN returned no season totals for the {season} draft's players")
-    written.append(save(totals, ESPN_DIR / str(season) / f"player-totals-{prev}.json"))
-    print(f"espn: {season} draft: {len(picks)} picks ({sum(p['keeper'] for p in picks)} keepers); "
-          f"{prev} totals for {len(found)} of {len(ids)} players", flush=True)  # fmt: skip
+    import requests
+
+    for label, url_season, params, headers in totals_attempts(season, ids):
+        try:
+            totals = fetch_json(url_season, params, headers=headers, check_league=False)
+            found = parse_season_totals(totals, prev)
+        except (requests.HTTPError, EspnSchemaError) as e:
+            print(f"espn: {prev} totals via {label}: failed ({e})", flush=True)
+            continue
+        if not found:
+            print(f"espn: {prev} totals via {label}: no {prev} season totals in the response", flush=True)
+            continue
+        written.append(save(totals, ESPN_DIR / str(season) / f"player-totals-{prev}.json"))
+        print(f"espn: {season} draft: {len(picks)} picks ({sum(p['keeper'] for p in picks)} keepers); "
+              f"{prev} totals for {len(found)} of {len(ids)} players via {label}", flush=True)  # fmt: skip
+        break
+    else:
+        # The draft is still saved: auction prices are the part only ESPN has.
+        print(f"espn: WARNING: no {prev} player totals from any request shape; saved the draft only", flush=True)
     return written
 
 
