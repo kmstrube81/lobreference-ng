@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MVP · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/mvp.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <div class="toggle" role="group" aria-label="View">
+          <button type="button" id="all" aria-pressed="true">All Winners</button>
+        </div>
+        <label>Year <select id="year" aria-label="Year"><option value="">—</option></select></label>
+      </div>
+      <h1 id="headline">League of Brothers MVP</h1>
+      <p id="note" class="note"></p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="view"></div>
+    </main>
+  </body>
+</html>
