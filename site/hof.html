@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hall of Fame · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/hof.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <div class="controls">
+        <div class="toggle" role="group" aria-label="View">
+          <button type="button" id="all" aria-pressed="true">All Inductees</button>
+        </div>
+        <label>Class of <select id="year" aria-label="Year"><option value="">—</option></select></label>
+      </div>
+      <h1 id="headline">LOB Hall of Fame</h1>
+      <p id="note" class="note"></p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="view"></div>
+    </main>
+  </body>
+</html>

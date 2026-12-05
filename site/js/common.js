@@ -14,6 +14,7 @@ const PAGES = [
   { href: "transactions.html", label: "Transactions" },
   { href: "mvp.html", label: "MVP" },
   { href: "ooty.html", label: "Owner of the Year" },
+  { href: "hof.html", label: "Hall of Fame" },
 ];
 
 /** Escape text for innerHTML. */
