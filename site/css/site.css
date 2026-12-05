@@ -356,4 +356,6 @@ a.bug-link:hover { border-color: var(--green); }
 .hof-card { background: #fff; border: 1px solid #bbb; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; }
 .hof-card .award-winner { margin: 4px 0 10px; }
 .hof-card .award-table { max-width: 720px; }
+.hof-badges { margin-top: 6px; }
+.hof-badges .badge { margin-bottom: 4px; }
 .hof-blurb { margin: 8px 0 2px; line-height: 1.4; }

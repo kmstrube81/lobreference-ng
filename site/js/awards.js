@@ -2,7 +2,7 @@
 // The legacy award pages (data/raw/legacy/codepen/awards-mvp, awards-ooty) were copies of one script.
 
 import { load } from "./data.js";
-import { chrome, param, setParams, status } from "./common.js";
+import { chrome, esc, param, setParams, status } from "./common.js";
 
 export function ordinal(n) {
   const t = n % 100;
@@ -21,6 +21,15 @@ export function ranked(a) {
   const out = [];
   sorted.forEach((n, i) => out.push({ ...n, place: i && sorted[i - 1].total === n.total ? out[i - 1].place : i + 1 }));
   return out;
+}
+
+/** Award badges grouped by award ("MVP (x2)" + the years), from a players/{id}.json `awards` list. */
+export function badges(awards) {
+  const by = {};
+  for (const a of awards || []) (by[a.award] ||= []).push(a.season);
+  return Object.entries(by)
+    .map(([name, ys]) => `<div class="badge"><div class="award">${esc(name)}${ys.length > 1 ? ` (x${ys.length})` : ""}</div><div class="years">${ys.join(", ")}</div></div>`)
+    .join("");
 }
 
 export const coNote = (a) => (a.winners.length > 1 ? `<p class="note">Co-winners: tied at ${pts(ranked(a)[0].total)} vote points.</p>` : "");
