@@ -12,6 +12,11 @@
       <h1 id="headline">Game Finder</h1>
       <form id="query" class="query-form" autocomplete="off">
         <div class="controls">
+          <label>Show <select id="games" name="games" aria-label="Games">
+            <option value="reg">Regular season</option><option value="post">Playoffs</option><option value="all">All games</option>
+          </select></label>
+        </div>
+        <div class="controls">
           <label>Games involving <select id="team" name="team" aria-label="Team"><option value="">Any team</option></select></label>
           <label>vs. <select id="opp" name="opp" aria-label="Opponent"><option value="">Any team</option></select></label>
           <label id="side-wrap">Where <select id="side" name="side" aria-label="Home or away">
