@@ -5,6 +5,7 @@ import { index } from "./data.js";
 
 // Pages appear here as they are ported (PLAN Phase 4b). `also`: other pages that highlight this tab.
 const PAGES = [
+  { href: "overview.html", label: "Overview" },
   { href: "standings.html", label: "Standings" },
   { href: "boxscores.html", label: "Box Scores" },
   { href: "playoffs.html", label: "Playoffs" },

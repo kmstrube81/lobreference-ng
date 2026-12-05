@@ -449,6 +449,31 @@ class Site:
                 ),  # fmt: skip
             }
 
+    def overview(self) -> None:
+        """overview/{year}.json: the Overview page's player panels. `top_scorers` = the season's regular-season leaders
+        through rank 20 (ties included; the legacy list stopped after 20 rows, overview script.js:1257); `players` =
+        their season line plus every award nominee who is a player (MVP, Baker, Cutler, Rookie), with the teams he
+        started for that season."""
+        teams: dict[tuple[int, str], list[str]] = defaultdict(list)
+        sql = ("SELECT season, player_id, team, MIN(week) AS first FROM v_starts WHERE kind = 'reg' "
+               "AND player_id IS NOT NULL GROUP BY season, player_id, team ORDER BY first, team")  # fmt: skip
+        for r in q(self.db, sql):
+            teams[(r["season"], r["player_id"])].append(r["team"])
+        nominees: dict[int, set[str]] = defaultdict(set)
+        for a in self.files["awards.json"]:
+            if a["award"] in ("MVP", "BAKER", "CUTLER", "ROOKIE"):
+                nominees[a["season"]] |= {n["player_id"] for n in a["nominees"] if n["player_id"]}
+        for s in self.seasons:
+            year = s["season"]
+            rows = self.stats["reg"]["seasons"].get(year, {})
+            top = sorted((p for p, r in rows.items() if r["rank"] <= 20), key=lambda p: (rows[p]["rank"], p))
+            players_out = {}
+            for pid in sorted({*top, *nominees[year]}):
+                ref = self.player_ref(pid)
+                players_out[pid] = {"name": ref["name"], "position": ref["position"], **rows.get(pid, {}),
+                                    "teams": teams[(year, pid)]}  # fmt: skip
+            self.files[f"overview/{year}.json"] = {"season": year, "top_scorers": top, "players": players_out}
+
     def transactions(self) -> None:
         """transactions/{year}.json: the year's ledger rows (the Draft Log), plus what the transactions page shows next
         to them: the year's teams, each franchise's budget on January 1 (after that year's deposit; the legacy Draft
@@ -510,6 +535,7 @@ class Site:
         self.players_files()
         self.teams()
         self.transactions()
+        self.overview()
         return dict(sorted(self.files.items()))
 
 
