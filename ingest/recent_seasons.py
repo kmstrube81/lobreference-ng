@@ -8,7 +8,7 @@ only cross-checked.
                                (ingest.drive.LINEAGE / current names), checked against the workbook block headers
   games                        pairings, home side and recorded finals from ESPN season.json (matchup totalPoints,
                                which include the home bonus). Only weeks whose matchups ESPN marks final (`winner`);
-                               a season in progress imports its finished weeks (2026: weeks 1-12 so far)
+                               a season in progress imports its finished weeks; a new season joins on its first one
   starts                       2025: workbook player rows (points as written, source_ref `2025!C45`), player via the
                                workbook aliases; the lineup *slot* comes from the ESPN start of the same player.
                                2026+: the ESPN lineup (source_ref = ESPN player id), player via players.espn_id
@@ -28,7 +28,21 @@ from ingest import corrections, espn
 from ingest.common import DATA, RAW, ROOT, norm, read_table
 from ingest.workbook import read_blocks
 
-SEASONS = {2025: "workbook", 2026: "espn"}  # season -> source of the starts (decisions §2)
+FIRST_ESPN = 2026  # decisions §2: 2025 = workbook, 2026+ = ESPN
+
+
+def seasons(espn_dir: Path = RAW / "espn") -> dict[int, str]:
+    """Season -> source of the starts. 2025 is the workbook; every later season ESPN has saved with at least one
+    finished week is ESPN, so a new season joins on its first finished week (the weekly ingest, Phase 5a)."""
+    out = {2025: "workbook"}
+    for path in sorted(espn_dir.glob("*/season.json")):
+        season = int(path.parent.name)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if season >= FIRST_ESPN and any(r["decided"] for r in espn.parse_schedule(data)):
+            out[season] = "espn"
+    return out
+
+
 RECON = ROOT / "docs" / "reconciliation" / "workbook-vs-espn.md"
 SECTION_POSITIONS = {"QUARTERBACK": "QB", "RUNNING BACK": "RB", "WIDE RECEIVER": "WR", "TIGHT END": "TE",
                      "DEF/SP": "DST", "KICKER": "K"}  # fmt: skip
@@ -71,6 +85,7 @@ class SeasonImport:
         self.alias = {(a["alias"], int(a["season"]), a["franchise_id"]): a["player_id"] for a in aliases
                       if a["source"] in ("workbook", "manual") and a["season"]}  # fmt: skip
         self.diffs: list[str] = []
+        self.sources: dict[int, str] = {}
 
     def _week(self, season: int, week: int) -> list[dict]:
         path = self.espn_dir / str(season) / f"week-{week:02d}.json"
@@ -122,7 +137,7 @@ class SeasonImport:
             if any(w > min(open_weeks) for w in final):
                 raise SeasonImportError(f"{season}: week {min(open_weeks)} isn't final but a later week is")
             self.note(f"{season}: weeks {open_weeks[0]}-{open_weeks[-1]} not final on ESPN yet; not imported")
-        self.source = source
+        self.source = self.sources[season] = source
         regular = [r for r in sched_rows if r["period"] <= weeks and r["period"] in final]
         self._regular(season, bonus, regular, blocks)
         self._playoffs(season, weeks, [r for r in sched_rows if r["period"] > weeks and r["period"] in final], seeds)
@@ -245,7 +260,7 @@ class SeasonImport:
         fixed = {str(e.get("source_ref")) for e in corrections.load() if e.get("type", "").startswith("start_")}
         for d in self.diffs:
             ref = d.rsplit("[", 1)[1].rstrip("]")
-            if SEASONS[int(d[:4])] == "espn":
+            if self.sources[int(d[:4])] == "espn":
                 status = "ESPN is the source; workbook not used"
             else:
                 status = "corrected in `data/corrections.yaml`" if ref in fixed else "**not corrected**"
@@ -257,7 +272,7 @@ def build(tables: dict[str, list[dict]], note, team_name, after=None) -> SeasonI
     """Append the workbook seasons to `tables` (before corrections). Call .write_recon() on the result to publish the
     reconciliation report. `after(season)` runs once each season is in (the workbook Pro Bowl / Futures panels)."""
     imp = SeasonImport(tables, note, team_name)
-    for season, source in SEASONS.items():
+    for season, source in seasons(imp.espn_dir).items():
         imp.run(season, source)
         if after is not None:
             after(season)

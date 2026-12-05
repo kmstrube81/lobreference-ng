@@ -320,6 +320,23 @@ def fetch_draft(season: int) -> list[Path]:
     return written
 
 
+def fetch_weeks(season: int, weeks: list[int]) -> list[Path]:
+    """Fetch and save week-NN.json for each scoring period (a week with no matchups is skipped, not saved)."""
+    written = []
+    for w in weeks:
+        data = fetch_json(season, week_params(w))
+        rows = parse_lineups(data, w)  # fail before saving if the shape is wrong
+        if not rows:
+            print(f"espn: week {w} has no matchups in {season}; nothing saved", flush=True)
+            continue
+        path = save(data, ESPN_DIR / str(season) / f"week-{w:02d}.json")
+        empty = [f"{r['franchise_id']} {r['slot']}" for r in rows if r.get("empty")]
+        note = f"; empty slots: {', '.join(empty)}" if empty else ""
+        print(f"espn: wrote {path.relative_to(ROOT)} ({len(rows)} slots{note})", flush=True)
+        written.append(path)
+    return written
+
+
 def _weeks(spec: str) -> list[int]:
     out: list[int] = []
     for part in spec.split(","):
@@ -351,16 +368,7 @@ def main(argv: list[str] | None = None) -> int:
             path = save(fetch_json(args.season, season_params()), ESPN_DIR / str(args.season) / "season.json")
             print(f"espn: wrote {path.relative_to(ROOT)}")
         else:
-            for w in _weeks(args.weeks):
-                data = fetch_json(args.season, week_params(w))
-                rows = parse_lineups(data, w)  # fail before saving if the shape is wrong
-                if not rows:
-                    print(f"espn: week {w} has no matchups in {args.season}; nothing saved", flush=True)
-                    continue
-                path = save(data, ESPN_DIR / str(args.season) / f"week-{w:02d}.json")
-                empty = [f"{r['franchise_id']} {r['slot']}" for r in rows if r.get("empty")]
-                note = f"; empty slots: {', '.join(empty)}" if empty else ""
-                print(f"espn: wrote {path.relative_to(ROOT)} ({len(rows)} slots{note})", flush=True)
+            fetch_weeks(args.season, _weeks(args.weeks))
     except (EspnAuthError, EspnSchemaError) as e:
         print(f"espn: {e}", file=sys.stderr)
         return 1
