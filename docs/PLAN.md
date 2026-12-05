@@ -23,6 +23,7 @@
 | 5c | Issue forms for votes / trades / keepers | ☐ | |
 | 6 | Cutover + runbook | ☐ | |
 | 7 (optional) | Gridiron Report | ☐ | not required for cutover |
+| 8 (later) | Home page + Media HQ blog | ☐ | Kasey, 2026-12-05: a Markdown static site generator so the Home write-up and a blog (last nav group, "Media HQ") are edited as Markdown; until then the Home tab opens Overview. Generator choice needs Kasey's OK (dependency) |
 
 Legend: ☐ not started · ◐ in progress · ☑ done · ⚠ blocked (say on what)
 

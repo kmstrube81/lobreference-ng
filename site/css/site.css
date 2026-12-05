@@ -36,6 +36,20 @@ body {
 .tab { padding: 8px 12px; color: #333; text-decoration: none; border-bottom: 3px solid transparent; }
 .tab:hover { background: #e6e6e6; }
 .tab.active { border-bottom-color: #333; }
+.nav-group { position: relative; }
+.nav-group.active > .group-toggle { border-bottom-color: #333; }
+.group-toggle { background: none; border: 0; border-bottom: 3px solid transparent; font: inherit; cursor: pointer; }
+.group-toggle .caret { font-size: 11px; margin-left: 4px; }
+.group-toggle[aria-expanded="true"] { background: #e6e6e6; }
+.nav-group .menu {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 20; min-width: 190px; padding: 4px 0;
+  background: #fff; border: 1px solid #bbb; border-radius: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.nav-group .menu.flip { left: auto; right: 0; }
+.group-toggle[aria-expanded="true"] + .menu { display: block; }
+.menu-item { display: block; padding: 7px 14px; color: #333; text-decoration: none; white-space: nowrap; }
+.menu-item:hover { background: #e6e6e6; }
+.menu-item.active { font-weight: bold; border-left: 3px solid var(--green); padding-left: 11px; }
 
 /* page panel */
 .content {
