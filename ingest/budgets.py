@@ -7,15 +7,17 @@ The Drive ledger (DATA_Transactions) stops after 2024. From 2025 the `transactio
                            deposit is that budget minus the balance carried from last season. The rule is $600, capped
                            so the budget is at most $750; any other amount is listed in the report (like the Drive
                            ledger's $601–$603 deposits, decisions §3).
-  week 0   Transfer portal  workbook "RFA Results": the winner pays the bid to `Portal` and gets the player, and his
-                           rookie pick goes to the owner; or the owner keeps the player at the bid ("<team> keeper
-                           for $N").
+  week 0   Transfer portal  workbook "RFA Results" (2025: PORTAL_KASEY): the winner pays the bid to `Portal`
+                           and gets the player, and his rookie pick goes to the owner; or the owner keeps the
+                           player at the bid ("<team> keeper for $N").
            Rookie draft     workbook "<year> Rookie Draft Results" (2026+), else the ESPN keepers with no
-                           previous-season NFL stats (2025 has no results panel). $0: the workbook budgets don't charge
-                           rookies.
-           Keepers          every other ESPN keeper, at the workbook's listed cost ("Puka Nacua ($118)") when there is
-                           a list, else the formula: ceil(previous-season ESPN total / 2). ESPN's own keeper prices
-                           are adjusted to balance budgets (one lump per team), so they're never used.
+                           previous-season NFL stats (2025 has no results panel). $0: the workbook budgets don't
+                           charge rookies.
+           Keepers          every other ESPN keeper, at the workbook's listed cost ("Puka Nacua ($118)") when
+                           there is a list, else the formula: ceil(previous-season ESPN total / 2), at least $20.
+                           ESPN's season total is the sum of each game's points (checked for 55 players in 2024).
+                           ESPN's own keeper prices are adjusted to balance budgets (one lump per team), so they're
+                           never used.
            Auction          ESPN draft price of every non-keeper pick.
            Adjustment       if a team's ledger balance after keepers or after the auction differs from the workbook's,
                            one `Keeper`/`Auction` row with no players makes up the difference; each is listed in the
@@ -43,6 +45,17 @@ from ingest.workbook_awards import TEAM_ALIASES, Panels
 FIRST = 2025  # first season not in the Drive ledger
 RECON = ROOT / "docs" / "reconciliation" / "budgets.md"
 DEPOSIT, CAP = 600, 750
+KEEPER_MIN = 20  # Kasey, 2026-12-04: the minimum keeper cost
+# Transfer portal results with no workbook panel (Kasey, 2026-12-04). BB's highest rookie pick in 2025 was #4, RM's
+# (the 2024 tab's "2025 Rookie Draft Order": "4. USA Brother Beaters (via RM)"); BR made three rookie picks with two
+# of its own.
+PORTAL_KASEY = {
+    2025: [
+        {"bidder": "BB", "name": "Marvin Harrison Jr.", "owner": "BR", "bid": 21, "pick": "2025 RM",
+         "result": "BB for $21, BR 4th rookie draft pick"},
+        {"bidder": None, "name": "Malik Nabers", "owner": "BB", "bid": 28, "result": "BB keeper for $28"},
+    ],
+}  # fmt: skip
 CODE_RE = r"Aaron's 499|Arms|Arm|499|BB|BR|CC|LM|NH|RM"
 TRADE_RE = re.compile(rf"^Week (\d+): ({CODE_RE}) trades? (.+) to (?:the )?({CODE_RE}) for (.+?)\.?$")
 CASH_RE = re.compile(r"^\$(\d+)$")
@@ -209,6 +222,8 @@ class Ledger:
                     raise BudgetError(f"{season}!RFA row {rr + 1}: can't read {player!r}")
                 out.append({"bidder": _code(bidder), "name": m.group(1), "owner": _code(m.group(2)), "bid": int(bid),
                             "result": result, "where": f"{season}!RFA row {rr + 1}"})  # fmt: skip
+        if not hits:
+            out = [{**p, "where": f"{season} portal (Kasey, 2026-12-04)"} for p in PORTAL_KASEY.get(season, [])]
         return out
 
     def rookie_results(self, season: int) -> list[dict]:
@@ -297,7 +312,7 @@ class Ledger:
                 if pick and (pick["team"], pick["via"]) != (owner, winner):
                     raise BudgetError(f"{p['where']}: rookie pick {nth} is {pick}, expected {owner} via {winner}")
                 self._add(season, 0, winner, "Portal", a_cash=price, b_players=[pid])
-                self._add(season, 0, winner, owner, a_picks=[f"{season} {winner}"], b_players=[pid])
+                self._add(season, 0, winner, owner, a_picks=[p.get("pick") or f"{season} {winner}"], b_players=[pid])
             elif m := PORTAL_KEPT_RE.match(p["result"]):
                 if _code(m.group(1)) != p["owner"]:
                     raise BudgetError(f"{p['where']}: {p['result']!r}: the keeper isn't the owner {p['owner']}")
@@ -331,7 +346,7 @@ class Ledger:
                 pid = p["player_id"]
                 if p["espn_id"] not in totals:
                     raise BudgetError(f"{season}: keeper {pid} ({team}) has no {season - 1} total for the keeper cost")
-                formula = math.ceil(totals[p["espn_id"]] / 2)
+                formula = max(KEEPER_MIN, math.ceil(totals[p["espn_id"]] / 2))
                 cost = costs.pop(pid, formula) if listed else formula
                 if listed and cost != formula:
                     log.append(f"Keeper cost: {team} {pid} is ${cost} in the workbook; the formula gives ${formula} "

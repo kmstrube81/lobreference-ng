@@ -38,6 +38,8 @@ ESPN_LINKS = {
     4360635: "chigoziem-okonkwo",  # Chig Okonkwo (2026 pull; Kasey 2026-12-04)
     4678008: "jonathan-brooks",  # Jonathon Brooks: LM's 2024 rookie (Drive spelling), kept by LM in the 2024 ESPN draft
 }
+# Drafted ESPN ids no saved file names (cut before week 1): id -> (name, position) (Kasey, 2026-12-04).
+ESPN_NAMES = {4432775: ("Dont'e Thornton Jr.", "WR")}  # RM's $1 pick in the 2025 auction
 # ESPN ids confirmed to be a different person from a same-surname, same-initial player already in Player_Index.
 ESPN_DISTINCT: set[int] = {
     4819231,  # Kaleb Johnson (2025 rookie RB), not Kerryon Johnson
@@ -85,6 +87,9 @@ def espn_drafted(espn_dir: Path = RAW / "espn") -> dict[int, dict]:
                     if pos is None:
                         raise PlayerIdentityError(f"{src.name}: {pl['fullName']} has an unknown ESPN position")
                     out.setdefault(pl["id"], {"full_name": pl["fullName"], "position": pos})
+        for eid in picked - out.keys():
+            if eid in ESPN_NAMES:
+                out[eid] = {"full_name": ESPN_NAMES[eid][0], "position": ESPN_NAMES[eid][1]}
     return out
 
 

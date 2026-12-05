@@ -159,12 +159,9 @@ trade), the last one is the week's end.
 Built from the workbook and ESPN:
 
 - Jan 1: BR carried $33; the workbook's Jan 1 budget is $634, a $601 deposit (rule: $600). Kept as the workbook has it.
-- Auction: RM paid $1 for ESPN player 4432775, who isn't named in any saved ESPN file (cut before week 1); the row has no player.
 - Rookie draft: no results panel, so the rookies are the ESPN keepers with no 2024 NFL stats (8).
 - After keepers: 499 is $298 by the ledger, $296 in the workbook; a $2 Keeper adjustment row matches the workbook.
-- After keepers: BB is $245 by the ledger, $339 in the workbook; a $94 Keeper adjustment row matches the workbook.
 - After keepers: NH is $374 by the ledger, $375 in the workbook; a $1 Keeper adjustment row matches the workbook.
-- After keepers: RM is $388 by the ledger, $382 in the workbook; a $6 Keeper adjustment row matches the workbook.
 - After the auction: CC is $29 by the ledger, $30 in the workbook; a $1 Auction adjustment row matches the workbook.
 
 ## 2026
@@ -173,6 +170,5 @@ Built from the workbook and ESPN:
 
 Built from the workbook and ESPN:
 
-- Keeper cost: BB malik-nabers is $20 in the workbook; the formula gives $19 (ESPN 2025 total 38). Workbook kept.
 - Keeper cost: LM a-j-brown is $66 in the workbook; the formula gives $68 (ESPN 2025 total 136). Workbook kept.
 - After the auction: LM is $78 by the ledger, $74 in the workbook; a $4 Auction adjustment row matches the workbook.

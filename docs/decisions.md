@@ -75,7 +75,8 @@
     - Money is spent on keepers, the auction draft, the rookie draft and the sophomore transfer portal, and can be
       traded.
     - **Keeper cost** = the player's full previous-season fantasy total (NFL weeks 1–17, or 1–18 once the schedule
-      went to 18 games) ÷ 2, rounded up. ESPN can't hold per-team budgets, so the keeper prices in ESPN's draft are
+      went to 18 games) ÷ 2, rounded up, **at least $20** (Kasey, 2026-12-04). ESPN's season total is the sum of each
+      game's (whole-number) points, so per-game rounding is already in it (checked for 55 players in 2024). ESPN can't hold per-team budgets, so the keeper prices in ESPN's draft are
       adjusted to balance; the ledger uses the formula.
     - **Sophomore transfer portal** (not in the Constitution; the workbook calls it RFA): before the rookie draft, an
       owner who ends the season with the player he took in that year's rookie draft can enter him in the portal. A
@@ -92,7 +93,10 @@
       after keepers or after the auction still differs from the workbook, one adjustment row makes it match.
       Every deposit that breaks the $600/$750 rule, every listed cost that differs from the formula, and every
       adjustment is listed in `docs/reconciliation/budgets.md`. Rookie picks cost $0 from 2025: the workbook
-      budgets don't charge them. *Pending Kasey's OK.*
+      budgets don't charge them. The 2025 transfer portal has no workbook panel (Kasey, 2026-12-04): BB won Marvin
+      Harrison Jr. from BR for $21 (BR got BB's #4 rookie pick, RM's), and BB kept Malik Nabers for $28. The rest
+      (2025 499 +$2, NH −$1 keepers; CC +$1 2025 auction; LM +$4 2026 auction; A.J. Brown $66 vs the formula's
+      $68) stay as workbook adjustments (Kasey, 2026-12-04: OK; the source of the keeper differences is unknown).
   - **Championship player stats** (Kasey, 2026-12-04): the two Becker Bowl teams' starts in the final plus, from 2019,
     their semifinal. The semifinal is counted so a champion's run is two starts, as it was with the two-week finals of
     2011–2018 (which had no semifinal).
