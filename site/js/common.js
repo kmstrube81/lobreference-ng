@@ -13,6 +13,7 @@ const PAGES = [
   { href: "team.html", label: "Teams" },
   { href: "transactions.html", label: "Transactions" },
   { href: "queries.html", label: "Game Finder" },
+  { href: "playerqueries.html", label: "Player Finder" },
   { href: "mvp.html", label: "MVP" },
   { href: "ooty.html", label: "Owner of the Year" },
   { href: "hof.html", label: "Hall of Fame" },
