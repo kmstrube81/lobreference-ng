@@ -29,7 +29,7 @@ SLOT_ELIGIBILITY = {
 }
 SIDES = frozenset({"away", "home"})
 EXHIBITION_IDS = frozenset({"BONE", "KNUCK", "ORIG", "EXP"})
-LEDGER_PARTIES = frozenset({"Auction", "Keeper", "Rookie", "Bank"})
+LEDGER_PARTIES = frozenset({"Auction", "Keeper", "Rookie", "Bank", "Portal"})
 PLAYOFF_TYPES = {0: "Pro Bowl", 1: "Championship", 2: "Wild Card", 3: "Third", 5: "Fifth", 6: "Consolation semi",
                  7: "Seventh", 8: "Futures Game"}  # fmt: skip
 EXHIBITION_TYPES = frozenset({0, 8})

@@ -28,7 +28,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from ingest import players, recent_seasons, workbook_awards, workbook_playoffs
+from ingest import budgets, players, recent_seasons, workbook_awards, workbook_playoffs
 from ingest.common import DATA, RAW, REPORTS, ROOT, norm, read_kv, read_table, slug, write_table
 
 DRIVE = RAW / "drive"
@@ -467,6 +467,8 @@ class Importer:
             self.tables, self.note, self.team_name, after=self.playoff_panels.run
         )  # 2025 workbook (Phase 2c), 2026+ ESPN (2d)
         corrections.apply(self.tables, corrections.load(), self.note)
+        # 2025+ budget ledger (workbook + ESPN drafts) and the check of every season against the workbook budgets
+        self.budgets = budgets.build(self.tables, self.note, self.team_name)
 
     def run(self, data_dir: Path = DATA, reconcile: bool = True) -> None:
         self.build_all()
@@ -477,6 +479,7 @@ class Importer:
             RECON.write_text(self.reconcile(), encoding="utf-8", newline="\n")
             self.recent_seasons.write_recon()
             self.playoff_panels.write_recon()
+            self.budgets.write_recon()
         IMPORT_LOG.parent.mkdir(parents=True, exist_ok=True)
         IMPORT_LOG.write_text(
             "# Drive import notes\n\n" + "\n".join(f"- {n}" for n in self.notes) + "\n", encoding="utf-8"
