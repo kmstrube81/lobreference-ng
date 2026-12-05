@@ -103,3 +103,48 @@ def test_workbook_reader_ignores_neighbouring_block_weeks():
     rm = next(b for b in read_blocks(2011) if "MARSHALLS" in b.header.upper())
     assert rm.week_total(1) == 74  # = Drive Entries; Rodgers 24, not Team Immortals' QB
     assert rm.points[("QUARTERBACK", "A. Rodgers", 1)] == 24
+
+
+# ------------------------------------------------------------ budget ledger (ingest/budgets.py)
+def test_budget_ledger_matches_every_workbook_checkpoint_from_2025(imp):
+    """2025+ is built from the workbook + ESPN drafts, so every workbook budget checkpoint must match exactly."""
+    from ingest.budgets import FIRST
+
+    diffs = [(s, *x) for s, rows in imp.budgets.checks.items() if s >= FIRST for x in rows if x[2] != x[3]]
+    assert diffs == []
+    assert len(imp.budgets.checks[FIRST]) > 0
+
+
+def test_budget_current_balances(imp):
+    """Kasey, 2026-12-04: the balances after week 10 of 2026."""
+    want = {"499": 30, "Arms": 150, "BB": 18, "BR": 24, "CC": 15, "LM": 39, "NH": 86, "RM": 91}
+    assert imp.budgets.current() == want
+
+
+def test_budget_trade_sentences(imp):
+    led = imp.budgets
+    before = len(led.rows)
+    try:
+        led._trade(2025, "Week 5: RM trades CeeDee Lamb, Jaxson Dart, Chase Brown to NH for Brian Thomas, Jr., "
+                         "De'Von Achane, and Justin Herbert")  # fmt: skip
+        led._trade(2025, "Week 11: RM trades Ravens defense and 2026 rookie pick to the LM for Sam LaPorta and $5.")
+        a, b = led.rows[-2:]
+    finally:
+        del led.rows[before:]
+    assert (a["week"], a["party_a"], a["party_b"]) == (5, "RM", "NH")
+    assert a["party_a_players"] == ["ceedee-lamb", "jaxson-dart", "chase-brown"]
+    assert a["party_b_players"] == ["brian-thomas-jr", "de-von-achane", "justin-herbert"]
+    assert (b["party_a_players"], b["party_a_picks"], b["party_b_players"], b["party_b_cash"]) == (
+        ["ravens-dst"],
+        ["2026 RM"],
+        ["sam-laporta"],
+        5,
+    )
+
+
+def test_budget_keeper_list_reads_costs_and_rfa_keepers():
+    from ingest.budgets import KEEPER_RE
+
+    text = "Puka Nacua ($118), Travis Etienne, Jr. ($65), Tetairoa McMillan (RFA Keeper)"
+    got = [(m.group(1), m.group(2)) for m in KEEPER_RE.finditer(text)]
+    assert got == [("Puka Nacua", "118"), ("Travis Etienne, Jr.", "65"), ("Tetairoa McMillan", None)]

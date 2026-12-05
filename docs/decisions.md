@@ -82,7 +82,17 @@
       silent auction is held; the winner can trade his highest-value rookie draft pick to the owner for the player, if
       the owner accepts, and the player joins the winner's roster at the winning bid.
     - Odd deposits in the Drive ledger ($601–$603, no 2021 rows) are bookkeeping discrepancies made by the league
-      bank at the time; they stay as recorded.
+      bank at the time; they stay as recorded. (The extra dollars match the $1 rookie picks the Drive ledger charges and the
+      workbook doesn't.)
+    - **Ledger from 2025** (`ingest/budgets.py`, 2026-12-04): the Drive ledger stops after 2024, so 2025+ is built
+      from the workbook (Jan 1 budgets, RFA results, rookie draft results, keeper costs, trade sentences) and the
+      saved ESPN drafts (auction prices, who was kept). Where the workbook records an amount, **the workbook wins**:
+      it's the bank's record, and today's balances come from it. A Jan 1 deposit is the workbook's Jan 1 budget
+      minus the carried balance. Keepers use the workbook's listed cost, else the formula. If a team's balance
+      after keepers or after the auction still differs from the workbook, one adjustment row makes it match.
+      Every deposit that breaks the $600/$750 rule, every listed cost that differs from the formula, and every
+      adjustment is listed in `docs/reconciliation/budgets.md`. Rookie picks cost $0 from 2025: the workbook
+      budgets don't charge them. *Pending Kasey's OK.*
   - **Championship player stats** (Kasey, 2026-12-04): the two Becker Bowl teams' starts in the final plus, from 2019,
     their semifinal. The semifinal is counted so a champion's run is two starts, as it was with the two-week finals of
     2011–2018 (which had no semifinal).

@@ -234,17 +234,19 @@ toward neither player point totals nor player awards (decisions §3).
 ## transactions
 
 The auction/keeper/rookie/bank/trade ledger, kept in the shape DATA_Transactions already uses (Draft Log reads it that
-way). Filled by 2a; later by the trades/keepers Issue forms (5c).
+way). 2011–2024 from Drive (2a); 2025+ from the workbook and the saved ESPN drafts (`ingest/budgets.py`, checked
+against every workbook budget checkpoint in `docs/reconciliation/budgets.md`); later by the trades/keepers Issue forms
+(5c).
 
 | Column | Type | Notes |
 |---|---|---|
 | `transaction_id` | int, **PK** | Drive `transactionid` kept |
 | `season` | int | Drive `year` |
-| `week` | int | as recorded: `-1` = January 1 annual budget rollover (all Bank rows); `0` = draft day (Auction, Keeper, Rookie, and in earlier years the Bank rollover after the draft); 1+ in-season (decisions §3). |
-| `party_a` | `franchise_id` or `Auction` \| `Keeper` \| `Rookie` \| `Bank` | |
+| `week` | int | as recorded: `-1` = January 1 annual budget rollover (all Bank rows); `0` = offseason and draft day (transfer portal, Rookie, Keeper, Auction, in that order by `transaction_id`, and in earlier years the Bank rollover after the draft); 1+ in-season (decisions §3). |
+| `party_a` | `franchise_id` or `Auction` \| `Keeper` \| `Rookie` \| `Bank` \| `Portal` | `Portal` = the sophomore transfer portal (2025+): the team pays its winning bid to `Portal` for the player. A portal win is two rows: that payment, and the trade of the winner's rookie pick for the player. A `Keeper`/`Auction` row with no players is an adjustment that matches a workbook checkpoint (listed in the reconciliation). |
 | `party_a_players` | list of `player_id`, nullable | |
 | `party_a_cash` | int, nullable | |
-| `party_a_picks` | list, nullable | each `<season> <franchise_id>` (Drive writes `<year> <team name>`; converted to the code) |
+| `party_a_picks` | list, nullable | each `<season> <franchise_id>` (Drive writes `<year> <team name>`; converted to the code). The franchise is the pick's original owner. 2026+ Rookie rows carry the pick used. |
 | `party_b` | same as `party_a` | |
 | `party_b_players` | list of `player_id`, nullable | |
 | `party_b_cash` | int, nullable | |
