@@ -108,6 +108,25 @@ def test_boxscores_contract(files):
                             assert (SITE / images[st["player"]["player_id"]]).is_file()
 
 
+def test_queries_contract(files):
+    """queries.js: every played schedule game has integer finals, a week in the regular season and a winner from the
+    two teams, and each team's W/L over the schedule equals its standings record (the finder's records add up)."""
+    for year in files["index.json"]["seasons"]:
+        s = files[f"seasons/{year}.json"]
+        record = {}
+        for g in s["schedule"]:
+            if not g["winner"]:
+                continue
+            teams = (g["away_franchise"], g["home_franchise"])
+            assert g["winner"] in teams, g["game_id"]
+            assert isinstance(g["away_final"], int) and isinstance(g["home_final"], int), g["game_id"]
+            assert 1 <= g["week"] <= s["reg_season_weeks"], g["game_id"]
+            for t in teams:
+                w, lo = record.get(t, (0, 0))
+                record[t] = (w + (g["winner"] == t), lo + (g["winner"] != t))
+        assert record == {r["franchise_id"]: (r["wins"], r["losses"]) for r in s["standings"]}, year
+
+
 def test_playoffs_contract(files):
     """playoffs.js: every listed playoff season has a file; each matchup's games exist and belong to it; every type
     code has a title; the winner is one of the two sides (or null only for an exhibition tie); seeds on real games."""

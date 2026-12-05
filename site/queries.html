@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Game Finder · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/queries.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <h1 id="headline">Game Finder</h1>
+      <form id="query" class="query-form" autocomplete="off">
+        <div class="controls">
+          <label>Games involving <select id="team" name="team" aria-label="Team"><option value="">Any team</option></select></label>
+          <label>vs. <select id="opp" name="opp" aria-label="Opponent"><option value="">Any team</option></select></label>
+          <label id="side-wrap">Where <select id="side" name="side" aria-label="Home or away">
+            <option value="">Home or away</option><option value="home">At home</option><option value="away">On the road</option>
+          </select></label>
+        </div>
+        <div class="controls">
+          <label>Season <select id="year" name="year" aria-label="Season"><option value="">All seasons</option></select></label>
+          <label>Week <select id="week" name="week" aria-label="Week"><option value="">Any week</option></select></label>
+          <label>Sort <select id="sort" name="sort" aria-label="Sort">
+            <option value="new">Newest first</option><option value="old">Oldest first</option>
+            <option value="mov-desc">Biggest margin</option><option value="mov-asc">Smallest margin</option>
+            <option value="com-desc">Most combined points</option><option value="com-asc">Fewest combined points</option>
+          </select></label>
+        </div>
+        <div class="query-rules">
+          <div class="rule" data-rule="mov"><span class="rule-label">Margin of victory</span></div>
+          <div class="rule" data-rule="score"><span class="rule-label" id="score-label">Either team's score</span></div>
+          <div class="rule" data-rule="oscore"><span class="rule-label" id="oscore-label">Opponent's score</span></div>
+          <div class="rule" data-rule="com"><span class="rule-label">Combined score</span></div>
+        </div>
+        <button type="button" id="reset" class="link-button">Clear filters</button>
+      </form>
+      <p id="note" class="note"></p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="view"></div>
+    </main>
+  </body>
+</html>
