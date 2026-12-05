@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Player Finder · League of Brothers</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/playerqueries.js"></script>
+  </head>
+  <body>
+    <main class="content">
+      <h1 id="headline">Player Finder</h1>
+      <form id="query" class="query-form" autocomplete="off">
+        <div class="controls">
+          <label>Show <select id="games" name="games" aria-label="Games">
+            <option value="reg">Regular season</option><option value="post">Playoffs</option><option value="all">All games</option>
+          </select></label>
+        </div>
+        <div class="controls">
+          <label>Find starts by <select id="pos" name="pos" aria-label="Position">
+            <option value="">Any player</option><option value="QB">Any QB</option><option value="RB">Any RB</option>
+            <option value="WR">Any WR</option><option value="TE">Any TE</option><option value="FLEX">Any FLEX (RB/WR/TE)</option>
+            <option value="DST">Any D/ST</option><option value="K">Any K</option>
+          </select></label>
+          <label>or player <input id="player" type="search" list="player-list" placeholder="Type a name" aria-label="Player"></label>
+          <datalist id="player-list"></datalist>
+        </div>
+        <div class="query-rules">
+          <div class="rule" data-rule="pts"><span class="rule-label">Scored</span></div>
+        </div>
+        <div class="controls">
+          <label>Season <select id="year" name="year" aria-label="Season"><option value="">All seasons</option></select></label>
+          <label>Week <select id="week" name="week" aria-label="Week"><option value="">Any week</option></select></label>
+        </div>
+        <div class="controls">
+          <label>Playing for <select id="team" name="team" aria-label="Team"><option value="">Any team</option></select></label>
+          <label>Where <select id="side" name="side" aria-label="Home or away">
+            <option value="">Home or away</option><option value="home">At home</option><option value="away">On the road</option>
+          </select></label>
+          <label>Sort <select id="sort" name="sort" aria-label="Sort">
+            <option value="new">Newest first</option><option value="old">Oldest first</option>
+            <option value="pts-desc">Most points</option><option value="pts-asc">Fewest points</option>
+            <option value="count">Most results per player</option>
+          </select></label>
+        </div>
+        <button type="button" id="reset" class="link-button">Clear filters</button>
+      </form>
+      <p id="note" class="note"></p>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <div id="view"></div>
+    </main>
+  </body>
+</html>

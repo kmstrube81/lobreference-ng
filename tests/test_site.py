@@ -140,6 +140,25 @@ def test_queries_contract(files):
             assert m["weeks"] == [g["week"] for g in legs], (year, m["game_ids"])
 
 
+def test_player_queries_contract(files):
+    """playerqueries.js: every start names a known player (or none, an empty slot), its side's team, and a game that
+    exists: a schedule game for the regular season, a playoffs game (one week, one leg) for the postseason."""
+    idx = files["index.json"]
+    known = {p["player_id"] for p in files["players/index.json"]}
+    reg = {(y, g["game_id"]): g for y in idx["seasons"] for g in files[f"seasons/{y}.json"]["schedule"]}
+    post = {(y, g["game_id"]): g for y in idx["playoff_seasons"] for g in files[f"playoffs/{y}.json"]["games"]}
+    for year in idx["seasons"]:
+        for st in files[f"starts/{year}.json"]:
+            assert st["player_id"] is None or st["player_id"] in known, st
+            assert st["side"] in {"home", "away"} and isinstance(st["points"], (int, float)), st
+            if st["kind"] == "reg":
+                g = reg[(year, st["game_id"])]
+                assert g[f"{st['side']}_franchise"] == st["team"] and g["week"] == st["week"], st
+            else:
+                g = post[(year, st["game_id"])]
+                assert g[st["side"]]["side"] == st["team"] and g["week"] == st["week"], st
+
+
 def test_playoffs_contract(files):
     """playoffs.js: every listed playoff season has a file; each matchup's games exist and belong to it; every type
     code has a title; the winner is one of the two sides (or null only for an exhibition tie); seeds on real games."""

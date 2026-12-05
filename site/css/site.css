@@ -384,3 +384,16 @@ a.bug-link:hover { border-color: var(--green); }
   .mini-bug .team-name { max-width: 34vw; }
   .rule-label { flex-basis: 8em; }
 }
+
+/* Player finder (playerqueries.html) */
+.player-query td.name { text-align: left; white-space: nowrap; }
+.player-query td.pts { font-weight: bold; }
+.query-form input[type="search"] { font-size: 16px; padding: 4px 6px; width: 14em; max-width: 100%; }
+@media (max-width: 600px) {
+  .player-query td.name { white-space: normal; }
+  .player-query td.name .who { display: block; }
+  .player-query td.name .short { display: block; margin-left: 0; }
+  .player-query .headshot { display: none; }
+  .player-query .mini-bug .team-name { max-width: 24vw; }
+  .player-query .mini-bug .logo { display: none; }
+}
