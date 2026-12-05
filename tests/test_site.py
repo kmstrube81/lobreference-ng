@@ -209,3 +209,29 @@ def test_team_contract(files):
         assert [p["all"]["rank"] for p in t["players"]] == sorted(p["all"]["rank"] for p in t["players"])
         assert all(set(p["seasons"]) <= years for p in t["players"])
         assert {o["owner_id"] for o in t["owners"]} <= owners
+
+
+def test_transactions_contract(files):
+    """transactions.js: every listed season has a file; each team's budget starts at its balance after the January 1
+    rows, ends at start + the year's other rows, and the newest year's end equals the team page's budget; draft and
+    trade rows name only known players; points are keyed by that year's teams."""
+    idx = files["index.json"]
+    people = {p["player_id"] for p in files["players/index.json"]}
+    assert idx["transaction_seasons"] == sorted(int(k[13:17]) for k in files if k.startswith("transactions/"))
+    for year in idx["transaction_seasons"]:
+        t = files[f"transactions/{year}.json"]
+        codes = {x["franchise_id"] for x in t["teams"]}
+        assert set(t["budgets"]) == codes and set(t["points"]) <= codes, year
+        for code, b in t["budgets"].items():
+            moved = 0
+            for r in t["transactions"]:
+                if r["week"] < 0:
+                    continue
+                net = (r["party_b_cash"] or 0) - (r["party_a_cash"] or 0)
+                moved += net if r["party_a"] == code else -net if r["party_b"] == code else 0
+            assert b["end"] == b["start"] + moved, (year, code)
+        for r in t["transactions"]:
+            assert set(r["party_a_players"]) | set(r["party_b_players"]) <= people, r["transaction_id"]
+    last = files[f"transactions/{idx['transaction_seasons'][-1]}.json"]["budgets"]
+    for code, b in last.items():
+        assert b["end"] == files[f"teams/{code}.json"]["totals"]["budget"], code

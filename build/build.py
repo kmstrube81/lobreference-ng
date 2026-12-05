@@ -183,6 +183,9 @@ class Site:
             "playoff_seasons": [
                 r["season"] for r in q(self.db, "SELECT DISTINCT season FROM playoff_games ORDER BY season")
             ],
+            "transaction_seasons": [
+                r["season"] for r in q(self.db, "SELECT DISTINCT season FROM transactions ORDER BY season")
+            ],
             "franchises": franchises,
             "slots": list(SLOTS),
             "playoff_types": {str(k): v for k, v in sorted(PLAYOFF_TYPES.items())},
@@ -447,14 +450,49 @@ class Site:
             }
 
     def transactions(self) -> None:
+        """transactions/{year}.json: the year's ledger rows (the Draft Log), plus what the transactions page shows next
+        to them: the year's teams, each franchise's budget on January 1 (after that year's deposit; the legacy Draft
+        Log's "Starting Cash", draft-log script.js:290) and at the end of the year, and the regular-season points each
+        player in the year's rows scored for each franchise that season (the Draft Log's Points column)."""
+        rows = q(self.db, "SELECT * FROM transactions ORDER BY season, week, transaction_id")
+        codes = {f["franchise_id"] for f in q(self.db, "SELECT franchise_id FROM franchises")}
+        balance: dict[str, int] = defaultdict(int)
         by_year = defaultdict(list)
-        for t in q(self.db, "SELECT * FROM transactions ORDER BY season, week, transaction_id"):
+        start: dict[int, dict[str, int]] = {}
+        end: dict[int, dict[str, int]] = {}
+        for t in rows:
+            year = t["season"]
+            if year not in start and t["week"] >= 0:
+                start[year] = dict(balance)
+            a, b = t["party_a_cash"] or 0, t["party_b_cash"] or 0
+            balance[t["party_a"]] += b - a
+            balance[t["party_b"]] += a - b
+            end[year] = dict(balance)
             for side in ("a", "b"):
                 t[f"party_{side}_players"] = _list(t[f"party_{side}_players"])
                 t[f"party_{side}_picks"] = _list(t[f"party_{side}_picks"])
             by_year[t.pop("season")].append(t)
+        points: dict[int, dict[str, dict[str, int]]] = defaultdict(lambda: defaultdict(dict))
+        for r in q(self.db, "SELECT season, team, player_id, SUM(points) AS points FROM v_starts WHERE kind = 'reg' "
+                            "AND player_id IS NOT NULL GROUP BY season, team, player_id"):  # fmt: skip
+            points[r["season"]][r["team"]][r["player_id"]] = r["points"]
         for year, ts in by_year.items():
-            self.files[f"transactions/{year}.json"] = {"season": year, "transactions": ts}
+            teams = q(self.db, "SELECT franchise_id, team_name FROM franchise_seasons WHERE season = ? "
+                               "ORDER BY franchise_id", year)  # fmt: skip
+            named = {p for t in ts for side in ("a", "b") for p in t[f"party_{side}_players"]}
+            self.files[f"transactions/{year}.json"] = {
+                "season": year,
+                "transactions": ts,
+                "teams": teams,
+                "budgets": {
+                    c: {"start": start.get(year, end[year]).get(c, 0), "end": end[year].get(c, 0)}
+                    for c in sorted(codes)
+                    if c in {t["franchise_id"] for t in teams}
+                },
+                "points": {
+                    c: {p: v for p, v in sorted(ps.items()) if p in named} for c, ps in sorted(points[year].items())
+                },
+            }
 
     def build(self) -> dict[str, object]:
         self.index()

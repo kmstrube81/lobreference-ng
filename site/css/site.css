@@ -293,3 +293,35 @@ a.player-link:hover { text-decoration: underline; }
   .team-cols { display: none; }
   .team-players.player-table .blk-all, .team-players.player-table .blk-year { display: table-cell; }
 }
+
+/* transactions */
+.boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 12px; align-items: start; margin: 10px 0; }
+.draft-board { background: #fff; }
+.draft-board .pos, .rookies .pos { width: 3em; color: var(--muted); font-size: 12px; }
+.draft-board tr.group td { background: #eee; font-weight: bold; text-align: left; font-size: 13px; color: var(--green); }
+.draft-board tr.group td:nth-child(2) { text-align: center; color: #111; }
+.draft-board tr.adjust td { font-style: italic; color: var(--muted); }
+.draft-board tr.budget-line td { font-size: 13px; text-align: left; background: #fff; }
+.board-team a, .trade-side h3 a { display: flex; align-items: center; color: inherit; }
+.stat-table .who, .trade-side .who { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.stat-table .who .headshot, .trade-side .headshot { width: 28px; height: 28px; }
+.pick-used { display: block; margin-left: 34px; font-size: 12px; color: var(--muted); }
+.portal .pick-used { margin-left: 0; }
+.stat-table td.name a.team-link { display: flex; align-items: center; }
+.stat-table td.strong { font-weight: bold; }
+.budgets td { white-space: nowrap; }
+.trades { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 10px; margin: 10px 0; }
+.trade { background: #fff; border: 1px solid #bbb; border-radius: 6px; padding: 8px 10px; }
+.trade-when { font-size: 12px; font-weight: bold; color: var(--green); text-transform: uppercase; margin-bottom: 6px; }
+.trade-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.trade-side h3 { display: flex; align-items: center; gap: 4px; font-size: 14px; margin: 0 0 4px; }
+.trade-side .gives { margin-left: auto; font-size: 11px; font-weight: normal; color: var(--muted); }
+.trade-side ul { list-style: none; margin: 0; padding: 0; }
+.trade-side li { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px solid #eee; font-size: 14px; }
+.trade-side li .pos { margin-left: auto; font-size: 12px; color: var(--muted); }
+.trade-side li.cash { font-weight: bold; }
+#view .tables.two > table { flex-basis: min(380px, 100%); }
+@media (max-width: 480px) {
+  .trade-sides { grid-template-columns: minmax(0, 1fr); }
+  .rookies .pos, .rookies .team-link span { display: none; }
+}
