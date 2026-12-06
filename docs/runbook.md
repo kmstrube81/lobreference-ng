@@ -22,6 +22,28 @@ Each run that finds new data opens a pull request titled `ESPN <season> update (
 - replaces an older weekly PR that's still open: the old one is closed with a link to the new one, since the new one
   includes its data.
 
+### Auto-merge
+
+A weekly PR **merges itself** once its check passes when it only adds new games and their starts and validation is
+clean; its description says "Auto-merge: on". It waits for you ("Auto-merge: off", with the reason) when:
+
+- an existing result changed, or player points changed in a game already on the site (ESPN stat corrections, usually
+  Friday);
+- trades, budget rows or award votes changed (e.g. the draft run);
+- a player name is unresolved, or the import or validation failed;
+- it's an inbox upload or a manual run.
+
+Setup (done 2026-12-06):
+
+- **Token:** a fine-grained personal access token limited to this repo, with **Contents** and **Pull requests**
+  read and write, saved as the repo secret **`AUTOMERGE_TOKEN`**. Merges show as made by you; that's what lets the
+  deploy run. **It expires**: generate a new one before the date on GitHub (Settings > Developer settings >
+  Fine-grained tokens) and paste it into the same secret. Without it, every PR just waits for you.
+- **Allow auto-merge:** Settings > General, turned on.
+- **main requires the check:** Settings > Rules > Rulesets > the main-branch ruleset must be **Active**, target the
+  default branch, and require the **check** status. Without that, auto-merge stays off, because GitHub would merge at once
+  instead of waiting.
+
 ### When a PR says "needs attention"
 
 - **Validation failed:** the errors are in the PR description. Ask Claude Code on that branch to fix them (usually a

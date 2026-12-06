@@ -4,7 +4,14 @@
 # reports/weekly/fetch.json says what it was.
 #
 # Env: KIND (weekly | espn | inbox; weekly PRs supersede older open weekly PRs for the season), BEFORE (copy of
-# data/*.csv taken before the run), LOGS (scratch dir), WEEKS (manual ESPN runs), GH_TOKEN. Sets nothing; prints the PR.
+# data/*.csv taken before the run), LOGS (scratch dir), WEEKS (manual ESPN runs), GH_TOKEN, AUTOMERGE_TOKEN (optional).
+#
+# Auto-merge (Kasey, 2026-12-06): a weekly PR merges itself once the check passes when it only adds new games and their
+# starts and validation is clean (`ingest.weekly summary --hold-out` lists anything else: changed results or points,
+# trades/votes, unresolved names). It's enabled with AUTOMERGE_TOKEN, a fine-grained token of Kasey's (Contents + Pull
+# requests write on this repo): a merge made with the workflow's own GITHUB_TOKEN wouldn't trigger the deploy. It's
+# only enabled when main's rules require the "check" status, since otherwise `gh pr merge --auto` merges at once.
+# Inbox and manual PRs always wait for Kasey.
 set -euo pipefail
 
 log() { python -c "import json, sys; print(json.load(open('reports/weekly/fetch.json')).get(sys.argv[1]) or '')" "$1"; }
@@ -25,9 +32,33 @@ else
 fi
 if [ -z "$changed" ]; then echo "Nothing new: no PR."; exit 0; fi
 
-python -m ingest.weekly summary --before "$BEFORE" --validate-log "$LOGS/validate.log" --out "$LOGS/body.md"
+python -m ingest.weekly summary --before "$BEFORE" --validate-log "$LOGS/validate.log" --out "$LOGS/body.md"   --hold-out "$LOGS/hold.txt"
 if [ -f "$LOGS/import.failed" ]; then
   { echo; echo "### ⚠️ Import failed (master CSVs not rebuilt)"; echo; echo '```'; tail -n 30 "$LOGS/import.log"; echo '```'; } >> "$LOGS/body.md"
+fi
+main_requires_check() {
+  # Repository rulesets, then classic branch protection (404 when there is none).
+  gh api "repos/${GITHUB_REPOSITORY}/rules/branches/main"     --jq '[.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context]'     2>/dev/null | grep -q '"check"' && return 0
+  gh api "repos/${GITHUB_REPOSITORY}/branches/main/protection/required_status_checks" --jq '.contexts'     2>/dev/null | grep -q '"check"'
+}
+automerge=no
+if [ "$KIND" != weekly ]; then
+  why="inbox uploads and manual runs always wait for you"
+elif [ -f "$LOGS/validate.failed" ] || [ -f "$LOGS/import.failed" ]; then
+  why="the import or validation failed"
+elif [ -s "$LOGS/hold.txt" ]; then
+  why="$(paste -sd ';' "$LOGS/hold.txt" | sed 's/;/; /g')"
+elif [ -z "${AUTOMERGE_TOKEN:-}" ]; then
+  why="the AUTOMERGE_TOKEN secret isn't set"
+elif ! main_requires_check; then
+  why="main's rules don't require the check, so auto-merge would merge before it runs"
+else
+  automerge=yes
+fi
+if [ "$automerge" = yes ]; then
+  { echo; echo "**Auto-merge: on.** Only new games and their starts, validation clean: this PR merges itself when the check passes."; } >> "$LOGS/body.md"
+else
+  { echo; echo "**Auto-merge: off** (${why}). Merge by hand when the check passes."; } >> "$LOGS/body.md"
 fi
 { echo; echo "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."; } >> "$LOGS/body.md"
 
@@ -51,6 +82,9 @@ url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$L
 echo "Opened $url"
 # PRs opened with GITHUB_TOKEN don't trigger workflows; workflow_dispatch is the exception.
 gh workflow run check.yml --ref "$branch"
+if [ "$automerge" = yes ]; then
+  GH_TOKEN="$AUTOMERGE_TOKEN" gh pr merge "$url" --auto --merge     || gh pr comment "$url" --body "Couldn't turn on auto-merge (see the run log); merge by hand when the check passes."
+fi
 
 # A weekly run starts from main and re-fetches every final week main lacks (and the draft if main lacks it), so it
 # holds everything an older unmerged weekly PR for this season has. Other PRs are never closed.

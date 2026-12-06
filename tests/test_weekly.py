@@ -118,3 +118,33 @@ def test_summary_lists_trades_award_votes_and_reconciliation(tmp_path, monkeypat
     assert "### transactions: 3 added, 0 removed" in text
     assert "- 2026 wk 12: BR (tee-higgins, travis-etienne-jr) → NH (cam-skattebo, rashee-rice)" in text
     assert "`workbook-vs-espn.md` (1 lines changed)" in text and "-- a difference that went away" in text
+
+
+def test_hold_reasons_only_new_games_is_clean(tmp_path, monkeypatch):
+    for f in DATA.glob("*.csv"):
+        shutil.copy(f, tmp_path)
+    monkeypatch.setattr(weekly, "REPORTS", tmp_path / "reports")  # no needs_alias.csv
+    games = list(csv.DictReader((DATA / "games.csv").open(encoding="utf-8", newline="")))
+    week12 = {g["game_id"] for g in games if g["season"] == "2026" and g["week"] == "12"}
+    starts = list(csv.DictReader((DATA / "starts.csv").open(encoding="utf-8", newline="")))
+
+    def write(name, rows):
+        with (tmp_path / name).open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+
+    write("games.csv", [g for g in games if g["game_id"] not in week12])
+    kept = [s for s in starts if s["game_id"] not in week12]
+    write("starts.csv", kept)
+    assert weekly.hold_reasons(tmp_path) == []  # a normal Tuesday: auto-merge
+
+    kept[0] = {**kept[0], "points": str(int(kept[0]["points"]) + 1)}
+    write("starts.csv", kept)
+    shutil.copy(DATA / "transactions.csv", tmp_path / "transactions.csv")
+    rows = list(csv.DictReader((DATA / "transactions.csv").open(encoding="utf-8", newline="")))
+    write("transactions.csv", rows[:-1])
+    assert weekly.hold_reasons(tmp_path) == [
+        "player points changed in a game already published (e.g. an ESPN stat correction)",
+        "transactions changed (e.g. a new draft or trade)",
+    ]
