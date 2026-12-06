@@ -89,49 +89,8 @@ jobs:
             printf '{"season": %s, "weeks": [], "draft": %s, "note": "manual run: weeks %s"}' \
               "$SEASON" "$DRAFT" "${WEEKS:-none}" > reports/weekly/fetch.json
           fi
-          echo "RUN_SEASON=$(python -c 'import json; print(json.load(open("reports/weekly/fetch.json"))["season"])')" >> "$GITHUB_ENV"
 
-      - name: Rebuild master CSVs and validate
-        run: |
-          python ingest/raw_manifest.py
-          # Keep going on failure: the PR still opens, with the error in its summary, so nothing is lost.
-          { python -m ingest.drive && python -m ingest.aliases; } > "$LOGS/import.log" 2>&1 \
-            || echo "failed" > "$LOGS/import.failed"
-          python tasks.py validate > "$LOGS/validate.log" 2>&1 || echo "failed" > "$LOGS/validate.failed"
-          tail -n 20 "$LOGS/import.log" "$LOGS/validate.log"
-
-      - name: Open pull request
+      - name: Rebuild, validate and open a pull request
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          git add -A data docs/reconciliation
-          added=$(git diff --cached --name-only --diff-filter=A)
-          derived=$(git diff --cached --name-only -- . ':!data/raw')
-          if [ -z "$added" ] && [ -z "$derived" ]; then
-            # Re-fetched JSON that changes no table (e.g. season.json status fields) isn't worth a PR.
-            echo "No new data from ESPN."; exit 0
-          fi
-          python -m ingest.weekly summary --before "$BEFORE" --validate-log "$LOGS/validate.log" --out "$LOGS/body.md"
-          if [ -f "$LOGS/import.failed" ]; then
-            { echo; echo "### ⚠️ Import failed (master CSVs not rebuilt)"; echo; echo '```'; tail -n 30 "$LOGS/import.log"; echo '```'; } >> "$LOGS/body.md"
-          fi
-          weeks=$(python -c 'import json; w = json.load(open("reports/weekly/fetch.json"))["weeks"]; print(",".join(map(str, w)))')
-          title="ESPN ${RUN_SEASON} update (weeks: ${weeks:-${WEEKS:-none}}$( [ -n "$(git diff --cached --name-only -- '*draft.json')" ] && echo '; draft'))"
-          if [ -f "$LOGS/validate.failed" ] || [ -f "$LOGS/import.failed" ]; then title="$title: needs attention"; fi
-          { echo; echo "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."; } >> "$LOGS/body.md"
-          branch="ingest/${KIND}-${RUN_SEASON}-${GITHUB_RUN_ID}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$branch"
-          git commit -q -m "$title" -m "Fetched by the ingest workflow (run ${GITHUB_RUN_ID}); personal fields stripped."
-          git push origin "$branch"
-          url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$LOGS/body.md")
-          echo "Opened $url"
-          gh workflow run check.yml --ref "$branch"
-          # A weekly run starts from main and re-fetches every final week main lacks (and the draft if main lacks it),
-          # so it holds everything an older unmerged weekly PR for this season has. Manual PRs are never closed.
-          [ "$KIND" = weekly ] || exit 0
-          for n in $(gh pr list --state open --json number,headRefName \
-              --jq ".[] | select(.headRefName | startswith(\"ingest/weekly-${RUN_SEASON}-\")) | select(.headRefName != \"$branch\") | .number"); do
-            gh pr close "$n" --delete-branch --comment "Superseded by $url (it includes this PR's data)."
-          done
+        run: .github/scripts/rebuild-and-pr.sh
