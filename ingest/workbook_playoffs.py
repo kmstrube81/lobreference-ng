@@ -3,7 +3,8 @@
   2024  semifinals, Becker Bowl XIV, Pro Bowl, Futures Game (DATA_Boxscore_Playoffs stops at 2023), plus the
         fifth-, seventh- and third-place games from the saved ESPN pull of weeks 15–16 (not in the panels); the
         panel games are checked against that pull and take ESPN's slots
-  2025  Pro Bowl, Futures Game (not on ESPN; the 2025 playoffs come from ESPN in ingest/recent_seasons.py)
+  2025+ Pro Bowl, Futures Game (not on ESPN; the playoffs come from ESPN in ingest/recent_seasons.py), for every
+        season whose sheet has the panels: a newly uploaded workbook (inbox, Phase 5b) adds them once they're filled in
 
 Run by `python -m ingest.drive`: 2024 straight after the Drive tables, 2025 from recent_seasons right after that
 season's ESPN playoffs, so `playoff_games.game_id` stays in date order. Panels are found by their title cell, not by
@@ -37,7 +38,8 @@ from ingest.common import RAW, ROOT, norm
 from ingest.workbook import _col_letter
 from ingest.workbook_awards import Panels, _num, _text
 
-PANELS = {2024: ("playoffs", "exhibitions"), 2025: ("exhibitions",)}
+PANELS = {2024: ("playoffs", "exhibitions")}  # from 2025 on: ("exhibitions",) once the sheet has the panels
+FIRST_EXHIBITIONS_ONLY = 2025
 RECON = ROOT / "docs" / "reconciliation" / "workbook-playoffs.md"
 AM, AO, AP, AQ, AR, AS, AT, AU = 38, 40, 41, 42, 43, 44, 45, 46
 AW, AX, AY, AZ, BA, BB, BC, BD, BE = 48, 49, 50, 51, 52, 53, 54, 55, 56
@@ -298,6 +300,9 @@ class PlayoffPanels:
         fg = self._find(season, AY, lambda t: t == "FUTURES GAME")
         if len(pb) != 1 or len(fg) != 1:
             raise PlayoffPanelError(f"{season}: Pro Bowl panels {pb}, Futures Game panels {fg}")
+        if not self._finals(season, pb[0], AM, AO) and not self._finals(season, fg[0], AW, AY):
+            self.note(f"{season}: Pro Bowl / Futures Game panels have no scores yet; not imported")
+            return
         self._pro_bowl(season, pb[0])
         self._futures(season, fg[0])
 
@@ -382,7 +387,18 @@ class PlayoffPanels:
         lines += [f"- {n}" for n in self.panels.notes] or ["- none"]
         RECON.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
+    def parts(self, season: int) -> tuple[str, ...]:
+        if season in PANELS or season < FIRST_EXHIBITIONS_ONLY:
+            return PANELS.get(season, ())
+        titles = ("PRO BOWL GAME", "FUTURES GAME")
+        if str(season) in self.panels.wb.sheetnames and (
+            self._find(season, AO, lambda t: t in titles) or self._find(season, AY, lambda t: t in titles)
+        ):
+            return ("exhibitions",)
+        self.note(f"{season}: no Pro Bowl / Futures Game panels in the workbook yet")
+        return ()
+
     def run(self, season: int) -> None:
-        """Append the season's panel games (no-op for a season without panels in PANELS)."""
-        for part in PANELS.get(season, ()):
+        """Append the season's panel games (no-op for a season whose sheet has no panels yet)."""
+        for part in self.parts(season):
             getattr(self, part)(season)

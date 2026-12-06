@@ -1,7 +1,7 @@
 # Runbook
 
 *For Kasey. Phase 6 completes it (new season setup, award votes, failed validation); this first part covers the
-weekly ESPN update (Phase 5a).*
+weekly ESPN update (Phase 5a) and uploading the workbook (Phase 5b).*
 
 ## Weekly ESPN update (in season)
 
@@ -52,4 +52,18 @@ Actions > **ingest** > **Run workflow**:
 - **With a season:** fetches exactly what you ask for. For example, season `2025` with weeks `1-17` re-pulls those
   weeks, and the draft box re-pulls the draft. These PRs are never closed automatically.
 
-Pro Bowl and Futures Game results aren't on ESPN; they still come from the weekly workbook (Phase 5b).
+## Uploading the Weekly Scoring workbook
+
+Pro Bowl and Futures Game results aren't on ESPN, so they come from the workbook's panels. After they're filled in
+(and whenever else the workbook should be re-read):
+
+1. On GitHub, open the **inbox** folder > **Add file** > **Upload files**, and drop in the workbook (`.xlsx`, any name).
+2. Commit it, either straight to `main` or to a new branch.
+3. The **inbox** workflow checks the file (it must open and have a sheet for every season from 2011 on), moves it
+   to `data/raw/workbook/`, rebuilds and validates the data, and opens a PR titled `Inbox upload: <file>` with the
+   same summary as the weekly update. If you committed to a new branch, that branch is deleted once the PR is open.
+4. Merge the PR when its check is green.
+
+The run fails, and GitHub emails you, if the upload isn't the workbook or there's more than one file. Nothing is moved
+in that case; delete the upload and try again. A season's Pro Bowl / Futures panels are imported as soon as the sheet
+has them with scores; until then the import notes say "no panels yet".

@@ -70,6 +70,9 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
 - `python -m ingest.weekly fetch|summary`: the weekly ingest (Phase 5a; the **ingest** workflow runs it Tue + Fri, Sep–Jan): `fetch` picks
   the season, the final weeks not saved yet (+ the latest again) and the draft when due; `summary --before DIR` writes the PR body.
   Kasey's steps (cookies, re-enabling the schedule before Week 1) are in `docs/runbook.md`.
+- `python -m ingest.inbox`: the inbox upload (Phase 5b; the **inbox** workflow on a push to `inbox/**`): checks the uploaded Weekly
+  Scoring workbook and moves it to `data/raw/workbook/`. Both workflows then run `.github/scripts/rebuild-and-pr.sh`
+  (`ingest.drive` → `ingest.aliases` → validate → PR with the `ingest.weekly summary` body).
 - `data/known_issues.yaml`: known validation errors (warnings until fixed); remove an entry in the PR that fixes it.
 - `python ingest/raw_manifest.py`: regenerate `data/raw/MANIFEST.md` + `gid_map.csv` after any change in `data/raw/`
   (`--check` fails if stale; part of `validate`).

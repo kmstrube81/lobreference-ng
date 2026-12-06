@@ -1,0 +1,65 @@
+# Inbox upload (Phase 5b): a file added under inbox/ (GitHub web: inbox/ > Add file > Upload files) is checked, moved
+# into data/raw/, and run through the same rebuild + validate + PR as the weekly ESPN ingest. Takes the Weekly Scoring
+# workbook (.xlsx) for now (ingest/inbox.py says why not ESPN JSON). Works whether the upload is committed straight to
+# main or to a new branch: the PR is always built from main, and an upload branch is deleted once the PR is open.
+name: inbox
+
+on:
+  push:
+    paths:
+      - "inbox/**"
+      - "!inbox/README.md"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # start the check workflow on the new PR
+
+concurrency:
+  group: ingest # never at the same time as the ESPN ingest
+  cancel-in-progress: false
+
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KIND: inbox
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Save the master CSVs for the summary
+        run: |
+          echo "BEFORE=$RUNNER_TEMP/before" >> "$GITHUB_ENV"
+          echo "LOGS=$RUNNER_TEMP/logs" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/before" "$RUNNER_TEMP/logs" && cp data/*.csv data/*.yaml "$RUNNER_TEMP/before/"
+
+      - name: Take the upload
+        id: take
+        run: |
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- inbox
+          python -m ingest.inbox
+
+      - name: Rebuild, validate and open a pull request
+        if: steps.take.outputs.taken == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/rebuild-and-pr.sh
+
+      - name: Delete the upload branch
+        if: steps.take.outputs.taken == 'true' && github.ref_name != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git push -q origin --delete "$GITHUB_REF_NAME" || echo "could not delete $GITHUB_REF_NAME"

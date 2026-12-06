@@ -153,11 +153,14 @@ def _record(r: dict | None) -> str:
 
 def summary(before: Path, season: int, validate_log: Path | None) -> str:
     log = json.loads(FETCH_LOG.read_text(encoding="utf-8")) if FETCH_LOG.exists() else {}
-    out = [f"Scheduled ESPN pull for **{season}** (ingest workflow). Merging publishes it to the site.", ""]
-    weeks = log.get("weeks") or []
-    out.append(f"- Weeks fetched: {', '.join(map(str, weeks)) or 'none'}"
-               + (" (the latest final week again, for stat corrections)" if weeks else ""))  # fmt: skip
-    out.append(f"- Draft fetched: {'yes' if log.get('draft') else 'no'}")
+    if log.get("source"):  # inbox upload (ingest/inbox.py)
+        out = [f"From the {log['source']}, newest season **{season}**. Merging publishes it to the site.", ""]
+    else:
+        out = [f"ESPN pull for **{season}** (ingest workflow). Merging publishes it to the site.", ""]
+        weeks = log.get("weeks") or []
+        out.append(f"- Weeks fetched: {', '.join(map(str, weeks)) or 'none'}"
+                   + (" (the latest final week again, for stat corrections)" if weeks else ""))  # fmt: skip
+        out.append(f"- Draft fetched: {'yes' if log.get('draft') else 'no'}")
     if log.get("note"):
         out.append(f"- Note: {log['note']}")
 
