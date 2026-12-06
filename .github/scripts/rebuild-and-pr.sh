@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# Shared by ingest.yml (ESPN) and inbox.yml (uploads): rebuild the master CSVs from data/raw, validate, and open a PR
+# Shared by ingest.yml (ESPN), inbox.yml (uploads) and issue-to-csv.yml (issue forms): rebuild the master CSVs from data/raw, validate, and open a PR
 # whose description is `python -m ingest.weekly summary`. Run from the repo root after new raw data has landed and
 # reports/weekly/fetch.json says what it was.
 #
-# Env: KIND (weekly | espn | inbox; weekly PRs supersede older open weekly PRs for the season), BEFORE (copy of
-# data/*.csv taken before the run), LOGS (scratch dir), WEEKS (manual ESPN runs), GH_TOKEN, AUTOMERGE_TOKEN (optional).
+# Env: KIND (weekly | espn | inbox | form; weekly PRs supersede older open weekly PRs for the season, form PRs older
+# ones for the same issue), BEFORE (copy of data/*.csv taken before the run), LOGS (scratch dir; the PR's URL is left
+# in $LOGS/pr_url), WEEKS (manual ESPN runs), ISSUE (forms), GH_TOKEN, AUTOMERGE_TOKEN (optional).
 #
 # Auto-merge (Kasey, 2026-12-06): a weekly PR merges itself once the check passes when it only adds new games and their
 # starts and validation is clean (`ingest.weekly summary --hold-out` lists anything else: changed results or points,
 # trades/votes, unresolved names). It's enabled with AUTOMERGE_TOKEN, a fine-grained token of Kasey's (Contents + Pull
 # requests write on this repo): a merge made with the workflow's own GITHUB_TOKEN wouldn't trigger the deploy. It's
 # only enabled when main's rules require the "check" status, since otherwise `gh pr merge --auto` merges at once.
-# Inbox and manual PRs always wait for Kasey.
+# Inbox, issue form and manual PRs always wait for Kasey.
 set -euo pipefail
 
 log() { python -c "import json, sys; print(json.load(open('reports/weekly/fetch.json')).get(sys.argv[1]) or '')" "$1"; }
@@ -43,7 +44,7 @@ main_requires_check() {
 }
 automerge=no
 if [ "$KIND" != weekly ]; then
-  why="inbox uploads and manual runs always wait for you"
+  why="inbox uploads, issue forms and manual runs always wait for you"
 elif [ -f "$LOGS/validate.failed" ] || [ -f "$LOGS/import.failed" ]; then
   why="the import or validation failed"
 elif [ -s "$LOGS/hold.txt" ]; then
@@ -62,7 +63,9 @@ else
 fi
 { echo; echo "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."; } >> "$LOGS/body.md"
 
-if [ "$KIND" = inbox ]; then
+if [ "$KIND" = form ]; then
+  title="$(log title)"
+elif [ "$KIND" = inbox ]; then
   title="Inbox upload: $(log file) (newest season ${season})"
 else
   weeks=$(python -c "import json; print(','.join(map(str, json.load(open('reports/weekly/fetch.json'))['weeks'])))")
@@ -72,7 +75,9 @@ else
 fi
 if [ -f "$LOGS/validate.failed" ] || [ -f "$LOGS/import.failed" ]; then title="$title: needs attention"; fi
 
-branch="ingest/${KIND}-${season}-${GITHUB_RUN_ID}"
+prefix="ingest/${KIND}-${season}-"
+if [ "$KIND" = form ]; then prefix="ingest/form-${ISSUE}-"; fi
+branch="${prefix}${GITHUB_RUN_ID}"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -q -b "$branch"
@@ -80,6 +85,7 @@ git commit -q -m "$title" -m "Made by the ${GITHUB_WORKFLOW} workflow (run ${GIT
 git push -q origin "$branch"
 url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$LOGS/body.md")
 echo "Opened $url"
+echo "$url" > "$LOGS/pr_url"
 # PRs opened with GITHUB_TOKEN don't trigger workflows; workflow_dispatch is the exception.
 gh workflow run check.yml --ref "$branch"
 if [ "$automerge" = yes ]; then
@@ -87,10 +93,11 @@ if [ "$automerge" = yes ]; then
 fi
 
 # A weekly run starts from main and re-fetches every final week main lacks (and the draft if main lacks it), so it
-# holds everything an older unmerged weekly PR for this season has. Other PRs are never closed.
-if [ "$KIND" = weekly ]; then
+# holds everything an older unmerged weekly PR for this season has; a form PR holds the issue as last edited. Other
+# PRs are never closed.
+if [ "$KIND" = weekly ] || [ "$KIND" = form ]; then
   for n in $(gh pr list --state open --json number,headRefName \
-      --jq ".[] | select(.headRefName | startswith(\"ingest/weekly-${season}-\")) | select(.headRefName != \"$branch\") | .number"); do
+      --jq ".[] | select(.headRefName | startswith(\"${prefix}\")) | select(.headRefName != \"$branch\") | .number"); do
     gh pr close "$n" --delete-branch --comment "Superseded by $url (it includes this PR's data)."
   done
 fi

@@ -235,8 +235,9 @@ toward neither player point totals nor player awards (decisions §3).
 
 The auction/keeper/rookie/bank/trade ledger, kept in the shape DATA_Transactions already uses (Draft Log reads it that
 way). 2011–2024 from Drive (2a); 2025+ from the workbook and the saved ESPN drafts (`ingest/budgets.py`, checked
-against every workbook budget checkpoint in `docs/reconciliation/budgets.md`); later by the trades/keepers Issue forms
-(5c).
+against every workbook budget checkpoint in `docs/reconciliation/budgets.md`); plus the Trade, Keepers and Cash Issue
+forms (5c, `ingest/forms.py`) where the workbook doesn't have the data (`docs/reconciliation/forms.md`). A Cash form is a
+row with `Bank` as `party_b`.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -255,7 +256,7 @@ against every workbook budget checkpoint in `docs/reconciliation/budgets.md`); l
 ## award_votes
 
 One row per vote. Filled by 2a (DATA_Awards, 2011–2023), 2c (workbook panels 2024–2025, `ingest/workbook_awards.py`,
-proven on 2023), 5c (Issue forms, 2026+).
+proven on 2023), 5c (Award ballot / Award winner Issue forms, for seasons without workbook panels).
 
 | Column | Type | Notes |
 |---|---|---|

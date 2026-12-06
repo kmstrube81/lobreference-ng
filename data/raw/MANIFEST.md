@@ -212,6 +212,13 @@ Personal member fields were stripped before commit (see `REDACTIONS.md`).
 | `espn/2026/week-11.json` | 2026 | 11 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 | `espn/2026/week-12.json` | 2026 | 12 | 8 | 0 | 56 | 1–14 | draftDetail, gameId, id, schedule, scoringPeriodId, seasonId, segmentId, settings, status, teams |
 
+## Issue forms
+
+Saved by `python -m ingest.forms take` (Phase 5c), one file per issue; what each was used for is in
+`docs/reconciliation/forms.md`.
+
+- (none yet)
+
 ## Images
 
 Raw image files are **local-only** (gitignored); `manifest.csv` and `README.md` are tracked.

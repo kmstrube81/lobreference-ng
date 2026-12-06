@@ -27,6 +27,11 @@ The Drive ledger (DATA_Transactions) stops after 2024. From 2025 the `transactio
 
 Every season's balances (2021+) are then checked against every workbook checkpoint (Jan 1, after RFA, after keepers,
 after the auction, end of week N, next Jan 1).
+
+Issue forms (Phase 5c, ingest/forms.py) fill in what the workbook doesn't have: keeper costs and rookie picks for a
+team when the season has no workbook keeper list / rookie results; trades the workbook doesn't list (one it does,
+with the same week, teams and items, is counted once); and cash payments to or from the Bank. A season with no
+workbook sheet at all gets the Jan 1 deposit by the rule, no adjustment rows and no checkpoints.
 """
 
 from __future__ import annotations
@@ -40,6 +45,7 @@ from pathlib import Path
 
 from ingest import espn
 from ingest.common import RAW, ROOT, norm
+from ingest.forms import Submissions
 from ingest.workbook_awards import TEAM_ALIASES, Panels
 
 FIRST = 2025  # first season not in the Drive ledger
@@ -87,9 +93,11 @@ def cash_delta(t: dict, team: str) -> int:
 
 
 class Ledger:
-    def __init__(self, tables: dict[str, list[dict]], note, team_name, espn_dir: Path = RAW / "espn", wb=None) -> None:
+    def __init__(self, tables: dict[str, list[dict]], note, team_name, espn_dir: Path = RAW / "espn", wb=None,
+                 forms: Submissions | None = None) -> None:  # fmt: skip
         self.tables, self.note, self.team_name, self.espn_dir = tables, note, team_name, espn_dir
         self.panels = Panels(tables["players"], tables["owners"], tables["owner_tenure"], wb=wb)
+        self.forms = forms or Submissions(self.panels)
         self.by_espn = {p["espn_id"]: p["player_id"] for p in tables["players"] if p["espn_id"] is not None}
         self.codes = sorted({f["franchise_id"] for f in tables["franchises"]})
         self.rows: list[dict] = tables["transactions"]
@@ -286,12 +294,18 @@ class Ledger:
 
     def build_season(self, season: int) -> None:
         log = self.findings[season]
-        right = self.right_panel(season)
+        try:
+            right = self.right_panel(season)
+        except BudgetError:
+            if self.panels.grid(season):
+                raise
+            right = None  # no workbook sheet: the rules and the forms only
+            log.append("No workbook sheet: Jan 1 deposits by the rule; no checkpoints to match.")
         carried = self._balances((season - 1, 99))
         # Jan 1 deposits
         for team in self.codes:
             rule = max(0, min(DEPOSIT, CAP - carried[team]))
-            amount = right[team]["jan1"] - carried[team]
+            amount = right[team]["jan1"] - carried[team] if right else rule
             if amount != rule:
                 log.append(
                     f"Jan 1: {team} carried ${carried[team]}; the workbook's Jan 1 budget is "
@@ -319,11 +333,16 @@ class Ledger:
                 self._add(season, 0, p["owner"], "Portal", a_cash=int(m.group(2)), b_players=[pid])
             else:
                 raise BudgetError(f"{p['where']}: can't read the result {p['result']!r}")
-        if "rfa" in next(iter(right.values())):
+        if right and "rfa" in next(iter(right.values())):
             self._expect(season, (season, 0), "rfa", right, "Portal", log)
         # Rookie draft, keepers, auction
         picks, totals = self.draft(season)
         keepers = [p for p in picks if p["keeper"] and p["player_id"] not in portal_players]
+        team_forms = {f.keepers()["team"]: f for f in self.forms.of("keepers", season)}
+        if len(team_forms) < len(self.forms.of("keepers", season)):
+            raise BudgetError(
+                f"{season}: two keeper forms for one team: {[f.issue for f in self.forms.of('keepers', season)]}"
+            )
         if rookies:
             rookie_ids = set()
             for r in rookies:
@@ -331,15 +350,35 @@ class Ledger:
                 rookie_ids.add(pid)
                 self._add(season, 0, r["team"], "Rookie", a_cash=0, a_picks=[f"{season} {r['via']}"], b_players=[pid])
         else:
-            rookie_ids = {p["player_id"] for p in keepers if p["espn_id"] not in totals}
+            rookie_ids = set()
+            for team, form in team_forms.items():  # the keepers forms' rookie picks
+                for pid, via in form.keepers()["rookies"]:
+                    rookie_ids.add(pid)
+                    self._add(season, 0, team, "Rookie", a_cash=0, a_picks=[f"{season} {via}"], b_players=[pid])
+            fallback = {p["player_id"] for p in keepers if p["espn_id"] not in totals and p["franchise_id"] not in
+                        {t for t, f in team_forms.items() if f.keepers()["rookies"]}}  # fmt: skip
             for p in keepers:
-                if p["player_id"] in rookie_ids:
+                if p["player_id"] in fallback:
                     self._add(season, 0, p["franchise_id"], "Rookie", a_cash=0, b_players=[p["player_id"]])
-            log.append(f"Rookie draft: no results panel, so the rookies are the ESPN keepers with no {season - 1} NFL "
-                       f"stats ({len(rookie_ids)}).")  # fmt: skip
+            rookie_ids |= fallback
+            if fallback:
+                log.append(f"Rookie draft: no results panel or form, so the rookies are the ESPN keepers with no "
+                           f"{season - 1} NFL stats ({len(fallback)}).")  # fmt: skip
         listed = self.keeper_list(season)
+        for form in team_forms.values():
+            self.forms.mark(form, {
+                (False, False): "keepers and rookie picks used",
+                (True, False): "rookie picks used; not its keepers (the workbook has the keeper list)",
+                (False, True): "keepers used; not its rookie picks (the workbook has the rookie draft results)",
+                (True, True): "not used: the workbook has the keeper list and the rookie draft results",
+            }[(bool(listed), bool(rookies))])  # fmt: skip
         for team in self.codes:
-            costs = {self.panels.player(n, f"{season} keepers {team}"): c for n, c in listed.get(team, [])}
+            form = None if listed else team_forms.get(team)
+            if form:
+                costs, source, kept = dict(form.keepers()["keepers"]), f"keepers form #{form.issue}", "Form"
+            else:
+                costs = {self.panels.player(n, f"{season} keepers {team}"): c for n, c in listed.get(team, [])}
+                source, kept = "the workbook", "Workbook"
             for p in keepers:
                 if p["franchise_id"] != team or p["player_id"] in rookie_ids:
                     continue
@@ -347,15 +386,19 @@ class Ledger:
                 if p["espn_id"] not in totals:
                     raise BudgetError(f"{season}: keeper {pid} ({team}) has no {season - 1} total for the keeper cost")
                 formula = max(KEEPER_MIN, math.ceil(totals[p["espn_id"]] / 2))
-                cost = costs.pop(pid, formula) if listed else formula
-                if listed and cost != formula:
-                    log.append(f"Keeper cost: {team} {pid} is ${cost} in the workbook; the formula gives ${formula} "
-                               f"(ESPN {season - 1} total {totals[p['espn_id']]:g}). Workbook kept.")  # fmt: skip
+                cost = costs.pop(pid, formula) if listed or form else formula
+                if cost != formula:
+                    log.append(f"Keeper cost: {team} {pid} is ${cost} in {source}; the formula gives ${formula} "
+                               f"(ESPN {season - 1} total {totals[p['espn_id']]:g}). {kept} kept.")  # fmt: skip
                 self._add(season, 0, team, "Keeper", a_cash=cost, b_players=[pid])
             leftover = {k: v for k, v in costs.items() if v is not None}
-            if listed and leftover:
+            if leftover and form:
+                log.append(f"Keepers form #{form.issue} ({team}) lists {sorted(leftover)}, not kept in the ESPN "
+                           "draft; not charged.")  # fmt: skip
+            elif leftover:
                 raise BudgetError(f"{season}: workbook keepers for {team} not kept in ESPN: {leftover}")
-        self._expect(season, (season, 0), "keepers", right, "Keeper", log)
+        if right:
+            self._expect(season, (season, 0), "keepers", right, "Keeper", log)
         for p in picks:
             if not p["keeper"]:
                 self._add(
@@ -366,10 +409,31 @@ class Ledger:
                     a_cash=p["price"],
                     b_players=[p["player_id"]] if p["player_id"] else None,
                 )
-        self._expect(season, (season, 0), "auction", right, "Auction", log)
-        # Trades
+        if right:
+            self._expect(season, (season, 0), "auction", right, "Auction", log)
+        # Trades: the workbook's, then the forms' it doesn't have; then the forms' cash payments
         for text in self.trades(season):
             self._trade(season, text)
+        listed_trades = [_trade_key(t) for t in self.rows if t["season"] == season and t["week"] > 0
+                         and t["party_b"] in self.codes]  # fmt: skip
+        for form in self.forms.of("trade", season):
+            t = form.trade()
+            row = self._add(season, t["week"], t["a"], t["b"], a_players=t["x"]["players"], a_cash=t["x"]["cash"],
+                            a_picks=t["x"]["picks"], b_players=t["y"]["players"], b_cash=t["y"]["cash"],
+                            b_picks=t["y"]["picks"])  # fmt: skip
+            if _trade_key(row) in listed_trades:
+                self.rows.pop()
+                self.next_id -= 1
+                self.forms.mark(form, "not used: the workbook lists the same trade")
+            else:
+                self.forms.mark(form, f"transaction {row['transaction_id']}")
+        for form in self.forms.of("cash", season):
+            c = form.cash()
+            row = self._add(season, c["week"], c["team"], "Bank", a_cash=None if c["receives"] else c["amount"],
+                            b_cash=c["amount"] if c["receives"] else None)  # fmt: skip
+            self.forms.mark(form, f"transaction {row['transaction_id']}")
+            log.append(f"Cash form #{form.issue}: {c['team']} {'receives' if c['receives'] else 'pays'} "
+                       f"${c['amount']} (week {c['week']}): {c['reason'] or 'no reason given'}.")  # fmt: skip
 
     def _expect(self, season: int, upto, key: str, right, party: str, log) -> None:
         """Add one `party` row per team whose balance differs from the workbook's `key` checkpoint (called as each
@@ -409,6 +473,8 @@ class Ledger:
 
     # ------------------------------------------------------------ reconciliation
     def check(self, season: int) -> None:
+        if not self.panels.grid(season):
+            return  # no workbook sheet, nothing to check against
         right, left = self.right_panel(season), self.left_panel(season)
         keeper_rows = [t for t in self.rows if t["season"] == season and t["week"] == 0 and "Auction" not in
                        (t["party_a"], t["party_b"]) and "Rookie" not in (t["party_a"], t["party_b"])]  # fmt: skip
@@ -482,7 +548,17 @@ class Ledger:
         RECON.write_text(self.report(), encoding="utf-8", newline="\n")
 
 
-def build(tables: dict[str, list[dict]], note, team_name) -> Ledger:
-    ledger = Ledger(tables, note, team_name)
+def _trade_key(t: dict) -> tuple:
+    """A trade regardless of which team is A: week and each side's (team, players, cash, picks)."""
+    sides = sorted(
+        (t[f"party_{p}"], tuple(sorted(t[f"party_{p}_players"] or [])), t[f"party_{p}_cash"] or 0,
+         tuple(sorted(t[f"party_{p}_picks"] or [])))
+        for p in ("a", "b")
+    )  # fmt: skip
+    return (t["week"], *sides)
+
+
+def build(tables: dict[str, list[dict]], note, team_name, forms: Submissions | None = None) -> Ledger:
+    ledger = Ledger(tables, note, team_name, forms=forms)
     ledger.run()
     return ledger

@@ -1,0 +1,51 @@
+# Phase 5c issue form, read by ingest/forms.py: keep the labels in step with LABELS there.
+name: Keepers
+description: "A team's keepers (with cost) and rookie draft picks for a season"
+title: "Keepers: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the workbook doesn't have the season's keeper list or rookie draft results (the workbook wins
+        where it has them). The players come from the ESPN draft, so file this after the draft has been fetched
+        (the weekly ingest does that after draft day); a keeper not kept in ESPN isn't charged. A keeper left off
+        gets the formula cost (half the previous season's points, at least $20).
+
+        Submitting runs the **issue-to-csv** workflow: it checks the form and opens a pull request with the new rows,
+        or comments here with what to fix (edit the issue to fix it; it runs again). Merging the pull request closes this
+        issue and publishes the data. Only the repo owner and collaborators can submit.
+  - type: input
+    attributes:
+      label: "Season"
+      description: "The season's year, e.g. 2026 (a January playoff week still belongs to the season before)."
+      placeholder: "2026"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Team"
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Keepers"
+      description: "One per line: player and cost."
+      placeholder: "Puka Nacua $118"
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: "Rookie draft picks"
+      description: "One per line: the player, with `(via XX)` when the pick came from another team."
+      placeholder: "Ashton Jeanty\nTetairoa McMillan (via RM)"
+    validations:
+      required: false

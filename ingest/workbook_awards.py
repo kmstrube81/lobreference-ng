@@ -67,9 +67,10 @@ def _text(v) -> str:
     return " ".join(str(v).split()) if v not in (None, "") else ""
 
 
-class Panels:
-    def __init__(self, players: list[dict], owners: list[dict], tenure: list[dict], wb=None) -> None:
-        self.wb = wb or openpyxl.load_workbook(WORKBOOK, read_only=True, data_only=True)
+class Names:
+    """Player and owner lookups shared by the workbook panels and the Issue forms (ingest/forms.py)."""
+
+    def __init__(self, players: list[dict], owners: list[dict], tenure: list[dict]) -> None:
         self.owner_name = {o["owner_id"]: o["name"] for o in owners}
         self.tenure = tenure
         self.by_name: dict[str, list[str]] = {}
@@ -78,21 +79,11 @@ class Panels:
                 self.by_name.setdefault(key, []).append(p["player_id"])
         self.full = {p["player_id"]: p["full_name"] for p in players}
         self.notes: list[str] = []
-        self._grids: dict[int, list[list]] = {}
 
-    def grid(self, season: int) -> list[list]:
-        if season not in self._grids:
-            self._grids[season] = [list(r) for r in self.wb[str(season)].iter_rows(values_only=True)]
-        return self._grids[season]
-
-    def cell(self, season: int, r: int, c: int):
-        g = self.grid(season)
-        return g[r][c] if r < len(g) and c < len(g[r]) else None
-
-    # ------------------------------------------------------------ name resolution
-    def player(self, name: str, where: str) -> str:
+    def player(self, name: str, where: str, fuzzy: bool = True) -> str:
         """Exact name (ignoring case, punctuation, suffix; "Cowboys" = "Cowboys DST"), else one player within two
-        letters of it ("Jayhmr Gibbs"), which is logged. Anything else stops the import."""
+        letters of it ("Jayhmr Gibbs"), which is logged. Anything else stops the import. With fuzzy=False (the Issue
+        forms, where the submitter can fix it) a near miss is an error that suggests the name instead."""
         base = norm(SUFFIX_RE.sub("", name))
         hits = sorted(set(self.by_name.get(base, []) + self.by_name.get(base + "dst", [])))
         if len(hits) == 1:
@@ -101,10 +92,14 @@ class Panels:
             from ingest.aliases import edit_distance
 
             hits = sorted({pid for k, ps in self.by_name.items() for pid in ps if edit_distance(k, base) <= 2})
-            if len(hits) == 1:
+            if len(hits) == 1 and fuzzy:
                 self.notes.append(f"{where}: {name!r} read as {self.full[hits[0]]} (spelling within 2 letters)")
                 return hits[0]
-        raise AwardPanelError(f"{where}: {name!r} matches {hits or 'no player'}")
+            if hits:
+                raise AwardPanelError(f"{where}: no player named {name!r}; did you mean "
+                                      f"{' or '.join(self.full[h] for h in hits)}?")  # fmt: skip
+            raise AwardPanelError(f"{where}: no player named {name!r} in players.csv")
+        raise AwardPanelError(f"{where}: {name!r} could be any of {', '.join(hits)}")
 
     def owner(self, franchise: str, season: int, where: str) -> str:
         """Owner of the franchise at the end of the regular season (week 14)."""
@@ -118,6 +113,25 @@ class Panels:
         if len(found) != 1:
             raise AwardPanelError(f"{where}: {franchise} has owners {found} in {season}")
         return found[0]
+
+
+class Panels(Names):
+    def __init__(self, players: list[dict], owners: list[dict], tenure: list[dict], wb=None) -> None:
+        super().__init__(players, owners, tenure)
+        self.wb = wb or openpyxl.load_workbook(WORKBOOK, read_only=True, data_only=True)
+        self._grids: dict[int, list[list]] = {}
+
+    def grid(self, season: int) -> list[list]:
+        """The season sheet's cells; [] when the workbook has no sheet for it (a season kept only through ESPN
+        and the Issue forms)."""
+        if season not in self._grids:
+            ws = self.wb[str(season)] if str(season) in self.wb.sheetnames else None
+            self._grids[season] = [list(r) for r in ws.iter_rows(values_only=True)] if ws else []
+        return self._grids[season]
+
+    def cell(self, season: int, r: int, c: int):
+        g = self.grid(season)
+        return g[r][c] if r < len(g) and c < len(g[r]) else None
 
     # ------------------------------------------------------------ panels
     def titles(self, season: int) -> dict[str, int]:
@@ -278,7 +292,8 @@ def panel_seasons(panels: Panels, note=lambda _m: None) -> list[int]:
     return sorted(out)
 
 
-def build(tables: dict[str, list[dict]], note, seasons=None) -> None:
+def build(tables: dict[str, list[dict]], note, seasons=None) -> list[int]:
+    """Append the panels' votes; returns the seasons read (the Issue forms skip them)."""
     panels = Panels(tables["players"], tables["owners"], tables["owner_tenure"])
     if seasons is None:
         seasons = panel_seasons(panels, note)
@@ -290,3 +305,4 @@ def build(tables: dict[str, list[dict]], note, seasons=None) -> None:
             next_id += 1
     for n in panels.notes:
         note(f"awards {n}")
+    return seasons

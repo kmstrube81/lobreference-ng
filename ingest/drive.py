@@ -28,7 +28,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from ingest import budgets, players, recent_seasons, workbook_awards, workbook_playoffs
+from ingest import budgets, forms, players, recent_seasons, workbook_awards, workbook_playoffs
 from ingest.common import DATA, RAW, REPORTS, ROOT, norm, read_kv, read_table, slug, write_table
 
 DRIVE = RAW / "drive"
@@ -458,7 +458,11 @@ class Importer:
         self.build_playoffs()
         self.build_transactions()
         self.build_awards()
-        workbook_awards.build(self.tables, self.note)  # 2024+ award votes from the workbook panels (Phase 2c)
+        panel_seasons = workbook_awards.build(self.tables, self.note)  # 2024+ from the workbook panels (Phase 2c)
+        # Issue forms (Phase 5c): award votes for seasons without panels now, the rest in the budget ledger
+        names = workbook_awards.Names(self.tables["players"], self.tables["owners"], self.tables["owner_tenure"])
+        self.forms = forms.Submissions(names)
+        forms.build_awards(self.tables, self.forms, set(panel_seasons))
         # 2024 playoffs + 2024/2025 Pro Bowl and Futures Game from the workbook panels (Phase 2e); 2025's run right
         # after that season's ESPN playoffs so playoff game_ids stay in date order.
         self.playoff_panels = workbook_playoffs.PlayoffPanels(self.tables, self.note, self.team_name)
@@ -468,7 +472,7 @@ class Importer:
         )  # 2025 workbook (Phase 2c), 2026+ ESPN (2d)
         corrections.apply(self.tables, corrections.load(), self.note)
         # 2025+ budget ledger (workbook + ESPN drafts) and the check of every season against the workbook budgets
-        self.budgets = budgets.build(self.tables, self.note, self.team_name)
+        self.budgets = budgets.build(self.tables, self.note, self.team_name, forms=self.forms)
 
     def run(self, data_dir: Path = DATA, reconcile: bool = True) -> None:
         self.build_all()
@@ -480,6 +484,7 @@ class Importer:
             self.recent_seasons.write_recon()
             self.playoff_panels.write_recon()
             self.budgets.write_recon()
+            self.forms.write_recon()
         IMPORT_LOG.parent.mkdir(parents=True, exist_ok=True)
         IMPORT_LOG.write_text(
             "# Drive import notes\n\n" + "\n".join(f"- {n}" for n in self.notes) + "\n", encoding="utf-8"

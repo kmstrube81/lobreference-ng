@@ -1,0 +1,43 @@
+# Phase 5c issue form, read by ingest/forms.py: keep the labels in step with LABELS there.
+name: Award winner
+description: "Draft Dud, Rookie of the Year, Jay Cutler Award, or a Hall of Fame inductee's blurb"
+title: "Award winner: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per award per season (per inductee for a Hall of Fame blurb). The Jay Cutler Award can name anything
+        (`ESPN`, a coach); it is linked to a player only when the name matches one exactly.
+
+        Submitting runs the **issue-to-csv** workflow: it checks the form and opens a pull request with the new rows,
+        or comments here with what to fix (edit the issue to fix it; it runs again). Merging the pull request closes this
+        issue and publishes the data. Only the repo owner and collaborators can submit.
+  - type: input
+    attributes:
+      label: "Season"
+      description: "The season's year, e.g. 2026 (a January playoff week still belongs to the season before)."
+      placeholder: "2026"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Award"
+      options:
+        - "Draft Dud of the Year (Baker Mayfield Trophy)"
+        - "Kareem Hunt Rookie of the Year"
+        - "Jay Cutler Award"
+        - "Hall of Fame inductee blurb"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "Winner"
+      description: "The player (or for the Jay Cutler Award, whatever won it)."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Blurb"
+      description: "Optional write-up shown with the award."
+    validations:
+      required: false

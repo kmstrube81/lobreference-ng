@@ -239,6 +239,17 @@ def espn_section() -> list[str]:
     return lines + [""]
 
 
+def forms_section() -> list[str]:
+    files = sorted((RAW / "forms").glob("*/issue-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+    if not files:
+        return ["- (none yet)", ""]
+    lines = ["| File | Form | Season |", "|---|---|---:|"]
+    for path in files:
+        d = json.loads(path.read_text(encoding="utf-8"))
+        lines.append(f"| `{rel(path)}` | {d.get('form', '?')} | {d.get('season', '?')} |")
+    return lines + [""]
+
+
 def images_section() -> list[str]:
     """Clone-independent: the raw image files are gitignored (local only), so this reads the
     tracked manifest and data/images.csv rather than counting files on disk."""
@@ -293,7 +304,7 @@ def legacy_section() -> list[str]:
 
 
 def other_files() -> list[str]:
-    known_dirs = {"drive", "workbook", "espn", "images", "legacy"}
+    known_dirs = {"drive", "workbook", "espn", "forms", "images", "legacy"}
     extra = sorted(rel(f) for f in RAW.iterdir() if f.is_file() and f.name not in IGNORED_NAMES) + sorted(
         rel(d) + "/" for d in RAW.iterdir() if d.is_dir() and d.name not in known_dirs
     )
@@ -494,6 +505,12 @@ def render() -> dict[Path, str]:
         "Personal member fields were stripped before commit (see `REDACTIONS.md`).",
         "",
         *espn_section(),
+        "## Issue forms",
+        "",
+        "Saved by `python -m ingest.forms take` (Phase 5c), one file per issue; what each was used for is in",
+        "`docs/reconciliation/forms.md`.",
+        "",
+        *forms_section(),
         "## Images",
         "",
         *images_section(),

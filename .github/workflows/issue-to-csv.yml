@@ -1,0 +1,81 @@
+# Phase 5c: an Issue form (award ballot, award winner, trade, keepers, cash; .github/ISSUE_TEMPLATE/) -> a PR with the
+# new rows. `python -m ingest.forms take` checks the issue and saves it to data/raw/forms/<season>/issue-<n>.json; then
+# the same rebuild + validate + PR as the weekly ingest (.github/scripts/rebuild-and-pr.sh). Problems are posted back
+# on the issue; editing the issue runs this again (a new PR replaces the old one). Merging the PR closes the issue.
+#
+# Only issues from the repo owner, members and collaborators are read (the repo is public: anyone can open an
+# issue). The issue text is untrusted input: it's only ever read by Python from the event file, never put in a shell
+# command.
+name: issue-to-csv
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write # comment back on the issue
+  actions: write # start the check workflow on the new PR (PRs opened with GITHUB_TOKEN don't trigger it)
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  form:
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ISSUE: ${{ github.event.issue.number }}
+      KIND: form
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Save the master CSVs for the summary
+        run: |
+          echo "BEFORE=$RUNNER_TEMP/before" >> "$GITHUB_ENV"
+          echo "LOGS=$RUNNER_TEMP/logs" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/before" "$RUNNER_TEMP/logs" && cp data/*.csv data/*.yaml "$RUNNER_TEMP/before/" && cp -r docs/reconciliation "$RUNNER_TEMP/before/recon"
+
+      - name: Check and save the form
+        id: take
+        run: python -m ingest.forms take --event "$GITHUB_EVENT_PATH" --errors "$LOGS/form-errors.md"
+
+      - name: Comment the problems
+        if: steps.take.outputs.taken == 'false'
+        run: |
+          [ -f "$LOGS/form-errors.md" ] || { echo "Not one of the issue forms; nothing to do."; exit 0; }
+          { echo "This form wasn't saved:"; echo; sed 's/^/- /' "$LOGS/form-errors.md"; echo
+            echo "Edit the issue to fix it and this runs again. (Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}.)"
+          } > "$LOGS/comment.md"
+          gh issue comment "$ISSUE" --body-file "$LOGS/comment.md"
+          exit 1
+
+      - name: Rebuild, validate and open a pull request
+        if: steps.take.outputs.taken == 'true'
+        run: .github/scripts/rebuild-and-pr.sh
+
+      - name: Link the pull request
+        if: steps.take.outputs.taken == 'true'
+        run: |
+          if [ -f "$LOGS/pr_url" ]; then
+            gh issue comment "$ISSUE" --body "Saved. Pull request: $(cat "$LOGS/pr_url") (merging it publishes the data and closes this issue)."
+          else
+            gh issue comment "$ISSUE" --body "Saved, but nothing changed from what's already on main, so no pull request."
+          fi

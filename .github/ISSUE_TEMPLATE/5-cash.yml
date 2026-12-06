@@ -1,0 +1,63 @@
+# Phase 5c issue form, read by ingest/forms.py: keep the labels in step with LABELS there.
+name: Cash
+description: "A payment between a team and the Bank (not the Jan 1 deposit)"
+title: "Cash: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Jan 1 deposit ($600, budget capped at $750) is added by the rule; this is for anything else. Cash
+        between two teams is a Trade.
+
+        Submitting runs the **issue-to-csv** workflow: it checks the form and opens a pull request with the new rows,
+        or comments here with what to fix (edit the issue to fix it; it runs again). Merging the pull request closes this
+        issue and publishes the data. Only the repo owner and collaborators can submit.
+  - type: input
+    attributes:
+      label: "Season"
+      description: "The season's year, e.g. 2026 (a January playoff week still belongs to the season before)."
+      placeholder: "2026"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "Week"
+      description: "-1 = Jan 1, 0 = offseason or draft day, else the week."
+      placeholder: "0"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Team"
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Direction"
+      options:
+        - "The team receives cash from the Bank"
+        - "The team pays cash to the Bank"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "Amount"
+      description: "Dollars."
+      placeholder: "25"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Reason"
+      description: "Shown in the budget reconciliation."
+    validations:
+      required: false

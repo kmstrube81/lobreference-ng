@@ -1,0 +1,103 @@
+# Phase 5c issue form, read by ingest/forms.py: keep the labels in step with LABELS there.
+name: Trade
+description: "A trade between two teams (players, cash, rookie picks)"
+title: "Trade: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the workbook's Trades list also has this trade (same week, teams and items), it's counted once.
+
+        Submitting runs the **issue-to-csv** workflow: it checks the form and opens a pull request with the new rows,
+        or comments here with what to fix (edit the issue to fix it; it runs again). Merging the pull request closes this
+        issue and publishes the data. Only the repo owner and collaborators can submit.
+  - type: input
+    attributes:
+      label: "Season"
+      description: "The season's year, e.g. 2026 (a January playoff week still belongs to the season before)."
+      placeholder: "2026"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "Week"
+      description: "The week the trade happened (0 = offseason or draft day)."
+      placeholder: "7"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Team A"
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Team A sends: players"
+      description: "One player per line."
+      placeholder: "Ka'imi Fairbairn"
+    validations:
+      required: false
+  - type: input
+    attributes:
+      label: "Team A sends: cash"
+      description: "Dollars, if any."
+      placeholder: "10"
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: "Team A sends: rookie picks"
+      description: "One per line: the year (the team's own pick), or the year and the team the pick started with."
+      placeholder: "2027\n2027 RM"
+    validations:
+      required: false
+  - type: dropdown
+    attributes:
+      label: "Team B"
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Team B sends: players"
+      description: "One player per line."
+      placeholder: "Ka'imi Fairbairn"
+    validations:
+      required: false
+  - type: input
+    attributes:
+      label: "Team B sends: cash"
+      description: "Dollars, if any."
+      placeholder: "10"
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: "Team B sends: rookie picks"
+      description: "One per line: the year (the team's own pick), or the year and the team the pick started with."
+      placeholder: "2027\n2027 RM"
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: "Notes"
+      description: "Optional; kept with the form, not shown on the site."
+    validations:
+      required: false
