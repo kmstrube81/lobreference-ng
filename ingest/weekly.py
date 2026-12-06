@@ -226,7 +226,10 @@ def _recon_changes(before: Path) -> list[str]:
 
 def summary(before: Path, season: int, validate_log: Path | None, recon_before: Path | None = None) -> str:
     log = json.loads(FETCH_LOG.read_text(encoding="utf-8")) if FETCH_LOG.exists() else {}
-    if log.get("source"):  # inbox upload (ingest/inbox.py)
+    if log.get("issue"):  # issue form (ingest/forms.py)
+        out = [f"From {log['source']}, season **{season}**. Merging publishes it to the site and closes the issue.",
+               "", f"Closes #{log['issue']}.", ""]  # fmt: skip
+    elif log.get("source"):  # inbox upload (ingest/inbox.py)
         out = [f"From the {log['source']}, newest season **{season}**. Merging publishes it to the site.", ""]
     else:
         out = [f"ESPN pull for **{season}** (ingest workflow). Merging publishes it to the site.", ""]

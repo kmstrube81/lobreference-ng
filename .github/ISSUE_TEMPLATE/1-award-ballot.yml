@@ -1,0 +1,108 @@
+# Phase 5c issue form, read by ingest/forms.py: keep the labels in step with LABELS there.
+name: Award ballot
+description: "One owner's MVP, Owner of the Year and Hall of Fame votes for a season"
+title: "Award ballot: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One ballot per owner per season. Names are matched exactly against the site's players (spelling, not
+        nicknames); a near miss comes back as a suggestion. For seasons whose workbook sheet has award panels, the
+        votes come from the workbook and this form is turned away.
+
+        Submitting runs the **issue-to-csv** workflow: it checks the form and opens a pull request with the new rows,
+        or comments here with what to fix (edit the issue to fix it; it runs again). Merging the pull request closes this
+        issue and publishes the data. Only the repo owner and collaborators can submit.
+  - type: input
+    attributes:
+      label: "Season"
+      description: "The season's year, e.g. 2026 (a January playoff week still belongs to the season before)."
+      placeholder: "2026"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Voter"
+      description: "The owner voting, by team."
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "MVP 1st place"
+      description: "5 points"
+      placeholder: "Christian McCaffrey"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "MVP 2nd place"
+      description: "3 points"
+    validations:
+      required: false
+  - type: input
+    attributes:
+      label: "MVP 3rd place"
+      description: "1 point"
+    validations:
+      required: false
+  - type: dropdown
+    attributes:
+      label: "Owner of the Year 1st place"
+      description: "5 points"
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: false
+  - type: dropdown
+    attributes:
+      label: "Owner of the Year 2nd place"
+      description: "3 points"
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: false
+  - type: dropdown
+    attributes:
+      label: "Owner of the Year 3rd place"
+      description: "1 point"
+      options:
+        - "BB (USA Brother Beaters)"
+        - "499 (Aaron's 499)"
+        - "NH (Ninja Hippos)"
+        - "RM (Raging Marshalls)"
+        - "CC (Christian Coalition)"
+        - "Arms (Dirt Burrow Armadillos)"
+        - "LM (Lodge Moose)"
+        - "BR (MacTowne Barn Raisers)"
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: "Hall of Fame yes votes"
+      description: "One player per line for each player you vote yes on (no votes aren't recorded)."
+      placeholder: "Travis Kelce"
+    validations:
+      required: false

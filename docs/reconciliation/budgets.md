@@ -159,7 +159,7 @@ trade), the last one is the week's end.
 Built from the workbook and ESPN:
 
 - Jan 1: BR carried $33; the workbook's Jan 1 budget is $634, a $601 deposit (rule: $600). Kept as the workbook has it.
-- Rookie draft: no results panel, so the rookies are the ESPN keepers with no 2024 NFL stats (8).
+- Rookie draft: no results panel or form, so the rookies are the ESPN keepers with no 2024 NFL stats (8).
 - After keepers: 499 is $298 by the ledger, $296 in the workbook; a $2 Keeper adjustment row matches the workbook.
 - After keepers: NH is $374 by the ledger, $375 in the workbook; a $1 Keeper adjustment row matches the workbook.
 - After the auction: CC is $29 by the ledger, $30 in the workbook; a $1 Auction adjustment row matches the workbook.
