@@ -458,7 +458,7 @@ class Importer:
         self.build_playoffs()
         self.build_transactions()
         self.build_awards()
-        workbook_awards.build(self.tables, self.note)  # 2024–2025 award votes (Phase 2c)
+        workbook_awards.build(self.tables, self.note)  # 2024+ award votes from the workbook panels (Phase 2c)
         # 2024 playoffs + 2024/2025 Pro Bowl and Futures Game from the workbook panels (Phase 2e); 2025's run right
         # after that season's ESPN playoffs so playoff game_ids stay in date order.
         self.playoff_panels = workbook_playoffs.PlayoffPanels(self.tables, self.note, self.team_name)
