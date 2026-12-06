@@ -93,4 +93,5 @@ jobs:
       - name: Rebuild, validate and open a pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTOMERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }} # docs/runbook.md "Auto-merge"
         run: .github/scripts/rebuild-and-pr.sh

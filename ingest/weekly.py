@@ -285,6 +285,32 @@ def summary(before: Path, season: int, validate_log: Path | None, recon_before: 
     return "\n".join(out) + "\n"
 
 
+def hold_reasons(before: Path) -> list[str]:
+    """Why a weekly PR should wait for Kasey instead of merging itself (empty = only new games and their starts).
+    The workflow adds failed validation / import; everything here is a change to data that was already published."""
+    reasons = []
+    old_games, new_games = _games(before), _games(DATA)
+    if any(k not in new_games for k in old_games) or any(
+        (old_games[k]["away_final"], old_games[k]["home_final"]) != (g["away_final"], g["home_final"])
+        for k, g in new_games.items()
+        if k in old_games
+    ):
+        reasons.append("an existing game result changed")
+    old_starts, new_starts = _starts(before), _starts(DATA)
+    if any(k not in new_starts for k in old_starts) or any(
+        (old_starts[k]["player_id"], old_starts[k]["points"]) != (s["player_id"], s["points"])
+        for k, s in new_starts.items()
+        if k in old_starts
+    ):
+        reasons.append("player points changed in a game already published (e.g. an ESPN stat correction)")
+    for table in ("transactions", "award_votes"):
+        if _rows(before / f"{table}.csv") != _rows(DATA / f"{table}.csv"):
+            reasons.append(f"{table} changed (e.g. a new draft or trade)")
+    if _read(REPORTS / "needs_alias.csv"):
+        reasons.append("unresolved player names")
+    return reasons
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -295,6 +321,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--season", type=int, default=None)
     p.add_argument("--validate-log", type=Path, default=None)
     p.add_argument("--out", type=Path, default=None)
+    p.add_argument("--hold-out", type=Path, default=None, help="write hold_reasons(), one per line (empty = clean)")
     args = ap.parse_args(argv)
     if args.cmd == "fetch":
         season = args.season or season_for(dt.date.today())
@@ -309,6 +336,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     season = args.season or json.loads(FETCH_LOG.read_text(encoding="utf-8"))["season"]
     text = summary(args.before, season, args.validate_log)
+    if args.hold_out:
+        args.hold_out.write_text("".join(f"{r}\n" for r in hold_reasons(args.before)), encoding="utf-8")
     if args.out:
         args.out.write_text(text, encoding="utf-8")
     else:
