@@ -103,3 +103,39 @@ Upload the workbook after it changes, for example after a trade, after the Pro B
 The run fails, and GitHub emails you, if the upload isn't the workbook or there's more than one file. Nothing is moved
 in that case; delete the upload and try again. A season's Pro Bowl / Futures or award panels are imported as soon as the
 sheet has them (Pro Bowl / Futures with scores); until then the import notes say "no panels yet".
+
+## Entering data with Issue forms
+
+For data the workbook doesn't have (a season the workbook isn't kept for, or a trade before the next upload), use
+the Issue forms: on GitHub, **Issues** > **New issue**, then pick one:
+
+| Form | What it records |
+|---|---|
+| **Award ballot** | one owner's MVP 1st/2nd/3rd (5/3/1 points), Owner of the Year 1st/2nd/3rd (5/3/1) and Hall of Fame yes votes |
+| **Award winner** | the Draft Dud, Rookie of the Year or Jay Cutler Award winner with its blurb, or a Hall of Fame inductee's blurb |
+| **Trade** | the week, the two teams, and the players, cash and rookie picks each sends |
+| **Keepers** | a team's keepers with their cost, and its rookie draft picks (`Player (via RM)` for a pick from another team) |
+| **Cash** | a payment from or to the Bank (not the Jan 1 deposit, which follows the $600 / $750 rule) |
+
+1. Fill it in and **Submit**. Player names must match the site's spelling (case and punctuation don't matter); a
+   near miss comes back as "did you mean …".
+2. The **issue-to-csv** workflow checks it. If something's wrong it comments on the issue with what to fix; **edit
+   the issue** and it runs again. Otherwise it saves the form to `data/raw/forms/<season>/issue-<n>.json` and opens a
+   PR titled like `Trade form #12: 2026 week 7 trade: CC / LM`, then comments the PR link on the issue. Editing the
+   issue later opens a new PR and closes the old one.
+3. Merge the PR when its check is green; that closes the issue. Form PRs never auto-merge.
+
+**The workbook wins where it has the same data**, so nothing is counted twice:
+
+- award forms only count for a season whose workbook sheet has no award panels (a ballot for such a season is
+  turned away when it's submitted; if panels are added later, the forms stop counting);
+- a Keepers form counts only when the workbook has no keeper list (for the keepers) or rookie draft results (for the
+  picks) for that season; keepers must be ESPN draft keepers, so file it after the draft has been fetched;
+- a trade the workbook's Trades list also has (same week, teams and items) is counted once.
+
+`docs/reconciliation/forms.md` lists every form and what it was used for. A season with no workbook sheet at all is
+built from ESPN, the forms and the rules: Jan 1 deposits by the rule, keeper costs from the Keepers forms (else
+the formula), and no workbook checkpoints to compare.
+
+Only the repo owner and collaborators can submit (the repo is public); anyone else's issue is ignored. Each owner
+gets one ballot per season (a second one points at the first issue: edit that one instead).

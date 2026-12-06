@@ -283,7 +283,7 @@ class Form:
             return f"{self.season} week {f(WEEK)} trade: {f('Team A').split(' (')[0]} / {f('Team B').split(' (')[0]}"
         if self.kind == "keepers":
             return f"{self.season} keepers and rookie picks: {f(TEAM).split(' (')[0]}"
-        return f"{self.season} week {f(WEEK)} cash: {f(TEAM).split(' (')[0]} ${f('Amount')}"
+        return f"{self.season} week {f(WEEK)} cash: {f(TEAM).split(' (')[0]} ${f('Amount').lstrip('$ ')}"
 
 
 # ---------------------------------------------------------------- all saved forms

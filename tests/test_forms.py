@@ -217,3 +217,17 @@ def test_a_season_without_a_workbook_sheet(imp, tmp_path):
     assert 2026 not in led.checks
     assert led.forms.status[22].startswith("transaction ")
     assert led.forms.status[21] == "keepers and rookie picks used"
+
+
+def test_summary_for_a_form_pr(tmp_path, monkeypatch):
+    from ingest import weekly
+    from ingest.common import DATA
+
+    for f in DATA.glob("*.csv"):
+        (tmp_path / f.name).write_bytes(f.read_bytes())
+    monkeypatch.setattr(weekly, "FETCH_LOG", tmp_path / "fetch.json")
+    (tmp_path / "fetch.json").write_text(json.dumps({"season": 2026, "issue": 31, "source": "issue #31 (Cash form)"}))
+    text = weekly.summary(tmp_path, 2026, None)
+    assert text.startswith("From issue #31 (Cash form), season **2026**.")
+    assert "Closes #31." in text
+    assert "Games added" not in text and "standings" not in text  # nothing changed them

@@ -248,7 +248,9 @@ def summary(before: Path, season: int, validate_log: Path | None, recon_before: 
         if (a["away_final"], a["home_final"]) != (b["away_final"], b["home_final"]):
             changed.append(f"{_game_line(b)} (was {a['away_final']}-{a['home_final']})")
     removed = [_game_line(old_games[k]) for k in old_games if k not in new_games]
-    out += ["", f"### Games added ({len(added)})", *_cap([f"- {g}" for g in added])]
+    form = bool(log.get("issue"))  # an issue form: games and standings only if it changed them
+    if added or not form:
+        out += ["", f"### Games added ({len(added)})", *_cap([f"- {g}" for g in added])]
     if changed or removed:
         out += ["", f"### Existing results changed ({len(changed) + len(removed)})",
                 *_cap([f"- {g}" for g in sorted(changed)] + [f"- removed: {g}" for g in removed])]  # fmt: skip
@@ -266,7 +268,7 @@ def summary(before: Path, season: int, validate_log: Path | None, recon_before: 
         out += ["", f"### Starts changed ({len(fixes)}, e.g. ESPN stat corrections)", *_cap(fixes)]
 
     s_old, s_new = _standings(before, str(season)), _standings(DATA, str(season))
-    if s_new:
+    if s_new and (not form or s_new != s_old):
         out += ["", f"### {season} standings", "", "| Seed | Team | Before | After |", "|---|---|---|---|"]
         for code, r in sorted(s_new.items(), key=lambda kv: kv[1].get("seed") or 99):
             o = s_old.get(code)

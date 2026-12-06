@@ -73,6 +73,10 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
 - `python -m ingest.inbox`: the inbox upload (Phase 5b; the **inbox** workflow on a push to `inbox/**`): checks the uploaded Weekly
   Scoring workbook and moves it to `data/raw/workbook/`. Both workflows then run `.github/scripts/rebuild-and-pr.sh`
   (`ingest.drive` → `ingest.aliases` → validate → PR with the `ingest.weekly summary` body).
+- `python -m ingest.forms take --event FILE --errors FILE`: the Issue forms (Phase 5c; the **issue-to-csv** workflow on an
+  issue opened/edited): checks the form and saves it to `data/raw/forms/<season>/issue-<n>.json`; `ingest.drive` reads
+  every saved form (award votes, and keepers/rookie picks/trades/Bank payments in `ingest/budgets.py`; the workbook wins
+  where it has the same data; `docs/reconciliation/forms.md`). Labels in `.github/ISSUE_TEMPLATE/` must match `LABELS`.
 - `data/known_issues.yaml`: known validation errors (warnings until fixed); remove an entry in the PR that fixes it.
 - `python ingest/raw_manifest.py`: regenerate `data/raw/MANIFEST.md` + `gid_map.csv` after any change in `data/raw/`
   (`--check` fails if stale; part of `validate`).
