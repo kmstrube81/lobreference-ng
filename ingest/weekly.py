@@ -15,7 +15,9 @@ A season ESPN doesn't have yet (the league isn't renewed) is a no-op, not a fail
 
 `summary` compares the master CSVs saved before the run (--before) with data/ after `ingest.drive`: games added,
 existing results that changed, start points that changed (stat corrections), the season's standings before and after
-(both built by build.build, so the standings rules are the site's, decisions §3), validation warnings and errors, and
+(both built by build.build, so the standings rules are the site's, decisions §3), rows added to the other tables
+(trades and budget rows, award votes in full; the rest as counts), lines changed in docs/reconciliation/ (copied to
+--before/recon by the workflow; e.g. the ESPN vs workbook starts report), validation warnings and errors, and
 reports/needs_alias.csv.
 """
 
@@ -24,10 +26,12 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import difflib
 import json
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 from ingest import espn
@@ -151,7 +155,76 @@ def _record(r: dict | None) -> str:
     return f"{r['wins']}-{r['losses']}{ties}, {r['pf']} PF"
 
 
-def summary(before: Path, season: int, validate_log: Path | None) -> str:
+RECON = ROOT / "docs" / "reconciliation"
+ROW_TABLES = {"games", "starts", "playoff_games", "playoff_starts"}  # listed above by game
+ID_COLS = {"transaction_id", "vote_id", "game_id"}  # row numbers: ignored when comparing rows
+
+
+def _rows(path: Path) -> Counter:
+    return Counter(tuple((k, v) for k, v in r.items() if k not in ID_COLS) for r in _read(path))
+
+
+def _join(cell: str) -> str:
+    return ", ".join(x.strip() for x in cell.split("|") if x.strip())
+
+
+def _trade_side(r: dict, side: str) -> str:
+    parts = [_join(r[f"{side}_players"]), f"${r[f'{side}_cash']}" if r[f"{side}_cash"] else "",
+             _join(r[f"{side}_picks"])]  # fmt: skip
+    return f"{r[side]} ({'; '.join(x for x in parts if x) or 'nothing'})"
+
+
+def _table_changes(before: Path) -> list[str]:
+    """Rows added / removed in the other master tables: transactions and award votes in full, the rest as counts."""
+    out = []
+    for path in sorted(DATA.glob("*.csv")):
+        if path.stem in ROW_TABLES:
+            continue
+        old, new = _rows(before / path.name), _rows(path)
+        added, removed = list((new - old).elements()), list((old - new).elements())
+        if not added and not removed:
+            continue
+        out += ["", f"### {path.stem}: {len(added)} added, {len(removed)} removed"]
+        if path.stem == "transactions":
+            lines = [(f"- {'removed: ' if sign else ''}{d['season']} wk {d['week']}: "
+                      f"{_trade_side(d, 'party_a')} → {_trade_side(d, 'party_b')}")  # fmt: skip
+                     for sign, rows in ((0, added), (1, removed)) for d in map(dict, rows)]  # fmt: skip
+            out += _cap(lines)
+        elif path.stem == "award_votes":
+            tally: dict[tuple, Counter] = {}
+            for sign, rows in ((1, added), (-1, removed)):
+                for d in map(dict, rows):
+                    tally.setdefault((d["season"], d["award"]), Counter())[d["nominee"]] += sign * float(
+                        d["vote_value"]
+                    )
+            for (season, award), c in sorted(tally.items()):
+                top = ", ".join(f"{n} {v:g}" for n, v in c.most_common(3))
+                out.append(f"- {season} {award}: {top}")
+    return out
+
+
+def _recon_changes(before: Path) -> list[str]:
+    """Lines added to / removed from the committed reconciliation reports (docs/reconciliation/)."""
+    out = []
+    for path in sorted(RECON.glob("*.md")):
+        old_path = before / path.name
+        old = old_path.read_text(encoding="utf-8").splitlines() if old_path.exists() else []
+        new = path.read_text(encoding="utf-8").splitlines()
+        diff = [ln for ln in difflib.unified_diff(old, new, lineterm="", n=0)
+                if ln[:1] in "+-" and not ln.startswith(("+++", "---")) and ln[1:].strip()]  # fmt: skip
+        if diff:
+            out += [
+                "",
+                f"### Reconciliation: `{path.name}` ({len(diff)} lines changed)",
+                "",
+                "```diff",
+                *diff[:MAX_LISTED],
+            ]
+            out += ([f"… and {len(diff) - MAX_LISTED} more"] if len(diff) > MAX_LISTED else []) + ["```"]
+    return out
+
+
+def summary(before: Path, season: int, validate_log: Path | None, recon_before: Path | None = None) -> str:
     log = json.loads(FETCH_LOG.read_text(encoding="utf-8")) if FETCH_LOG.exists() else {}
     if log.get("source"):  # inbox upload (ingest/inbox.py)
         out = [f"From the {log['source']}, newest season **{season}**. Merging publishes it to the site.", ""]
@@ -201,6 +274,9 @@ def summary(before: Path, season: int, validate_log: Path | None) -> str:
         lines = validate_log.read_text(encoding="utf-8", errors="replace").splitlines()
         keep = [ln for ln in lines if ln.startswith(("WARNING", "ERROR", "  ", "validate: ")) and "tables" not in ln]
         out += ["", "### Validation", "", "```", *keep[-80:], "```"]
+
+    out += _table_changes(before)
+    out += _recon_changes(recon_before or before / "recon")
 
     needs = _read(REPORTS / "needs_alias.csv")
     if needs:

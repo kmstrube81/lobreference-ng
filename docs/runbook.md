@@ -54,16 +54,30 @@ Actions > **ingest** > **Run workflow**:
 
 ## Uploading the Weekly Scoring workbook
 
-Pro Bowl and Futures Game results aren't on ESPN, so they come from the workbook's panels. After they're filled in
-(and whenever else the workbook should be re-read):
+ESPN data only comes from the ingest workflow (scheduled, or run by hand); never upload ESPN JSON, since a browser
+export carries members' names (Kasey, 2026-12-06). The inbox is for the workbook, which supplies what ESPN doesn't
+have:
+
+- **Pro Bowl and Futures Game** results, from the panels on the season's sheet;
+- **award votes** (MVP, Owner of the Year, Hall of Fame, Draft Dud, Rookie of the Year, Jay Cutler), from the award
+  panels, once the record keeper adds them to the season's sheet;
+- **budget and trades**: Jan 1 budgets, the transfer portal, rookie draft, keeper costs and the "Trades" sentences,
+  checked against every balance the workbook records (`docs/reconciliation/budgets.md`).
+
+Every upload also re-runs the **ESPN vs workbook starts** comparison (`docs/reconciliation/workbook-vs-espn.md`: every
+start where the workbook's player or points differ from ESPN; ESPN wins from 2026). The PR lists every line that
+changed in it and in the other reconciliation reports, along with new trades, award votes and other table changes.
+
+Upload the workbook after it changes, for example after a trade, after the Pro Bowl, or after award voting:
 
 1. On GitHub, open the **inbox** folder > **Add file** > **Upload files**, and drop in the workbook (`.xlsx`, any name).
 2. Commit it, either straight to `main` or to a new branch.
 3. The **inbox** workflow checks the file (it must open and have a sheet for every season from 2011 on), moves it
    to `data/raw/workbook/`, rebuilds and validates the data, and opens a PR titled `Inbox upload: <file>` with the
-   same summary as the weekly update. If you committed to a new branch, that branch is deleted once the PR is open.
+   same summary as the weekly update plus the trades, award votes and reconciliation
+   changes. If you committed to a new branch, that branch is deleted once the PR is open.
 4. Merge the PR when its check is green.
 
 The run fails, and GitHub emails you, if the upload isn't the workbook or there's more than one file. Nothing is moved
-in that case; delete the upload and try again. A season's Pro Bowl / Futures panels are imported as soon as the sheet
-has them with scores; until then the import notes say "no panels yet".
+in that case; delete the upload and try again. A season's Pro Bowl / Futures or award panels are imported as soon as the
+sheet has them (Pro Bowl / Futures with scores); until then the import notes say "no panels yet".

@@ -1,4 +1,4 @@
-"""Phase 2c: award votes from the workbook side panels (2024–2025; Drive DATA_Awards stops at 2023).
+"""Phase 2c: award votes from the workbook side panels (2024 on; Drive DATA_Awards stops at 2023).
 
 Run by `python -m ingest.drive` after the Drive awards. The parser was proven on 2023 against DATA_Awards
 (tests/test_workbook_awards.py): MVP and Owner of the Year match vote for vote, in the same order, and the Hall of
@@ -19,6 +19,10 @@ Fame yes votes match too. Panels (column AM unless noted; the layout in docs/dat
 OOTY nominees are stored as the owner's display name (owners.name, e.g. "Mr. Marshalls", as Drive did), found from
 the nominee's team and owner_tenure. A nominee without a team ("Will", "Kasey" in 2025) is matched by first name to
 the one panel row in 2023–2025 that has both. Anything the parser can't read unambiguously stops the import.
+
+Seasons: every season sheet from 2024 on that has award panels (`panel_seasons()`), so an uploaded workbook (inbox,
+Phase 5b) brings in a new season's votes once the record keeper adds the panels; a sheet without them is noted and
+skipped. Once one award panel is there, MVP, OOTY, Hall of Fame and Draft Dud must all be (as in every season so far).
 """
 
 from __future__ import annotations
@@ -30,7 +34,7 @@ import openpyxl
 from ingest.common import norm
 from ingest.workbook import WORKBOOK
 
-SEASONS = (2024, 2025)
+FIRST_SEASON = 2024  # Drive DATA_Awards has 2011-2023
 PROOF_SEASON = 2023
 NAME_COL, TEAM_COL = 38, 40  # AM, AO (0-based)
 VOTERS = ("BB", "RM", "NH", "499", "CC", "Arms", "BR", "LM")
@@ -263,8 +267,21 @@ class Panels:
         return [{**v, "season": season} for v in votes]
 
 
-def build(tables: dict[str, list[dict]], note, seasons=SEASONS) -> None:
+def panel_seasons(panels: Panels, note=lambda _m: None) -> list[int]:
+    out = []
+    for name in panels.wb.sheetnames:
+        if name.isdigit() and int(name) >= FIRST_SEASON:
+            if panels.titles(int(name)):
+                out.append(int(name))
+            else:
+                note(f"awards {name}: no award panels in the workbook yet")
+    return sorted(out)
+
+
+def build(tables: dict[str, list[dict]], note, seasons=None) -> None:
     panels = Panels(tables["players"], tables["owners"], tables["owner_tenure"])
+    if seasons is None:
+        seasons = panel_seasons(panels, note)
     first = panels.first_names((PROOF_SEASON, *seasons))
     next_id = max(v["vote_id"] for v in tables["award_votes"]) + 1
     for s in seasons:

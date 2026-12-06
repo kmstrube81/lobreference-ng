@@ -43,7 +43,7 @@ jobs:
         run: |
           echo "BEFORE=$RUNNER_TEMP/before" >> "$GITHUB_ENV"
           echo "LOGS=$RUNNER_TEMP/logs" >> "$GITHUB_ENV"
-          mkdir -p "$RUNNER_TEMP/before" "$RUNNER_TEMP/logs" && cp data/*.csv data/*.yaml "$RUNNER_TEMP/before/"
+          mkdir -p "$RUNNER_TEMP/before" "$RUNNER_TEMP/logs" && cp data/*.csv data/*.yaml "$RUNNER_TEMP/before/" && cp -r docs/reconciliation "$RUNNER_TEMP/before/recon"
 
       - name: Take the upload
         id: take

@@ -89,3 +89,32 @@ def test_summary_lists_new_games_corrections_and_standings(tmp_path, monkeypatch
     assert "### Starts changed (1," in text
     assert "### 2026 standings" in text
     assert "Existing results changed" not in text
+
+
+def test_summary_lists_trades_award_votes_and_reconciliation(tmp_path, monkeypatch):
+    for f in DATA.glob("*.csv"):
+        shutil.copy(f, tmp_path)
+    shutil.copy(DATA / "corrections.yaml", tmp_path)
+    shutil.copytree(weekly.RECON, tmp_path / "recon")
+
+    def drop(name, keep):
+        rows = list(csv.DictReader((DATA / name).open(encoding="utf-8", newline="")))
+        with (tmp_path / name).open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(r for r in rows if keep(r))
+
+    drop("award_votes.csv", lambda r: r["season"] != "2025")
+    drop("transactions.csv", lambda r: not (r["season"] == "2026" and int(r["week"]) > 0))
+    recon = tmp_path / "recon" / "workbook-vs-espn.md"
+    recon.write_text(recon.read_text(encoding="utf-8") + "- a difference that went away\n", encoding="utf-8")
+    monkeypatch.setattr(weekly, "FETCH_LOG", tmp_path / "fetch.json")
+    (tmp_path / "fetch.json").write_text('{"season": 2026, "source": "inbox upload `x.xlsx`", "file": "x.xlsx"}')
+
+    text = weekly.summary(tmp_path, 2026, None)
+    assert text.startswith("From the inbox upload `x.xlsx`")
+    assert "### award_votes: 60 added, 0 removed" in text
+    assert "- 2025 MVP: Christian McCaffrey 18" in text
+    assert "### transactions: 3 added, 0 removed" in text
+    assert "- 2026 wk 12: BR (tee-higgins, travis-etienne-jr) → NH (cam-skattebo, rashee-rice)" in text
+    assert "`workbook-vs-espn.md` (1 lines changed)" in text and "-- a difference that went away" in text
