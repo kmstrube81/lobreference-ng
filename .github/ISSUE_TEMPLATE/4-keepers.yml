@@ -7,9 +7,12 @@ body:
     attributes:
       value: |
         Use this when the workbook doesn't have the season's keeper list or rookie draft results (the workbook wins
-        where it has them). The players come from the ESPN draft, so file this after the draft has been fetched
-        (the weekly ingest does that after draft day); a keeper not kept in ESPN isn't charged. A keeper left off
-        gets the formula cost (half the previous season's points, at least $20).
+        where it has them; this form wins over ESPN). A player listed here is a keeper at this cost even if ESPN
+        shows him as an auction pick. An ESPN keeper left off gets the formula cost (half the previous season's
+        points, at least $20). Every other ESPN pick is an auction pick at ESPN's price. Names must already be on the
+        site, so file this after the draft has been fetched (the weekly ingest does that after draft day).
+        **Transfer portal:** enter it as a Trade (week 0: the winner's rookie pick for the player) and list the
+        player here at the winning bid.
 
         Submitting runs the **issue-to-csv** workflow: it checks the form and opens a pull request with the new rows,
         or comments here with what to fix (edit the issue to fix it; it runs again). Merging the pull request closes this

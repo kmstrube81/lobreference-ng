@@ -231,3 +231,32 @@ def test_summary_for_a_form_pr(tmp_path, monkeypatch):
     assert text.startswith("From issue #31 (Cash form), season **2026**.")
     assert "Closes #31." in text
     assert "Games added" not in text and "standings" not in text  # nothing changed them
+
+
+def test_keepers_trust_workbook_then_forms_then_espn(imp, tmp_path):
+    """Kasey, 2026-12-06: workbook -> forms -> ESPN. Without the 2026 sheet, a Keepers form that marks Emeka Egbuka
+    (Arms' $101 auction pick in ESPN) makes him a keeper at the form's cost, with no auction row; the transfer portal
+    is a Trade form (the winner's rookie pick for the player) plus the player on the winner's Keepers form."""
+    save(tmp_path, 31, "keepers", **{"Season": "2026", "Team": "Arms",
+         "Keepers": "Emeka Egbuka $40\nAshton Jeanty $96"})  # fmt: skip
+    save(tmp_path, 32, "trade", **{"Season": "2026", "Week": "0", "Team A": "Arms", "Team B": "BR",
+         "Team A sends: rookie picks": "2026", "Team B sends: players": "Ashton Jeanty"})  # fmt: skip
+    led = ledger(imp, tmp_path, wb=NoSheet(2026))
+    rows = [t for t in led.rows if t["season"] == 2026 and t["week"] == 0]
+
+    def charged(pid, party):
+        return [t["party_a_cash"] for t in rows if t["party_b"] == party and t["party_b_players"] == [pid]]
+
+    assert charged("emeka-egbuka", "Keeper") == [40] and charged("emeka-egbuka", "Auction") == []
+    assert charged("ashton-jeanty", "Keeper") == [96] and charged("ashton-jeanty", "Portal") == []
+    assert [t["party_a_picks"] for t in rows if t["party_b"] == "BR" and t["party_b_players"] == ["ashton-jeanty"]] == [
+        ["2026 Arms"]
+    ]
+    assert any("emeka-egbuka is a $40 keeper in keepers form #31" in f for f in led.findings[2026])
+
+
+def test_a_portal_trade_form_the_workbook_already_has_counts_once(imp, tmp_path):
+    save(tmp_path, 33, "trade", **{"Season": "2026", "Week": "0", "Team A": "Arms", "Team B": "BR",
+         "Team A sends: rookie picks": "2026", "Team B sends: players": "Ashton Jeanty"})  # fmt: skip
+    led = ledger(imp, tmp_path)
+    assert led.forms.status[33] == "not used: the workbook lists the same trade"

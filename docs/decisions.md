@@ -26,6 +26,12 @@
 | 2024 | Drive sheets, corrected per §6; playoffs from the workbook panels + ESPN weeks 15–16 | ESPN regular-season pull still optional (matchup pairings) |
 | 2025 | **Weekly Scoring workbook**, corrected per §6 | ESPN 2025 season pull (Kasey uploaded it in chat on 2026-12-02; the Action will re-pull it into the repo): all 112 regular-season team-weeks and all playoff scores checked |
 | 2026+ | **ESPN** | Workbook used only as a secondary check |
+
+**Workbook vs Issue forms vs ESPN** (Kasey, 2026-12-06): when the workbook and an Issue form (Phase 5c) have the same
+data, the **workbook wins**. For trades and keepers the order of trust is **workbook → forms → ESPN draft JSON**: a
+player the workbook or a Keepers form marks as a keeper or rookie draft pick is one, at that cost; any other drafted
+player is what ESPN says (keeper flag, auction price). The transfer portal has no form of its own: it's a Trade (the
+winner's rookie pick for the player) plus a keeper at the winning bid.
  
 ## 3. League rules to encode (confirmed by Kasey)
  

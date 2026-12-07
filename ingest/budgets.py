@@ -29,8 +29,10 @@ Every season's balances (2021+) are then checked against every workbook checkpoi
 after the auction, end of week N, next Jan 1).
 
 Issue forms (Phase 5c, ingest/forms.py) fill in what the workbook doesn't have: keeper costs and rookie picks for a
-team when the season has no workbook keeper list / rookie results; trades the workbook doesn't list (one it does,
-with the same week, teams and items, is counted once); and cash payments to or from the Bank. A season with no
+team when the season has no workbook keeper list / rookie results (the order of trust for who is a keeper or rookie
+pick is workbook -> forms -> ESPN's keeper flag, Kasey 2026-12-06: a player marked by the list or form is one even
+when ESPN drafted him at auction; every other ESPN pick is what ESPN says); trades the workbook doesn't list (one
+it does, with the same week, teams and items, is counted once); and cash payments to or from the Bank. A season with no
 workbook sheet at all gets the Jan 1 deposit by the rule, no adjustment rows and no checkpoints.
 """
 
@@ -372,6 +374,11 @@ class Ledger:
                 (False, True): "keepers used; not its rookie picks (the workbook has the rookie draft results)",
                 (True, True): "not used: the workbook has the keeper list and the rookie draft results",
             }[(bool(listed), bool(rookies))])  # fmt: skip
+        # Who is a keeper: the workbook's keeper list, else the team's Keepers form, else ESPN's keeper flag (Kasey,
+        # 2026-12-06: workbook -> forms -> ESPN). A player the list or form marks as a keeper is one even when ESPN
+        # drafted him at auction; everyone else ESPN drafted at auction is an auction pick at ESPN's price.
+        by_pid = {p["player_id"]: p for p in picks if p["player_id"]}
+        marked: set[str] = set(rookie_ids)
         for team in self.codes:
             form = None if listed else team_forms.get(team)
             if form:
@@ -391,30 +398,42 @@ class Ledger:
                     log.append(f"Keeper cost: {team} {pid} is ${cost} in {source}; the formula gives ${formula} "
                                f"(ESPN {season - 1} total {totals[p['espn_id']]:g}). {kept} kept.")  # fmt: skip
                 self._add(season, 0, team, "Keeper", a_cash=cost, b_players=[pid])
-            leftover = {k: v for k, v in costs.items() if v is not None}
-            if leftover and form:
-                log.append(f"Keepers form #{form.issue} ({team}) lists {sorted(leftover)}, not kept in the ESPN "
-                           "draft; not charged.")  # fmt: skip
-            elif leftover:
-                raise BudgetError(f"{season}: workbook keepers for {team} not kept in ESPN: {leftover}")
+                marked.add(pid)
+            for pid, cost in costs.items():  # marked as keepers here but not in ESPN: the list or form wins
+                if cost is None or pid in portal_players:
+                    continue  # an RFA keeper: charged by the transfer portal
+                espn = by_pid.get(pid)
+                how = (f"ESPN has him as {espn['franchise_id']}'s ${espn['price']} auction pick" if espn and
+                       not espn["keeper"] else "he isn't in the ESPN draft")  # fmt: skip
+                log.append(f"Keeper: {team} {pid} is a ${cost} keeper in {source}; {how}. {kept} kept: a keeper row "
+                           "and no auction row.")  # fmt: skip
+                self._add(season, 0, team, "Keeper", a_cash=cost, b_players=[pid])
+                marked.add(pid)
         if right:
             self._expect(season, (season, 0), "keepers", right, "Keeper", log)
         for p in picks:
-            if not p["keeper"]:
-                self._add(
-                    season,
-                    0,
-                    p["franchise_id"],
-                    "Auction",
-                    a_cash=p["price"],
-                    b_players=[p["player_id"]] if p["player_id"] else None,
-                )
+            if p["keeper"]:
+                continue
+            if p["player_id"] in marked:
+                if p["player_id"] in rookie_ids:
+                    log.append(f"Rookie draft: {p['player_id']} is a rookie pick; ESPN has him as "
+                               f"{p['franchise_id']}'s ${p['price']} auction pick. No auction row.")  # fmt: skip
+                continue
+            self._add(
+                season,
+                0,
+                p["franchise_id"],
+                "Auction",
+                a_cash=p["price"],
+                b_players=[p["player_id"]] if p["player_id"] else None,
+            )
         if right:
             self._expect(season, (season, 0), "auction", right, "Auction", log)
         # Trades: the workbook's, then the forms' it doesn't have; then the forms' cash payments
         for text in self.trades(season):
             self._trade(season, text)
-        listed_trades = [_trade_key(t) for t in self.rows if t["season"] == season and t["week"] > 0
+        # week 0 too: a transfer portal result entered as a Trade form matches the workbook's pick-for-player row
+        listed_trades = [_trade_key(t) for t in self.rows if t["season"] == season and t["week"] >= 0
                          and t["party_b"] in self.codes]  # fmt: skip
         for form in self.forms.of("trade", season):
             t = form.trade()
