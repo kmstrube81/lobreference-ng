@@ -130,8 +130,16 @@ the Issue forms: on GitHub, **Issues** > **New issue**, then pick one:
 - award forms only count for a season whose workbook sheet has no award panels (a ballot for such a season is
   turned away when it's submitted; if panels are added later, the forms stop counting);
 - a Keepers form counts only when the workbook has no keeper list (for the keepers) or rookie draft results (for the
-  picks) for that season; keepers must be ESPN draft keepers, so file it after the draft has been fetched;
+  picks) for that season. File it after the draft has been fetched, so the names are on the site;
 - a trade the workbook's Trades list also has (same week, teams and items) is counted once.
+
+For keepers and rookie picks the order of trust is **workbook, then forms, then ESPN** (Kasey, 2026-12-06): a player
+the workbook or a Keepers form lists as a keeper or rookie pick is one, at that cost, even if ESPN shows him as an
+auction pick (then there's no auction row). A player neither one marks is whatever ESPN says: an ESPN keeper at the
+formula cost, otherwise an auction pick at ESPN's price.
+
+**Transfer portal:** enter it as a regular Trade (week 0, the winner's rookie pick for the player) plus the player on
+the winner's Keepers form at the winning bid. If the workbook's RFA results already have it, the trade counts once.
 
 `docs/reconciliation/forms.md` lists every form and what it was used for. A season with no workbook sheet at all is
 built from ESPN, the forms and the rules: Jan 1 deposits by the rule, keeper costs from the Keepers forms (else

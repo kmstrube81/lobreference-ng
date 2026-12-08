@@ -24,8 +24,10 @@ the forms is left alone.
 `python -m ingest.drive` then reads every saved form: award votes here (`build`, after the workbook panels), the
 rest in the budget ledger (ingest/budgets.py). The workbook wins where it has the same data, so a form never doubles
 it: award forms count only for seasons with no award panels in the workbook; keepers / rookie picks only when the
-workbook has no keeper list / rookie results for the season; a trade the workbook also lists (same week, teams and
-items) is counted once. docs/reconciliation/forms.md lists every form and what became of it.
+workbook has no keeper list / rookie results for the season (and win over ESPN's keeper flag and auction price, Kasey
+2026-12-06); a trade the workbook also lists (same week, teams and items; week 0 too, so a transfer portal result
+entered as a Trade matches the workbook's RFA row) is counted once. The portal has no form: a Trade plus a keeper.
+docs/reconciliation/forms.md lists every form and what became of it.
 """
 
 from __future__ import annotations
