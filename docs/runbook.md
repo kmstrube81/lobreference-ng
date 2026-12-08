@@ -36,9 +36,11 @@ clean; its description says "Auto-merge: on". It waits for you ("Auto-merge: off
 Setup (done 2026-12-06):
 
 - **Token:** a fine-grained personal access token limited to this repo, with **Contents** and **Pull requests**
-  read and write, saved as the repo secret **`AUTOMERGE_TOKEN`**. Merges show as made by you; that's what lets the
-  deploy run. **It expires**: generate a new one before the date on GitHub (Settings > Developer settings >
-  Fine-grained tokens) and paste it into the same secret. Without it, every PR just waits for you.
+  read and write, saved as the repo secret **`AUTOMERGE_TOKEN`**. The workflows open their PRs with it (they show as
+  opened by you), because a PR opened with the workflow's own token doesn't start the check, and a check started any
+  other way doesn't count for the PR. Merges show as made by you too; that's what lets the deploy run. **It expires**: generate a new one before the date on GitHub (Settings > Developer settings >
+  Fine-grained tokens) and paste it into the same secret. Without it, the PRs still open, but the required check
+  never reports on them, so you'd have to merge with the ruleset bypass.
 - **Allow auto-merge:** Settings > General, turned on.
 - **main requires the check:** Settings > Rules > Rulesets > the main-branch ruleset must be **Active**, target the
   default branch, and require the **check** status. Without that, auto-merge stays off, because GitHub would merge at once
