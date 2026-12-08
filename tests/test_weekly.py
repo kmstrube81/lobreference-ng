@@ -23,9 +23,15 @@ def test_season_runs_draft_to_january():
     assert weekly.season_for(dt.date(2027, 7, 1)) == 2027
 
 
-def test_final_weeks_2026_in_progress():
-    # Saved 2026-12-05, during week 13: weeks 1-12 are final.
-    assert weekly.final_weeks(season(2026)) == list(range(1, 13))
+def test_final_weeks_stop_at_the_first_undecided_week():
+    # 2026 as saved on 2026-12-05, during week 13: weeks 1-12 final. Rebuilt from the saved file (which the weekly
+    # ingest keeps updating) by marking weeks 13+ undecided.
+    data = copy.deepcopy(season(2026))
+    for m in data["schedule"]:
+        if m["matchupPeriodId"] >= 13:
+            m["winner"] = "UNDECIDED"
+    assert weekly.final_weeks(data) == list(range(1, 13))
+    assert weekly.final_weeks(season(2026))[:12] == list(range(1, 13))
 
 
 def test_weeks_to_fetch_new_weeks_plus_latest_again():

@@ -115,10 +115,10 @@ def test_budget_ledger_matches_every_workbook_checkpoint_from_2025(imp):
     assert len(imp.budgets.checks[FIRST]) > 0
 
 
-def test_budget_current_balances(imp):
-    """Kasey, 2026-12-04: the balances after week 10 of 2026."""
+def test_budget_balances_after_2026_week_10(imp):
+    """Kasey, 2026-12-04: the balances after week 10 of 2026 (pinned to that week, so later trades don't break it)."""
     want = {"499": 30, "Arms": 150, "BB": 18, "BR": 24, "CC": 15, "LM": 39, "NH": 86, "RM": 91}
-    assert imp.budgets.current() == want
+    assert {c: imp.budgets.balance(c, (2026, 10)) for c in want} == want
 
 
 def test_budget_trade_sentences(imp):
