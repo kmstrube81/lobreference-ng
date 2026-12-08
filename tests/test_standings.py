@@ -48,9 +48,16 @@ def test_standings_sorted_by_seed(files):
     assert "2024 {BB, CC}: BB by head-to-head points" in s["seeding"]["tiebreakers"]  # both 11-3, split 1-1
 
 
-def test_in_progress_season_is_computed(files):
+def test_2026_seeding(files):
+    """Computed while the regular season is on; from the first saved playoff week, the seeds ESPN's bracket recorded.
+    Whether those match the Amendment 3 computation (`computed_matches`) is a league question for Kasey, not a test
+    failure: a mismatch would otherwise block every later weekly PR."""
     s = _season(files, 2026)
-    assert s["seeding"]["source"] == "computed" and s["seeding"]["error"] is None
+    assert s["seeding"]["error"] is None
+    if s["seeding"]["source"] == "recorded":
+        assert isinstance(s["seeding"]["computed_matches"], bool)
+    else:
+        assert s["seeding"]["source"] == "computed" and s["seeding"]["computed_matches"] is None
     assert sorted(r["seed"] for r in s["standings"]) == list(range(1, 9))
 
 

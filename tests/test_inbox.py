@@ -66,5 +66,5 @@ def test_exhibition_panels_follow_the_sheet():
     panels.panels = workbook_playoffs.Panels([], [], [])
     assert panels.parts(2024) == ("playoffs", "exhibitions")
     assert panels.parts(2025) == ("exhibitions",)
-    assert panels.parts(2026) == ()  # not played yet in the saved workbook
-    assert notes == ["2026: no Pro Bowl / Futures Game panels in the workbook yet"]
+    assert panels.parts(2099) == ()  # no sheet (a season whose sheet has no panels yet gets the same)
+    assert notes == ["2099: no Pro Bowl / Futures Game panels in the workbook yet"]

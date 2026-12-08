@@ -9,7 +9,7 @@ import json
 import shutil
 
 from ingest import recent_seasons, weekly
-from ingest.common import DATA, RAW
+from ingest.common import DATA, RAW, read_table
 
 
 def season(year: int) -> dict:
@@ -111,6 +111,7 @@ def test_summary_lists_trades_award_votes_and_reconciliation(tmp_path, monkeypat
             w.writerows(r for r in rows if keep(r))
 
     drop("award_votes.csv", lambda r: r["season"] != "2025")
+    in_season = [r for r in read_table(DATA / "transactions.csv") if r["season"] == "2026" and int(r["week"]) > 0]
     drop("transactions.csv", lambda r: not (r["season"] == "2026" and int(r["week"]) > 0))
     recon = tmp_path / "recon" / "workbook-vs-espn.md"
     recon.write_text(recon.read_text(encoding="utf-8") + "- a difference that went away\n", encoding="utf-8")
@@ -121,7 +122,7 @@ def test_summary_lists_trades_award_votes_and_reconciliation(tmp_path, monkeypat
     assert text.startswith("From the inbox upload `x.xlsx`")
     assert "### award_votes: 60 added, 0 removed" in text
     assert "- 2025 MVP: Christian McCaffrey 18" in text
-    assert "### transactions: 3 added, 0 removed" in text
+    assert f"### transactions: {len(in_season)} added, 0 removed" in text  # 3 through week 12; more as they come
     assert "- 2026 wk 12: BR (tee-higgins, travis-etienne-jr) → NH (cam-skattebo, rashee-rice)" in text
     assert "`workbook-vs-espn.md` (1 lines changed)" in text and "-- a difference that went away" in text
 
