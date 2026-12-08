@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 import pytest
@@ -117,8 +118,17 @@ def test_2026_starts_come_from_espn():
 
 
 def test_2026_workbook_differences_are_reported_not_applied():
+    """Every 2026 workbook-vs-ESPN difference is listed with ESPN's value, and the starts hold ESPN's value. (Which
+    differences there are depends on the workbook Kasey last uploaded, so none is pinned here; the Egbuka one is in
+    test_2026_starts_come_from_espn.)"""
     text = (DATA.parent / "docs" / "reconciliation" / "workbook-vs-espn.md").read_text(encoding="utf-8")
     lines = [ln for ln in text.splitlines() if ln.startswith("- 2026")]
-    assert len(lines) == 2 and all("ESPN is the source" in ln for ln in lines)
-    assert "Arms WR: emeka-egbuka workbook 7 vs ESPN 1" in lines[0]
-    assert "NH DST: seahawks-dst workbook 16 vs ESPN 17" in lines[1]
+    pattern = re.compile(r"- 2026 wk (\d+) (\S+) (\S+): (\S+) workbook \S+ vs ESPN (-?\d+) .* ESPN is the source")
+    for ln in lines:
+        m = pattern.match(ln)
+        assert m, ln
+        week, team, slot, pid, espn = m.groups()
+        g = next(g for g in _games(2026) if g["week"] == week and team in (g["home_franchise"], g["away_franchise"]))
+        side = "home" if g["home_franchise"] == team else "away"
+        rows = [s for s in _starts("starts", g["game_id"]) if s["side"] == side and s["player_id"] == pid]
+        assert [s["points"] for s in rows] == [espn], ln
