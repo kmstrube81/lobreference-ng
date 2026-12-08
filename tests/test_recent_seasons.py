@@ -84,15 +84,26 @@ def test_unknown_tier_fails_loudly():
 
 
 # ---------------------------------------------------------------- 2026 (ESPN is the source; Phase 2d)
-def test_2026_records_through_week_12_match_espn():
+def test_2026_records_match_espn():
+    """Every final week saved so far, and each team's wins match ESPN's own record in the saved season.json (checked
+    against the saved data rather than a date, so the weekly ingest doesn't break it)."""
+    import json
+
+    from ingest import weekly
+    from ingest.common import RAW
+    from ingest.drive import ESPN_TEAM_ID
+
+    season = json.loads((RAW / "espn" / "2026" / "season.json").read_text(encoding="utf-8"))
     games = _games(2026)
-    assert sorted({int(g["week"]) for g in games}) == list(range(1, 13))  # weeks 13-14 not final at the pull
+    regular = [w for w in weekly.final_weeks(season) if w <= 14]
+    assert sorted({int(g["week"]) for g in games}) == regular
+    assert regular[:12] == list(range(1, 13))  # at least weeks 1-12 (final at the first pull, 2026-12-03)
     wins: Counter = Counter()
     for g in games:
-        home = int(g["home_final"]) >= int(g["away_final"])
+        home = int(g["home_final"]) >= int(g["away_final"])  # ties: the home team wins (decisions §3)
         wins[g["home_franchise"] if home else g["away_franchise"]] += 1
-    # ESPN season.json team records at the 2026-12-03 pull (no ties)
-    assert dict(wins) == {"NH": 10, "LM": 8, "499": 7, "BB": 6, "CC": 5, "RM": 5, "BR": 4, "Arms": 3}
+    code = {v: k for k, v in ESPN_TEAM_ID.items()}
+    assert dict(wins) == {code[t["id"]]: t["record"]["overall"]["wins"] for t in season["teams"]}
 
 
 def test_2026_starts_come_from_espn():
