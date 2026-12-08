@@ -759,3 +759,7 @@ game_id,season,week,away_franchise,home_franchise,home_bonus,away_final,home_fin
 758,2026,12,LM,CC,2,105,71,espn
 759,2026,12,NH,BB,2,138,88,espn
 760,2026,12,BR,RM,2,54,119,espn
+761,2026,13,499,CC,2,74,120,espn
+762,2026,13,LM,BR,2,49,85,espn
+763,2026,13,RM,BB,2,96,92,espn
+764,2026,13,NH,Arms,2,94,116,espn
