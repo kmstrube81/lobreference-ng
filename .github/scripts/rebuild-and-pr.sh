@@ -83,11 +83,19 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git checkout -q -b "$branch"
 git commit -q -m "$title" -m "Made by the ${GITHUB_WORKFLOW} workflow (run ${GITHUB_RUN_ID})."
 git push -q origin "$branch"
-url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$LOGS/body.md")
+# A PR opened with the workflow's GITHUB_TOKEN doesn't trigger workflows, so the check wouldn't run on it. A check
+# started by workflow_dispatch runs on the same commit but isn't linked to the PR, so it doesn't satisfy main's
+# required check (seen on 2026-12-08: PR blocked, no checks reported). So the PR is opened with AUTOMERGE_TOKEN
+# (Kasey's token), which fires the normal pull_request event; without it, the dispatched check is the fallback and
+# the PR needs a merge that bypasses the rule.
+if [ -n "${AUTOMERGE_TOKEN:-}" ] && url=$(GH_TOKEN="$AUTOMERGE_TOKEN" gh pr create --base main --head "$branch"     --title "$title" --body-file "$LOGS/body.md"); then
+  :
+else
+  url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$LOGS/body.md")
+  gh workflow run check.yml --ref "$branch"
+fi
 echo "Opened $url"
 echo "$url" > "$LOGS/pr_url"
-# PRs opened with GITHUB_TOKEN don't trigger workflows; workflow_dispatch is the exception.
-gh workflow run check.yml --ref "$branch"
 if [ "$automerge" = yes ]; then
   GH_TOKEN="$AUTOMERGE_TOKEN" gh pr merge "$url" --auto --merge     || gh pr comment "$url" --body "Couldn't turn on auto-merge (see the run log); merge by hand when the check passes."
 fi
