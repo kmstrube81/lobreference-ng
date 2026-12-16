@@ -5,7 +5,8 @@
 #
 # Env: KIND (weekly | espn | inbox | form; weekly PRs supersede older open weekly PRs for the season, form PRs older
 # ones for the same issue), BEFORE (copy of data/*.csv taken before the run), LOGS (scratch dir; the PR's URL is left
-# in $LOGS/pr_url), WEEKS (manual ESPN runs), ISSUE (forms), GH_TOKEN, AUTOMERGE_TOKEN (optional).
+# in $LOGS/pr_url), WEEKS (manual ESPN runs), ISSUE (forms), GH_TOKEN, AUTOMERGE_TOKEN (optional), and PR_URL +
+# PR_BRANCH when resolve.yml reruns it on an existing PR (commit to that branch and rewrite its description).
 #
 # Auto-merge (Kasey, 2026-12-06): a weekly PR merges itself once the check passes when it only adds new games and their
 # starts and validation is clean (`ingest.weekly summary --hold-out` lists anything else: changed results or points,
@@ -61,7 +62,8 @@ if [ "$automerge" = yes ]; then
 else
   { echo; echo "**Auto-merge: off** (${why}). Merge by hand when the check passes."; } >> "$LOGS/body.md"
 fi
-{ echo; echo "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."; } >> "$LOGS/body.md"
+{ echo; echo "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."; echo
+  python -m ingest.resolve state --kind "$KIND"; } >> "$LOGS/body.md"  # hidden: lets resolve.yml repeat the run
 
 if [ "$KIND" = form ]; then
   title="$(log title)"
@@ -75,26 +77,39 @@ else
 fi
 if [ -f "$LOGS/validate.failed" ] || [ -f "$LOGS/import.failed" ]; then title="$title: needs attention"; fi
 
-prefix="ingest/${KIND}-${season}-"
-if [ "$KIND" = form ]; then prefix="ingest/form-${ISSUE}-"; fi
-branch="${prefix}${GITHUB_RUN_ID}"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git checkout -q -b "$branch"
-git commit -q -m "$title" -m "Made by the ${GITHUB_WORKFLOW} workflow (run ${GITHUB_RUN_ID})."
-git push -q origin "$branch"
-# A PR opened with the workflow's GITHUB_TOKEN doesn't trigger workflows, so the check wouldn't run on it. A check
-# started by workflow_dispatch runs on the same commit but isn't linked to the PR, so it doesn't satisfy main's
-# required check (seen on 2026-12-08: PR blocked, no checks reported). So the PR is opened with AUTOMERGE_TOKEN
-# (Kasey's token), which fires the normal pull_request event; without it, the dispatched check is the fallback and
-# the PR needs a merge that bypasses the rule.
-if [ -n "${AUTOMERGE_TOKEN:-}" ] && url=$(GH_TOKEN="$AUTOMERGE_TOKEN" gh pr create --base main --head "$branch"     --title "$title" --body-file "$LOGS/body.md"); then
-  :
+if [ -n "${PR_URL:-}" ]; then
+  # resolve.yml: Kasey answered the PR's player questions; update that PR in place. The branch was checked out with
+  # AUTOMERGE_TOKEN when it's set, so this push fires the PR's check like a normal push. The description is edited
+  # with GITHUB_TOKEN, whose events start no workflow (so the edit doesn't run resolve.yml again).
+  branch="$PR_BRANCH"
+  git commit -q -m "$title" -m "Player questions answered on the PR; ${GITHUB_WORKFLOW} workflow (run ${GITHUB_RUN_ID})."
+  git push -q origin "HEAD:refs/heads/${branch}"
+  gh pr edit "$PR_URL" --title "$title" --body-file "$LOGS/body.md"
+  if [ -z "${AUTOMERGE_TOKEN:-}" ]; then gh workflow run check.yml --ref "$branch"; fi
+  url="$PR_URL"
+  echo "Updated $url"
 else
-  url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$LOGS/body.md")
-  gh workflow run check.yml --ref "$branch"
+  prefix="ingest/${KIND}-${season}-"
+  if [ "$KIND" = form ]; then prefix="ingest/form-${ISSUE}-"; fi
+  branch="${prefix}${GITHUB_RUN_ID}"
+  git checkout -q -b "$branch"
+  git commit -q -m "$title" -m "Made by the ${GITHUB_WORKFLOW} workflow (run ${GITHUB_RUN_ID})."
+  git push -q origin "$branch"
+  # A PR opened with the workflow's GITHUB_TOKEN doesn't trigger workflows, so the check wouldn't run on it. A check
+  # started by workflow_dispatch runs on the same commit but isn't linked to the PR, so it doesn't satisfy main's
+  # required check (seen on 2026-12-08: PR blocked, no checks reported). So the PR is opened with AUTOMERGE_TOKEN
+  # (Kasey's token), which fires the normal pull_request event; without it, the dispatched check is the fallback and
+  # the PR needs a merge that bypasses the rule.
+  if [ -n "${AUTOMERGE_TOKEN:-}" ] && url=$(GH_TOKEN="$AUTOMERGE_TOKEN" gh pr create --base main --head "$branch"     --title "$title" --body-file "$LOGS/body.md"); then
+    :
+  else
+    url=$(gh pr create --base main --head "$branch" --title "$title" --body-file "$LOGS/body.md")
+    gh workflow run check.yml --ref "$branch"
+  fi
+  echo "Opened $url"
 fi
-echo "Opened $url"
 echo "$url" > "$LOGS/pr_url"
 if [ "$automerge" = yes ]; then
   GH_TOKEN="$AUTOMERGE_TOKEN" gh pr merge "$url" --auto --merge     || gh pr comment "$url" --body "Couldn't turn on auto-merge (see the run log); merge by hand when the check passes."
@@ -103,7 +118,7 @@ fi
 # A weekly run starts from main and re-fetches every final week main lacks (and the draft if main lacks it), so it
 # holds everything an older unmerged weekly PR for this season has; a form PR holds the issue as last edited. Other
 # PRs are never closed.
-if [ "$KIND" = weekly ] || [ "$KIND" = form ]; then
+if [ -z "${PR_URL:-}" ] && { [ "$KIND" = weekly ] || [ "$KIND" = form ]; }; then
   for n in $(gh pr list --state open --json number,headRefName \
       --jq ".[] | select(.headRefName | startswith(\"${prefix}\")) | select(.headRefName != \"$branch\") | .number"); do
     gh pr close "$n" --delete-branch --comment "Superseded by $url (it includes this PR's data)."

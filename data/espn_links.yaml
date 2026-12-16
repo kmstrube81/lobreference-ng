@@ -1,0 +1,60 @@
+# ESPN player id -> site player, for ESPN players the import can't match on its own (ingest/players.py).
+#
+# player_id: the site player he is (players.csv). He keeps his player_id and takes ESPN's spelling of his name
+#            (Kasey, 2026-12-03).
+# player_id: distinct = a different person from the existing player he looks like; he's added as a new player.
+#
+# Kasey answers these by ticking a box on the ingest PR, which appends an entry here (ingest/resolve.py); they can
+# also be added by hand. A player already linked in players.csv stays linked when ESPN renames him, so a rename
+# ("Jr.", "Sr.") never needs an entry.
+
+- espn_id: 3042519
+  player_id: aaron-jones
+  espn_name: Aaron Jones Sr.
+  reason: ESPN adds the suffix
+  source: Kasey, 2026-12-03
+- espn_id: 4379399
+  player_id: james-cook
+  espn_name: James Cook III
+  reason: ESPN adds the suffix
+  source: Kasey, 2026-12-03
+- espn_id: 4360248
+  player_id: kyle-pitts
+  espn_name: Kyle Pitts Sr.
+  reason: ESPN adds the suffix
+  source: Kasey, 2026-12-03
+- espn_id: 12483
+  player_id: matt-stafford
+  espn_name: Matthew Stafford
+  reason: Player_Index spells it Matt
+  source: Kasey, 2026-12-03
+- espn_id: 4241372
+  player_id: marquise-brown
+  espn_name: Hollywood Brown
+  reason: ESPN uses his nickname (workbook "Mar. Brown")
+  source: Kasey, 2026-12-03
+- espn_id: 4034949
+  player_id: eddie-pineiro
+  espn_name: Eddy Pineiro
+  reason: Player_Index spells it Eddie
+  source: Kasey, 2026-12-03
+- espn_id: 3126486
+  player_id: deebo-samuel
+  espn_name: Deebo Samuel Sr.
+  reason: ESPN adds the suffix (2026 pull)
+  source: Kasey, 2026-12-04
+- espn_id: 4360635
+  player_id: chigoziem-okonkwo
+  espn_name: Chig Okonkwo
+  reason: ESPN uses his nickname (2026 pull)
+  source: Kasey, 2026-12-04
+- espn_id: 4678008
+  player_id: jonathan-brooks
+  espn_name: Jonathon Brooks
+  reason: LM's 2024 rookie (Drive spelling), kept by LM in the 2024 ESPN draft
+  source: Kasey, 2026-12-04
+- espn_id: 4819231
+  player_id: distinct
+  espn_name: Kaleb Johnson
+  reason: 2025 rookie RB, not Kerryon Johnson
+  source: Kasey, 2026-12-04

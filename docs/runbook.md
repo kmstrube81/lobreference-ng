@@ -50,7 +50,15 @@ Setup (done 2026-12-06):
 
 - **Validation failed:** the errors are in the PR description. Ask Claude Code on that branch to fix them (usually a
   `data/corrections.yaml` entry or a player alias).
-- **Import failed:** the master CSVs weren't rebuilt; the error is at the end of the PR description.
+- **Player questions (❓ near the top):** the import met an ESPN player who might be someone already on the site
+  (a new spelling or a look-alike name). Each one has checkboxes: **Same player as …** or **A different player**.
+  Tick one per player, in the browser or the GitHub app. Within a few minutes the **resolve** workflow saves your
+  answer to `data/espn_links.yaml` on the PR's branch, rebuilds, and rewrites the description, and the check runs
+  again. If nothing else needs you, a weekly PR can then merge itself. If a tick can't be used (two boxes ticked for
+  one player, say), it comments on the PR; fix the ticks and it runs again. Only you and collaborators can do this.
+  A player already linked on the site is never asked about again when ESPN renames him ("Jr.", "Sr.").
+- **Import failed** (other errors): the master CSVs weren't rebuilt; the error is at the end of the PR description.
+  Ask Claude Code on that branch.
 
 ### When the run itself fails (GitHub emails you)
 
