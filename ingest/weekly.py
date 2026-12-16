@@ -18,7 +18,8 @@ existing results that changed, start points that changed (stat corrections), the
 (both built by build.build, so the standings rules are the site's, decisions §3), rows added to the other tables
 (trades and budget rows, award votes in full; the rest as counts), lines changed in docs/reconciliation/ (copied to
 --before/recon by the workflow; e.g. the ESPN vs workbook starts report), validation warnings and errors, and
-reports/needs_alias.csv.
+reports/needs_alias.csv; and, when the import stopped on a player it can't match, checkboxes to answer it from the
+PR (ingest/resolve.py).
 """
 
 from __future__ import annotations
@@ -239,6 +240,11 @@ def summary(before: Path, season: int, validate_log: Path | None, recon_before: 
         out.append(f"- Draft fetched: {'yes' if log.get('draft') else 'no'}")
     if log.get("note"):
         out.append(f"- Note: {log['note']}")
+    questions = REPORTS / "player_questions.json"  # written by ingest.drive when a player needs Kasey
+    if questions.exists():
+        from ingest import resolve  # (imports this module)
+
+        out += resolve.section(json.loads(questions.read_text(encoding="utf-8")))
 
     old_games, new_games = _games(before), _games(DATA)
     added = [_game_line(new_games[k]) for k in new_games if k not in old_games]

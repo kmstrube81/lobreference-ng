@@ -23,6 +23,7 @@ Outputs besides data/*.csv:
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from collections import defaultdict
@@ -36,6 +37,7 @@ IDX = DRIVE / "indexes"
 RECON = ROOT / "docs" / "reconciliation" / "drive-vs-workbook.md"
 IMPORT_LOG = REPORTS / "phase2" / "drive_import.md"
 NEEDS_ALIAS = REPORTS / "needs_alias.csv"
+QUESTIONS = REPORTS / "player_questions.json"  # ESPN players to confirm; listed as checkboxes on the ingest PR
 
 # CLAUDE.md quick reference.
 ESPN_TEAM_ID = {"499": 1, "CC": 2, "NH": 3, "RM": 4, "Arms": 6, "BB": 7, "LM": 9, "BR": 11}
@@ -104,7 +106,8 @@ class Importer:
                 n += 1
             self.player_id[p["Name"]] = pid
             rows.append({"player_id": pid, "full_name": p["Name"], "position": p["Position"]})
-        self.tables["players"] = players.build(rows)
+        # the committed players.csv keeps a player linked to his ESPN id when ESPN renames him
+        self.tables["players"] = players.build(rows, previous=DATA / "players.csv")
         self.tables["player_aliases"] = [
             {
                 "alias": a["alias"],
@@ -506,8 +509,15 @@ def write_needs_alias(rows: list[dict[str, str]]) -> None:
 
 
 def main() -> int:
+    QUESTIONS.unlink(missing_ok=True)
     imp = Importer()
-    imp.run()
+    try:
+        imp.run()
+    except players.PlayerIdentityError as e:
+        if e.questions:
+            QUESTIONS.parent.mkdir(parents=True, exist_ok=True)
+            QUESTIONS.write_text(json.dumps(e.questions, indent=1), encoding="utf-8", newline="\n")
+        raise
     counts = ", ".join(f"{k} {len(v)}" for k, v in imp.tables.items())
     print(f"drive: wrote {counts}")
     print(f"drive: {len(imp.notes)} import notes -> {IMPORT_LOG.relative_to(ROOT)}")

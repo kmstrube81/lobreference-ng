@@ -1,0 +1,97 @@
+# Answer an ingest PR's player questions from the browser (Kasey, 2026-12-16). When the import stops on an ESPN player
+# it can't match for sure, the PR description lists checkboxes (ingest/resolve.py). Ticking one edits the description,
+# which runs this: save the ticked answers to data/espn_links.yaml on the PR's branch, then rerun the shared rebuild
+# (.github/scripts/rebuild-and-pr.sh with PR_URL), which commits to the same branch, rewrites the description and
+# restarts the check. Questions left (or new ones) come back as new checkboxes.
+#
+# Only edits by the repo owner or a collaborator with write access count, and only on the workflows' own ingest/*
+# branches in this repo. The description is untrusted input: only Python reads it, from the event file.
+name: resolve
+
+on:
+  pull_request:
+    types: [edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # start the check when AUTOMERGE_TOKEN isn't set
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    if: >-
+      github.event.changes.body &&
+      startsWith(github.head_ref, 'ingest/') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.state == 'open' &&
+      contains(github.event.pull_request.body, '<!-- resolve ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AUTOMERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      PR_BRANCH: ${{ github.head_ref }}
+      SENDER: ${{ github.event.sender.login }}
+    steps:
+      - name: Only the owner and collaborators
+        run: |
+          perm=$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/${SENDER}/permission" --jq .permission || echo none)
+          case "$perm" in admin|write) echo "Edited by ${SENDER} ($perm)." ;;
+            *) echo "Edited by ${SENDER} ($perm): ignored."; exit 1 ;; esac
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+          # Pushing with Kasey's token fires the PR's check (a push with GITHUB_TOKEN wouldn't).
+          token: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Save the ticked answers
+        id: apply
+        run: |
+          echo "LOGS=$RUNNER_TEMP/logs" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/logs"
+          python -m ingest.resolve apply --event "$GITHUB_EVENT_PATH" --errors "$RUNNER_TEMP/logs/errors.md"
+
+      - name: Comment the problems
+        if: steps.apply.outputs.applied == 'false'
+        run: |
+          [ -f "$LOGS/errors.md" ] || { echo "Nothing new ticked."; exit 0; }
+          { echo "Those answers weren't saved:"; echo; sed 's/^/- /' "$LOGS/errors.md"; echo
+            echo "Fix the ticks in the description and this runs again. (Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}.)"
+          } > "$LOGS/comment.md"
+          gh pr comment "$PR_URL" --body-file "$LOGS/comment.md"
+          exit 1
+
+      - name: Save main's master CSVs for the summary
+        if: steps.apply.outputs.applied == 'true'
+        run: |
+          echo "BEFORE=$RUNNER_TEMP/before" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/before/recon"
+          git fetch -q origin main
+          for f in $(git ls-tree --name-only origin/main data/ | grep -E '\.(csv|yaml)$'); do
+            git show "origin/main:$f" > "$RUNNER_TEMP/before/$(basename "$f")"
+          done
+          for f in $(git ls-tree --name-only origin/main docs/reconciliation/); do
+            git show "origin/main:$f" > "$RUNNER_TEMP/before/recon/$(basename "$f")"
+          done
+
+      - name: Rebuild, validate and update the pull request
+        if: steps.apply.outputs.applied == 'true'
+        env:
+          KIND: ${{ steps.apply.outputs.kind }}
+        run: .github/scripts/rebuild-and-pr.sh

@@ -61,7 +61,7 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
   2024–2025 Pro Bowl/Futures from the workbook panels (`ingest/workbook_playoffs.py`), then `data/corrections.yaml`, then the 2025+ budget ledger (`ingest/budgets.py`: workbook + ESPN drafts) (+ the
   committed `docs/reconciliation/drive-vs-workbook.md`, `workbook-vs-espn.md`, `workbook-playoffs.md` and `budgets.md`). Never hand-edit `data/*.csv`; a test fails if they drift from a fresh run.
   `players.csv` also takes every starter in the saved ESPN weeks (`ingest/players.py`), so after an ESPN pull rerun
-  `ingest.drive` then `ingest.aliases`. ESPN spelling variants of existing players go in `ESPN_LINKS` (ask Kasey).
+  `ingest.drive` then `ingest.aliases`. ESPN spelling variants of existing players go in `data/espn_links.yaml` (Kasey answers them by ticking boxes on the ingest PR: `ingest/resolve.py`, **resolve** workflow; a link already in `players.csv` survives an ESPN rename).
 - `python -m ingest.aliases`: map workbook player labels to `player_id` (writes the `workbook` rows of
   `data/player_aliases.csv` + `docs/reconciliation/workbook-aliases.md`). Each importer owns only its own `source` rows.
 - `python -m ingest.espn status|season|weeks|draft` (`--season 2025 --weeks 1-17`; `draft` = draft picks + the previous season's player totals): fetch ESPN JSON into `data/raw/espn/`,
