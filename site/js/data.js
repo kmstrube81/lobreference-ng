@@ -22,6 +22,8 @@ export const playoffs = (year) => load(`playoffs/${year}.json`);
 export const boxscores = (year, week) => load(`boxscores/${year}-${String(week).padStart(2, "0")}.json`);
 export const player = (id) => load(`players/${id}.json`);
 export const team = (code) => load(`teams/${code}.json`);
+export const page = (name) => load(`pages/${name}.json`); // content/<name>.md (Home, Constitution)
+export const gridiron = () => load("gridiron.json");
 
 /** franchise_id -> franchises row (+ logo) from index.json. */
 export async function franchises() {
