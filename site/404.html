@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>League of Brothers</title>
+    <!--
+      GitHub Pages serves this page for any path it doesn't have. Phase 6 cutover: links and bookmarks to the old
+      Google Site (www.leagueofbrothers.com/scoreboard, /teams/ninja-hippos, ...) are sent to the page that replaced
+      them; anything else gets a "not found" with a link home. Paths like /standings and /overview need no entry:
+      Pages already serves standings.html for them. The map is checked by tests/test_site.py (every target exists, every
+      page of the old site is covered). Self-contained: this page can be served at any depth, so it has no local links.
+    -->
+    <script type="application/json" id="legacy-map">
+      {
+        "league-of-brothers-home": "index.html",
+        "drafttrade-log": "transactions.html",
+        "scoreboard": "boxscores.html",
+        "teams": "team.html",
+        "teams/aarons-499": "team.html?team=499",
+        "teams/christian-coalition": "team.html?team=CC",
+        "teams/dirt-burrow-armadillos": "team.html?team=Arms",
+        "teams/lodge-moose": "team.html?team=LM",
+        "teams/mactown-barn-raisers": "team.html?team=BR",
+        "teams/ninja-hippos": "team.html?team=NH",
+        "teams/raging-marshalls": "team.html?team=RM",
+        "teams/usa-brother-beaters": "team.html?team=BB",
+        "players": "players.html",
+        "players/regular-season-stats": "players.html",
+        "players/profiles": "player.html",
+        "beatermetrics": "queries.html",
+        "beatermetrics/queries": "queries.html",
+        "beatermetrics/player-queries": "playerqueries.html",
+        "awards": "mvp.html",
+        "awards/mvp": "mvp.html",
+        "awards/owner-of-the-year": "ooty.html",
+        "awards/hall-of-fame": "hof.html",
+        "media-hq": "index.html",
+        "media-hq/league-constitution": "index.html",
+        "media-hq/the-gridiron-report-archives": "index.html",
+        "media-hq/the-gridiron-retort": "index.html",
+        "admin": "index.html"
+      }
+    </script>
+    <script>
+      (function () {
+        // On kmstrube81.github.io the site lives under /lobreference-ng/; on the custom domain, at the root.
+        var parts = location.pathname.split("/").filter(Boolean);
+        var base = "/";
+        if (location.hostname.endsWith("github.io") && parts.length) base = "/" + parts.shift() + "/";
+        var path = parts.join("/").toLowerCase().replace(/\.html$/, "");
+        var map = JSON.parse(document.getElementById("legacy-map").textContent);
+        var target = map[path] || map[path.split("/")[0]];
+        if (target) location.replace(base + target);
+        window.LOB_HOME = base;
+      })();
+    </script>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 48px 16px; text-align: center; background: #f6f7f9; color: #1d2330; }
+      a { color: #1f5fbf; }
+      @media (prefers-color-scheme: dark) { body { background: #12151b; color: #e6e9ef; } a { color: #8ab4ff; } }
+    </style>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p>That page isn't on the League of Brothers site. <a id="home">Go to the home page</a>.</p>
+    <script>
+      document.getElementById("home").setAttribute("href", window.LOB_HOME || "/");
+    </script>
+  </body>
+</html>

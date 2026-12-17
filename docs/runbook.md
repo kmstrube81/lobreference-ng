@@ -1,7 +1,8 @@
 # Runbook
 
-*For Kasey. Phase 6 completes it (new season setup, award votes, failed validation); this first part covers the
-weekly ESPN update (Phase 5a) and uploading the workbook (Phase 5b).*
+*For Kasey: everything the site needs during and between seasons, from a browser. In order: the weekly ESPN update,
+the playoffs, uploading the workbook, the Issue forms, the end of a season, starting a new season, and the one-time
+move of leagueofbrothers.com to the new site.*
 
 ## Weekly ESPN update (in season)
 
@@ -84,6 +85,15 @@ Actions > **ingest** > **Run workflow**:
 - **With a season:** fetches exactly what you ask for. For example, season `2025` with weeks `1-17` re-pulls those
   weeks, and the draft box re-pulls the draft. These PRs are never closed automatically.
 
+### After week 14: set the playoff seeds on ESPN
+
+ESPN breaks ties by points scored; the league breaks them by the Constitution's Amendment 3 (head-to-head first). After
+the week 14 games are final and **before the playoffs start**, set the seeds on ESPN by hand to the ones the site shows
+on **Standings** > **Full Standings** (its order is the seeds, computed by Amendment 3; the weekly PR's standings table
+has the same seeds). The site then
+records ESPN's bracket from the first playoff week on; if the two ever differ, the season's standings file says so
+(`computed_matches: false`) and the weekly PR still merges.
+
 ## Uploading the Weekly Scoring workbook
 
 ESPN data only comes from the ingest workflow (scheduled, or run by hand); never upload ESPN JSON, since a browser
@@ -113,6 +123,20 @@ Upload the workbook after it changes, for example after a trade, after the Pro B
 The run fails, and GitHub emails you, if the upload isn't the workbook or there's more than one file. Nothing is moved
 in that case; delete the upload and try again. A season's Pro Bowl / Futures or award panels are imported as soon as the
 sheet has them (Pro Bowl / Futures with scores); until then the import notes say "no panels yet".
+
+## End of a season
+
+The weekly runs pick up the playoffs (weeks 15-16) and stop by themselves after week 18. What ESPN doesn't have comes
+from the workbook or the forms:
+
+1. **Pro Bowl and Futures Game:** upload the workbook once their panels have scores.
+2. **Awards** (MVP, Owner of the Year, Hall of Fame, Draft Dud, Rookie of the Year, Jay Cutler): either add the panels
+   to the season's sheet and upload the workbook, or have each owner file an **Award ballot** form and file the
+   winners with **Award winner** forms. Not both: once the sheet has panels, the forms for that season stop counting.
+3. Check the season on the site: **Overview** (champion, award winners), **Playoffs** (bracket), **MVP / Owner of the
+   Year / Hall of Fame** pages.
+
+Nothing else is needed: the Jan 1 budget deposits and the next season are built when its data arrives.
 
 ## Entering data with Issue forms
 
@@ -157,3 +181,60 @@ the formula), and no workbook checkpoints to compare.
 
 Only the repo owner and collaborators can submit (the repo is public); anyone else's issue is ignored. Each owner
 gets one ballot per season (a second one points at the first issue: edit that one instead).
+
+## Starting a new season
+
+1. **Before week 1 (August):** re-enable the schedule (above) and check the ESPN league is renewed.
+2. **Draft day:** nothing to do. The first run after the draft saves it; the PR lists the auction, keepers and rookie
+   picks (it waits for you because budget rows changed). Keepers or rookie picks the workbook won't have: file a
+   **Keepers** form per team after that PR is merged.
+3. **First final week:** the season joins the site by itself: its row, the number of weeks, the home bonus and the
+   divisions come from ESPN.
+
+Tell Claude Code before the first PR of the season if any of these changed; the site can't learn them from ESPN:
+
+- **a team renamed** (the site keeps the name history in `ingest/drive.py` `LINEAGE`; without an entry it keeps
+  showing the old name);
+- **a new owner** for a team (owner history);
+- **a division renamed or teams moved between divisions** (the import stops with "ESPN divisions … !=" until it's
+  updated);
+- **a team joining or leaving the league** (a new ESPN team id).
+
+## Moving leagueofbrothers.com to the new site (one time)
+
+The old Google Site is at **www.leagueofbrothers.com** (`www` is a CNAME to `ghs.googlehosted.com` in Cloudflare;
+the bare `leagueofbrothers.com` has no address). The new site keeps **www** as its address, and the bare name
+redirects to it (Kasey, 2026-12-16). Old links keep working: `site/404.html` sends every old page
+(`/scoreboard`, `/teams/ninja-hippos`, `/awards/mvp`, …) to the page that replaced it.
+
+Before you start: go through `docs/parity.md` (the old pages and their replacements) on
+https://kmstrube81.github.io/lobreference-ng/, on your phone too.
+
+1. **Verify the domain with GitHub** (stops anyone else's GitHub Pages site from using it). Your profile picture >
+   **Settings** > **Pages** > **Add a domain**: `leagueofbrothers.com`. GitHub shows a TXT record. In Cloudflare
+   (leagueofbrothers.com > **DNS** > **Records** > **Add record**): type **TXT**, the name GitHub shows
+   (`_github-pages-challenge-kmstrube81`), the value it shows. Back on GitHub, **Verify** (can take a few minutes).
+2. **Cloudflare DNS records** (leagueofbrothers.com > DNS > Records). Every record below with **Proxy status: DNS only**
+   (grey cloud): GitHub can't issue the HTTPS certificate through Cloudflare's proxy.
+   - Edit **`www`** (CNAME): target **`kmstrube81.github.io`** (instead of `ghs.googlehosted.com`).
+   - Add four **A** records, name **`@`**: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+     `185.199.111.153`.
+   - Add four **AAAA** records, name **`@`**: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
+     `2606:50c0:8003::153`.
+   - Leave every other record (mail, the TXT from step 1) alone.
+3. **GitHub Pages:** the repo's **Settings** > **Pages** > **Custom domain**: `www.leagueofbrothers.com` > **Save**.
+   Wait for "DNS check successful" and for the certificate (minutes, sometimes up to an hour; the page says when it's
+   ready), then tick **Enforce HTTPS**. Nothing in the repo changes: the deploy workflow publishes to whatever domain is
+   set here, and `kmstrube81.github.io/lobreference-ng/` then redirects to it.
+4. **Check** on a phone and a computer: `https://www.leagueofbrothers.com` opens Home; `leagueofbrothers.com` and
+   `http://www.leagueofbrothers.com` end up there too; an old link such as
+   `www.leagueofbrothers.com/teams/ninja-hippos` opens that team's page.
+5. **If something's wrong**, point `www` back to `ghs.googlehosted.com` in Cloudflare: the Google Site comes back as it
+   was (keep its custom domain setting until step 6).
+6. **About a week later, retire the old system:**
+   - Google Sites: **Settings** > **Custom domains**: remove `www.leagueofbrothers.com`; leave the site unpublished or
+     archived.
+   - Apps Script forms: turn off **Accepting responses** on each Google Form and delete the script triggers
+     (the Issue forms replace them).
+   - Drive: archive the folder, but **keep the League Constitution doc and the Gridiron Report docs shared** ("anyone
+     with the link"): the site's Media HQ pages link to them until they move onto the site (PLAN row 8).

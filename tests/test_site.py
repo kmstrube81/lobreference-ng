@@ -6,6 +6,7 @@ break silently: missing files, bad module imports, JS syntax errors, and JSON fi
 
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -14,6 +15,7 @@ from pathlib import Path
 import pytest
 
 from build import build
+from ingest.common import DATA, read_table
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 PAGES = sorted(SITE.glob("*.html"))
@@ -307,3 +309,30 @@ def test_overview_contract(files):
             if a["award"] == "OOTY":
                 won = {n["owner_id"] for n in a["nominees"] if n["nominee"] in a["winners"]}
                 assert all(any(w in t["owner_ids"] for t in teams) for w in won), year
+
+
+# Every page of the old Google Site (www.leagueofbrothers.com navigation, read 2026-12-16), for the Phase 6 redirects.
+LEGACY_PATHS = [
+    "league-of-brothers-home", "overview", "DraftTrade-Log", "standings", "scoreboard", "playoffs",
+    "teams/aarons-499", "teams/christian-coalition", "teams/dirt-burrow-armadillos", "teams/lodge-moose",
+    "teams/mactown-barn-raisers", "teams/ninja-hippos", "teams/raging-marshalls", "teams/usa-brother-beaters",
+    "players/regular-season-stats", "players/profiles", "beatermetrics/queries", "beatermetrics/player-queries",
+    "awards/mvp", "awards/owner-of-the-year", "awards/hall-of-fame", "media-hq/the-gridiron-report-archives",
+    "media-hq/league-constitution", "media-hq/the-gridiron-retort", "admin",
+]  # fmt: skip
+
+
+def test_legacy_redirects():
+    """site/404.html: every old page lands somewhere real. Pages serves `standings.html` for /standings, so a path
+    whose lowercase name is a page needs no entry."""
+    text = (SITE / "404.html").read_text(encoding="utf-8")
+    legacy = json.loads(re.search(r'<script type="application/json" id="legacy-map">(.*?)</script>', text, re.S)[1])
+    codes = {r["franchise_id"] for r in read_table(DATA / "franchises.csv")}
+    for path, target in legacy.items():
+        assert path == path.lower(), path
+        page, _, query = target.partition("?")
+        assert (SITE / page).is_file(), target
+        if query.startswith("team="):
+            assert query[5:] in codes, target
+    for path in LEGACY_PATHS:
+        assert path.lower() in legacy or (SITE / f"{path}.html").is_file(), path

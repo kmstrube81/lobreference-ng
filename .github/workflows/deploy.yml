@@ -1,6 +1,6 @@
 # Phase 4a: on every push to main, run `make build` and publish dist/ (site/ + data/*.json) to GitHub Pages.
 # One-time setup (Kasey): Settings > Pages > Build and deployment > Source: "GitHub Actions".
-# The custom domain (CNAME) waits for Phase 6. No secrets are used.
+# The custom domain (www.leagueofbrothers.com) is set in Settings > Pages, not in the repo (docs/runbook.md). No secrets.
 name: deploy
 
 on:
