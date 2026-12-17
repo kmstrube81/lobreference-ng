@@ -6,8 +6,8 @@ import { index } from "./data.js";
 // Nav, organised like the live site (Kasey, 2026-12-05): top-level tabs, then the Teams, Players, Beatermetrics and
 // Awards groups. `also`: other pages that highlight a tab. The Teams group lists every franchise (from index.json).
 const PAGES = [
-  // Home: the live site's write-up page. For now it opens Overview; it becomes a Markdown page later (PLAN row 8).
-  { href: "overview.html", label: "Home", home: true },
+  // Home: the old site's write-up (content/home.md; Phase 6 interim, a Markdown site generator later: PLAN row 8).
+  { href: "home.html", label: "Home" },
   { href: "overview.html", label: "Overview" },
   { href: "transactions.html", label: "Draft/Trade Log" },
   { href: "standings.html", label: "Standings" },
@@ -34,6 +34,15 @@ const PAGES = [
       { href: "mvp.html", label: "MVP" },
       { href: "ooty.html", label: "Owner of the Year" },
       { href: "hof.html", label: "Hall of Fame" },
+    ],
+  },
+  {
+    // Phase 6 interim pages (content/): the old site's Media HQ.
+    label: "Media HQ",
+    items: [
+      { href: "gridiron.html", label: "The Gridiron Report Archives" },
+      { href: "constitution.html", label: "League Constitution" },
+      { href: "retort.html", label: "The Gridiron Retort" },
     ],
   },
 ];
@@ -67,7 +76,7 @@ export function chrome() {
   const on = (p) => p.href === here || (p.also || []).includes(here);
   const team = new URLSearchParams(location.search).get("team");
   const nav = PAGES.map((p, i) => {
-    if (!p.items) return `<a class="tab${on(p) && !p.home ? " active" : ""}" href="${p.href}">${esc(p.label)}</a>`;
+    if (!p.items) return `<a class="tab${on(p) ? " active" : ""}" href="${p.href}">${esc(p.label)}</a>`;
     const active = p.items.some(on);
     const items = p.items.map((it) => menuLink(it, on(it) && !(p.teams && team))).join("");
     return `<div class="nav-group${active ? " active" : ""}" data-group="${i}">
