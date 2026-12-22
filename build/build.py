@@ -35,7 +35,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from build import aggregates, derived, players, standings
+from build import aggregates, content, derived, players, standings
 from ingest.common import DATA, ROOT, read_table
 from ingest.schema import PLAYOFF_TYPES, SLOTS, TABLES
 
@@ -548,6 +548,7 @@ class Site:
         self.teams()
         self.transactions()
         self.overview()
+        self.files.update(content.build())  # Home, Constitution, Gridiron Report (content/)
         return dict(sorted(self.files.items()))
 
 
