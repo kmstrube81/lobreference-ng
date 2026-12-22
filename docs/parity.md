@@ -26,7 +26,7 @@ leagueofbrothers.com").
 
 | ✓ | Old page (path) | New page | Compared automatically | Old bugs fixed (data-audit §7) |
 |---|---|---|---|---|
-| ☐ | League of Brothers Home (`/league-of-brothers-home`) | Home *(interim page: next PR)* | — | — |
+| ☐ | League of Brothers Home (`/league-of-brothers-home`) | `home.html` (the old text, linked to the new pages) | — | — |
 | ☐ | Overview (`/overview`) | `overview.html` | award winners, standings, top-20 scorers (test_site overview contract) | OOTY panel crashed (1); top-scorer condition (10) |
 | ☐ | Draft/Trade Log (`/DraftTrade-Log`) | `transactions.html` (draft boards, portal, rookie draft, trades, budgets) | budgets balance every season (test_player_stats, test_site) | — |
 | ☐ | Standings (`/standings`) | `standings.html` | test_parity, 2011-2024 | seeds follow the Constitution tiebreaker (Amendment 5 was ignored) |
@@ -40,7 +40,7 @@ leagueofbrothers.com").
 | ☐ | Awards > MVP (`/awards/mvp`) | `mvp.html` | test_parity vote totals | one fetch per player (8) |
 | ☐ | Awards > Owner of the Year (`/awards/owner-of-the-year`) | `ooty.html` | test_parity vote totals | page crashed (1) |
 | ☐ | Awards > Hall of Fame (`/awards/hall-of-fame`) | `hof.html` | test_parity vote totals | fixed to 2016 (7) |
-| ☐ | Media HQ > The Gridiron Report Archives (`/media-hq/the-gridiron-report-archives`) | *interim page: next PR* (links to the Drive docs) | — | — |
-| ☐ | Media HQ > League Constitution (`/media-hq/league-constitution`) | *interim page: next PR* (from the saved Markdown) | — | — |
-| ☐ | Media HQ > The Gridiron Retort (`/media-hq/the-gridiron-retort`) | *interim page: next PR* | — | — |
+| ☐ | Media HQ > The Gridiron Report Archives (`/media-hq/the-gridiron-report-archives`) | `gridiron.html` (all 214 issues, shown from Drive) | — | — |
+| ☐ | Media HQ > League Constitution (`/media-hq/league-constitution`) | `constitution.html` (from `content/constitution.md`) | — | — |
+| ☐ | Media HQ > The Gridiron Retort (`/media-hq/the-gridiron-retort`) | `retort.html` (the Spotify show) | — | — |
 | — | Admin (`/admin`) | not replaced: the Issue forms, the inbox upload and the runbook do its job | — | — |
