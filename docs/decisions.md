@@ -8,7 +8,7 @@
  
 | Topic | Decision |
 |---|---|
-| Hosting | Static site. GitHub Pages first (public repo, custom domain leagueofbrothers.com via CNAME). Build output is a plain `dist/` folder so Cloudflare Pages / Netlify / S3 stay drop-in alternatives. |
+| Hosting | Static site. GitHub Pages first (public repo, custom domain www.leagueofbrothers.com, the bare name redirecting to it (Kasey, 2026-12-16: the old Google Site's address); set in the repo's Pages settings, steps in `docs/runbook.md`). Build output is a plain `dist/` folder so Cloudflare Pages / Netlify / S3 stay drop-in alternatives. |
 | Rendering | **Client-side rendering** (like the CodePen pages). No static site generator; the weekly job only regenerates data files. |
 | Build scripts | **Python**, maintained by Claude. (openpyxl for the workbook, sqlite3 stdlib.) |
 | Master data | **CSV files in the repo** (diffable, reviewable). SQLite is built from the CSVs in CI and is a build artifact, not the source of truth. |
