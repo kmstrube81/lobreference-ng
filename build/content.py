@@ -1,12 +1,9 @@
-"""Hand-written site content (content/, see content/README.md) -> page JSON (Phase 6 interim pages, Kasey 2026-12-16).
+"""Hand-written site content (content/, see content/README.md) -> page JSON.
 
-  pages/home.json, pages/constitution.json   {title, html} from content/<name>.md
-  gridiron.json                              {issues: [{issue, season, week, label, headline, doc_id}]} from
-                                             content/gridiron-report.csv, newest season first, each season in the old
-                                             archive page's order (offseason issues newest first, then preseason, weeks)
-  blog.json                                  {posts: [{slug, date, title, author, summary}]}, newest first, from
-                                             content/blog/YYYY-MM-DD-<slug>.md (Media HQ blog, PLAN row 8)
-  blog/<slug>.json                           {slug, date, title, author, html}
+  pages/home.json   {title, html} from content/home.md
+
+Kasey, 2026-12-23: the Media HQ pages (Gridiron Report, Retort, Constitution, blog) were removed; Media HQ is managed
+offline.
 
 The Markdown is a subset with no dependency (Kasey, 2026-12-23: extend this rather than add a generator): paragraphs,
 **bold**, *italic*, [text](url), ![alt](image), # headings, `1.` / `*` / `-` lists, > quotes, | tables |, a `---` rule,
@@ -16,21 +13,15 @@ inject markup; links may only be relative or http(s), images only https or a fil
 
 from __future__ import annotations
 
-import csv
 import html
 import re
-from datetime import date
 from pathlib import Path
 
 from ingest.common import ROOT
 
 CONTENT = ROOT / "content"
 SITE = ROOT / "site"
-POST_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
-FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
-SUMMARY_CHARS = 220
-PAGES = {"home": "League of Brothers", "constitution": "League Constitution"}
-DOC_ID = re.compile(r"^[A-Za-z0-9_-]{20,}$")
+PAGES = {"home": "League of Brothers"}
 
 _ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!$|>])")
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
@@ -169,89 +160,9 @@ def markdown(text: str) -> str:
     return "\n".join(out)
 
 
-def _week_label(week: str) -> str:
-    n = float(week)
-    if n < 0:
-        return f"Offseason #{int(-n)}"
-    return "Preseason" if n == 0 else f"Week {week}"
-
-
-def _week_order(week: str) -> tuple:
-    n = float(week)
-    return (0, -n) if n < 0 else (1, n)  # old page: offseason issues newest (-1) first, then preseason, weeks
-
-
-def gridiron(path: Path) -> dict:
-    issues = []
-    with path.open(encoding="utf-8", newline="") as fh:
-        for r in csv.DictReader(fh):
-            if not DOC_ID.match(r["id"]):
-                raise ValueError(f"{path.name}: issue {r['issue']} has no Google Doc id: {r['id']!r}")
-            headline = " ".join(r["headline"].split())
-            issues.append({"issue": int(r["issue"]), "season": int(r["year"]), "week": r["week"],
-                           "label": _week_label(r["week"]), "headline": headline, "doc_id": r["id"]})  # fmt: skip
-    issues.sort(key=lambda i: (-i["season"], _week_order(i["week"]), i["issue"]))
-    for i in issues:
-        del i["week"]
-    return {"issues": issues}
-
-
-def _summary(html_text: str) -> str:
-    """The first paragraph as plain text, cut at a word near SUMMARY_CHARS."""
-    m = re.search(r"<p>(.*?)</p>", html_text, re.S)
-    text = " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).split()) if m else ""
-    if len(text) <= SUMMARY_CHARS:
-        return text
-    return text[:SUMMARY_CHARS].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-
-
-def post(path: Path) -> dict:
-    """content/blog/YYYY-MM-DD-<slug>.md -> {slug, date, title, author, html}. The file starts with a header:
-    `---`, `title: …`, optionally `author: …`, `---`."""
-    m = POST_FILE.match(path.name)
-    if not m:
-        raise ContentError(f"blog/{path.name}: name it YYYY-MM-DD-some-title.md (lowercase, dashes)")
-    try:
-        date.fromisoformat(m.group(1))
-    except ValueError as e:
-        raise ContentError(f"blog/{path.name}: {m.group(1)} isn't a date") from e
-    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
-    front = FRONT.match(text)
-    if not front:
-        raise ContentError(f"blog/{path.name}: start with a header: ---, title: ..., author: ..., ---")
-    meta = {}
-    for line in front.group(1).splitlines():
-        key, sep, value = line.partition(":")
-        if not sep or key.strip().lower() not in ("title", "author"):
-            raise ContentError(f"blog/{path.name}: header line {line!r}: only title: and author: are allowed")
-        meta[key.strip().lower()] = value.strip()
-    if not meta.get("title"):
-        raise ContentError(f"blog/{path.name}: the header needs a title:")
-    try:
-        body = markdown(text[front.end() :])
-    except ContentError as e:
-        raise ContentError(f"blog/{path.name}: {e}") from e
-    return {"slug": m.group(2), "date": m.group(1), "title": meta["title"], "author": meta.get("author") or None,
-            "html": body}  # fmt: skip
-
-
-def blog(folder: Path) -> dict[str, object]:
-    posts = sorted((post(p) for p in folder.glob("*.md") if p.name != "README.md"), key=lambda p: p["date"],
-                   reverse=True)  # fmt: skip
-    slugs = [p["slug"] for p in posts]
-    if dupes := sorted({s for s in slugs if slugs.count(s) > 1}):
-        raise ContentError(f"blog: two posts named {dupes}: change the title part of one file name")
-    files: dict[str, object] = {f"blog/{p['slug']}.json": p for p in posts}
-    listed = [{k: p[k] for k in ("slug", "date", "title", "author")} | {"summary": _summary(p["html"])} for p in posts]
-    files["blog.json"] = {"posts": listed}
-    return files
-
-
 def build(content: Path = CONTENT) -> dict[str, object]:
     files: dict[str, object] = {}
     for name, title in PAGES.items():
         text = (content / f"{name}.md").read_text(encoding="utf-8")
         files[f"pages/{name}.json"] = {"title": title, "html": markdown(text)}
-    files["gridiron.json"] = gridiron(content / "gridiron-report.csv")
-    files.update(blog(content / "blog"))
     return files

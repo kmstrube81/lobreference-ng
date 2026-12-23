@@ -40,7 +40,7 @@ leagueofbrothers.com").
 | ☐ | Awards > MVP (`/awards/mvp`) | `mvp.html` | test_parity vote totals | one fetch per player (8) |
 | ☐ | Awards > Owner of the Year (`/awards/owner-of-the-year`) | `ooty.html` | test_parity vote totals | page crashed (1) |
 | ☐ | Awards > Hall of Fame (`/awards/hall-of-fame`) | `hof.html` | test_parity vote totals | fixed to 2016 (7) |
-| ☐ | Media HQ > The Gridiron Report Archives (`/media-hq/the-gridiron-report-archives`) | `gridiron.html` (all 214 issues, shown from Drive) | — | — |
-| ☐ | Media HQ > League Constitution (`/media-hq/league-constitution`) | `constitution.html` (from `content/constitution.md`) | — | — |
-| ☐ | Media HQ > The Gridiron Retort (`/media-hq/the-gridiron-retort`) | `retort.html` (the Spotify show) | — | — |
+| — | Media HQ > The Gridiron Report Archives (`/media-hq/the-gridiron-report-archives`) | not replaced (Kasey, 2026-12-23: Media HQ is managed offline); the old address goes to Home | — | — |
+| — | Media HQ > League Constitution (`/media-hq/league-constitution`) | not replaced (Kasey, 2026-12-23: Media HQ is managed offline); the old address goes to Home | — | — |
+| — | Media HQ > The Gridiron Retort (`/media-hq/the-gridiron-retort`) | not replaced (Kasey, 2026-12-23: Media HQ is managed offline); the old address goes to Home | — | — |
 | — | Admin (`/admin`) | not replaced: the Issue forms, the inbox upload and the runbook do its job | — | — |

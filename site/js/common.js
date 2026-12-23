@@ -6,7 +6,7 @@ import { index } from "./data.js";
 // Nav, organised like the live site (Kasey, 2026-12-05): top-level tabs, then the Teams, Players, Beatermetrics and
 // Awards groups. `also`: other pages that highlight a tab. The Teams group lists every franchise (from index.json).
 const PAGES = [
-  // Home: the old site's write-up (content/home.md; Phase 6 interim, a Markdown site generator later: PLAN row 8).
+  // Home: the old site's write-up (content/home.md, build/content.py). Media HQ was removed (Kasey, 2026-12-23).
   { href: "home.html", label: "Home" },
   { href: "overview.html", label: "Overview" },
   { href: "transactions.html", label: "Draft/Trade Log" },
@@ -14,13 +14,8 @@ const PAGES = [
   { href: "boxscores.html", label: "Box Scores" },
   { href: "playoffs.html", label: "Playoffs" },
   { label: "Teams", teams: true, items: [{ href: "team.html", label: "All Teams" }] },
-  {
-    label: "Players",
-    items: [
-      { href: "players.html", label: "Player Stats" },
-      { href: "player.html", label: "Player Profiles" },
-    ],
-  },
+  // Players: the stats table; a profile (player.html) is reached from a player's name (Kasey, 2026-12-23).
+  { href: "players.html", label: "Players", also: ["player.html"] },
   {
     label: "Beatermetrics",
     items: [
@@ -34,16 +29,6 @@ const PAGES = [
       { href: "mvp.html", label: "MVP" },
       { href: "ooty.html", label: "Owner of the Year" },
       { href: "hof.html", label: "Hall of Fame" },
-    ],
-  },
-  {
-    // The old site's Media HQ (content/, build/content.py) and the blog (PLAN row 8).
-    label: "Media HQ",
-    items: [
-      { href: "blog.html", label: "Blog" },
-      { href: "gridiron.html", label: "The Gridiron Report Archives" },
-      { href: "constitution.html", label: "League Constitution" },
-      { href: "retort.html", label: "The Gridiron Retort" },
     ],
   },
 ];
@@ -86,7 +71,9 @@ export function chrome() {
   }).join("");
   document.body.insertAdjacentHTML(
     "afterbegin",
-    `<header class="site-header"><a class="brand" href="./">League of Brothers</a><nav class="tabs">${nav}</nav></header>
+    `<header class="site-header"><a class="brand" href="./">League of Brothers</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+      <nav class="tabs" id="site-nav">${nav}</nav></header>
     <div class="banner" role="img" aria-label="League of Brothers banner"></div>`,
   );
   document.body.insertAdjacentHTML(
@@ -97,6 +84,7 @@ export function chrome() {
     </footer>`,
   );
   wireMenus();
+  wirePhoneMenu();
   // Teams group: one link per franchise, by current name.
   index()
     .then((idx) => {
@@ -108,6 +96,32 @@ export function chrome() {
       menu.insertAdjacentHTML("beforeend", links);
     })
     .catch(() => {}); // the page reports its own load errors
+}
+
+/** Phone menu (site.css, 760px and below): the button opens the tabs as a full-height list under the header. */
+function wirePhoneMenu() {
+  const btn = document.querySelector(".nav-toggle");
+  const header = document.querySelector(".site-header");
+  const set = (open) => {
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    if (open) {
+      document.body.style.setProperty("--nav-top", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
+    }
+    document.body.classList.toggle("nav-open", open);
+  };
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") set(false);
+  });
+  // Back to the wide layout: drop the open state so the page can scroll again.
+  matchMedia("(max-width: 760px)").addEventListener("change", (e) => {
+    if (!e.matches) set(false);
+  });
+  // A link to the page already shown (or a #anchor) doesn't navigate, so close the menu on any link tap.
+  document.getElementById("site-nav").addEventListener("click", (e) => {
+    if (e.target.closest("a")) set(false);
+  });
 }
 
 /** Dropdowns open on click/tap (one at a time) and close on Escape or a click elsewhere. */
