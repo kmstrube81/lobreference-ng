@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from build import standings
 from ingest import corrections, espn
 from ingest.common import DATA, RAW, ROOT, norm, read_table
 from ingest.workbook import read_blocks
@@ -75,6 +76,20 @@ def playoff_type(tier: str, week: int, first_week: int, seeds: tuple[int, int]) 
     if tier not in codes:
         raise SeasonImportError(f"week {week}: no type code for ESPN tier {tier}")
     return codes[tier]
+
+
+FIRST_ROUND = {"WINNERS_BRACKET": ({1, 4}, {2, 3}), "LOSERS_CONSOLATION_LADDER": ({5, 6}, {7, 8})}
+
+
+def check_bracket(season: int, seeds: dict[str, int], first_round: list[dict]) -> None:
+    """Every first-round playoff game pairs 1 v 4 or 2 v 3 (winners bracket), 5 v 6 or 7 v 8 (losers ladder)."""
+    for r in first_round:
+        pair = {seeds[r["away_franchise"]], seeds[r["home_franchise"]]}
+        if pair not in FIRST_ROUND.get(r["tier"], ()):
+            raise SeasonImportError(
+                f"{season} wk {r['period']} {r['tier']} {r['away_franchise']} at {r['home_franchise']}: "
+                f"Constitution seeds {sorted(seeds, key=seeds.get)} don't match ESPN's bracket"
+            )
 
 
 class SeasonImport:
@@ -140,7 +155,46 @@ class SeasonImport:
         self.source = self.sources[season] = source
         regular = [r for r in sched_rows if r["period"] <= weeks and r["period"] in final]
         self._regular(season, bonus, regular, blocks)
-        self._playoffs(season, weeks, [r for r in sched_rows if r["period"] > weeks and r["period"] in final], seeds)
+        playoff_rows = [r for r in sched_rows if r["period"] > weeks and r["period"] in final]
+        if playoff_rows:
+            seeds = self._seeds(season, seeds, [r for r in playoff_rows if r["period"] == weeks + 1])
+        self._playoffs(season, weeks, playoff_rows, seeds)
+
+    def _seeds(self, season: int, espn_seeds: dict[str, int], first_round: list[dict]) -> dict[str, int]:
+        """The playoff seeds stored with the playoff games: the League Constitution's tiebreaker (build/standings.py,
+        Amendment 3) over the regular season just imported, not ESPN's `playoffSeed`.
+
+        ESPN can't apply the league's tiebreaker, so after week 14 Kasey sets the bracket on ESPN by hand (runbook,
+        "After week 14"), but ESPN's `playoffSeed` keeps ESPN's own tiebreak (2026: BB 4th / CC 5th, while the bracket
+        and the Constitution have CC 4th, RM 5th, BB 6th). The computed seeds must agree with ESPN's first-round
+        bracket (1 v 4 and 2 v 3 in the winners bracket, 5 v 6 and 7 v 8 on the losers ladder); if they don't, or the
+        tiebreaker can't decide (coin flip), the import stops for Kasey."""
+        fs = {r["franchise_id"]: r["division"] for r in self.tables["franchise_seasons"] if r["season"] == season}
+        games = [g for g in self.tables["games"] if g["season"] == season]
+        ids = {g["game_id"] for g in games}
+        raw: dict[tuple, int] = {}
+        for s in self.tables["starts"]:
+            if s["game_id"] in ids:
+                raw[s["game_id"], s["side"]] = raw.get((s["game_id"], s["side"]), 0) + int(s["points"])
+        team_games = []
+        for g in games:
+            home_won = int(g["home_final"]) >= int(g["away_final"])  # as v_game_results in build/build.py
+            for side, other, won in (("home", "away", home_won), ("away", "home", not home_won)):
+                fr, opp = g[f"{side}_franchise"], g[f"{other}_franchise"]
+                team_games.append({"franchise_id": fr, "opponent": opp, "win": int(won),
+                                   "pf_raw": raw.get((g["game_id"], side), 0),
+                                   "pa_raw": raw.get((g["game_id"], other), 0),
+                                   "division_game": fs[fr] == fs[opp]})  # fmt: skip
+        try:
+            order = standings.build(season, team_games, fs).seeds()
+        except standings.TiebreakError as e:
+            raise SeasonImportError(f"{season} playoff seeds: {e}") from e
+        seeds = {t.code: i + 1 for i, t in enumerate(order)}
+        check_bracket(season, seeds, first_round)
+        if seeds != espn_seeds:
+            self.note(f"{season}: playoff seeds from the Constitution tiebreaker {sorted(seeds, key=seeds.get)}; "
+                      f"ESPN's playoffSeed has {sorted(espn_seeds, key=espn_seeds.get)}")  # fmt: skip
+        return seeds
 
     def _sheets(self) -> list[str]:
         if not hasattr(self, "_sheet_names"):

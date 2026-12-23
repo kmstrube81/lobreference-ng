@@ -84,6 +84,31 @@ def test_unknown_tier_fails_loudly():
         recent_seasons.playoff_type("LOSERS_CONSOLATION_LADDER", 15, 15, (7, 5))
 
 
+def _game(tier, away, home):
+    return {"period": 15, "tier": tier, "away_franchise": away, "home_franchise": home}
+
+
+def test_check_bracket():
+    """2026: ESPN's playoffSeed had BB 4th; the bracket Kasey set by hand (and the Constitution) has CC 4th."""
+    seeds = {"NH": 1, "LM": 2, "499": 3, "CC": 4, "RM": 5, "BB": 6, "BR": 7, "Arms": 8}
+    ladder = "LOSERS_CONSOLATION_LADDER"
+    week15 = [_game("WINNERS_BRACKET", "CC", "NH"), _game("WINNERS_BRACKET", "499", "LM"),
+              _game(ladder, "BB", "RM"), _game(ladder, "Arms", "BR")]  # fmt: skip
+    recent_seasons.check_bracket(2026, seeds, week15)
+    espn = {**seeds, "BB": 4, "CC": 5, "RM": 6}
+    with pytest.raises(recent_seasons.SeasonImportError, match="don't match ESPN's bracket"):
+        recent_seasons.check_bracket(2026, espn, week15)
+
+
+def test_2026_playoff_seeds_follow_the_constitution():
+    """Stored seeds are the Amendment 3 computation, which must agree with ESPN's week-15 bracket."""
+    games = [g for g in read_table(DATA / "playoff_games.csv") if g["season"] == "2026"]
+    first = [g for g in games if g["week"] == "15"]
+    assert not games or len(first) == 4
+    pairs = {frozenset((int(g["away_seed"]), int(g["home_seed"]))) for g in first}
+    assert not first or pairs == {frozenset(p) for p in ((1, 4), (2, 3), (5, 6), (7, 8))}
+
+
 # ---------------------------------------------------------------- 2026 (ESPN is the source; Phase 2d)
 def test_2026_records_match_espn():
     """Every final week saved so far, and each team's wins match ESPN's own record in the saved season.json (checked
