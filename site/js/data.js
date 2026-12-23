@@ -24,6 +24,8 @@ export const player = (id) => load(`players/${id}.json`);
 export const team = (code) => load(`teams/${code}.json`);
 export const page = (name) => load(`pages/${name}.json`); // content/<name>.md (Home, Constitution)
 export const gridiron = () => load("gridiron.json");
+export const blog = () => load("blog.json"); // content/blog/*.md, newest first
+export const post = (slug) => load(`blog/${slug}.json`);
 
 /** franchise_id -> franchises row (+ logo) from index.json. */
 export async function franchises() {
