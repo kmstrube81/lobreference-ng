@@ -70,6 +70,8 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
 - `python -m ingest.weekly fetch|summary`: the weekly ingest (Phase 5a; the **ingest** workflow runs it Tue + Fri, Sep–Jan): `fetch` picks
   the season, the final weeks not saved yet (+ the latest again) and the draft when due; `summary --before DIR` writes the PR body.
   Kasey's steps (cookies, re-enabling the schedule before Week 1) are in `docs/runbook.md`.
+- `python -m ingest.owner_names FILE [OUT]` (or drag the workbook onto `clean-workbook.cmd`): replace owners' real names in a workbook with their pseudonyms (Kasey, 2026-12-23;
+  the inbox runs it on every upload, so the committed workbook never has them). Never write a real owner name in the repo.
 - `python -m ingest.inbox`: the inbox upload (Phase 5b; the **inbox** workflow on a push to `inbox/**`): checks the uploaded Weekly
   Scoring workbook and moves it to `data/raw/workbook/`. Both workflows then run `.github/scripts/rebuild-and-pr.sh`
   (`ingest.drive` → `ingest.aliases` → validate → PR with the `ingest.weekly summary` body).

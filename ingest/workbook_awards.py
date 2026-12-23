@@ -17,8 +17,9 @@ Fame yes votes match too. Panels (column AM unless noted; the layout in docs/dat
   Jay Cutler Award (column AN)     nominee text as written (Kasey: no reformatting); the lines under it are the blurb
 
 OOTY nominees are stored as the owner's display name (owners.name, e.g. "Mr. Marshalls", as Drive did), found from
-the nominee's team and owner_tenure. A nominee without a team ("Will", "Kasey" in 2025) is matched by first name to
-the one panel row in 2023–2025 that has both. Anything the parser can't read unambiguously stops the import.
+the nominee's team and owner_tenure. A nominee without a team is either already a pseudonym (the committed workbook:
+ingest/owner_names.py rewrites real names on upload) or a first name matched to the one panel row in 2023–2025 that
+has both. Anything the parser can't read unambiguously stops the import.
 
 Seasons: every season sheet from 2024 on that has award panels (`panel_seasons()`), so an uploaded workbook (inbox,
 Phase 5b) brings in a new season's votes once the record keeper adds the panels; a sheet without them is noted and
@@ -167,6 +168,13 @@ class Panels(Names):
             team = TEAM_ALIASES.get(_text(self.cell(season, r, TEAM_COL)), _text(self.cell(season, r, TEAM_COL)))
             row = {"name": name, "votes": votes, "row": r}
             if award == "OOTY":
+                by_pseudonym = [oid for oid, n in self.owner_name.items() if n == name]
+                if by_pseudonym and not team:  # ingest/owner_names.py wrote the owner's pseudonym (no team given)
+                    oid = by_pseudonym[0]
+                    row.update(nominee=name, owner_id=oid, player_id=None)
+                    rows.append(row)
+                    r += 1
+                    continue
                 if not team:
                     team = first_names.get(name.split()[0])
                     if team is None:
