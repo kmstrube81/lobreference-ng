@@ -145,7 +145,7 @@ Problems:
 
 ## Weekly workbook
 
-### `workbook/Weekly Scoring All Seasons.xlsx` — 983,111 bytes
+### `workbook/Weekly Scoring All Seasons.xlsx` — 983,100 bytes
 
 | Sheet | Used range | Rows |
 |---|---|---:|

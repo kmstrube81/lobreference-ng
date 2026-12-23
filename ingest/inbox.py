@@ -10,7 +10,8 @@ GitHub Actions, sets the step output `taken=false` so the workflow stops there.
 Taken today:
 - the Weekly Scoring workbook (any .xlsx name): it replaces data/raw/workbook/Weekly Scoring All Seasons.xlsx.
   It must open, and hold a sheet for every season from 2011 to its newest one (the layout the importers read,
-  docs/data-audit.md §2); otherwise nothing is moved and the run fails with the reason.
+  docs/data-audit.md §2); otherwise nothing is moved and the run fails with the reason. Owners' real names are
+  replaced with their pseudonyms on the way in (ingest/owner_names.py, Kasey 2026-12-23): only that copy is committed.
 Anything else stops the run. ESPN JSON is not taken here: a browser export carries the members' names, and a file
 uploaded to this public repo stays in its history (CLAUDE.md "Public repo"); ESPN data comes from the ingest workflow.
 """
@@ -19,10 +20,10 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
+from ingest import owner_names
 from ingest.common import ROOT
 from ingest.weekly import FETCH_LOG
 from ingest.workbook import WORKBOOK
@@ -71,7 +72,10 @@ def process(inbox: Path = INBOX, workbook: Path = WORKBOOK) -> dict | None:
         raise InboxError(f"{path.name}: the inbox takes the Weekly Scoring workbook (.xlsx) only")
     season = check_workbook(path)
     workbook.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(path, workbook)
+    try:
+        owner_names.strip(path, workbook)  # the upload itself is never committed, only this rewritten copy
+    except owner_names.OwnerNameError as e:
+        raise InboxError(f"{path.name}: {e}") from e
     path.unlink()
     return {
         "season": season,

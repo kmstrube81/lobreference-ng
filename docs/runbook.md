@@ -118,13 +118,16 @@ Upload the workbook after it changes, for example after a trade, after the Pro B
 
 1. On GitHub, open the **inbox** folder > **Add file** > **Upload files**, and drop in the workbook (`.xlsx`, any name).
 2. Commit it, either straight to `main` or to a new branch.
-3. The **inbox** workflow checks the file (it must open and have a sheet for every season from 2011 on), moves it
+3. The **inbox** workflow checks the file (it must open and have a sheet for every season from 2011 on), replaces
+   the owners' real names with their site names ("Mr. Beaters", …; `ingest/owner_names.py`), moves that copy
    to `data/raw/workbook/`, rebuilds and validates the data, and opens a PR titled `Inbox upload: <file>` with the
    same summary as the weekly update plus the trades, award votes and reconciliation
    changes. If you committed to a new branch, that branch is deleted once the PR is open.
 4. Merge the PR when its check is green.
 
-The run fails, and GitHub emails you, if the upload isn't the workbook or there's more than one file. Nothing is moved
+The run fails, and GitHub emails you, if the upload isn't the workbook or there's more than one file, or if an owner's
+family name is left somewhere the name replacement didn't reach (the error says which part of the file, never the
+name). Your own copy keeps the real names; only the repo's copy is changed. Nothing is moved
 in that case; delete the upload and try again. A season's Pro Bowl / Futures or award panels are imported as soon as the
 sheet has them (Pro Bowl / Futures with scores); until then the import notes say "no panels yet".
 
