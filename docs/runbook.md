@@ -116,14 +116,19 @@ changed in it and in the other reconciliation reports, along with new trades, aw
 
 Upload the workbook after it changes, for example after a trade, after the Pro Bowl, or after award voting:
 
-1. On GitHub, open the **inbox** folder > **Add file** > **Upload files**, and drop in the workbook (`.xlsx`, any name).
-2. Commit it, either straight to `main` or to a new branch.
-3. The **inbox** workflow checks the file (it must open and have a sheet for every season from 2011 on), replaces
+1. **First take the owners' names out, on your PC.** In the repo folder, drag the workbook onto
+   **`clean-workbook.cmd`**. It saves `<name> (clean).xlsx` next to the original, with every owner's real name replaced
+   by the site name ("Mr. Beaters", …); the league's names ("League of Beckers", "Becker Bowl") stay. Upload only the
+   `(clean)` copy: whatever you upload is in the repo's public history for good, even though the workflow cleans its
+   own copy again. If it says NOT CLEANED, don't upload; ask Claude Code.
+2. On GitHub, open the **inbox** folder > **Add file** > **Upload files**, and drop in the `(clean)` workbook.
+3. Commit it, either straight to `main` or to a new branch.
+4. The **inbox** workflow checks the file (it must open and have a sheet for every season from 2011 on), replaces
    the owners' real names with their site names ("Mr. Beaters", …; `ingest/owner_names.py`), moves that copy
    to `data/raw/workbook/`, rebuilds and validates the data, and opens a PR titled `Inbox upload: <file>` with the
    same summary as the weekly update plus the trades, award votes and reconciliation
    changes. If you committed to a new branch, that branch is deleted once the PR is open.
-4. Merge the PR when its check is green.
+5. Merge the PR when its check is green.
 
 The run fails, and GitHub emails you, if the upload isn't the workbook or there's more than one file, or if an owner's
 family name is left somewhere the name replacement didn't reach (the error says which part of the file, never the

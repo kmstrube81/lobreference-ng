@@ -3,3 +3,6 @@
 
 # Raw exports are stored byte-for-byte as exported (read-only source data)
 data/raw/** -text
+
+# Windows scripts need CRLF
+*.cmd text eol=crlf

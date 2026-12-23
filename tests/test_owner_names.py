@@ -41,8 +41,9 @@ def test_names_become_pseudonyms(tmp_path):
     values = _values(path)
     assert values[:4] == ["Owner of the Year", "Team", "Mr. Marshalls", "RM"]
     assert "Mr. Hippos" in values and values.count("Mr. Marshalls") == 2  # "Jane" -> the RM owner by first name
-    assert "The League of Brothers Gridiron Report All-Pro Team" in values and values.count("Mr. Hippos") == 2
-    assert "Doe Bowl II" in values  # a trophy name stays
+    assert values.count("Mr. Hippos") == 2
+    # the league's public names stay (Kasey, 2026-12-23)
+    assert {"The League of Does Gridiron Report All-Pro Team", "Doe Bowl II"} <= set(values)
     with zipfile.ZipFile(path) as z:
         assert "Jane Doe" not in z.read("docProps/core.xml").decode()
 
@@ -55,6 +56,15 @@ def test_a_leftover_stops_the_upload(tmp_path):
         owner_names.strip(path)
     assert "Doe" not in str(e.value)  # the message never repeats the name (public CI logs)
     assert path.read_bytes() == before
+
+
+def test_cli_writes_a_copy(tmp_path):
+    src, out = tmp_path / "wb.xlsx", tmp_path / "wb (clean).xlsx"
+    _workbook(src, [("Jane Doe", "RM")])
+    before = src.read_bytes()
+    assert owner_names.main([str(src), str(out)]) == 0
+    assert src.read_bytes() == before and "Mr. Marshalls" in _values(out)
+    assert owner_names.main([str(tmp_path / "missing.xlsx")]) == 1
 
 
 def test_committed_workbook_has_no_real_names():

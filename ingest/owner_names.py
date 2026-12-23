@@ -8,14 +8,15 @@ workbook's Owner of the Year panels, award summaries and All-Pro title carry the
   (owner_tenure at week 14), and the same full name is replaced everywhere else in the workbook;
 - a panel row with only a first name and no team ("Will" in 2025) is matched by first name to the full names above
   (unique matches only) and that cell's whole text is replaced;
-- the league's old name "League of <family name>s" becomes "League of Brothers";
 - the file's author fields (docProps) are cleared.
 
 No real name is written in this repo: the names come from the upload itself. Afterwards no family name from those full
-names may remain, except in the public team and trophy names ("Becker Beaters", "Becker Bowl"); a leftover stops the
-upload, and the message gives only where it is, never the text, since GitHub Actions logs are public.
+names may remain, except in the league's public names (Kasey, 2026-12-23: the "League of Beckers", the "Becker Bowl",
+the "Becker Beaters" are fine; members' names are not); a leftover stops the upload, and the message gives only
+where it is, never the text, since GitHub Actions logs are public.
 
-  python -m ingest.owner_names FILE   # rewrite FILE in place (used once for the committed workbook)
+  python -m ingest.owner_names FILE [OUT]   # rewrite FILE in place, or write the cleaned copy to OUT
+  clean-workbook.cmd (repo root, Windows): drag a workbook onto it -> "<name> (clean).xlsx" next to it
 """
 
 from __future__ import annotations
@@ -28,7 +29,8 @@ from pathlib import Path
 
 from ingest.common import DATA, read_table
 
-KEEP = re.compile(r"(?i)\b(\w+) (Bowl|Beaters)\b")  # public names: the Becker Bowl, the (USA) Becker Beaters
+# The league's public names: the League of Beckers, the Becker Bowl, the (USA) Becker Beaters.
+KEEP = re.compile(r"(?i)\bLeague of (\w+?)s\b|\b(\w+) (?:Bowl|Beaters)\b")
 
 
 class OwnerNameError(RuntimeError):
@@ -89,15 +91,13 @@ def name_map(path: Path) -> tuple[dict[str, str], dict[str, str]]:
     return full, first
 
 
-def _rewrite_text(xml: str, full: dict[str, str], first: dict[str, str], surnames: set[str]) -> str:
+def _rewrite_text(xml: str, full: dict[str, str], first: dict[str, str]) -> str:
     def text(m: re.Match) -> str:
         t = html.unescape(m.group(2))
         if t.strip() in first:
             t = first[t.strip()]
         for name in sorted(full, key=len, reverse=True):
             t = re.sub(re.escape(name), full[name], t, flags=re.I)
-        for s in surnames:
-            t = re.sub(rf"(?i)\bLeague of {re.escape(s)}s\b", "League of Brothers", t)
         return m.group(1) + html.escape(t, quote=False) + m.group(3)
 
     return re.sub(r"(<(?:\w+:)?t(?:\s[^>]*)?>)(.*?)(</(?:\w+:)?t>)", text, xml, flags=re.S)
@@ -110,12 +110,13 @@ def _clear_authors(xml: str) -> str:
 def leftovers(path: Path, surnames: set[str]) -> list[str]:
     """Parts of the .xlsx that still mention one of the family names outside the public team/trophy names."""
     found = []
+    low = {s.lower() for s in surnames}
     with zipfile.ZipFile(path) as z:
         for n in z.namelist():
             if not n.endswith(".xml"):
                 continue
             t = html.unescape(z.read(n).decode("utf-8", "ignore"))
-            t = KEEP.sub(lambda m: "" if m.group(1).lower() in {s.lower() for s in surnames} else m.group(0), t)
+            t = KEEP.sub(lambda m: "" if (m.group(1) or m.group(2)).lower() in low else m.group(0), t)
             hits = sum(len(re.findall(rf"(?i)\b{re.escape(s)}s?\b", t)) for s in surnames)
             if hits:
                 found.append(f"{n} ({hits})")
@@ -134,7 +135,7 @@ def strip(path: Path, out: Path | None = None) -> int:
             if info.filename.endswith(".xml"):
                 xml = data.decode("utf-8")
                 xml = _clear_authors(xml) if info.filename.startswith("docProps/") else xml
-                xml = _rewrite_text(xml, full, first, surnames)
+                xml = _rewrite_text(xml, full, first)
                 data = xml.encode("utf-8")
             dst.writestr(info, data)
     if bad := leftovers(tmp, surnames):
@@ -146,15 +147,16 @@ def strip(path: Path, out: Path | None = None) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    if len(args) != 1:
-        print("usage: python -m ingest.owner_names FILE", file=sys.stderr)
+    if len(args) not in (1, 2):
+        print("usage: python -m ingest.owner_names FILE [OUT]", file=sys.stderr)
         return 2
+    src, out = Path(args[0]), Path(args[-1])
     try:
-        n = strip(Path(args[0]))
-    except OwnerNameError as e:
+        n = strip(src, out)
+    except (OwnerNameError, OSError, zipfile.BadZipFile) as e:
         print(f"owner_names: {e}", file=sys.stderr)
         return 1
-    print(f"owner_names: {n} owner names replaced with their pseudonyms in {args[0]}")
+    print(f"owner_names: {n} owner names replaced with their pseudonyms -> {out}")
     return 0
 
 
