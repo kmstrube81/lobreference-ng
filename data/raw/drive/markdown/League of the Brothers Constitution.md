@@ -1,7 +1,7 @@
 **League of Brothers’ Constitution**
 
 **Preamble**  
-We the Beckers and a Strube and two Skillens hereby constitute these gentleman agreements as rules of the league.  As members of this league we agree to follow these rules and we agree to make additional rules that build the league to be competitive. May the best team win.
+We the members of the league hereby constitute these gentleman agreements as rules of the league.  As members of this league we agree to follow these rules and we agree to make additional rules that build the league to be competitive. May the best team win.
 
 This Constitution serves as the rules that are not available on ESPN. 
 
@@ -91,8 +91,8 @@ One of the two owners sends out a group text detailing the league about the trad
 
 **Amendment 9: League Spending and Disbursement Procedures (2021)**
 
-The League of Beckers, beginning in the 2018 season, allows cash trades for players and picks. From 2018 to 2020 any cash leftover after the auction draft would be forfeited to the League Central Bank and a deposit of \$600 would be made into the accounts of team owners for spending on the next seasons draft and keepers, as well as for cash considerations in trades. Starting in time for the 2021 season, funds are no longer forfeited after the draft and the \$600 deposit is made on January 1st instead; Any funds above \$750 are forfeited to the central bank on this date.
+The league, beginning in the 2018 season, allows cash trades for players and picks. From 2018 to 2020 any cash leftover after the auction draft would be forfeited to the League Central Bank and a deposit of \$600 would be made into the accounts of team owners for spending on the next seasons draft and keepers, as well as for cash considerations in trades. Starting in time for the 2021 season, funds are no longer forfeited after the draft and the \$600 deposit is made on January 1st instead; Any funds above \$750 are forfeited to the central bank on this date.
 
 **Amendment 10: Name Change (2023)**
 
-The League of Beckers will now be called the League of Brothers. 
+The league will now be called the League of Brothers. 

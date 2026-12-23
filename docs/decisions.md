@@ -53,7 +53,8 @@ winner's rookie pick for the player) plus a keeper at the winning bid.
   Players who changed NFL position (e.g. Taysom Hill TE→QB, Terrelle Pryor QB→WR) are handled by a `position_exception`
   entry in `data/corrections.yaml` for that player and season, not by relaxing the rule.
 - **League Constitution** (`data/raw/drive/markdown/League of the Brothers Constitution.md`, added by Kasey
-  2026-12-04) holds the rules ESPN doesn't. Encoded so far (Phase 3b, `build/standings.py`, `build/derived.py`):
+  2026-12-04) holds the rules ESPN doesn't. Kasey, 2026-12-23: the members' family names were taken out of the
+  preamble and Amendments 9 and 10 (the one edit to `data/raw/`, at Kasey's request; the rules are unchanged). Encoded so far (Phase 3b, `build/standings.py`, `build/derived.py`):
   - **Seeding tiebreaker (Amendment 3, 2019):** record → head-to-head % → division record (same-division ties only) →
     average head-to-head points without home-field points → points scored → points allowed → strength of schedule →
     coin flip. With 3+ teams, the first step that separates them keeps the best group and restarts it at step 1; the

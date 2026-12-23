@@ -240,5 +240,5 @@ https://kmstrube81.github.io/lobreference-ng/, on your phone too.
      archived.
    - Apps Script forms: turn off **Accepting responses** on each Google Form and delete the script triggers
      (the Issue forms replace them).
-   - Drive: archive the folder, but **keep the League Constitution doc and the Gridiron Report docs shared** ("anyone
-     with the link"): the site's Media HQ pages link to them until they move onto the site (PLAN row 8).
+   - Drive: archive the folder. Media HQ (the Gridiron Report, the Retort, the Constitution) is managed offline (Kasey,
+     2026-12-23), so nothing on the site links to Drive.
