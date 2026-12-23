@@ -107,3 +107,7 @@ game_id,season,week,type_code,away_side,home_side,away_seed,home_seed,hfa_adjust
 106,2025,16,3,CC,NH,4,3,0,121,131,espn
 107,2025,17,0,BONE,KNUCK,1,2,0,175,95,workbook
 108,2025,18,8,EXP,ORIG,,,0,83,60,workbook
+109,2026,15,2,CC,NH,4,1,14,113,130,espn
+110,2026,15,2,499,LM,3,2,5,108,93,espn
+111,2026,15,5,BB,RM,6,5,0,127,78,espn
+112,2026,15,7,Arms,BR,8,7,0,113,80,espn
