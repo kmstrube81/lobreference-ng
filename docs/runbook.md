@@ -90,9 +90,13 @@ Actions > **ingest** > **Run workflow**:
 ESPN breaks ties by points scored; the league breaks them by the Constitution's Amendment 3 (head-to-head first). After
 the week 14 games are final and **before the playoffs start**, set the seeds on ESPN by hand to the ones the site shows
 on **Standings** > **Full Standings** (its order is the seeds, computed by Amendment 3; the weekly PR's standings table
-has the same seeds). The site then
-records ESPN's bracket from the first playoff week on; if the two ever differ, the season's standings file says so
-(`computed_matches: false`) and the weekly PR still merges.
+has the same seeds).
+
+Setting the bracket by hand doesn't change the seed number ESPN keeps for each team (2026: ESPN still had BB 4th), so
+the import ignores ESPN's number and stores the Amendment 3 seeds with the playoff games. It checks them against your
+week 15 bracket (1 v 4, 2 v 3, 5 v 6, 7 v 8). If they don't match, or the tiebreaker gets to a coin flip, the weekly
+PR says "Import failed" with both orders, and nothing is imported until it's settled: fix the bracket on ESPN and
+re-run the ingest, or ask Claude Code.
 
 ## Uploading the Weekly Scoring workbook
 
