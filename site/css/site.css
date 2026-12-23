@@ -418,6 +418,19 @@ a.bug-link:hover { border-color: var(--green); }
 .prose li { margin: 0.25em 0; }
 .prose h2, .prose h3 { font-family: Lato, Arial, sans-serif; margin: 1.2em 0 0.4em; }
 .prose a, .gr-meta a { color: var(--green); }
+.prose img { max-width: 100%; height: auto; }
+.prose blockquote { margin: 0 0 1em; padding: 2px 0 2px 14px; border-left: 4px solid var(--green); color: var(--muted); }
+.prose hr { border: 0; border-top: 1px solid #ccc; margin: 1.5em 0; }
+.prose table { border-collapse: collapse; margin: 0 0 1em; }
+.prose th, .prose td { border: 1px solid #ddd; padding: 4px 8px; text-align: left; }
+.prose .table-wrap { margin: 0 0 1em; background: transparent; }
+.prose th, .prose td { background: #fff; }
+.post-meta { color: var(--muted); margin: -4px 0 14px; }
+.post-list { list-style: none; padding: 0; max-width: 46em; }
+.post-list li { margin: 0 0 18px; }
+.post-list h2 { font-family: Lato, Arial, sans-serif; font-size: 20px; margin: 0 0 2px; }
+.post-list h2 a { color: var(--green); }
+.post-list p { margin: 4px 0 0; }
 .controls label.grow { flex: 1 1 18em; min-width: 0; }
 .controls label.grow select { width: 100%; max-width: 100%; font-size: 14px; }
 .gr-meta { margin: 10px 0 6px; color: var(--muted); }

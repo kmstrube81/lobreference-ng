@@ -37,9 +37,10 @@ const PAGES = [
     ],
   },
   {
-    // Phase 6 interim pages (content/): the old site's Media HQ.
+    // The old site's Media HQ (content/, build/content.py) and the blog (PLAN row 8).
     label: "Media HQ",
     items: [
+      { href: "blog.html", label: "Blog" },
       { href: "gridiron.html", label: "The Gridiron Report Archives" },
       { href: "constitution.html", label: "League Constitution" },
       { href: "retort.html", label: "The Gridiron Retort" },
