@@ -1,4 +1,6 @@
 # Phase 4a: on every push to main, run `make build` and publish dist/ (site/ + data/*.json) to GitHub Pages.
+# The LOB Feed (build/feed.py): the feed bot (private lob-feed-bot repo) pushes posts to the `feed` branch and then sends
+# a repository_dispatch `feed`, which runs this on main (the github-pages environment only deploys from main).
 # One-time setup (Kasey): Settings > Pages > Build and deployment > Source: "GitHub Actions".
 # The custom domain (www.leagueofbrothers.com) is set in Settings > Pages, not in the repo (docs/runbook.md). No secrets.
 name: deploy
@@ -6,6 +8,8 @@ name: deploy
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [feed]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +37,16 @@ jobs:
 
       - name: Install dependencies
         run: make install
+
+      - name: Unpack the feed branch
+        run: |
+          if git ls-remote --exit-code --heads origin feed > /dev/null; then
+            git fetch --depth=1 origin feed
+            mkdir -p build/out/feed
+            git archive FETCH_HEAD | tar -x -C build/out/feed
+          else
+            echo "no feed branch yet: the Feed page will be empty"
+          fi
 
       - name: make build
         run: make build

@@ -35,7 +35,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from build import aggregates, content, derived, players, standings
+from build import aggregates, content, derived, feed, players, standings
 from ingest.common import DATA, ROOT, read_table
 from ingest.schema import PLAYOFF_TYPES, SLOTS, TABLES
 
@@ -548,7 +548,7 @@ class Site:
         self.teams()
         self.transactions()
         self.overview()
-        self.files.update(content.build())  # Home, Constitution, Gridiron Report (content/)
+        self.files.update(content.build())  # Home (content/home.md)
         return dict(sorted(self.files.items()))
 
 
@@ -591,10 +591,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--out", type=Path, default=DIST)
+    ap.add_argument("--feed", type=Path, default=feed.FEED_DIR, help="the unpacked `feed` branch (build/feed.py)")
     args = ap.parse_args(argv)
     db = load_db(args.data, OUT_DB)
     files = Site(db).build()
+    feed_files, feed_xml = feed.build(args.feed)  # the LOB Feed: the bot's `feed` branch, if deploy.yml unpacked it
+    files.update(feed_files)
     write(files, args.out)
+    (args.out / "feed.xml").write_text(feed_xml, encoding="utf-8", newline="\n")
     size = sum(p.stat().st_size for p in (args.out / "data").rglob("*.json"))
     print(f"build: {len(files)} JSON files ({size / 1e6:.1f} MB) -> {args.out / 'data'}; SQLite -> {OUT_DB}")
     return 0

@@ -318,8 +318,12 @@ Postseason rows include the Pro Bowl (type 0) and Futures Game (type 8). Pages m
 | `transactions/{year}.json` | `{season, transactions[], teams[{franchise_id, team_name}], budgets{code: {start, end}}, points{code: {player_id: pts}}}` (transactions rows with `party_*_players` / `party_*_picks` as lists; `start` = the budget after that year's January 1 rows (legacy Draft Log "Starting Cash"), `end` = after all of that year's rows; `points` = regular-season points each player named in the year's rows scored for that team that season) | Transactions sheet (Draft Log) |
 | `starts/{year}.json` | `[start row]`: regular season first, then postseason; by week, game, side, slot | Boxscore Entries (playerQueries.html; the Player Finder loads every season's file) |
 | `pages/home.json` | `{title, html}`: `content/home.md` as HTML (`build/content.py`: a small Markdown subset, escaped first) | the old site's Home text |
+| `feed.json` | `{personas{id: {name, handle, avatar, bio}} (`content/feed/personas.yml`), posts[] (newest 200, newest first), months[] (`YYYY-MM`, newest first), total, updated}`. A post: `{id, time (UTC, `YYYY-MM-DDTHH:MM:SSZ`), persona, text, link (https or a site page, or null), via (source name or null), kind}` (`build/feed.py`, from the bot's `feed` branch; posts that fail its checks are dropped) | new: the LOB Feed (feed.html) |
+| `feed/{YYYY-MM}.json` | `{month, posts[]}`: every post of that month | feed.html "Older posts" |
 
 Scopes (`build/players.py`): `reg` is the regular season. `post` is real playoff games (types 1, 2, 3, 5, 6, 7; the Pro Bowl and Futures Game never count, decisions §3). `championship` is the championship run: the two Becker Bowl teams' winners-bracket starts (final plus 2019+ semifinals). Ranks: equal points share a rank and the next rank skips (legacy `rankPlayers`); `avg` is rounded to 2 decimals.
+
+`feed.xml` (RSS 2.0, the newest 50 posts) is written at the root of `dist/`, next to `feed.html`, not under `data/`.
 
 ## Corrections file (`data/corrections.yaml`)
 

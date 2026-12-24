@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LOB Feed · League of Brothers</title>
+    <link rel="alternate" type="application/rss+xml" title="LOB Feed" href="feed.xml">
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/feed.js"></script>
+  </head>
+  <body>
+    <main class="content feed-page">
+      <div class="feed-head">
+        <h1>LOB Feed</h1>
+        <a class="feed-rss" href="feed.xml">RSS</a>
+      </div>
+      <p class="feed-note">Parody accounts. Posts are written with AI from league data and linked news; stats link the
+        query that proves them.</p>
+      <button type="button" id="new-posts" class="feed-new" hidden></button>
+      <div id="status" class="status loading"><div class="spinner"></div><p>Loading…</p></div>
+      <ol id="posts" class="feed-list"></ol>
+      <button type="button" id="older" class="feed-older" hidden>Older posts</button>
+    </main>
+  </body>
+</html>

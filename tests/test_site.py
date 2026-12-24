@@ -30,7 +30,7 @@ def _local_refs(text: str) -> list[str]:
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
 def test_page_references_exist(page):
     for ref in _local_refs(page.read_text(encoding="utf-8")):
-        if ref in ("./",):
+        if ref in ("./", "feed.xml"):  # feed.xml is written by the build (build/feed.py)
             continue
         assert (SITE / ref).is_file(), f"{page.name}: {ref}"
 

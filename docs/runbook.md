@@ -212,6 +212,18 @@ Tell Claude Code before the first PR of the season if any of these changed; the 
   updated);
 - **a team joining or leaving the league** (a new ESPN team id).
 
+## The LOB Feed
+
+The Feed page (leagueofbrothers.com/feed, RSS at /feed.xml) shows posts from the private **lob-feed-bot** repo. Its own
+runbook covers the bot (schedule, secrets, retracting a post, turning it off). On this side:
+
+- The bot pushes posts to the `feed` branch and sends a `repository_dispatch` named `feed`; that runs **deploy** on
+  `main`. Don't edit, protect or delete the `feed` branch: the bot replaces it with one fresh commit on every publish.
+- The accounts' names, handles, bios and avatars are in `content/feed/personas.yml` and `site/assets/feed/` (a normal PR).
+  A post whose account isn't listed there is dropped by the build (the deploy log says which).
+- The bot's token can write this repo's contents. Keep it limited to this repo, and renew it in lob-feed-bot's secrets
+  (`FEED_PUBLISH_TOKEN`) when it expires.
+
 ## Moving leagueofbrothers.com to the new site (one time)
 
 The old Google Site is at **www.leagueofbrothers.com** (`www` is a CNAME to `ghs.googlehosted.com` in Cloudflare;
