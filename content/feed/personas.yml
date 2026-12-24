@@ -1,0 +1,27 @@
+# The LOB Feed's accounts (Kasey, 2026-12-23). The bot (private lob-feed-bot repo) writes posts under these ids to the
+# `feed` branch; build/feed.py drops any post whose persona isn't listed here. Avatars live in site/assets/feed/.
+# Every account is a parody account written with AI; the Feed page says so at the top.
+
+beatermetrics:
+  name: Beatermetrics Desk
+  handle: beatermetrics
+  avatar: assets/feed/beatermetrics.svg
+  bio: Finals, records and the numbers behind them. Every stat links the query that proves it.
+
+gr-wire:
+  name: The Gridiron Reporter
+  handle: gr_wire
+  avatar: assets/feed/gr-wire.svg
+  bio: Dispatches from the Gridiron Report, the league's paper of record.
+
+flopper:
+  name: MrDrProf_Flopper
+  handle: MrDrProf_Flopper
+  avatar: assets/feed/flopper.webp
+  bio: The league's team doctor. Injury, inactive and roster news for LOB rosters, always with the source.
+
+sideline-sal:
+  name: Sideline_Sal
+  handle: Sideline_Sal
+  avatar: assets/feed/sideline-sal.svg
+  bio: League insider. Live scores, breaking league news and the occasional jab at your roster.

@@ -92,4 +92,7 @@ Every `make <task>` is a one-liner into `tasks.py`; on Windows (no make) run `py
   selector from `site/js/common.js`; box score lineups and headshots (ESPN fallback) from `site/js/lineup.js`; shared styles in `site/css/site.css`. Add each ported page to `PAGES`.
   `tests/test_site.py` checks file references, imports, JS syntax (node) and the JSON fields the pages read.
 - Deploy: `.github/workflows/deploy.yml` runs `make build` on every push to `main` and publishes `dist/` to GitHub Pages.
+- LOB Feed (Kasey, 2026-12-23): the private **lob-feed-bot** repo writes posts to this repo's `feed` branch (one orphan commit,
+  replaced each time; never edit it by hand) and sends `repository_dispatch: feed`, which runs the deploy on `main`.
+  `build/feed.py` re-checks every post (personas in `content/feed/personas.yml`) → `data/feed.json` + `feed.xml`; page `site/feed.html`.
 - Branches: one per task off `main`, PR into `main` (no stacked PRs); head branches auto-delete on merge.

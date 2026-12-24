@@ -456,3 +456,31 @@ a.bug-link:hover { border-color: var(--green); }
 .prose th, .prose td { border: 1px solid #ddd; padding: 4px 8px; text-align: left; }
 .prose .table-wrap { margin: 0 0 1em; background: transparent; }
 .prose th, .prose td { background: #fff; }
+
+/* The LOB Feed (feed.html, js/feed.js) */
+.feed-page { max-width: 640px; }
+.feed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.feed-rss { font-size: 14px; font-weight: bold; color: #fff; background: #e8822b; padding: 3px 10px; border-radius: 4px; text-decoration: none; }
+.feed-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.feed-new { display: block; width: 100%; margin: 0 0 8px; padding: 8px; font-size: 15px; color: #fff; background: var(--green); border: 0; border-radius: 6px; cursor: pointer; position: sticky; top: 8px; z-index: 5; }
+.feed-new[hidden] { display: none; }
+.feed-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+.feed-post { display: flex; gap: 12px; padding: 12px 14px; border-top: 1px solid #e5e5e5; }
+.feed-post:first-child { border-top: 0; }
+.feed-post.feed-target { background: #f3f9ee; }
+.feed-avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--panel); }
+.feed-body { min-width: 0; flex: 1; }
+.feed-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font-size: 14px; }
+.feed-name { font-weight: bold; color: #111; }
+.feed-handle, .feed-dot, .feed-time { color: var(--muted); }
+.feed-time { text-decoration: none; }
+.feed-time:hover { text-decoration: underline; }
+.feed-text { margin: 4px 0 0; font-size: 16px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.feed-link { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; color: #333; text-decoration: none; font-size: 14px; }
+.feed-link:hover { background: var(--panel); }
+.feed-link-host { color: var(--green); overflow-wrap: anywhere; }
+.feed-via { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.feed-link .feed-via { margin: 0; }
+.feed-empty { padding: 24px; text-align: center; color: var(--muted); }
+.feed-older { display: block; margin: 12px auto 0; padding: 6px 16px; font-size: 15px; cursor: pointer; }
+.feed-older[hidden] { display: none; }

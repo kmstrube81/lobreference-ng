@@ -8,6 +8,8 @@ import { index } from "./data.js";
 const PAGES = [
   // Home: the old site's write-up (content/home.md, build/content.py). Media HQ was removed (Kasey, 2026-12-23).
   { href: "home.html", label: "Home" },
+  // The LOB Feed: posts from the feed bot (build/feed.py; Kasey, 2026-12-23).
+  { href: "feed.html", label: "Feed" },
   { href: "overview.html", label: "Overview" },
   { href: "transactions.html", label: "Draft/Trade Log" },
   { href: "standings.html", label: "Standings" },
@@ -58,7 +60,9 @@ const menuLink = (item, active) =>
 
 /** Header (title + nav with dropdown groups) and footer around the page's <main>. */
 export function chrome() {
-  const here = location.pathname.split("/").pop() || "index.html";
+  // GitHub Pages serves feed.html at /feed too, so an extensionless path names the same page.
+  const last = location.pathname.split("/").pop() || "index.html";
+  const here = last.includes(".") ? last : `${last}.html`;
   const on = (p) => p.href === here || (p.also || []).includes(here);
   const team = new URLSearchParams(location.search).get("team");
   const nav = PAGES.map((p, i) => {
