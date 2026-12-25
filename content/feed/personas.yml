@@ -11,7 +11,7 @@ beatermetrics:
 gr-wire:
   name: The Gridiron Reporter
   handle: gr_wire
-  avatar: assets/feed/gr-wire.svg
+  avatar: assets/feed/gr-wire.png
   bio: Dispatches from the Gridiron Report, the league's paper of record.
 
 flopper:
