@@ -156,6 +156,14 @@ function wireMenus() {
 }
 
 /** Logo + name for a franchise (index.json row; `name` is that season's team name). */
+/** A player's name for tables: in full on wide screens, "J. Gibbs" on phones (CSS shows .nm-full or .nm-short). A
+ *  defense or a one-word name stays whole. */
+export function nameHtml(name, position = "") {
+  const parts = String(name).split(" ");
+  const short = position === "DST" || parts.length < 2 ? name : `${parts[0][0]}. ${parts.slice(1).join(" ")}`;
+  return `<span class="nm-full">${esc(name)}</span><span class="nm-short">${esc(short)}</span>`;
+}
+
 export function teamLabel(f, name, cls = "logo") {
   const logo = f && f.logo ? `<img class="${cls}" src="${esc(f.logo)}" alt="">` : "";
   return `${logo}<span class="team-name">${esc(name)}</span>`;

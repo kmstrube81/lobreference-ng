@@ -19,7 +19,7 @@
 // - Standings are in playoff-seed order (Constitution tiebreakers, as on the standings page).
 
 import { boxscores, franchises, index, load, playoffs, season } from "./data.js";
-import { chrome, esc, seasonSelector, status, teamLabel } from "./common.js";
+import { chrome, esc, nameHtml, seasonSelector, status, teamLabel } from "./common.js";
 import { headshot, headshots } from "./lineup.js";
 
 let ctx = {}; // {idx, teams, shots, owners, awards, year, s, ov, names}
@@ -47,13 +47,6 @@ const standingsCell = (code) => {
   return teamLink(code, `<span>${logo}<span class="team-name">${esc(ctx.names[code] || code)} <span class="short">${esc(code)}</span></span></span>`);
 };
 const teamCell = (code) => teamLink(code, `<span>${teamLabel(ctx.teams[code], ctx.names[code] || code)}<span class="short">${esc(code)}</span></span>`);
-
-/** "Jahmyr Gibbs" on wide screens, "J. Gibbs" on phones (CSS swaps them); a defense or one-word name stays whole. */
-function nameHtml(name, position) {
-  const parts = String(name).split(" ");
-  const short = position === "DST" || parts.length < 2 ? name : `${parts[0][0]}. ${parts.slice(1).join(" ")}`;
-  return `<span class="nm-full">${esc(name)}</span><span class="nm-short">${esc(short)}</span>`;
-}
 
 function playerName(pid, fallback = "") {
   const p = ctx.ov.players[pid];

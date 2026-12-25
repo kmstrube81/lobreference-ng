@@ -33,7 +33,7 @@ function who(year, n, extra = "") {
   const name = esc(ctx.owners[n.owner_id]?.name || n.nominee);
   const team = t ? `<a class="player-link" href="team.html?team=${encodeURIComponent(t.franchise_id)}"><span class="short">${esc(t.franchise_id)}</span></a>` : "";
   const logo = t && ctx.teams[t.franchise_id]?.logo ? `<img class="logo" src="${esc(ctx.teams[t.franchise_id].logo)}" alt="">` : "";
-  return `<span class="who">${logo}${name}${extra}${team}</span>`;
+  return `<span class="who">${logo}<span class="team-name">${name}${extra} ${team}</span></span>`;
 }
 
 function line(year, n) {
@@ -53,12 +53,12 @@ function allWinners(awards) {
       a.winners.map((w) => {
         const n = a.nominees.find((x) => x.nominee === w);
         return `<tr><td><a class="player-link" href="?year=${a.season}" data-year="${a.season}">${a.season}</a></td>
-          <td class="name">${who(a.season, n)}</td><td>${pts(n.total)}</td>${line(a.season, n)}</tr>`;
+          <td class="name">${who(a.season, n)}</td><td class="hide-sm">${pts(n.total)}</td>${line(a.season, n)}</tr>`;
       }),
     )
     .join("");
-  return `<div class="table-wrap"><table class="stat-table award-table"><thead><tr class="hed1"><th colspan="8">Owner of the Year</th></tr>
-    <tr class="hed2"><th>Year</th><th class="name">Name</th><th title="vote points">Votes</th>${LINE_HEAD}</tr></thead>
+  return `<div class="table-wrap"><table class="stat-table award-table wrap"><thead><tr class="hed1"><th colspan="8">Owner of the Year</th></tr>
+    <tr class="hed2"><th>Year</th><th class="name">Name</th><th class="hide-sm" title="vote points">Votes</th>${LINE_HEAD}</tr></thead>
     <tbody>${rows}</tbody></table></div>`;
 }
 
@@ -85,12 +85,12 @@ function seasonView(a) {
     .map((n) => {
       const f = firsts(a, n.nominee);
       return `<tr><td>${ordinal(n.place)}</td><td class="name">${who(a.season, n, f ? ` <span class="firsts">(${f})</span>` : "")}</td>
-        <td>${pts(n.total)}</td>${line(a.season, n)}</tr>`;
+        <td class="hide-sm">${pts(n.total)}</td>${line(a.season, n)}</tr>`;
     })
     .join("");
   const also = others.length
-    ? `<div class="table-wrap"><table class="stat-table award-table"><thead><tr class="hed1"><th colspan="8">Also Receiving Votes</th></tr>
-      <tr class="hed2"><th>Place</th><th class="name">Name <span class="firsts">(1st-place votes)</span></th><th title="vote points">Votes</th>${LINE_HEAD}</tr></thead>
+    ? `<div class="table-wrap"><table class="stat-table award-table wrap"><thead><tr class="hed1"><th colspan="8">Also Receiving Votes</th></tr>
+      <tr class="hed2"><th>Place</th><th class="name">Name <span class="firsts">(1st-place votes)</span></th><th class="hide-sm" title="vote points">Votes</th>${LINE_HEAD}</tr></thead>
       <tbody>${rows}</tbody></table></div>`
     : "";
   return coNote(a) + a.winners.map((w) => winnerCard(a, a.nominees.find((n) => n.nominee === w))).join("") + also;
