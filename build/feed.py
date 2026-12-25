@@ -8,10 +8,11 @@ build/out/feed/ before `make build`; with no branch (a local build, or before th
   data/feed/<YYYY-MM>.json  {month, posts[]}: every month's posts, for the page's "Older posts" button
   feed.xml                  RSS 2.0, the newest 50 posts (written at the dist root, next to feed.html)
 
-A post is {id, time, persona, text, link?, via?, kind}. Each one is checked again here, so a bad push to the branch
-can't put anything odd on the site: a known persona (content/feed/personas.yml), plain text of at most 500 characters,
-an https link or a link to a site page, an id and a UTC time in the expected form. A post that fails is dropped with a
-line in the build log (its id only); the rest still publish. The page shows text with textContent, never as HTML.
+A post is {id, time, persona, text, link?, via?, kind, tags?}. Each one is checked again here, so a bad push to the
+branch can't put anything odd on the site: a known persona (content/feed/personas.yml), plain text of at most 500
+characters, an https link or a link to a site page, an id and a UTC time in the expected form, and tags that are
+"@Handle"/"#Team" words in the text linking to a player or team page. A post that fails is dropped with a line in the
+build log (its id only); the rest still publish. The page shows text as text nodes and tag links, never as HTML.
 """
 
 from __future__ import annotations
@@ -40,6 +41,11 @@ _TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 _SITE_LINK = re.compile(r"^[a-z]+\.html(?:\?[\w.=&%-]*)?(?:#[\w-]*)?$")
 _HTTPS = re.compile(r"^https://[^\s\"'<>]+$")
 _CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+# Tags (optional): "@Handle" for a player, linked to his profile, and "#Team" for a franchise, linked to its team
+# page. feed.html turns each tag's text in the post into that link; everything else stays plain text.
+MAX_TAGS = 12
+_TAG_TEXT = re.compile(r"^[@#][A-Za-z0-9]{1,40}$")
+_TAG_HREF = re.compile(r"^(?:player\.html\?player=[a-z0-9-]+|team\.html\?team=[A-Za-z0-9]+)$")
 
 
 class FeedError(ValueError):
@@ -79,6 +85,14 @@ def problem(post: object, known: dict[str, dict]) -> str | None:
     link = post.get("link")
     if link is not None and not (isinstance(link, str) and (_HTTPS.match(link) or _SITE_LINK.match(link))):
         return "bad link"
+    tags = post.get("tags")
+    if tags is not None:
+        if not isinstance(tags, list) or len(tags) > MAX_TAGS:
+            return "bad tags"
+        for t in tags:
+            ok = isinstance(t, dict) and isinstance(t.get("text"), str) and isinstance(t.get("href"), str)
+            if not (ok and _TAG_TEXT.match(t["text"]) and _TAG_HREF.match(t["href"]) and t["text"] in text):
+                return "bad tags"
     via = post.get("via")
     if via is not None and not (isinstance(via, str) and 0 < len(via) <= 80 and not _CONTROL.search(via)):
         return "bad via"
@@ -86,7 +100,10 @@ def problem(post: object, known: dict[str, dict]) -> str | None:
 
 
 def _clean(post: dict) -> dict:
-    return {k: post.get(k) for k in ("id", "time", "persona", "text", "link", "via", "kind")}
+    out = {k: post.get(k) for k in ("id", "time", "persona", "text", "link", "via", "kind")}
+    if post.get("tags"):
+        out["tags"] = [{"text": t["text"], "href": t["href"]} for t in post["tags"]]
+    return out
 
 
 def load_posts(feed_dir: Path, known: dict[str, dict]) -> list[dict]:

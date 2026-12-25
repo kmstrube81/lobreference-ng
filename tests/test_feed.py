@@ -52,6 +52,10 @@ def test_no_branch_means_an_empty_feed(tmp_path):
         ({"link": "../etc/passwd"}, "bad link"),
         ({"via": ""}, "bad via"),
         ({"kind": "<b>"}, "bad kind"),
+        ({"tags": [{"text": "@Gibbs", "href": "player.html?player=gibbs"}]}, "bad tags"),  # not in the text
+        ({"tags": [{"text": "#Hippos", "href": "javascript:alert(1)"}], "text": "#Hippos win"}, "bad tags"),
+        ({"tags": [{"text": "#<b>", "href": "team.html?team=NH"}], "text": "#<b> win"}, "bad tags"),
+        ({"tags": "#Hippos"}, "bad tags"),
     ],
 )
 def test_bad_posts_are_dropped(change, why):
@@ -93,3 +97,13 @@ def test_latest_is_capped(tmp_path):
     assert len(files["feed.json"]["posts"]) == feed.LATEST
     assert len(files["feed/2026-12.json"]["posts"]) == 250
     assert len(ET.fromstring(xml).findall("channel/item")) == feed.RSS_ITEMS
+
+
+def test_tags_are_kept(tmp_path):
+    tags = [
+        {"text": "#Hippos", "href": "team.html?team=NH"},
+        {"text": "@JahmyrGibbs", "href": "player.html?player=jahmyr-gibbs"},
+    ]
+    files, _ = feed.build(_write(tmp_path, [_post(1, text="@JahmyrGibbs carries the #Hippos.", tags=tags), _post(2)]))
+    posts = files["feed.json"]["posts"]
+    assert posts[1]["tags"] == tags and "tags" not in posts[0]

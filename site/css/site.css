@@ -478,6 +478,8 @@ a.bug-link:hover { border-color: var(--green); }
 .feed-text { margin: 4px 0 0; font-size: 16px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .feed-link { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; color: #333; text-decoration: none; font-size: 14px; }
 .feed-link:hover { background: var(--panel); }
+.feed-tag { color: var(--green); font-weight: 600; text-decoration: none; }
+.feed-tag:hover { text-decoration: underline; }
 .feed-link-host { color: var(--green); overflow-wrap: anywhere; }
 .feed-via { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
 .feed-link .feed-via { margin: 0; }
