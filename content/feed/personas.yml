@@ -5,7 +5,7 @@
 beatermetrics:
   name: Beatermetrics Desk
   handle: beatermetrics
-  avatar: assets/feed/beatermetrics.svg
+  avatar: assets/feed/beatermetrics.png
   bio: Finals, records and the numbers behind them. Every stat links the query that proves it.
 
 gr-wire:
@@ -23,5 +23,5 @@ flopper:
 sideline-sal:
   name: Sideline_Sal
   handle: Sideline_Sal
-  avatar: assets/feed/sideline-sal.svg
+  avatar: assets/feed/sideline-sal.png
   bio: League insider. Live scores, breaking league news and the occasional jab at your roster.
