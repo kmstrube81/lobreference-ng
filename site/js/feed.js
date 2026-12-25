@@ -49,6 +49,29 @@ function linkLabel(link) {
   }
 }
 
+/** The post text: each tag's text ("@Handle", "#Team") becomes a link to its page, everything else a text node (never
+ *  HTML). A tag matches only as a whole word, so "#Moose" isn't found inside "#MooseFans". */
+function postText(p) {
+  const para = el("p", "feed-text");
+  const tags = new Map((p.tags || []).map((t) => [t.text, t.href]));
+  if (!tags.size) {
+    para.textContent = p.text;
+    return para;
+  }
+  const keys = [...tags.keys()].sort((a, b) => b.length - a.length); // tag texts are [@#][A-Za-z0-9]+ only
+  const re = new RegExp(`(${keys.join("|")})(?![A-Za-z0-9])`, "g");
+  let at = 0;
+  for (const m of p.text.matchAll(re)) {
+    if (m.index > at) para.append(document.createTextNode(p.text.slice(at, m.index)));
+    const a = el("a", "feed-tag", m[0]);
+    a.href = tags.get(m[0]);
+    para.append(a);
+    at = m.index + m[0].length;
+  }
+  if (at < p.text.length) para.append(document.createTextNode(p.text.slice(at)));
+  return para;
+}
+
 function card(p) {
   const who = personas[p.persona] || { name: p.persona, handle: p.persona, avatar: "" };
   timeOf.set(p.id, p.time);
@@ -67,7 +90,7 @@ function card(p) {
   time.href = `#p-${p.id}`;
   time.title = new Date(p.time).toLocaleString();
   head.append(el("span", "feed-dot", "·"), time);
-  body.append(head, el("p", "feed-text", p.text));
+  body.append(head, postText(p));
   if (p.link) {
     const a = el("a", "feed-link");
     a.href = p.link;
