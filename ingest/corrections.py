@@ -14,6 +14,8 @@ Entry types (docs/schema.md "Corrections file"):
                        under the wrong game); side and slot stay
   award_votes_drop     {season, award, nominee, count}: remove a nominee's votes that were recorded in error (count
                        = how many rows are expected)
+  franchise_field      {franchise_id, field: location|stadium, from, to}: a franchise's current home, when the
+                       Drive Team_Index is out of date (it stopped being maintained)
 """
 
 from __future__ import annotations
@@ -26,8 +28,10 @@ from ingest.common import DATA
 
 CORRECTIONS = DATA / "corrections.yaml"
 IMPORTER_TYPES = {
-    "game_final", "playoff_swap_sides", "playoff_seed", "start_points", "start_player", "start_game", "award_votes_drop"
+    "game_final", "playoff_swap_sides", "playoff_seed", "start_points", "start_player", "start_game",
+    "award_votes_drop", "franchise_field",
 }  # fmt: skip
+FRANCHISE_FIELDS = {"location", "stadium"}
 VALIDATION_TYPES = {"position_exception"}
 KNOWN_TYPES = IMPORTER_TYPES | VALIDATION_TYPES
 
@@ -99,6 +103,15 @@ def apply(tables: dict[str, list[dict]], entries: list[dict], log) -> int:
             tables["award_votes"] = [v for v in votes if (v["season"], v["award"], v["nominee"]) != key]
             log(f"correction: award_votes {e['season']} {e['award']} {e['nominee']}: {len(hits)} votes dropped "
                 f"({e['reason']})")  # fmt: skip
+        elif kind == "franchise_field":
+            if e["field"] not in FRANCHISE_FIELDS:
+                raise CorrectionError(f"franchise_field: field must be one of {sorted(FRANCHISE_FIELDS)}")
+            rows = [f for f in tables.get("franchises", []) if f["franchise_id"] == e["franchise_id"]]
+            if len(rows) != 1:
+                raise CorrectionError(f"franchise {e['franchise_id']} not found")
+            _expect(e, rows[0][e["field"]], f"franchise {e['franchise_id']} {e['field']}")
+            rows[0][e["field"]] = e["to"]
+            log(f"correction: franchise {e['franchise_id']} {e['field']} {e['from']!r} -> {e['to']!r} ({e['reason']})")
         elif kind == "playoff_swap_sides":
             g = _game(tables, "playoff_games", e["game_id"])
             for a, b in (("away_side", "home_side"), ("away_seed", "home_seed"), ("away_final", "home_final")):

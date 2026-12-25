@@ -44,6 +44,10 @@ winner's rookie pick for the player) plus a keeper at the winning bid.
 - **Fifth and seventh place from 2024** (Kasey, 2026-12-04): the week-15 games between seeds 5 v 6 and 7 v 8 are the
   fifth- and seventh-place games. ESPN also schedules week-16 games among seeds 5–8 (it won't allow the placement games
   in week 15 while the championship is in week 16); those are just for fun and are **not stored**.
+- **Rookie draft order** (Kasey, 2026-12-24): reverse order of postseason finish, the winner of each placement game
+  picking ahead of its loser (seventh-place game winner #1, loser #2; fifth-place game #3/#4; third-place game
+  #5/#6), except the Becker Bowl: the runner-up picks 7th and the champion 8th. (The GR: "Arms smash Raisers for top
+  2027 rookie pick"; "the third overall rookie pick for 2026 is at stake" in the 2025 fifth-place game.)
 - **2011–2018 playoff games were two-week games.** Drive stores each as two rows; the earlier row is the first week (week 14 in 2011, week 15 in 2012–2018), the later row the second week (week 15 in 2011, week 16 in 2012–2018).
 - **Pro Bowl** starts do **not** count toward player point totals, but a Pro Bowl appearance **counts as a postseason award**.
 - **Futures Game**: a fun side game in **week 18**; some seasons have one, others don't (2024 so far). Futures Game starts count toward **neither** player point totals **nor** player awards.

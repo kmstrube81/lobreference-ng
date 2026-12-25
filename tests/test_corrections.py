@@ -109,3 +109,16 @@ def test_award_votes_drop():
     assert [v["nominee"] for v in tables["award_votes"]] == ["A"] and "2 votes dropped" in logged[0]
     with pytest.raises(corrections.CorrectionError, match="expected 2 rows, found 0"):
         corrections.apply(tables, [entry], logged.append)
+
+
+def test_franchise_field():
+    tables = {"franchises": [{"franchise_id": "LM", "location": "Wichita, KS", "stadium": "The Lodge"}]}
+    entry = {"type": "franchise_field", "franchise_id": "LM", "field": "location", "from": "Wichita, KS",
+             "to": "Marietta, GA", "reason": "r", "source": "s"}  # fmt: skip
+    logged = []
+    assert corrections.apply(tables, [entry], logged.append) == 1
+    assert tables["franchises"][0]["location"] == "Marietta, GA" and "LM location" in logged[0]
+    with pytest.raises(corrections.CorrectionError, match="expected 'Wichita, KS'"):
+        corrections.apply(tables, [entry], logged.append)
+    with pytest.raises(corrections.CorrectionError, match="field must be"):
+        corrections.apply(tables, [{**entry, "field": "name"}], logged.append)

@@ -140,3 +140,44 @@
     2025 Hall of Fame panel line "Jimmy Graham, Stephen Gostkowski 5 votes" names Gostkowski, inducted in 2022. The
     intended nominee is unknown; ignore these votes until the record keeper fixes the workbook (then reimport).
   source: Kasey 2026-12-04; Weekly Scoring workbook 2025 Hall of Fame panel
+
+# --- Franchise homes (Kasey 2026-12-24: Team_Index is out of date; the GR has the moves) ------------------------
+- type: franchise_field
+  franchise_id: LM
+  field: location
+  from: "Wichita, KS"
+  to: "Marietta, GA"
+  reason: The Lodge Moose moved to Marietta, Georgia in 2025 (GR Off-Season Report #1, May 2025). Kasey 2026-12-24.
+  source: Drive DATA_Team_Index (last maintained before these moves) vs the Gridiron Report
+
+- type: franchise_field
+  franchise_id: NH
+  field: location
+  from: "Hutchinson, KS"
+  to: "St. Peters, MO"
+  reason: The Hippos moved back to the St. Louis area in 2026; the New Swamp in St. Peters opened Week 5 (GR 2026 Week 4 Review). Kasey 2026-12-24.
+  source: Drive DATA_Team_Index (last maintained before these moves) vs the Gridiron Report
+
+- type: franchise_field
+  franchise_id: NH
+  field: stadium
+  from: "The Swamp"
+  to: "The New Swamp"
+  reason: The Hippos' stadium in St. Peters is the New Swamp (2026). Kasey 2026-12-24.
+  source: Drive DATA_Team_Index (last maintained before these moves) vs the Gridiron Report
+
+- type: franchise_field
+  franchise_id: RM
+  field: location
+  from: "Olathe, KS"
+  to: "Louisburg, KS"
+  reason: The Marshalls moved the Jailhouse to Louisburg, Kansas in 2026 (GR 2026). Kasey 2026-12-24.
+  source: Drive DATA_Team_Index (last maintained before these moves) vs the Gridiron Report
+
+- type: franchise_field
+  franchise_id: CC
+  field: stadium
+  from: "The Lion's Den"
+  to: "Christian Coliseum"
+  reason: The Coalition opened the Christian Coliseum in Augusta in 2024 (GR 2024 Pre-Season Report). Kasey 2026-12-24.
+  source: Drive DATA_Team_Index (last maintained before these moves) vs the Gridiron Report
