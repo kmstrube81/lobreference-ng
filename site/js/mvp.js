@@ -14,7 +14,7 @@
 // - Stat lines come from overview/{year}.json (the same numbers as the player table's season rows).
 
 import { index, load } from "./data.js";
-import { esc } from "./common.js";
+import { esc, nameHtml } from "./common.js";
 import { headshot, headshots } from "./lineup.js";
 import { awardPage, coNote, firsts, ordinal, pts, ranked } from "./awards.js";
 
@@ -28,18 +28,20 @@ function who(year, n, extra = "") {
   const p = n.player_id ? line(year, n.player_id) : null;
   const teams = p?.teams.length ? `<span class="short">${p.teams.map(esc).join(", ")}</span>` : "";
   const name = n.player_id
-    ? `<a class="player-link" href="player.html?player=${encodeURIComponent(n.player_id)}">${esc(p?.name || n.nominee)}</a>`
+    ? `<a class="player-link" href="player.html?player=${encodeURIComponent(n.player_id)}">${nameHtml(p?.name || n.nominee, p?.position)}</a>`
     : esc(n.nominee);
   return `<span class="who">${headshot(ctx.shots, n.player_id)}${name}${extra}${teams}</span>`;
 }
 
 function stats(p) {
   const v = (k) => (!p || p[k] === undefined ? "—" : k === "avg" ? p[k].toFixed(2) : p[k]);
-  return ["points", "starts", "avg", "rank", "pos_rank"].map((k) => `<td>${v(k)}</td>`).join("");
+  return ["points", "starts", "avg", "rank", "pos_rank"]
+    .map((k) => `<td${k === "starts" || k === "pos_rank" ? ' class="hide-sm"' : ""}>${v(k)}</td>`)
+    .join(""); // GS and PRk drop on phones
 }
 
-const STAT_HEAD = `<th>Pts</th><th><span class="long">Starts</span><span class="abbr">GS</span></th><th>Avg</th><th>Rk</th>
-  <th><span class="long">PosRk</span><span class="abbr">PRk</span></th>`;
+const STAT_HEAD = `<th>Pts</th><th class="hide-sm"><span class="long">Starts</span><span class="abbr">GS</span></th><th>Avg</th><th>Rk</th>
+  <th class="hide-sm"><span class="long">PosRk</span><span class="abbr">PRk</span></th>`;
 
 // ------------------------------------------------------------------ all winners
 function allWinners(awards) {
@@ -67,7 +69,7 @@ function winnerCard(a, n) {
   return `<section class="profile award-winner">
       <div class="profile-photo"><img src="${esc(img)}" alt="" onerror="this.onerror=null;this.src='${esc(ctx.shots.placeholder)}'"></div>
       <div class="profile-main">
-        <h2><span class="pos">${esc(p?.position || "")}</span> ${n.player_id ? `<a class="player-link" href="player.html?player=${encodeURIComponent(n.player_id)}">${esc(p?.name || n.nominee)}</a>` : esc(n.nominee)}</h2>
+        <h2><span class="pos">${esc(p?.position || "")}</span> ${n.player_id ? `<a class="player-link" href="player.html?player=${encodeURIComponent(n.player_id)}">${nameHtml(p?.name || n.nominee, p?.position)}</a>` : esc(n.nominee)}</h2>
         <p class="note">${esc(teams)}</p>
         <p>${pts(n.total)} vote points · ${f} 1st-place vote${f === 1 ? "" : "s"}</p>
       </div>

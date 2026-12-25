@@ -113,7 +113,9 @@ select { font-size: 16px; padding: 4px; }
 .division { flex: 1 1 420px; min-width: 0; }
 .full { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
 
-table.stat-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
+/* The frame is an inset outline, not a border: a collapsed border sits half outside the table, and a clipping parent
+   (or a phone's auto-dark mode) could lose its right edge. */
+table.stat-table { width: 100%; border-collapse: collapse; outline: 1px solid var(--line); outline-offset: -1px; }
 .stat-table th, .stat-table td { padding: 5px; text-align: center; }
 .stat-table td { border-bottom: 1px solid var(--line); font-size: 14px; }
 .stat-table tbody tr:nth-child(even) { background: var(--stripe); }
@@ -305,7 +307,9 @@ table.lineup { flex: 1 1 360px; min-width: 0; table-layout: fixed; border-collap
 .badge .award { font-weight: bold; }
 .badge .years { font-size: 12px; color: var(--muted); }
 .tables.two { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 10px 0 14px; }
-.tables.two > table { flex: 1 1 380px; min-width: 0; background: #fff; }
+/* A table can't shrink below its content, so let a pair wrap instead of letting one overflow its share (and lose its
+   right border under the card's edge). */
+.tables.two > table { flex: 1 1 380px; min-width: auto; max-width: 100%; background: #fff; }
 .stat-table tr.total td { font-weight: bold; border-top: 2px solid var(--line); }
 .stat-table td .note { font-size: 12px; }
 .log-pick { display: inline-block; margin: 6px 0 8px; font-weight: bold; }
@@ -355,6 +359,11 @@ a.player-link:hover { text-decoration: underline; }
 .stat-table td.name a.team-link { display: flex; align-items: center; }
 .stat-table td.strong { font-weight: bold; }
 .budgets td { white-space: nowrap; }
+.budgets .net { display: none; }
+@media (max-width: 480px) {
+  .budgets .detail { display: none; }
+  .budgets .net { display: table-cell; }
+}
 .trades { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 10px; margin: 10px 0; }
 .trade { background: #fff; border: 1px solid #bbb; border-radius: 6px; padding: 8px 10px; }
 .trade-when { font-size: 12px; font-weight: bold; color: var(--green); text-transform: uppercase; margin-bottom: 6px; }
@@ -368,7 +377,7 @@ a.player-link:hover { text-decoration: underline; }
 #view .tables.two > table { flex-basis: min(380px, 100%); }
 @media (max-width: 480px) {
   .trade-sides { grid-template-columns: minmax(0, 1fr); }
-  .rookies .pos, .rookies .team-link span { display: none; }
+  .rookies .pos, .stat-table.rookies td.name > a.team-link > span { display: none; }  /* logos only on phones */
 }
 
 /* overview */
@@ -381,6 +390,26 @@ a.player-link:hover { text-decoration: underline; }
 .ov-panel tr.winner td { font-weight: bold; }
 .ov-panel td.blurb { text-align: left; font-size: 13px; }
 .ov-panel td.cutler { white-space: normal; width: 35%; }
+/* Phones: short player names, hidden extra columns, wrapping team/owner names with even rows, tighter cells. */
+.nm-short { display: none; }
+@media (max-width: 480px) {
+  .nm-full { display: none; }
+  .nm-short { display: inline; }
+  .stat-table .hide-sm { display: none; }
+  .ov-panel th, .ov-panel td, .award-table th, .award-table td, .query-table th, .query-table td { padding: 4px 3px; }
+  .ov-panel.standings td, .stat-table.wrap td { height: 3em; vertical-align: middle; }
+  .ov-panel.standings td.name, .stat-table.wrap td.name { white-space: normal; line-height: 1.2; }
+  .ov-panel.standings .short, .stat-table.wrap .short { margin-left: 2px; }
+  .award-table th .firsts { display: none; }  /* the "(1st-place votes)" header note; each row keeps its count */
+  .award-table td.name { white-space: normal; }
+  .award-table:not(.wrap) td.name .who { flex-wrap: wrap; row-gap: 0; }
+  .award-table:not(.wrap) td.name .who .short { flex-basis: 100%; margin: 0 0 0 34px; }  /* player tables: code below */
+  .stat-table.wrap td.name .who { flex-wrap: nowrap; }  /* team/owner tables: logo, then the name wrapping beside it */
+  .stat-table.wrap td.name .team-name { min-width: 0; }
+  .award-table.wrap td.name .team-name .short { display: none; }  /* the logo already says which team */
+  .mini-bug .team-name { max-width: 28vw; }
+  .query-table td.when { font-size: 12px; }
+}
 .champion { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin: 4px 0; font-weight: bold; }
 .champion a { display: inline-flex; align-items: center; }
 a.bug-link { color: inherit; text-decoration: none; display: block; }

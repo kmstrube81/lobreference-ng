@@ -178,14 +178,26 @@ function budgetsView() {
   });
   const shown = cols.filter(([k]) => used.has(k));
   const cell = (k, n) => (k === "start" || k === "end" ? money(n) : signed(n));
-  const body = rows
-    .map(([code, v]) => `<tr><td class="name">${teamName(code)}</td>${shown.map(([k]) => `<td class="${k === "end" ? "strong" : ""}">${cell(k, v[k])}</td>`).join("")}</tr>`)
+  // On phones the ledger columns (portal, keepers, rookies, auction, trades, bank) fold into one "Change" column
+  // between Start and the end balance (CSS swaps .detail for .net).
+  const detail = (k) => k !== "start" && k !== "end";
+  const net = (v) => shown.filter(([k]) => detail(k)).reduce((n, [k]) => n + v[k], 0);
+  const cells = (v) =>
+    shown
+      .map(([k]) => {
+        const td = `<td class="${[k === "end" ? "strong" : "", detail(k) ? "detail" : ""].join(" ").trim()}">${cell(k, v[k])}</td>`;
+        return k === "end" ? `<td class="net">${signed(net(v))}</td>${td}` : td;
+      })
+      .join("");
+  const body = rows.map(([code, v]) => `<tr><td class="name">${teamName(code)}</td>${cells(v)}</tr>`).join("");
+  const heads = shown
+    .map(([k, l]) => (k === "end" ? `<th class="net">Change</th><th>${l}</th>` : `<th${detail(k) ? ' class="detail"' : ""}>${l}</th>`))
     .join("");
   const bankNote = used.has("Bank")
     ? '<p class="note">Bank: before 2021 the budget rolled over on draft day: leftover cash went back to the bank and the next season\'s budget was deposited (decisions §3).</p>'
     : "";
-  return `<div class="table-wrap"><table class="stat-table budgets"><thead><tr class="hed1"><th colspan="${shown.length + 1}">${ctx.year} Budgets</th></tr>
-    <tr class="hed2"><th class="name">Team</th>${shown.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>${bankNote}`;
+  return `<div class="table-wrap"><table class="stat-table budgets"><thead><tr class="hed1"><th colspan="${shown.length + 2}">${ctx.year} Budgets</th></tr>
+    <tr class="hed2"><th class="name">Team</th>${heads}</tr></thead><tbody>${body}</tbody></table></div>${bankNote}`;
 }
 
 // ------------------------------------------------------------------ page

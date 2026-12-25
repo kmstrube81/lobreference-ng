@@ -19,7 +19,7 @@
 // - Standings are in playoff-seed order (Constitution tiebreakers, as on the standings page).
 
 import { boxscores, franchises, index, load, playoffs, season } from "./data.js";
-import { chrome, esc, seasonSelector, status, teamLabel } from "./common.js";
+import { chrome, esc, nameHtml, seasonSelector, status, teamLabel } from "./common.js";
 import { headshot, headshots } from "./lineup.js";
 
 let ctx = {}; // {idx, teams, shots, owners, awards, year, s, ov, names}
@@ -40,13 +40,19 @@ function ordinal(n) {
 
 const record = (w, l) => (w === null || w === undefined ? "—" : `${w}-${l}`);
 const teamLink = (code, label) => `<a class="player-link team-link" href="team.html?team=${encodeURIComponent(code)}">${label}</a>`;
+/** Standings cell: the code sits inside the name, so it follows the last word when a name wraps on a phone. */
+const standingsCell = (code) => {
+  const f = ctx.teams[code];
+  const logo = f?.logo ? `<img class="logo" src="${esc(f.logo)}" alt="">` : "";
+  return teamLink(code, `<span>${logo}<span class="team-name">${esc(ctx.names[code] || code)} <span class="short">${esc(code)}</span></span></span>`);
+};
 const teamCell = (code) => teamLink(code, `<span>${teamLabel(ctx.teams[code], ctx.names[code] || code)}<span class="short">${esc(code)}</span></span>`);
 
 function playerName(pid, fallback = "") {
   const p = ctx.ov.players[pid];
   if (!p) return esc(fallback);
   const teams = p.teams.length ? `<span class="short">${p.teams.map(esc).join(", ")}</span>` : "";
-  return `<span class="who">${headshot(ctx.shots, pid)}<a class="player-link" href="player.html?player=${encodeURIComponent(pid)}">${esc(p.name)}</a>${teams}</span>`;
+  return `<span class="who">${headshot(ctx.shots, pid)}<a class="player-link" href="player.html?player=${encodeURIComponent(pid)}">${nameHtml(p.name, p.position)}</a>${teams}</span>`;
 }
 
 const STAT_HEAD = `<th class="pos">Pos</th><th class="name">Name</th><th>Pts</th><th><span class="long">Starts</span><span class="abbr">GS</span></th>
@@ -59,8 +65,8 @@ function statRow(pid, extra = "") {
     <td>${v("starts")}</td><td>${v("avg")}</td><td>${v("rank")}</td><td>${v("pos_rank")}</td>`;
 }
 
-function panel(title, head, body, cols) {
-  return `<table class="stat-table ov-panel"><thead><tr class="hed1"><th colspan="${cols}">${esc(title)}</th></tr>
+function panel(title, head, body, cols, cls = "") {
+  return `<table class="stat-table ov-panel${cls ? ` ${cls}` : ""}"><thead><tr class="hed1"><th colspan="${cols}">${esc(title)}</th></tr>
     ${head ? `<tr class="hed2">${head}</tr>` : ""}</thead><tbody>${body}</tbody></table>`;
 }
 
@@ -180,7 +186,7 @@ function topScorers() {
   const body = ctx.ov.top_scorers
     .map((r) => {
       const p = ctx.ov.players[r.player_id];
-      const who = `<span class="who">${headshot(ctx.shots, r.player_id)}<a class="player-link" href="player.html?player=${encodeURIComponent(r.player_id)}">${esc(p.name)}</a><span class="short">${esc(r.team)}</span></span>`;
+      const who = `<span class="who">${headshot(ctx.shots, r.player_id)}<a class="player-link" href="player.html?player=${encodeURIComponent(r.player_id)}">${nameHtml(p.name, p.position)}</a><span class="short">${esc(r.team)}</span></span>`;
       return `<tr><td class="rank">${r.rank}</td><td class="pos">${esc(p.position)}</td><td class="name">${who}</td>
         <td>${r.points}</td><td>${r.starts}</td><td>${r.avg.toFixed(2)}</td></tr>`;
     })
@@ -194,14 +200,14 @@ function standingsTable() {
   const divs = ctx.s.divisions.a?.length;
   const body = ctx.s.standings
     .map(
-      (r) => `<tr><td class="rank">${r.seed}</td><td class="name">${teamCell(r.franchise_id)}</td><td>${record(r.wins, r.losses)}</td>
+      (r) => `<tr><td class="rank">${r.seed}</td><td class="name">${standingsCell(r.franchise_id)}</td><td>${record(r.wins, r.losses)}</td>
       <td>${r.pf_raw}</td><td>${r.pa_raw}</td><td class="opt">${divs ? record(r.div_wins, r.div_losses) : "—"}</td>
       <td class="opt">${record(r.home_wins, r.home_losses)}</td><td class="opt">${record(r.away_wins, r.away_losses)}</td></tr>`,
     )
     .join("");
   const head = `<th class="rank">Rank</th><th class="name">Team Name</th><th>Record</th><th><span class="long">Points For</span><span class="abbr">PF</span></th>
     <th><span class="long">Points Against</span><span class="abbr">PA</span></th><th class="opt">Div Record</th><th class="opt">Home Record</th><th class="opt">Road Record</th>`;
-  return panel(ctx.s.complete ? "Final Standings" : "Standings", head, body, 8);
+  return panel(ctx.s.complete ? "Final Standings" : "Standings", head, body, 8, "standings");
 }
 
 // ------------------------------------------------------------------ page

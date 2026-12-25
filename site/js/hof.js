@@ -16,22 +16,27 @@
 //   that franchise's players, the Total row among all players.
 
 import { index, load, player } from "./data.js";
-import { esc } from "./common.js";
+import { esc, nameHtml } from "./common.js";
 import { headshot, headshots } from "./lineup.js";
 import { awardPage, badges } from "./awards.js";
 
 let ctx = {}; // {stats: {pid: player_stats row}, teams, shots, badges: {pid: [{season, award}]}}
 
-const STAT_HEAD = `<th>Pts</th><th><span class="long">Starts</span><span class="abbr">GS</span></th><th>Avg</th><th>Rk</th>
-  <th><span class="long">PosRk</span><span class="abbr">PRk</span></th>`;
+const STAT_HEAD = `<th>Pts</th><th class="hide-sm"><span class="long">Starts</span><span class="abbr">GS</span></th><th>Avg</th><th>Rk</th>
+  <th class="hide-sm"><span class="long">PosRk</span><span class="abbr">PRk</span></th>`;
 
 function cells(r) {
   const v = (k) => (!r || r[k] === undefined ? "—" : k === "avg" ? r[k].toFixed(2) : r[k]);
-  return ["points", "starts", "avg", "rank", "pos_rank"].map((k) => `<td>${v(k)}</td>`).join("");
+  return ["points", "starts", "avg", "rank", "pos_rank"]
+    .map((k) => `<td${k === "starts" || k === "pos_rank" ? ' class="hide-sm"' : ""}>${v(k)}</td>`)
+    .join(""); // GS and PRk drop on phones
 }
 
-const playerLink = (pid, name) =>
-  pid ? `<a class="player-link" href="player.html?player=${encodeURIComponent(pid)}">${esc(name)}</a>` : esc(name);
+/** `short`: a table cell ("J. Gibbs" on phones); the inductee's card always shows the full name. */
+const playerLink = (pid, name, position = "", short = false) =>
+  pid
+    ? `<a class="player-link" href="player.html?player=${encodeURIComponent(pid)}">${short ? nameHtml(name, position) : esc(name)}</a>`
+    : esc(name);
 
 /** Franchises he started for, most points first. */
 const franchisesOf = (s) => Object.entries(s?.franchises || {}).sort((a, b) => b[1].points - a[1].points);
@@ -45,7 +50,7 @@ function card(a, n) {
     .map(([code, r]) => {
       const f = ctx.teams[code];
       const logo = f?.logo ? `<img class="logo" src="${esc(f.logo)}" alt="">` : "";
-      return `<tr><td class="name"><a class="player-link team-link" href="team.html?team=${encodeURIComponent(code)}"><span>${logo}${esc(f?.name || code)}</span></a></td>${cells(r)}</tr>`;
+      return `<tr><td class="name"><a class="player-link team-link" href="team.html?team=${encodeURIComponent(code)}"><span>${logo}<span class="team-name">${esc(f?.name || code)}</span></span></a></td>${cells(r)}</tr>`;
     })
     .join("");
   return `<section class="hof-card">
@@ -58,7 +63,7 @@ function card(a, n) {
           ${badges(ctx.badges[n.player_id]) ? `<div class="hof-badges">${badges(ctx.badges[n.player_id])}</div>` : ""}
         </div>
       </div>
-      <div class="table-wrap"><table class="stat-table award-table"><thead><tr class="hed1"><th colspan="6">Career Stats</th></tr>
+      <div class="table-wrap"><table class="stat-table award-table wrap"><thead><tr class="hed1"><th colspan="6">Career Stats</th></tr>
         <tr class="hed2"><th class="name">Team</th>${STAT_HEAD}</tr></thead>
         <tbody>${rows}<tr class="total"><td class="name">Total</td>${cells(s?.all)}</tr></tbody></table></div>
       ${blurb ? `<p class="hof-blurb">${esc(blurb)}</p>` : ""}
@@ -67,7 +72,7 @@ function card(a, n) {
 
 function nameCell(n) {
   const s = ctx.stats[n.player_id];
-  return `<td class="pos">${esc(s?.position || "")}</td><td class="name"><span class="who">${headshot(ctx.shots, n.player_id)}${playerLink(n.player_id, s?.name || n.nominee)}</span></td>`;
+  return `<td class="pos">${esc(s?.position || "")}</td><td class="name"><span class="who">${headshot(ctx.shots, n.player_id)}${playerLink(n.player_id, s?.name || n.nominee, s?.position, true)}</span></td>`;
 }
 
 function seasonView(a) {
