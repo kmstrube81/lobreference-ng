@@ -340,6 +340,7 @@ the value they expect (`from`); the importer refuses to run if the imported valu
 | `start_player` | same as `start_points`, but `from`/`to` are `player_id`s (who made the start) | importers |
 | `start_game` | same as `start_points`, but `from`/`to` are `game_id`s (a start filed under the wrong game; side and slot stay) | importers |
 | `award_votes_drop` | `season`, `award`, `nominee`, `count` (votes recorded in error are removed; `count` is how many rows are expected) | importers |
+| `franchise_field` | `franchise_id`, `field` (`location`/`stadium`), `from`, `to` (a franchise's current home when Team_Index is out of date) | importers |
 | `position_exception` | `player_id`, `season`, `position` | validation (L10) |
 
 Example of the validation-only type:
