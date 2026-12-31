@@ -1,0 +1,1781 @@
+[
+ {
+  "id": "202612310102-809394",
+  "kind": "gr-quote",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   }
+  ],
+  "text": "From GR #265, Week 15 Review: \"The #Hippos and #499 are the two best teams in the league this year.\"",
+  "time": "2026-12-31T01:02:12Z",
+  "via": null
+ },
+ {
+  "id": "202612310102-612486",
+  "kind": "gr-quote",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   }
+  ],
+  "text": "THE HALVES OF HISTORY! \"The #Hippos were 6-1 in the first half of the season while the #499 were 6-1 in the second half.\" What a duel of halves as the championship approaches! (GR #265, Week 15 Review)",
+  "time": "2026-12-31T01:02:12Z",
+  "via": null
+ },
+ {
+  "id": "202612300120-cd10c1",
+  "kind": "gr-quote",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   }
+  ],
+  "text": "SOUTHERN COMFORT IN THE ARMADOME! \"The #Arms may not be gifted in wins, but they are gifted in good 'ol southern hospitality Texas style.\" (GR #265, Week 15 Review)",
+  "time": "2026-12-30T01:20:28Z",
+  "via": null
+ },
+ {
+  "id": "202612300120-a3de7a",
+  "kind": "final",
+  "link": "playoffs.html?year=2026&game=114",
+  "persona": "beatermetrics",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   }
+  ],
+  "text": "Final, Third-place game (Week 16): #Moose 104, #Coalition 101.",
+  "time": "2026-12-30T01:20:28Z",
+  "via": null
+ },
+ {
+  "id": "202612300120-1efcb8",
+  "kind": "final",
+  "link": "playoffs.html?year=2026&game=113",
+  "persona": "beatermetrics",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   }
+  ],
+  "text": "Final, Becker Bowl (Week 16): #499 101, #Hippos 92. The #Hippos miss out again.",
+  "time": "2026-12-30T01:20:28Z",
+  "via": null
+ },
+ {
+  "id": "202612290410-d20afa",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/deebo-samuel-13429",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=mike-evans",
+    "text": "@MikeEvans"
+   }
+  ],
+  "text": "Injury Update: Head coach Kyle Shanahan said Monday that he won't rule out #Moose's WR Samuel (shoulder) or #Arms' WR @MikeEvans (Achilles) for the 49ers' Week 17 contest against the Eagles.",
+  "time": "2026-12-29T04:10:54Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612290410-d174e1",
+  "kind": "injury",
+  "link": "https://www.profootballrumors.com/2026/12/raiders-c-tyler-linderbaum-to-undergo-biceps-surgery",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   },
+   {
+    "href": "player.html?player=fernando-mendoza",
+    "text": "@FernandoMendoza"
+   }
+  ],
+  "text": "Injury Update: and the Raiders have seen their prized interior O-line addition become a key part of their transition to a #Raisers' QB @FernandoMendoza-led offense.",
+  "time": "2026-12-29T04:10:54Z",
+  "via": "Pro Football Rumors"
+ },
+ {
+  "id": "202612290410-84f3ba",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/chase-brown-16934",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=chase-brown",
+    "text": "@ChaseBrown"
+   }
+  ],
+  "text": "Practice Report: #499's RB @ChaseBrown (ankle) was estimated as a full participant on Monday's practice report.",
+  "time": "2026-12-29T04:10:54Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612290410-81a113",
+  "kind": "injury",
+  "link": "https://www.nytimes.com/athletic/7891323/2026/12/27/bucky-irving-buccaneers-news-updates-instagram-status/",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=bucky-irving",
+    "text": "@BuckyIrving"
+   }
+  ],
+  "text": "Injury Update: #Arms' RB @BuckyIrving's future with the team has been unclear since the 24-year-old running back appeared to announcement his retirement this month.",
+  "time": "2026-12-29T04:10:54Z",
+  "via": "The Athletic"
+ },
+ {
+  "id": "202612290410-6d7ce5",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5rbew4qnx2h",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=amon-ra-st-brown",
+    "text": "@AmonRaStBrown"
+   }
+  ],
+  "text": "Injury Update: Lions HC Dan Campbell expressed optimism to @PatMcAfeeShow that standout #499's WR @AmonRaStBrown will play tonight vs. the Giants with his rib injury.",
+  "time": "2026-12-29T04:10:54Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612290410-15f710",
+  "kind": "injury",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zaire-franklin-unlikely-to-be-suspended-for-injuring-kyle-monangais-knee",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=kyle-monangai",
+    "text": "@KyleMonangai"
+   }
+  ],
+  "text": "Injury Update: Packers linebacker Zaire Franklin is unlikely to be suspended for injuring the knee of #Marshalls' RB @KyleMonangai.",
+  "time": "2026-12-29T04:10:54Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612290257-8e80d2",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5qbpjnpst26",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "player.html?player=ceedee-lamb",
+    "text": "@CeeDeeLamb"
+   }
+  ],
+  "text": "Injury Update: Schottenheimer: #Hippos' WR @CeeDeeLamb in concussion protocol",
+  "time": "2026-12-29T02:57:35Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612290257-4887c8",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5pidurfzp2r",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "player.html?player=trevor-lawrence",
+    "text": "@TrevorLawrence"
+   }
+  ],
+  "text": "Injury Update: #Moose's QB @TrevorLawrence shaky in return to active lineup",
+  "time": "2026-12-29T02:57:35Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612280302-eac4f8",
+  "kind": "gr-quote",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "player.html?player=alvin-kamara",
+    "text": "@AlvinKamara"
+   },
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   }
+  ],
+  "text": "From GR #265, Week 15 Review: \"The greatest individual performance in LOB history occurred in the 2020 Becker Bowl when @AlvinKamara racked up 52 points for the #Hippos thanks in part to six rushing touchdowns.\"",
+  "time": "2026-12-28T03:02:19Z",
+  "via": null
+ },
+ {
+  "id": "202612280302-bf0558",
+  "kind": "performance",
+  "link": "https://www.rotowire.com//football/player/tony-pollard-13590",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=tony-pollard",
+    "text": "@TonyPollard"
+   }
+  ],
+  "text": "#499's RB @TonyPollard rushed 19 times for 51 yards and a touchdown and brought in all five targets for 44 yards in the Titans' 16-10 loss to the Raiders on Sunday for 15 points (via RotoWire)",
+  "time": "2026-12-28T03:02:19Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612280302-6be7c2",
+  "kind": "performance",
+  "link": "https://www.rotowire.com//football/player/ashton-jeanty-18487",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=ashton-jeanty",
+    "text": "@AshtonJeanty"
+   }
+  ],
+  "text": "#Arms' RB @AshtonJeanty rushed 19 times for 101 yards and a touchdown and brought in six of seven targets for 56 yards in the Raiders' 16-10 win over the Titans on Sunday for 19 points (via RotoWire)",
+  "time": "2026-12-28T03:02:19Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612280302-0a8053",
+  "kind": "performance",
+  "link": "https://www.rotowire.com//football/player/brock-bowers-17693",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   },
+   {
+    "href": "player.html?player=brock-bowers",
+    "text": "@BrockBowers"
+   }
+  ],
+  "text": "#Raisers' TE @BrockBowers brought in all nine targets for 99 yards and rushed once for one yard in the Raiders' 16-10 win over the Titans on Sunday for 9 points (via RotoWire)",
+  "time": "2026-12-28T03:02:19Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612272351-cb787e",
+  "kind": "performance",
+  "link": "https://www.rotowire.com//football/player/trey-mcbride-15902",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=BB",
+    "text": "#Beaters"
+   },
+   {
+    "href": "player.html?player=trey-mcbride",
+    "text": "@TreyMcBride"
+   }
+  ],
+  "text": "#Beaters' TE @TreyMcBride caught two of nine targets for 22 yards in Sunday's 41-16 loss to the Saints for 2 points (via RotoWire)",
+  "time": "2026-12-27T23:51:35Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612272351-c88090",
+  "kind": "gr-quote",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   }
+  ],
+  "text": "From GR #265: \"Nevertheless, the #Hippos other starters failed to score a touchdown as the #Coalition rallied for an incredible 138-136 victory that capped off an undefeated season.\"",
+  "time": "2026-12-27T23:51:35Z",
+  "via": null
+ },
+ {
+  "id": "202612272351-a8796b",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5omx4crh722",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=chuba-hubbard",
+    "text": "@ChubaHubbard"
+   }
+  ],
+  "text": "Rotoworld reports that #Arms' RB @ChubaHubbard goes off for 27/124/1 vs. Steelers",
+  "time": "2026-12-27T23:51:35Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612272351-3cd6a0",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rapsheet.bsky.social/post/3n5o4hfdnwk2w",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=kyle-monangai",
+    "text": "@KyleMonangai"
+   }
+  ],
+  "text": "#Marshalls' RB @KyleMonangai got good news according to the latest report.",
+  "time": "2026-12-27T23:51:35Z",
+  "via": "Ian Rapoport"
+ },
+ {
+  "id": "202612272320-ff3af4",
+  "kind": "live",
+  "link": "playoffs.html?year=2026",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   }
+  ],
+  "text": "The #Moose trimmed the #Coalition lead down to 101-96 in their third-place battle. Unofficial until Tuesday.",
+  "time": "2026-12-27T23:20:47Z",
+  "via": null
+ },
+ {
+  "id": "202612272320-8895b3",
+  "kind": "injury",
+  "link": "https://www.nytimes.com/athletic/7888448/2026/12/27/fantasy-football-week-16-inactives-injuries/",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=drake-london",
+    "text": "@DrakeLondon"
+   },
+   {
+    "href": "player.html?player=bijan-robinson",
+    "text": "@BijanRobinson"
+   }
+  ],
+  "text": "Injury Update: Fantasy football Week 16 inactives and injuries: #Marshalls' WR @DrakeLondon, #Marshalls' RB @BijanRobinson ruled out",
+  "time": "2026-12-27T23:20:47Z",
+  "via": "The Athletic"
+ },
+ {
+  "id": "202612272320-83f50d",
+  "kind": "injury",
+  "link": "https://www.espn.com/nfl/story/_/id/50891303/sources-bears-kyle-monangai-avoids-major-knee-injury",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=kyle-monangai",
+    "text": "@KyleMonangai"
+   }
+  ],
+  "text": "Injury Update: More about #Marshalls' RB @KyleMonangai avoiding major injury from Zaire Franklin's leg grab:",
+  "time": "2026-12-27T23:20:47Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612272320-573c2a",
+  "kind": "injury",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/anthony-richardson-out-for-colts-after-fourth-turnover-bengals-lead-34-16",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=BB",
+    "text": "#Beaters"
+   }
+  ],
+  "text": "Injury Update: #Beaters' QB Richardson appeared to hurt his left elbow while losing a fumble.",
+  "time": "2026-12-27T23:20:47Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612272320-2ca2d2",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5o3fdbn6d2v",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=amon-ra-st-brown",
+    "text": "@AmonRaStBrown"
+   }
+  ],
+  "text": "Injury Update: #499's WR @AmonRaStBrown has only missed two games in his NFL career, playing in 97 of a possible 99 games since 2021.",
+  "time": "2026-12-27T23:20:47Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612272320-291062",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5o3fd7wnc2l",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=jalen-coker",
+    "text": "@JalenCoker"
+   },
+   {
+    "href": "player.html?player=kimani-vidal",
+    "text": "@KimaniVidal"
+   },
+   {
+    "href": "player.html?player=drake-maye",
+    "text": "@DrakeMaye"
+   },
+   {
+    "href": "player.html?player=tyler-shough",
+    "text": "@TylerShough"
+   }
+  ],
+  "text": "Injury Update: Actives today include: 🏈Tommy DeVito 🏈Rhamomdre Stevenson 🏈David Bailey 🏈Christian Gonzalez 🏈#Marshalls' WR @JalenCoker 🏈Kyle Hamilton 🏈Marlon Humphrey 🏈@KimaniVidal Inactives today: 🏈@DrakeMaye 🏈@TylerShough 🏈Tre' Harris 🏈Darren",
+  "time": "2026-12-27T23:20:47Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612271940-9d7a69",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5lwnnza5p25",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=chase-brown",
+    "text": "@ChaseBrown"
+   }
+  ],
+  "text": "Injury Update: #499's RB @ChaseBrown is inactive today vs. the Colts due to his ankle injury.",
+  "time": "2026-12-27T19:40:21Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612271940-8c5d43",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/rhamondre-stevenson-15372",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "player.html?player=rhamondre-stevenson",
+    "text": "@RhamondreStevenson"
+   }
+  ],
+  "text": "Injury Update: #Hippos' RB @RhamondreStevenson (knee) is listed as active for Sunday's game against the Jets.",
+  "time": "2026-12-27T19:40:21Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612271940-5d63e2",
+  "kind": "injury",
+  "link": "https://www.espn.com/nfl/story/_/id/50890541/sources-bucky-irving-not-expected-play-again-season",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=bucky-irving",
+    "text": "@BuckyIrving"
+   }
+  ],
+  "text": "Injury Update: #Arms' RB @BuckyIrving is not expected to play for the Buccaneers again this season, sources told @AdamSchefter.",
+  "time": "2026-12-27T19:40:21Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612270250-c9dea6",
+  "kind": "performance",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5mfubrklf2g",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "player.html?player=joe-burrow",
+    "text": "@JoeBurrow"
+   }
+  ],
+  "text": "14th career 4-TD game for #Moose's QB @JoeBurrow in win for 20 points (via Rotoworld)",
+  "time": "2026-12-27T02:50:39Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612270250-777db7",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5mgdxacux26",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=BB",
+    "text": "#Beaters"
+   },
+   {
+    "href": "player.html?player=ja-marr-chase",
+    "text": "@JaMarrChase"
+   }
+  ],
+  "text": "Rotoworld reports a quiet night for #Beaters' WR @JaMarrChase on low pass volume for the #Beaters. The Crazies demand more targets!",
+  "time": "2026-12-27T02:50:39Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612270250-6d8c84",
+  "kind": "news",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kirk-cousins-puts-in-qb-sneak-for-1-yard-touchdown-vikings-up-7-0",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "player.html?player=kirk-cousins",
+    "text": "@KirkCousins"
+   },
+   {
+    "href": "team.html?team=BB",
+    "text": "#Beaters"
+   }
+  ],
+  "text": "ProFootballTalk reports @KirkCousins puts in QB sneak for 1-yard touchdown, Vikings up 7-0 for the #Beaters.",
+  "time": "2026-12-27T02:50:39Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612270012-d6e8c0",
+  "kind": "news",
+  "link": "https://www.cbssports.com/nfl/news/week-16-nfl-player-props-five-anytime-td-bets-derrick-henry/",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=braelon-allen",
+    "text": "@BraelonAllen"
+   },
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "player.html?player=chris-olave",
+    "text": "@ChrisOlave"
+   },
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   },
+   {
+    "href": "player.html?player=derrick-henry",
+    "text": "@DerrickHenry"
+   }
+  ],
+  "text": "Week 16 NFL player props feature #499's RB @BraelonAllen, #Moose's WR @ChrisOlave, and #Raisers' RB @DerrickHenry.",
+  "time": "2026-12-27T00:12:52Z",
+  "via": "CBS Sports"
+ },
+ {
+  "id": "202612270012-ce02d1",
+  "kind": "news",
+  "link": "https://www.rotowire.com//football/player/anthony-richardson-16653",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=BB",
+    "text": "#Beaters"
+   },
+   {
+    "href": "player.html?player=anthony-richardson",
+    "text": "@AnthonyRichardson"
+   }
+  ],
+  "text": "#Beaters' QB @AnthonyRichardson Sr. returns to action as the Crazies watch closely from the stands.",
+  "time": "2026-12-27T00:12:52Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612270012-b6cabb",
+  "kind": "news",
+  "link": "https://www.cbssports.com/nfl/news/nfl-week-13-best-bets-last-minute-picks-cam-ward-titans-steelers/",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   }
+  ],
+  "text": "#Arms' QB Cam Ward stays hot in Week 13 action.",
+  "time": "2026-12-27T00:12:52Z",
+  "via": "CBS Sports"
+ },
+ {
+  "id": "202612270012-75a793",
+  "kind": "performance",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jaxon-smith-njigba-goes-off-again-seahawks-beat-rams-20-13-on-christmas-night",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=jaxon-smith-njigba",
+    "text": "@JaxonSmithNjigba"
+   }
+  ],
+  "text": "#499's WR @JaxonSmithNjigba finished with 121 yards and a touchdown for 18 points (via ProFootballTalk)",
+  "time": "2026-12-27T00:12:52Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612270012-33a80b",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/anthony-richardson-16653",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=BB",
+    "text": "#Beaters"
+   },
+   {
+    "href": "player.html?player=anthony-richardson",
+    "text": "@AnthonyRichardson"
+   }
+  ],
+  "text": "Injury Update: #Beaters' QB @AnthonyRichardson Sr. headed to the locker room during Saturday's game against the Bengals after appearing to injure his left arm.",
+  "time": "2026-12-27T00:12:52Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612262340-eb13d0",
+  "kind": "performance",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jlpbmpao2g",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=jordan-love",
+    "text": "@JordanLove"
+   }
+  ],
+  "text": "#Marshalls' QB @JordanLove throws 2 TDs, 2 INTs in loss to Bears for 14 points (via Rotoworld)",
+  "time": "2026-12-26T23:40:44Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612262340-b6df7d",
+  "kind": "performance",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jpatipd52u",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=matthew-golden",
+    "text": "@MatthewGolden"
+   }
+  ],
+  "text": "#Marshalls' WR @MatthewGolden scores TD in Week 16 loss for 12 points (via Rotoworld)",
+  "time": "2026-12-26T23:40:44Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612262340-b4ef9f",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5joyy233q2d",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   },
+   {
+    "href": "player.html?player=christian-watson",
+    "text": "@ChristianWatson"
+   }
+  ],
+  "text": "#Coalition's WR @ChristianWatson has rollercoaster game vs. Bears for the #Coalition.",
+  "time": "2026-12-26T23:40:44Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612262340-831a83",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jvy5fcbj26",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=dj-moore",
+    "text": "@DJMoore"
+   }
+  ],
+  "text": "#Marshalls' WR @DJMoore rebounds for game-winning touchdown for the #Marshalls.",
+  "time": "2026-12-26T23:40:44Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612262340-5403f5",
+  "kind": "news",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5ldwoc3jn2y",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "player.html?player=caleb-williams",
+    "text": "@CalebWilliams"
+   },
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   }
+  ],
+  "text": "Adam Schefter (mirror) on @CalebWilliams (#499): @CalebWilliams is now the first Bears QB since Rex Grossman to beat Green Bay in three straight starts.",
+  "time": "2026-12-26T23:40:44Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612262340-0bdd78",
+  "kind": "news",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5kcfnhj7s2h",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=jaxon-smith-njigba",
+    "text": "@JaxonSmithNjigba"
+   }
+  ],
+  "text": "#499's WR @JaxonSmithNjigba has history in his sights: for the #499 as they prep for the Becker Bowl in San Antonio.",
+  "time": "2026-12-26T23:40:44Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612262336-d46483",
+  "kind": "news",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5lu5aiyon2v",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   },
+   {
+    "href": "player.html?player=josh-allen",
+    "text": "@JoshAllen"
+   }
+  ],
+  "text": "#Coalition's QB @JoshAllen continues his dominance for the #Coalition as CC Nation rolls on.",
+  "time": "2026-12-26T23:36:38Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612262336-d2502b",
+  "kind": "injury",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dj-moore-credits-pure-willpower-for-coming-back-from-knee-injury-to-catch-game-winning-pass",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=dj-moore",
+    "text": "@DJMoore"
+   }
+  ],
+  "text": "Injury Update: The second half of Saturday's game in Denver was a rollercoaster ride for #Marshalls' WR @DJMoore.",
+  "time": "2026-12-26T23:36:38Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612262336-965575",
+  "kind": "headline",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#ARMS"
+   },
+   {
+    "href": "team.html?team=BR",
+    "text": "#RAISERS"
+   }
+  ],
+  "text": "GR #265, Week 15 Review: \"#ARMS SMASH #RAISERS FOR TOP 2027 ROOKIE PICK\"",
+  "time": "2026-12-26T23:36:38Z",
+  "via": null
+ },
+ {
+  "id": "202612262336-5d7fa7",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/chase-brown-16934",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=chase-brown",
+    "text": "@ChaseBrown"
+   }
+  ],
+  "text": "Injury Update: #499's RB @ChaseBrown (ankle) is expected to play Saturday against the Colts.",
+  "time": "2026-12-26T23:36:38Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612262336-4684c5",
+  "kind": "headline",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "team.html?team=BB",
+    "text": "#BEATERS"
+   },
+   {
+    "href": "team.html?team=RM",
+    "text": "#MARSHALLS"
+   }
+  ],
+  "text": "GR #265, Week 15 Review: \"#BEATERS GET REVENGE OVER #MARSHALLS IN FIFTH PLACE GAME\"",
+  "time": "2026-12-26T23:36:38Z",
+  "via": null
+ },
+ {
+  "id": "202612262049-92bf2e",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jj7lntgc2r",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=jalen-coker",
+    "text": "@JalenCoker"
+   }
+  ],
+  "text": "Injury Update: #Marshalls' WR @JalenCoker (quad) ruled out vs. Steelers Week 16",
+  "time": "2026-12-26T20:49:10Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612262049-5ba3a7",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5jjjsntao2n",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=mike-evans",
+    "text": "@MikeEvans"
+   },
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   }
+  ],
+  "text": "Injury Update: 49ers ruled out WRs #Arms' WR @MikeEvans (Achilles) and #Moose's WR Deebo Samuel for Sunday's game against the Chiefs.",
+  "time": "2026-12-26T20:49:10Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612262049-15bc10",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5jckayi3225",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   },
+   {
+    "href": "player.html?player=jeremiyah-love",
+    "text": "@JeremiyahLove"
+   }
+  ],
+  "text": "Injury Update: Cardinals HC Mike LaFleur told reporters that #Raisers' RB @JeremiyahLove will play Sunday in New Orleans, but they will monitor his snaps.",
+  "time": "2026-12-26T20:49:10Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612262049-08759a",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/amon-ra-st-brown-15332",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=amon-ra-st-brown",
+    "text": "@AmonRaStBrown"
+   }
+  ],
+  "text": "Practice Report: #499's WR @AmonRaStBrown (ribs) will participate in Saturday's walkthrough practice.",
+  "time": "2026-12-26T20:49:10Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612262049-00d185",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jl7jpgl426",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=kyle-monangai",
+    "text": "@KyleMonangai"
+   }
+  ],
+  "text": "Injury Update: #Marshalls' RB @KyleMonangai carted off late vs. Packers",
+  "time": "2026-12-26T20:49:10Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612262004-ef34c5",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5jhu5agda2a",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=bijan-robinson",
+    "text": "@BijanRobinson"
+   },
+   {
+    "href": "player.html?player=drake-london",
+    "text": "@DrakeLondon"
+   }
+  ],
+  "text": "Injury Update: #Marshalls' RB @BijanRobinson and #Marshalls' WR @DrakeLondon ruled out for Sunday's game vs. the Buccaneers.",
+  "time": "2026-12-26T20:04:10Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612262004-7e0d5f",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5jip2df5q2y",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=bucky-irving",
+    "text": "@BuckyIrving"
+   }
+  ],
+  "text": "Injury Update: #Arms' RB @BuckyIrving ruled out for Sunday's game vs. Falcons.",
+  "time": "2026-12-26T20:04:10Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612262004-3b913e",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rapsheet.bsky.social/post/3n5ixz6ajkk2u",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "player.html?player=zach-charbonnet",
+    "text": "@ZachCharbonnet"
+   }
+  ],
+  "text": "Injury Update: #Hippos' RB @ZachCharbonnet (concussion).",
+  "time": "2026-12-26T20:04:10Z",
+  "via": "Ian Rapoport"
+ },
+ {
+  "id": "202612262004-014de6",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5jiozrsv22h",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "player.html?player=carnell-tate",
+    "text": "@CarnellTate"
+   }
+  ],
+  "text": "Injury Update: #Moose's WR @CarnellTate ruled out for Sunday's game vs the Raiders.",
+  "time": "2026-12-26T20:04:10Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612260120-c66e2b",
+  "kind": "news",
+  "link": "https://www.rotowire.com//football/player/luther-burden-18548",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "player.html?player=luther-burden-iii",
+    "text": "@LutherBurdenIII"
+   },
+   {
+    "href": "team.html?team=BB",
+    "text": "#Beaters"
+   }
+  ],
+  "text": "RotoWire on @LutherBurdenIII (#Beaters): Luther Burden: Just three grabs in win over Packers",
+  "time": "2026-12-26T01:20:13Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612260120-a21106",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jmy2vths2r",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "player.html?player=d-andre-swift",
+    "text": "@DAndreSwift"
+   }
+  ],
+  "text": "Rotoworld on #Moose's RB @DAndreSwift: @DAndreSwift ties Bears rushing TD record in win",
+  "time": "2026-12-26T01:20:13Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612260120-696115",
+  "kind": "injury",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/broncos-close-within-10-9-after-dj-moore-fumble",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=dj-moore",
+    "text": "@DJMoore"
+   }
+  ],
+  "text": "Injury Update: #Marshalls' WR @DJMoore was hurt on the play, but able to return.",
+  "time": "2026-12-26T01:20:13Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612252359-f56e5f",
+  "kind": "news",
+  "link": "https://www.rotowire.com//football/player/rome-odunze-17020",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   },
+   {
+    "href": "player.html?player=rome-odunze",
+    "text": "@RomeOdunze"
+   }
+  ],
+  "text": "RotoWire on #Coalition's WR @RomeOdunze: @RomeOdunze caught both his targets for 16 yards and a touchdown in Friday's 21-19 win over the Packers.",
+  "time": "2026-12-25T23:59:05Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612252359-f3fc17",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5joikirhn2y",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "player.html?player=josh-jacobs",
+    "text": "@JoshJacobs"
+   }
+  ],
+  "text": "Rotoworld on #Hippos' RB @JoshJacobs: @JoshJacobs bottled up in Week 16 loss to Bears",
+  "time": "2026-12-25T23:59:05Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612252359-a56009",
+  "kind": "injury",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patriots-list-tommy-devito-rhamondre-stevenson-as-questionable",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "player.html?player=rhamondre-stevenson",
+    "text": "@RhamondreStevenson"
+   }
+  ],
+  "text": "Injury Update: #Hippos' RB @RhamondreStevenson as questionable",
+  "time": "2026-12-25T23:59:05Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612252359-9df851",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jjp2kplu2d",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   }
+  ],
+  "text": "Injury Update: #Moose's WR Deebo Samuel (shoulder) out for Week 16",
+  "time": "2026-12-25T23:59:05Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612252359-34ead4",
+  "kind": "injury",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/steelers-list-chris-boswell-pat-freiermuth-as-questionable",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=chris-boswell",
+    "text": "@ChrisBoswell"
+   }
+  ],
+  "text": "Injury Update: #Arms' K @ChrisBoswell did not play in Week 15 and his status for Sunday's game against the Panthers remains uncertain.",
+  "time": "2026-12-25T23:59:05Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612252115-a7ced5",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/kyle-monangai-18520",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=kyle-monangai",
+    "text": "@KyleMonangai"
+   }
+  ],
+  "text": "Injury Update: #Marshalls' RB @KyleMonangai (knee) won't return to Friday's game against the Packers.",
+  "time": "2026-12-25T21:15:36Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612252115-a1cf17",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jf7u2imy26",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=kc-concepcion",
+    "text": "@KCConcepcion"
+   }
+  ],
+  "text": "Injury Update: #Arms' WR @KCConcepcion (knee) good to go Week 16",
+  "time": "2026-12-25T21:15:36Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612252115-5fce9e",
+  "kind": "news",
+  "link": "https://bsky.app/profile/rapsheet.bsky.social/post/3n5jimxbpts25",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=bucky-irving",
+    "text": "@BuckyIrving"
+   }
+  ],
+  "text": "Ian Rapoport on #Arms' RB @BuckyIrving: No @BuckyIrving once again. Armadillo Dan might need those crutches back in the Armadome.",
+  "time": "2026-12-25T21:15:36Z",
+  "via": "Ian Rapoport"
+ },
+ {
+  "id": "202612252115-2d59a4",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5jf7wfoei22",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   },
+   {
+    "href": "player.html?player=quinshon-judkins",
+    "text": "@QuinshonJudkins"
+   }
+  ],
+  "text": "Injury Update: #Raisers' RB @QuinshonJudkins (concussion) to return Week 16",
+  "time": "2026-12-25T21:15:36Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612252115-2a91d1",
+  "kind": "news",
+  "link": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3n5jioz3qhi2p",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=kyle-monangai",
+    "text": "@KyleMonangai"
+   }
+  ],
+  "text": "Adam Schefter (mirror) on #Marshalls' RB @KyleMonangai: Repost by @AdamSchefter Bears RB @KyleMonangai was carted off vs. the Packers. Another even-year slump in Louisburg.",
+  "time": "2026-12-25T21:15:36Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612252115-244865",
+  "kind": "injury",
+  "link": "https://www.rotowire.com//football/player/jahan-dotson-15850",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=drake-london",
+    "text": "@DrakeLondon"
+   }
+  ],
+  "text": "Roster Move: Dotson and the rest of the Falcons' pass catchers will operate in elevated roles against the Buccaneers on Sunday due to the absence of #Marshalls' WR @DrakeLondon (concussion).",
+  "time": "2026-12-25T21:15:36Z",
+  "via": "RotoWire"
+ },
+ {
+  "id": "202612251928-88a6e5",
+  "kind": "news",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/george-kittle-takes-over-as-comeback-player-of-the-year-favorite",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   },
+   {
+    "href": "player.html?player=george-kittle",
+    "text": "@GeorgeKittle"
+   },
+   {
+    "href": "player.html?player=patrick-mahomes",
+    "text": "@PatrickMahomes"
+   },
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   }
+  ],
+  "text": "ProFootballTalk on #Hippos' TE @GeorgeKittle (#Hippos) and @PatrickMahomes (#Raisers): For most of the season, Chiefs quarterback @PatrickMahomes was the clear favorite to win the NFL's Comeback Player of the Year award.",
+  "time": "2026-12-25T19:28:05Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612251928-6a318a",
+  "kind": "news",
+  "link": "https://www.cbssports.com/nfl/news/bills-vs-broncos-prediction-odds-where-to-watch-christmas-nfl-schedule/",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   },
+   {
+    "href": "player.html?player=josh-allen",
+    "text": "@JoshAllen"
+   },
+   {
+    "href": "player.html?player=bo-nix",
+    "text": "@BoNix"
+   },
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   }
+  ],
+  "text": "CBS Sports on #Coalition's QB @JoshAllen (#Coalition) and @BoNix (#Moose): @JoshAllen and the Bills look to maintain their grip on the AFC's top seed against @BoNix and a surging Broncos team on Christmas Day",
+  "time": "2026-12-25T19:28:05Z",
+  "via": "CBS Sports"
+ },
+ {
+  "id": "202612251928-67ef9f",
+  "kind": "news",
+  "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/micah-parsons-forces-caleb-williams-fumble-jordan-love-to-matthew-golden-td-ties-game-7-7",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=caleb-williams",
+    "text": "@CalebWilliams"
+   },
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=matthew-golden",
+    "text": "@MatthewGolden"
+   },
+   {
+    "href": "player.html?player=jordan-love",
+    "text": "@JordanLove"
+   }
+  ],
+  "text": "ProFootballTalk on #499's QB @CalebWilliams (#499) and #Marshalls' WR @MatthewGolden (#Marshalls) and @JordanLove (#Marshalls): Micah Parsons forces @CalebWilliams fumble, @JordanLove to @MatthewGolden TD ties game 7-7",
+  "time": "2026-12-25T19:28:05Z",
+  "via": "ProFootballTalk"
+ },
+ {
+  "id": "202612251928-171533",
+  "kind": "news",
+  "link": "https://www.cbssports.com/nfl/news/week-16-nfl-best-bets-christian-watson-james-cook-deliver-touchdowns-christmas/",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   },
+   {
+    "href": "player.html?player=james-cook",
+    "text": "@JamesCookIII"
+   },
+   {
+    "href": "player.html?player=christian-watson",
+    "text": "@ChristianWatson"
+   }
+  ],
+  "text": "CBS Sports on #Coalition's RB @JamesCookIII (#Coalition) and #Coalition's WR @ChristianWatson (#Coalition): Week 16 NFL best bets: @ChristianWatson, James Cook will deliver touchdowns on Christmas",
+  "time": "2026-12-25T19:28:05Z",
+  "via": "CBS Sports"
+ },
+ {
+  "id": "202612251755-8f3cef",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5gutaea552d",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=jalen-coker",
+    "text": "@JalenCoker"
+   }
+  ],
+  "text": "Practice Report: #Marshalls' WR @JalenCoker (quad) added to the injury report, DNP",
+  "time": "2026-12-25T17:55:26Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612251755-836faa",
+  "kind": "injury",
+  "link": "https://www.cbssports.com/nfl/news/bucky-irving-update-retirement-instagram-buccaneers-hints-at-possible-return/",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=bucky-irving",
+    "text": "@BuckyIrving"
+   }
+  ],
+  "text": "Injury Update: #Arms' RB @BuckyIrving update: Bucs RB hints at possible return on Instagram after deleting several posts",
+  "time": "2026-12-25T17:55:26Z",
+  "via": "CBS Sports"
+ },
+ {
+  "id": "202612251755-6a9ea4",
+  "kind": "news",
+  "link": "https://www.espn.com/nfl/story/_/id/50873723/cowboys-ceedee-lamb-upset-fined-well-200k",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "player.html?player=ceedee-lamb",
+    "text": "@CeeDeeLamb"
+   },
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   }
+  ],
+  "text": "Adam Schefter (mirror) on @CeeDeeLamb (#Hippos): Cowboys WR @CeeDeeLamb is upset that he has been fined “well over” $200K.",
+  "time": "2026-12-25T17:55:26Z",
+  "via": "Adam Schefter (mirror)"
+ },
+ {
+  "id": "202612251755-669b89",
+  "kind": "headline",
+  "link": null,
+  "persona": "gr-wire",
+  "text": "GR #265, Week 15 Review: GIBBS VS SMITH-NJIGBA – THE TWO BEST SINGLE SEASONS AT THEIR POSITIONS",
+  "time": "2026-12-25T17:55:26Z",
+  "via": null
+ },
+ {
+  "id": "202612251755-484746",
+  "kind": "injury",
+  "link": "https://www.profootballrumors.com/2026/12/jaguars-qb-trevor-lawrence-to-start-in-week-16",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "player.html?player=trevor-lawrence",
+    "text": "@TrevorLawrence"
+   }
+  ],
+  "text": "Injury Update: #Moose's QB @TrevorLawrence has clear concussion protocol and will start Sunday night's game against the Cowboys, per a team announcement.",
+  "time": "2026-12-25T17:55:26Z",
+  "via": "Pro Football Rumors"
+ },
+ {
+  "id": "202612251755-16eb25",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5glkllq6726",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=RM",
+    "text": "#Marshalls"
+   },
+   {
+    "href": "player.html?player=bijan-robinson",
+    "text": "@BijanRobinson"
+   }
+  ],
+  "text": "Practice Report: #Marshalls' RB @BijanRobinson (knee) not practicing Thursday",
+  "time": "2026-12-25T17:55:26Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612251631-dafe55",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5gzkpofik26",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   },
+   {
+    "href": "player.html?player=bhayshul-tuten",
+    "text": "@BhayshulTuten"
+   }
+  ],
+  "text": "Practice Report: #Raisers' RB @BhayshulTuten (ankle/foot) limited on Thursday",
+  "time": "2026-12-25T16:31:40Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612251631-bf701e",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5h5c35lsr2r",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=BR",
+    "text": "#Raisers"
+   },
+   {
+    "href": "player.html?player=brock-bowers",
+    "text": "@BrockBowers"
+   }
+  ],
+  "text": "Practice Report: #Raisers' TE @BrockBowers full on Thursday",
+  "time": "2026-12-25T16:31:40Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612251631-a58483",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5gwm2twug26",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   },
+   {
+    "href": "player.html?player=carnell-tate",
+    "text": "@CarnellTate"
+   }
+  ],
+  "text": "Practice Report: #Moose's WR @CarnellTate (ankle) misses another practice",
+  "time": "2026-12-25T16:31:40Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612251631-a4f98a",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5h42mma5l2a",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=mike-evans",
+    "text": "@MikeEvans"
+   }
+  ],
+  "text": "Practice Report: #Arms' WR @MikeEvans (Achilles) not practicing on Thursday",
+  "time": "2026-12-25T16:31:40Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612251631-698c34",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5gxej6lvr2t",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "player.html?player=chase-brown",
+    "text": "@ChaseBrown"
+   }
+  ],
+  "text": "Practice Report: #499's RB @ChaseBrown (ankle) upgrades to full, questionable",
+  "time": "2026-12-25T16:31:40Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612251631-4e9240",
+  "kind": "injury",
+  "link": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3n5gytcncur26",
+  "persona": "flopper",
+  "tags": [
+   {
+    "href": "team.html?team=Arms",
+    "text": "#Arms"
+   },
+   {
+    "href": "player.html?player=t-j-hockenson",
+    "text": "@TJHockenson"
+   }
+  ],
+  "text": "Injury Update: #Arms' TE @TJHockenson cleared to play",
+  "time": "2026-12-25T16:31:40Z",
+  "via": "Rotoworld"
+ },
+ {
+  "id": "202612250512-43f0cc",
+  "kind": "preview",
+  "link": "https://fantasy.espn.com/football/boxscore?leagueId=959021&matchupPeriodId=16&scoringPeriodId=16&seasonId=2026&teamId=9",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=CC",
+    "text": "#Coalition"
+   },
+   {
+    "href": "team.html?team=LM",
+    "text": "#Moose"
+   }
+  ],
+  "text": "For third place in Week 16, the #Coalition at 7-7 meet the #Moose at 8-6 in their first playoff meeting.",
+  "time": "2026-12-25T05:12:14Z",
+  "via": null
+ },
+ {
+  "id": "202612250512-23a121",
+  "kind": "headline",
+  "link": null,
+  "persona": "gr-wire",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "team.html?team=LM",
+    "text": "#MOOSE"
+   }
+  ],
+  "text": "Folks, my oh my: \"SIZZLING #499 TANK THE #MOOSE\" (GR #265, Week 15 Review)",
+  "time": "2026-12-25T05:12:14Z",
+  "via": null
+ },
+ {
+  "id": "202612250512-015dc0",
+  "kind": "preview",
+  "link": "https://fantasy.espn.com/football/boxscore?leagueId=959021&matchupPeriodId=16&scoringPeriodId=16&seasonId=2026&teamId=3",
+  "persona": "sideline-sal",
+  "tags": [
+   {
+    "href": "team.html?team=499",
+    "text": "#499"
+   },
+   {
+    "href": "team.html?team=NH",
+    "text": "#Hippos"
+   }
+  ],
+  "text": "Becker Bowl XVI features the #499 at 8-6 and the #Hippos at 10-4. The #499 lead their playoff meetings 3-1. San Antonio is ready for a classic.",
+  "time": "2026-12-25T05:12:14Z",
+  "via": null
+ }
+]
